@@ -199,6 +199,55 @@ def check_cerco_quick_start(page, base, width):
     page.wait_for_function("JSON.parse(localStorage.getItem('intuicao.cerco.v1')).state.turn === 2")
 
 
+def check_cerco_latest_barrier(page, base, width):
+    def activate(selector):
+        control = page.locator(selector)
+        if width < 500:
+            control.tap()
+        else:
+            control.focus()
+            page.keyboard.press("Enter")
+
+    def preview(origin, destination):
+        activate(f'[data-ce-cell="{origin}"]')
+        activate(f'[data-ce-cell="{destination}"]')
+        page.locator(f'[data-ce-cell="{origin}"].ce-future-barrier').wait_for()
+        assert not page.locator(f'[data-ce-cell="{origin}"]').evaluate(
+            "(cell) => cell.classList.contains('ce-latest-barrier')"
+        )
+
+    def highlighted(origin, count):
+        mark = page.locator(f'[data-ce-cell="{origin}"].ce-latest-barrier')
+        mark.wait_for()
+        assert page.locator("#ce-board .ce-latest-barrier").count() == 1
+        assert page.locator("#ce-board .ce-barrier").count() == count
+        assert "Barreira da última jogada" in mark.get_attribute("aria-label")
+        assert mark.evaluate("(cell) => getComputedStyle(cell, '::after').borderTopStyle") == "solid"
+
+    # Exercite a animação no desktop e o fechamento instantâneo no celular.
+    if width >= 500:
+        page.emulate_media(reduced_motion="no-preference")
+    page.goto(urljoin(base, "?game=cerco"))
+    activate("#ce-quick-local")
+    preview(0, 5)
+    assert page.locator("#ce-board .ce-latest-barrier").count() == 0
+    activate("#ce-confirm")
+    highlighted(0, 1)
+    preview(20, 15)
+    highlighted(0, 1)
+    activate("#ce-confirm")
+    highlighted(20, 2)
+    page.once("dialog", lambda dialog: dialog.accept())
+    activate("#ce-undo")
+    highlighted(0, 1)
+    page.once("dialog", lambda dialog: dialog.accept())
+    activate("#ce-redo")
+    highlighted(20, 2)
+    page.reload()
+    activate("#ce-resume")
+    highlighted(20, 2)
+
+
 def check_elo_first_phase_guide(page, base, width):
     page.goto(urljoin(base, "?game=elo"))
     page.locator("[data-new-level='0']:visible").click()
@@ -506,6 +555,8 @@ def check_site(browser, base, out, label):
                     check_elo_first_phase_guide(tutorial.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_quick_start(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as cerco:
+                    check_cerco_latest_barrier(cerco.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

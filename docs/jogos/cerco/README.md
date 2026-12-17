@@ -34,7 +34,7 @@ Mova suas peças, feche caminhos e deixe o adversário sem saída.
 Na escolha inicial, **Contra o bot** (nível intermediário) e **Duas pessoas neste dispositivo** abrem o Clássico 5 × 5 com o Verde começando. Para escolher outro mapa, modos, dificuldade ou mascotes, use a preparação abaixo. Uma partida em andamento pode ser retomada ou substituída somente com confirmação.
 
 1. Escolha uma peça sua e mova uma casa para cima, baixo, esquerda ou direita.
-2. O destino precisa estar vazio. A casa de onde você saiu vira uma barreira.
+2. O destino precisa estar vazio. A casa de onde você saiu vira uma barreira. Depois de confirmar, a barreira mais recente ganha um contorno e é identificada pelo leitor de tela; o tracejado da prévia não bloqueia a casa antes de confirmar.
 3. Quem começar a vez sem conseguir mover nenhuma peça perde. Não há saltos nem capturas.
 
 

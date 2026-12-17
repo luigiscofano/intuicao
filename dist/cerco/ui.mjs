@@ -332,17 +332,19 @@ export function initCerco() {
       hadFocus = board.contains(document.activeElement),
       legal = legalCercoMoves(state),
       targets = legal.filter((m) => m.from === selected).map((m) => m.to);
-    let visible = state.board;
-    if (animation) visible = animation.before.board;
+    // Durante a animação, o destaque acompanha o mesmo estado que está desenhado.
+    const visibleState = animation?.before ?? state;
+    const lastOrigin = visibleState.history.at(-1)?.from;
     board.setAttribute("aria-busy", String(!!animation || thinking));
-    board.innerHTML = visible
+    board.innerHTML = visibleState.board
       .map((occupant, cell) => {
         if (occupant === "outside")
           return '<span class="ce-map-hole" aria-hidden="true"></span>';
         if (occupant === "wall")
           return `<span class="ce-cell ce-natural-wall" role="img" aria-label="${coord(cell, map.cols)}. Parede natural permanente"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23 9 10l13-4 7 15-7 6H10Z"/><path d="m9 10 8 7 5-11M17 17l5 10M17 17 4 23"/></svg></span>`;
         const futureOrigin = selected === cell && destination >= 0,
-          preview = cell === destination;
+          preview = cell === destination,
+          latestBarrier = occupant === "barrier" && cell === lastOrigin;
         let content =
           occupant === 0 || occupant === 1
             ? piece(occupant, config)
@@ -354,8 +356,9 @@ export function initCerco() {
         if (selected === cell) label += " Peça selecionada.";
         if (targets.includes(cell)) label += " Destino legal.";
         if (futureOrigin) label += " Ficará bloqueada na confirmação.";
+        if (latestBarrier) label += " Barreira da última jogada.";
         if (preview) label += " Prévia de destino.";
-        return `<button type="button" data-ce-cell="${cell}" tabindex="${focusCell === cell ? 0 : -1}" aria-label="${esc(label)}" class="ce-cell${occupant === "barrier" ? " ce-barrier" : ""}${selected === cell ? " ce-selected" : ""}${targets.includes(cell) ? " ce-legal" : ""}${preview ? " ce-preview" : ""}${futureOrigin ? " ce-future-barrier" : ""}${animation?.move.from === cell ? " ce-moving-origin" : ""}" ${animation?.move.from === cell ? `style="--ce-dx:${((animation.move.to % map.cols) - (animation.move.from % map.cols)) * stride}px;--ce-dy:${(Math.floor(animation.move.to / map.cols) - Math.floor(animation.move.from / map.cols)) * stride}px"` : ""}>${content}${futureOrigin ? '<span class="ce-future-mark" aria-hidden="true">×</span>' : ""}</button>`;
+        return `<button type="button" data-ce-cell="${cell}" tabindex="${focusCell === cell ? 0 : -1}" aria-label="${esc(label)}" class="ce-cell${occupant === "barrier" ? " ce-barrier" : ""}${latestBarrier ? " ce-latest-barrier" : ""}${selected === cell ? " ce-selected" : ""}${targets.includes(cell) ? " ce-legal" : ""}${preview ? " ce-preview" : ""}${futureOrigin ? " ce-future-barrier" : ""}${animation?.move.from === cell ? " ce-moving-origin" : ""}" ${animation?.move.from === cell ? `style="--ce-dx:${((animation.move.to % map.cols) - (animation.move.from % map.cols)) * stride}px;--ce-dy:${(Math.floor(animation.move.to / map.cols) - Math.floor(animation.move.from / map.cols)) * stride}px"` : ""}>${content}${futureOrigin ? '<span class="ce-future-mark" aria-hidden="true">×</span>' : ""}</button>`;
       })
       .join("");
     if (hadFocus) restoreFocus(true);

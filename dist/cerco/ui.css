@@ -253,6 +253,14 @@
   border-color: #c0c8b7;
   color: #727e67;
 }
+#cerco .ce-latest-barrier::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid #42563c;
+  border-radius: 6px;
+  pointer-events: none;
+}
 #cerco .ce-barrier-mark {
   font-size: 24px;
   font-weight: 700;
