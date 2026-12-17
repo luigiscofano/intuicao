@@ -147,3 +147,5 @@ Cada README de jogo contém seus comandos de geração/auditoria e o caminho dos
 
 </details>
 
+
+No Foz, o tabuleiro tem uma única parada de Tab; as setas, Home e End movem o foco entre os pontos editáveis. A posição do foco é temporária e não integra o save.

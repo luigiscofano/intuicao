@@ -35,6 +35,7 @@ export function initLogicGames() {
   let level = null;
   let session = null;
   let selectedTool = '';
+  let fozTabIndex = null;
   let revision = 0;
   let active = false;
   let screen = 'selection';
@@ -70,7 +71,10 @@ export function initLogicGames() {
   }
 
   function rulesMarkup() {
-    return `<section class="logic-rules" aria-label="Orientações de ${metadata.name}">${rulesPreviewMarkup(metadata.id)}<p class="logic-control-help">${esc(adapter.GAME.instructions)} Use Tab para navegar e Enter ou espaço para marcar. Desfazer: Ctrl/⌘ Z. Refazer: Ctrl/⌘ Shift Z.</p></section>`;
+    const keyboard = metadata.id === 'foz'
+      ? 'Use Tab para entrar ou sair do tabuleiro, as setas para navegar e Enter ou espaço para marcar.'
+      : 'Use Tab para navegar e Enter ou espaço para marcar.';
+    return `<section class="logic-rules" aria-label="Orientações de ${metadata.name}">${rulesPreviewMarkup(metadata.id)}<p class="logic-control-help">${esc(adapter.GAME.instructions)} ${keyboard} Desfazer: Ctrl/⌘ Z. Refazer: Ctrl/⌘ Shift Z.</p></section>`;
   }
 
   function showSelection() {
@@ -109,6 +113,7 @@ export function initLogicGames() {
     mode = nextRun ? 'endless' : 'campaign';
     endless = nextRun;
     level = item;
+    fozTabIndex = null;
     session = nextRun ? nextRun.session : restoreSession(adapter, level, progress().sessions[level.id]);
     selectedTool = adapter.toolsForLevel(level)[0]?.id ?? 'cycle';
     screen = 'play';
@@ -172,12 +177,25 @@ export function initLogicGames() {
     toolbar.innerHTML = adapter.toolsForLevel(level).map(tool => `<button type="button" data-logic-tool="${esc(tool.id)}" aria-pressed="${tool.id === selectedTool}" class="logic-tool">${esc(tool.label)}</button>`).join('');
   }
 
+  function fozCells() {
+    return [...find('board').querySelectorAll('[data-cell][aria-disabled="false"]')];
+  }
+
+  function setFozTabStop(cells, index) {
+    const target = cells.find(cell => Number(cell.dataset.cell) === index) ?? cells[0];
+    if (!target) return;
+    fozTabIndex = Number(target.dataset.cell);
+    // A grade inteira ocupa uma parada de Tab, sem mudar as jogadas ou o save.
+    for (const cell of cells) cell.setAttribute('tabindex', cell === target ? '0' : '-1');
+  }
+
   function renderBoard(focusIndex = null) {
     renovoTrace.cancel();
     const skin = metadata.id === 'pulso' ? readPulsoSkin()
       : metadata.id === 'refugio' ? readRefugioSkin() : undefined;
     host.dataset.pulsoSkin = metadata.id === 'pulso' ? skin : '';
     find('board').innerHTML = adapter.renderBoard(level, currentState(session), { selectedTool, skin });
+    if (metadata.id === 'foz') setFozTabStop(fozCells(), focusIndex ?? fozTabIndex);
     if (focusIndex !== null) find('board').querySelector(`[data-cell="${focusIndex}"]`)?.focus({ preventScroll: true });
   }
 
@@ -391,6 +409,12 @@ export function initLogicGames() {
     if (endless.autoAdvance && outcome === 'win') complete(adapter.checkState(level, currentState(session)), { animate: false });
   });
 
+  host.addEventListener('focusin', event => {
+    if (!active || screen !== 'play' || metadata?.id !== 'foz') return;
+    const cell = event.target.closest('[data-cell][aria-disabled="false"]');
+    if (cell && find('board').contains(cell)) setFozTabStop(fozCells(), Number(cell.dataset.cell));
+  });
+
   host.addEventListener('keydown', event => {
     if (!active || screen !== 'play' || restart.isOpen || event.target.closest('input,textarea,select')) return;
     if (event.key === 'Escape' && metadata.id === 'renovo') { event.preventDefault(); renovoTrace.cancel(); edit({ type: 'cancel-selection' }); return; }
@@ -400,8 +424,9 @@ export function initLogicGames() {
     if (!cell) return;
     if (['Enter', ' '].includes(event.key) && cell.tagName.toLowerCase() !== 'button') { event.preventDefault(); cellAction(cell); return; }
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
-    const cells = [...find('board').querySelectorAll('[data-cell][tabindex="0"]')]
-      .filter(target => target.getAttribute('aria-disabled') !== 'true');
+    const cells = metadata.id === 'foz' ? fozCells()
+      : [...find('board').querySelectorAll('[data-cell][tabindex="0"]')]
+        .filter(target => target.getAttribute('aria-disabled') !== 'true');
     const indices = cells.map(target => Number(target.dataset.cell));
     const next = nextBoardCell(indices, Number(cell.dataset.cell), event.key, level.cols ?? level.width ?? 1);
     event.preventDefault();
