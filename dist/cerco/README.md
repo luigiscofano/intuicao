@@ -50,6 +50,8 @@ Cobrir conservação das seis peças, barreira apenas na origem, ausência de di
 
 A etiqueta do turno acompanha o tabuleiro: muda ao fim da animação, distingue o bot de quem joga e some quando a partida acaba. O texto de turno anuncia as mudanças sem depender da cor.
 
+Ao terminar, **Revanche** mostra quem abre o novo duelo e mantém mapa, modo, mascotes e o painel de regras como você deixou. **Repetir abertura** mantém o time inicial; **Trocar configuração** leva à preparação.
+
 O destaque da última barreira vem do histórico da partida exibida, não de um novo campo salvo. Ele acompanha a animação e é recalculado ao retomar, desfazer ou refazer.
 
 Preserve a separação entre regra, animação e armazenamento. Não mova um módulo sem atualizar imports e testes que o referenciam. Catálogos anteriores podem ser necessários para interpretar saves antigos.

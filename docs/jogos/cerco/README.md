@@ -49,7 +49,7 @@ Na escolha inicial, **Contra o bot** (nível intermediário) e **Duas pessoas ne
 2. A casa que você deixou vira uma barreira permanente para os dois times. O destino não vira barreira.
 3. Não vale mover na diagonal, saltar, empurrar, capturar ou passar a vez. Todas as peças continuam no tabuleiro.
 4. Quem não consegue mover nenhuma das três peças na sua vez perde. Uma peça presa não encerra a partida se outra ainda puder sair.
-5. Na preparação, escolha a grade e o mapa. O Verde começa a primeira partida; a revanche alterna quem começa. Os mascotes mudam só o visual, não os movimentos.
+5. Na preparação, escolha a grade e o mapa. O Verde começa a primeira partida. No resultado, **Revanche** indica quem começa, conserva mapa, modo e mascotes e não volta à preparação; **Repetir abertura** conserva também o time inicial. Use **Trocar configuração** se quiser mudar o duelo. Os mascotes mudam só o visual, não os movimentos.
 
 
 </details>
