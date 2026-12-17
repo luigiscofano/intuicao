@@ -4764,6 +4764,177 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/identidade/app-futuro/README.md",
       "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/assets/tabuleiros/acorde.png",
+      "sha256": "effbc4067b78fce07984a372f7a29b980e585bb77b51920c1eb769b16526a184",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/broto.png",
+      "sha256": "22cd0dfdc9779206977e42042fac5b8accb65b395121bcb1a0d1de56c0f62a71",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/cerco.png",
+      "sha256": "52f7b1a57214a88acd1b6f2983883695886b7a651346a7026f1ac8e147c4fb50",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/cut.png",
+      "sha256": "743fb0f34458589554e0bd48ed07d5f3bb15028b0146c64dce88c6c6f414f156",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/desvio.png",
+      "sha256": "4214c6af84336f6c090502338d79263f5f012a87e5d7d8d8289d6057d37740e3",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/elo.png",
+      "sha256": "861fe9ca10d16d4e98ff08e124ad693d1b43b11c198fc8e2f71c49b8e7e128b5",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/estalo.png",
+      "sha256": "01a491d6e233d15afdac522cfe3323c106ce90fb90aee932f6d979e4df2029de",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/foz.png",
+      "sha256": "8b9069f533532567c07f3f70bf4425e711d120eaf4d903a3e8a4b262450787c6",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/light.png",
+      "sha256": "ef2cd293f5e7b18b32b36690dd093496647f0c1dd1decccde9bbe3232014ddf7",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/mirante.png",
+      "sha256": "aef77a59bd4e55a4c50f6fb4797a303caadf8a25161dba06818b45698418f279",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/mosaico.png",
+      "sha256": "caad4d6ec7666e7d0bfe0391203e349eaf77adf0cc53a963e2450adae819cc44",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/pacto.png",
+      "sha256": "ae401fa051ec438c2fc03740515508fd7f8b6e49d8b92a23c8b6a25acabba4b1",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/prumo.png",
+      "sha256": "b887b7f26b1345d304b48982d9c333c05b3ae39aa2116a8e6ce596158fe5b2d9",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/pulso.png",
+      "sha256": "ab05d328968d0df8ff4adad0f3648521317d6920f461dfb809c33456178c03d2",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/quinhao.png",
+      "sha256": "8cafce788c3e371357f228894dd8d06f027cab9d921ba9bc0df6e16fe3138411",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/refugio.png",
+      "sha256": "f05217f94744cfad4dcbfb9f48cd0f9e65be28f6940c049c037ccc624d887ffd",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/renovo.png",
+      "sha256": "3fd51ac6b507fbdf66a3e50b957241aa92bae8749ce1b1c451734223da857ced",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/repasse.png",
+      "sha256": "c7d46fad18f869b2dbbb7cc1e19ac53f01f8ed1e980d7320591d4b4c66455ef2",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/sintonia.png",
+      "sha256": "25b809847c0df63c19736ee9157bcaaec9119b08baae3a9859dbc08d3d604614",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     }
   ],
   "rightsReview": {

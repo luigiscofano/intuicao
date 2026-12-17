@@ -1,3 +1,4 @@
+import { GAME_INFO } from "./game-info-content.mjs";
 import { initAchievementsPanel } from "./achievements-panel.mjs";
 import { readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, LIBRARY_PREFERENCES_KEY } from './library-preferences.mjs';
 import { retiredGameFromLocation, retiredGameCategory } from "./retired-games.mjs";
@@ -74,6 +75,40 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     .map(node => node.textContent.trim()).filter(Boolean).join(' ') || cardGame(card);
   const filterTitles = { all: 'Todos os jogos', favorites: 'Minha mesa · Favoritos', recent: 'Minha mesa · Recentes' };
   let currentCategory = null;
+
+  const favoriteButtons = new Map();
+  if (document.createElement) for (const card of cards) {
+    const id = cardGame(card), info = GAME_INFO[id];
+    if (!info) continue;
+    const image = document.createElement("img");
+    image.className = "game-card-board";
+    image.alt = ""; // O nome e a proposta já descrevem o jogo ao leitor de tela.
+    image.width = 248; image.height = 166;
+    image.loading = "lazy"; image.decoding = "async";
+    image.src = `assets/tabuleiros/${id}.png`;
+    const caption = card.querySelector("small:not(.game-card-progress)");
+    if (caption) caption.textContent = info.summary;
+    const mode = document.createElement("small");
+    mode.className = "game-card-mode";
+    mode.textContent = CATEGORY_GAMES.versus.includes(id) ? "Duelo" : "Solo";
+    card.prepend(image, mode);
+    card.classList.add("has-board-preview");
+
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "game-info-nav game-card-favorite";
+    star.setAttribute("aria-label", `Favorito: ${info.name}`);
+    star.addEventListener("click", () => {
+      const favorites = preferences.favorites;
+      preferences = saveLibraryPreferences(storage, { ...preferences, favorites: favorites.includes(id)
+        ? favorites.filter(game => game !== id) : [...favorites, id] }, allowedGames);
+      showView(currentCategory, { focus: false });
+      // Na mesa de favoritos, desfavoritar também remove o cartão do filtro.
+      (star.hidden ? editFavorites : star)?.focus({ preventScroll: true });
+    });
+    favoriteButtons.set(card, star);
+    card.after(star);
+  }
 
   function refreshFavorites() {
     if (!favoriteList) return;
@@ -191,7 +226,14 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     for (const card of cards) {
       const gameId = cardGame(card);
       card.hidden = !visibleIds.includes(gameId);
-      card.classList.toggle('is-favorite', preferences.favorites.includes(gameId));
+      const favorite = preferences.favorites.includes(gameId);
+      card.classList.toggle("is-favorite", favorite);
+      const star = favoriteButtons.get(card);
+      if (star) {
+        star.hidden = card.hidden;
+        star.setAttribute("aria-pressed", String(favorite));
+        star.textContent = favorite ? "★" : "☆";
+      }
 
     }
     // Move os mesmos elementos: teclado e leitura seguem a ordem visual, sem recriar handlers.
@@ -199,6 +241,11 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       ? [...visibleIds.map(id => cards.find(card => cardGame(card) === id)), ...originalLibraryNodes.filter(node => !cards.includes(node) || !visibleIds.includes(cardGame(node)))]
       : originalLibraryNodes;
     for (const node of orderedNodes) navigation.append(node);
+    // Favorito e regras são botões irmãos, na mesma ordem visual e de teclado.
+    for (const [card, star] of favoriteButtons) {
+      const rules = navigation.querySelector(`[data-info-game="${cardGame(card)}"]`);
+      card.after(star, ...(rules ? [rules] : []));
+    }
     navigation.classList.toggle('library-filtered', libraryFilter !== 'all');
     if (empty) { empty.hidden = playing || visibleIds.length > 0;
       empty.textContent = libraryFilter === 'favorites' ? 'Sua mesa ainda não tem favoritos. Use Editar favoritos para escolher.'

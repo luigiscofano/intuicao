@@ -114,6 +114,50 @@ def check_light_resume(page, base, width):
     page.locator(".level-tile:visible").first.wait_for()
     assert "fase=" not in page.url
 
+def check_catalog_cards(page, base, width, output):
+    page.goto(base)
+    cards = page.locator("button.has-board-preview")
+    assert cards.count() == len(SCREENS)
+    assert page.locator(".game-card-mode", has_text="Solo").count() == 12
+    assert page.locator(".game-card-mode", has_text="Duelo").count() == 7
+    assert page.evaluate("""async () => {
+      const boards = [...document.querySelectorAll('.game-card-board')];
+      await Promise.all(boards.map(async board => {
+        const image = new Image();
+        image.src = board.src;
+        await image.decode();
+      }));
+      return boards.every(board => board.alt === '' && board.loading === 'lazy');
+    }""")
+    rules = page.get_by_role("button", name="Regras de Reflexos", exact=True)
+    star = page.get_by_role("button", name="Favorito: Reflexos", exact=True)
+    card = page.locator('[data-game="light"]')
+    opening_url = page.url
+    card.scroll_into_view_if_needed()
+    card.locator(".game-card-board").evaluate("(board) => board.decode()")
+    page.locator("#category-title").evaluate("(title) => title.scrollIntoView()")
+    page.mouse.move(0, 0)
+    page.screenshot(path=output / "catalogo-cartoes.png", animations="disabled")
+    if width < 500:
+        star.tap()
+    else:
+        card.focus()
+        page.keyboard.press("Tab")
+        assert star.evaluate("(button) => button === document.activeElement")
+        page.keyboard.press("Space")
+    assert star.get_attribute("aria-pressed") == "true"
+    assert page.url == opening_url
+    rules.click()
+    page.get_by_role("dialog", name="Reflexos").wait_for()
+    page.keyboard.press("Escape")
+    assert rules.evaluate("(button) => button === document.activeElement")
+    page.get_by_role("button", name="Minha mesa").click()
+    assert page.locator('#library-visible-count').inner_text() == '1 jogo'
+    star.click()
+    assert page.locator('#library-visible-count').inner_text() == '0 jogos'
+    assert page.locator("#favorites-edit").evaluate("(button) => button === document.activeElement")
+
+
 def check_library_desk(page, base, width):
     page.goto(base)
     desk = page.get_by_role("button", name="Minha mesa")
@@ -211,6 +255,7 @@ def check_site(browser, base, out, label):
                 page.locator("#categories").wait_for()
             if label == "pages":
                 check_light_resume(page, base, width)
+                check_catalog_cards(page, base, width, path)
                 check_library_desk(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))
             page.locator("#achievements").wait_for()
