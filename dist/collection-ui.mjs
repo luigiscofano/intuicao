@@ -1427,7 +1427,7 @@ export function initCollection({ hideOriginal }) {
           .join("")
       );
     return game === "elo"
-      ? '<button data-tool="value">● Pontos</button><button data-tool="pencil">× Descartes</button>'
+      ? `<button type="button" data-tool="value" aria-pressed="${mode === "value"}">● Pontos</button><button type="button" data-tool="pencil" aria-pressed="${mode === "pencil"}">× Descartes</button>`
       : "<span>Clique: ○ → □ → △ → ◇ → vazio</span>";
   }
   function renderToolbar() {
@@ -1441,7 +1441,9 @@ export function initCollection({ hideOriginal }) {
       (b) =>
         (b.onclick = () => {
           mode = b.dataset.tool;
-          renderToolbar();
+          // Preserva o foco ao trocar de ferramenta por teclado.
+          bar.querySelectorAll("[data-tool]").forEach(tool =>
+            tool.setAttribute("aria-pressed", String(tool.dataset.tool === mode)));
           renderStatus();
         }),
     );
@@ -2041,34 +2043,48 @@ export function initCollection({ hideOriginal }) {
     ring.style.setProperty("--pacto-check-offset", `-${check?.elapsed ?? 0}ms`);
   }
   // Atualiza mensagens, controles habilitados e indicadores da partida.
+  function eloFirstPhaseStatus() {
+    const { positions } = current();
+    const placed = positions.filter(position => position >= 0).length;
+    const edges = eloEdges(level, positions).length;
+    const count = `${placed}/${positions.length} regiões com ponto · ${edges} ${edges === 1 ? "ligação" : "ligações"}.`;
+    // A orientação acompanha o tabuleiro sem procurar soluções ou confirmar a jogada.
+    if (evaluated) return `${message} ${count}`.trim();
+    if (mode === "pencil") return `Descartes marca casas com ×, sem mover pontos. ${count}`;
+    if (placed === positions.length)
+      return `Confira se as ligações formam uma única volta, depois selecione Confirmar resposta. ${count}`;
+    return `Coloque um ponto em cada região vazia. Pontos alinhados se ligam sozinhos. ${count}`;
+  }
   function renderStatus() {
-    if (!$("c-status")) return;
+    const status = $("c-status");
+    if (!status) return;
+    const eloFirstPhase = game === "elo" && !custom && !daily && !endless && index === 0;
+    status.classList.toggle("elo-first-phase-status", eloFirstPhase);
     if (game === "desvio" && (current().winner === null || replayAt !== null))
       clearDuelVictory();
     if (game !== "desvio") {
       $("c-answer").hidden = !progress().unlocked(answerKey());
       $("c-answer-help").hidden = !progress().unlocked(answerKey());
     }
-    $("c-status").classList.toggle(
+    status.classList.toggle(
       "sr-only",
-      game === "pacto" ||
+      !eloFirstPhase && (game === "pacto" ||
         game === "elo" ||
-        (game !== "desvio" &&
-          !!evaluated &&
-          !(evaluated.complete && evaluated.valid)),
+        (game !== "desvio" && !!evaluated && !(evaluated.complete && evaluated.valid))),
     );
     $("c-details").hidden =
       game !== "desvio" &&
       !!evaluated &&
       !(evaluated.complete && evaluated.valid);
-    $("c-status").textContent =
-      message +
+    const statusText =
+      (eloFirstPhase ? eloFirstPhaseStatus() : message +
       (game === "elo"
         ? ` ${mode === "pencil" ? "Ferramenta ×: anota descartes, sem colocar peças." : mode === "erase" ? "Ferramenta Apagar: remove peças móveis ou anotações." : "Ferramenta ●: coloca ou move a peça da região."} ${current().positions.filter((p) => p >= 0).length}/${current().positions.length} peças · ${eloEdges(level, current().positions).length} ligações automáticas. ${eloEdges(level, current().positions).length === 0 ? "Alinhe duas peças na mesma linha ou coluna para ver uma ligação." : ""}`
-        : "") +
+        : "")) +
       (storageWarning
         ? " Atenção: o navegador não permitiu salvar o progresso; mantenha esta página aberta."
         : "");
+    if (status.textContent !== statusText) status.textContent = statusText;
     $("c-hint-text").textContent = hintText;
     if ($("c-hint")) $("c-hint").textContent = "✦ Dicas";
     const canUndo = game !== "desvio" || duelMode !== "competitive";

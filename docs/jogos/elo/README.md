@@ -35,6 +35,8 @@ Um puzzle de lógica em que pontos de regiões diferentes formam um circuito fec
 2. Pontos alinhados se ligam automaticamente na horizontal ou vertical.
 3. Cada ponto precisa de duas ligações, sem cruzamentos. Siga também as pistas da fase.
 
+Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas regiões já têm ponto e quantas ligações foram feitas. **Pontos** e **Descartes** indicam a ferramenta ativa; um descarte não conta como ponto. Use **Confirmar resposta** para validar a volta.
+
 
 </details>
 
