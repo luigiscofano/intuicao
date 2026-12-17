@@ -1,48 +1,26 @@
-/* Só o catálogo ganha miniaturas; tabuleiros e telas de partida mantêm seu CSS. */
-#main > .games > button.has-board-preview:not(.game-info-nav) {
-  display: block;
-  padding: 12px 12px 66px;
-  text-align: left;
-  font-size: 21px;
+/* O cartão original mantém ícone e descrição; as ações ficam no trilho lateral. */
+#main > .games {
+  --card-star-above-center: 48px;
 }
-#main > .games > button.has-board-preview[hidden],
-#main > .games > button.game-card-rules[hidden],
-#main > .games > button.game-card-favorite[hidden] { display: none; }
-#main > .games > button.has-board-preview > .game-nav-icon,
-#main > .games > button.has-board-preview.is-favorite::after { display: none; }
-.game-card-board {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 248 / 166;
-  object-fit: contain;
-  background: #ede8d9;
-  border-radius: 5px;
+#main > .games > button.is-favorite:not(.game-info-nav)::after {
+  content: none; /* A estrela clicável já anuncia o estado; não mostre outra. */
 }
-#main > .games > button.has-board-preview small {
-  color: #3e5144;
-  font-size: 14px;
-  line-height: 1.4;
-  margin: 5px 0 0;
-}
-#main > .games > button.has-board-preview .game-card-mode {
-  color: #244b63;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  margin: 9px 0 4px;
-}
-#main > .games > button:is(.game-card-favorite, .game-card-rules) {
-  width: 76px;
+#main > .games > button.game-info-nav[hidden] { display: none; }
+#main > .games > button.game-card-favorite {
+  width: 44px;
   height: 44px;
   min-height: 44px;
   max-width: none;
-  border-radius: 7px;
-  color: #244b63;
-  font: 700 14px/1 var(--font-ui, system-ui);
+  border-radius: 50%;
+  color: #405e49;
+  font: 700 22px/1 var(--font-ui, system-ui);
 }
-#main > .games > button.game-card-favorite { width: 44px; font-size: 22px; }
 #main > .games > button.game-card-favorite[aria-pressed="true"] {
   background: #f6e8bd;
   color: #694e14;
+}
+@media (max-width: 760px) {
+  #main > .games { --card-star-above-center: 22px; }
+  /* O atalho de informações continua dentro do jogo, inclusive no celular. */
+  #main > .games > button.game-info-trigger.game-info-nav { display: none; }
 }
