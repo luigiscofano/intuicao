@@ -49,6 +49,8 @@ Na biblioteca, **Jogar Reflexos** leva ao seletor da campanha; os demais jogos f
 
 Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador. A URL da fase abre o mesmo tabuleiro em outro dispositivo, mas não leva o progresso junto.
 
+O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
+
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |

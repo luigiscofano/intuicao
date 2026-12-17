@@ -1,7 +1,8 @@
 # Cabeçalho compacto da biblioteca
 
-- O retorno «Ver todos os jogos» aparece somente quando um jogo está aberto.
-- Categorias filtradas usam o próprio filtro «Todos» para retornar ao catálogo.
+- O retorno «Voltar ao catálogo» aparece somente quando um jogo está aberto e restaura filtro, cartão e rolagem da lista.
+- «Todos», «Visuais e espaciais», «Lógica», «Duelos» e «Minha mesa» dividem a mesma faixa.
+- «Favoritos», «Recentes» e «Editar favoritos» aparecem apenas em «Minha mesa».
 - Título e contador ficam à esquerda, com filtros de categoria à direita na mesma linha quando há espaço.
 - Em telas estreitas, o título antecede os filtros, que quebram linha sem overflow.
 - O agrupamento não recria controles, não modifica os identificadores dos jogos e não escreve progresso.

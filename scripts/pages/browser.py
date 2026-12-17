@@ -114,6 +114,40 @@ def check_light_resume(page, base, width):
     page.locator(".level-tile:visible").first.wait_for()
     assert "fase=" not in page.url
 
+def check_library_desk(page, base, width):
+    page.goto(base)
+    desk = page.get_by_role("button", name="Minha mesa")
+    favorites = page.locator("#favorites-edit")
+    assert not favorites.is_visible()
+    if width < 500:
+        desk.tap()
+    else:
+        desk.focus()
+        desk.press("Enter")
+    favorites.click()
+    page.locator("#favorites-dialog label").filter(has_text="Reflexos").get_by_role("checkbox").check()
+    page.get_by_role("button", name="Concluir").click()
+    assert page.locator("#library-visible-count").inner_text() == "1 jogo"
+    page.locator('[data-game="light"]').click()
+    page.locator(".level-tile:visible").first.wait_for()
+    page.locator("#category-back").click()
+    assert desk.get_attribute("aria-pressed") == "true"
+    assert page.locator('[data-game="light"]').evaluate("(card) => card === document.activeElement")
+    page.get_by_role("button", name="Recentes").click()
+    assert page.locator('[data-game="light"]').is_visible()
+    page.get_by_role("button", name="Lógica", exact=True).click()
+    assert not favorites.is_visible()
+    assert page.locator("#library-visible-count").inner_text() == "10 jogos"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    card = page.locator('[data-logic="renovo"]')
+    card.scroll_into_view_if_needed()
+    before = page.evaluate("scrollY")
+    card.click()
+    page.locator("#category-back").click()
+    page.wait_for_function("(y) => Math.abs(scrollY - y) < 3", arg=before)
+    assert page.locator('[data-category="logica"]').get_attribute("aria-pressed") == "true"
+
+
 def check_site(browser, base, out, label):
     origin = urlsplit(base).netloc
     errors = []
@@ -174,9 +208,10 @@ def check_site(browser, base, out, label):
                     page.locator("#b-resume").click()
                     page.locator("#b-board").wait_for()
                 page.locator("#category-back").click()
-                page.locator("#favorites-edit").wait_for()
+                page.locator("#categories").wait_for()
             if label == "pages":
                 check_light_resume(page, base, width)
+                check_library_desk(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))
             page.locator("#achievements").wait_for()
             capture(page, path / "conquistas.png")
@@ -191,7 +226,7 @@ def check_site(browser, base, out, label):
                 page.locator('[data-game="light"]').click()
                 page.locator(".level-tile:visible").first.wait_for()
                 page.go_back()
-                page.locator("#favorites-edit").wait_for()
+                page.locator("#categories").wait_for()
                 page.go_forward()
                 page.reload()
                 page.locator(".level-tile:visible").first.wait_for()
