@@ -959,7 +959,7 @@ function fireLightSource(index) {
 function animateLight(token) {
   void shotAudio.play();
   // Com menos movimento, preserve o caminho completo e a avaliação sem anunciar espera.
-  if (prefersReducedUIMotion()) {
+  if (prefersReducedUIMotion(document, globalThis)) {
     finishResult();
     return;
   }
@@ -972,7 +972,7 @@ function animateLight(token) {
   function tick(now) {
     if (token !== animationToken || phase !== "animating") return;
     lightDistance = (now - began) * 0.5;
-    if (lightDistance >= total || prefersReducedUIMotion()) {
+    if (lightDistance >= total || prefersReducedUIMotion(document, globalThis)) {
       finishResult();
       return;
     }
