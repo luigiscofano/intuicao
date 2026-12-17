@@ -196,25 +196,22 @@ def check_light_share(page, base, width):
 
 def check_catalog_cards(page, base, width, output):
     page.goto(base)
-    cards = page.locator("button.has-board-preview")
+    ids = ", ".join(f"#main > .games > button:is({selector})" for selector in (
+        "[data-game],[data-collection],[data-logic],[data-versus]",
+        "[data-sintonia],[data-repasse],[data-orbita],[data-broto],[data-cerco]",
+    ))
+    cards = page.locator(ids)
     assert cards.count() == len(SCREENS)
-    assert page.locator(".game-card-mode", has_text="Solo").count() == 12
-    assert page.locator(".game-card-mode", has_text="Duelo").count() == 7
-    assert page.evaluate("""async () => {
-      const boards = [...document.querySelectorAll('.game-card-board')];
-      await Promise.all(boards.map(async board => {
-        const image = new Image();
-        image.src = board.src;
-        await image.decode();
-      }));
-      return boards.every(board => board.alt === '' && board.loading === 'lazy');
-    }""")
-    rules = page.get_by_role("button", name="Regras de Reflexos", exact=True)
+    assert cards.locator(".game-nav-icon").count() == len(SCREENS)
+    assert cards.locator("img, .game-card-mode, button, a").count() == 0
+    assert not page.evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/assets/tabuleiros/'))")
+    rules = page.locator('#main > .games > [data-info-game="light"]')
     star = page.get_by_role("button", name="Favorito: Reflexos", exact=True)
     card = page.locator('[data-game="light"]')
     opening_url = page.url
     card.scroll_into_view_if_needed()
-    card.locator(".game-card-board").evaluate("(board) => board.decode()")
+    assert star.bounding_box()["width"] == 44 and star.bounding_box()["height"] == 44
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#category-title").evaluate("(title) => title.scrollIntoView()")
     page.mouse.move(0, 0)
     page.screenshot(path=output / "catalogo-cartoes.png", animations="disabled")
@@ -227,15 +224,28 @@ def check_catalog_cards(page, base, width, output):
         page.keyboard.press("Space")
     assert star.get_attribute("aria-pressed") == "true"
     assert page.url == opening_url
-    rules.click()
-    page.get_by_role("dialog", name="Reflexos").wait_for()
-    page.keyboard.press("Escape")
-    assert rules.evaluate("(button) => button === document.activeElement")
+    if width < 500:
+        assert rules.is_hidden()
+    else:
+        assert rules.is_visible()
+        assert rules.inner_text() == "i"
+        assert rules.get_attribute("aria-label") == "Informações sobre Reflexos"
+        assert star.bounding_box()["y"] + 44 <= rules.bounding_box()["y"]
+        rules.click()
+        page.get_by_role("dialog", name="Reflexos").wait_for()
+        page.keyboard.press("Escape")
+        assert rules.evaluate("(button) => button === document.activeElement")
     page.get_by_role("button", name="Minha mesa").click()
     assert page.locator('#library-visible-count').inner_text() == '1 jogo'
     star.click()
     assert page.locator('#library-visible-count').inner_text() == '0 jogos'
     assert page.locator("#favorites-edit").evaluate("(button) => button === document.activeElement")
+    page.get_by_role("button", name="Todos", exact=True).click()
+    if width < 500:
+        card.tap()
+        page.locator(".level-tile:visible").first.wait_for()
+        page.locator('#selection-title [data-info-game="light"]').wait_for()
+
 
 
 def check_library_desk(page, base, width):

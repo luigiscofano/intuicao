@@ -52,7 +52,7 @@ test('configurações têm título acessível, fechamento e retorno de foco', ()
   assert.match(preferences, /#progress-backup-panel|getElementById\('progress-backup-panel'\)/);
 });
 
-test('cada jogo ativo tem miniatura local e texto de jogada', async () => {
+test('cada jogo ativo preserva o recorte histórico e o resumo das regras', async () => {
   const { GAME_INFO } = await import('../dist/game-info-content.mjs');
   for (const id of gameIds) {
     const image = readFileSync(new URL(`../dist/assets/tabuleiros/${id}.png`, import.meta.url));

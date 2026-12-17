@@ -100,12 +100,8 @@ export function initGameInfo(doc = document) {
       card.dataset.versus;
     const b = makeTrigger(game);
     b.classList.add("game-info-nav");
-    if (card.classList.contains("has-board-preview")) {
-      b.classList.add("game-card-rules");
-      b.textContent = "Regras";
-      b.setAttribute("aria-label", `Regras de ${GAME_INFO[game].name}`);
-      (card.nextElementSibling?.classList.contains("game-card-favorite") ? card.nextElementSibling : card).after(b);
-    } else nav.append(b);
+    const star = card.nextElementSibling;
+    (star?.classList.contains("game-card-favorite") ? star : card).after(b);
   }
   const placeNav = () => {
     for (const card of cards) {
@@ -121,21 +117,16 @@ export function initGameInfo(doc = document) {
         card.dataset.versus;
       const b = nav.querySelector(`[data-info-game="${game}"]`);
       b.hidden = card.hidden;
-      if (b.classList.contains("game-card-rules")) {
-        const star = b.previousElementSibling;
-        const right = card.offsetLeft + card.offsetWidth - 12;
-        const footer = card.offsetTop + card.offsetHeight - 56;
-        b.style.left = `${right - 76}px`;
-        b.style.top = `${footer}px`;
-        if (star?.classList.contains("game-card-favorite")) {
-          star.style.left = `${right - 128}px`;
-          star.style.top = `${footer}px`;
-        }
-        continue;
+      const star = b.previousElementSibling;
+      const right = card.offsetLeft + card.offsetWidth;
+      const middle = card.offsetTop + card.offsetHeight / 2;
+      // Mantém os controles no trilho lateral sem estreitar o texto do cartão.
+      b.style.left = `${right - 48}px`;
+      b.style.top = `calc(${middle}px + 8px)`;
+      if (star?.classList.contains("game-card-favorite")) {
+        star.style.left = `${right - 54}px`;
+        star.style.top = `calc(${middle}px - var(--card-star-above-center))`;
       }
-      // Ícone de 32px com margem interna de 16px, inclusive após filtrar.
-      b.style.left = `${card.offsetLeft + card.offsetWidth - 48}px`;
-      b.style.top = `${card.offsetTop + card.offsetHeight / 2 - 16}px`;
     }
   };
   const activeGame = () => {

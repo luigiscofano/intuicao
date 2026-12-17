@@ -105,7 +105,7 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. **Desafio de hoje** abre uma fase real de Reflexos, igual para todos no mesmo dia no horário de São Paulo. O desafio usa o progresso da própria fase e não cria um save separado. Em uma fase de campanha, **Copiar link da fase** compartilha só a fase e, no desafio diário, a data, nunca a tentativa. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
-Os cartões mostram uma captura do tabuleiro, o objetivo da jogada e o modo (Solo ou Duelo). Toque no cartão para jogar, na estrela para salvar em **Minha mesa**, ou em **Regras** para consultar as instruções sem abrir a partida.
+Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 

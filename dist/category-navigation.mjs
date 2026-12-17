@@ -80,20 +80,6 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   if (document.createElement) for (const card of cards) {
     const id = cardGame(card), info = GAME_INFO[id];
     if (!info) continue;
-    const image = document.createElement("img");
-    image.className = "game-card-board";
-    image.alt = ""; // O nome e a proposta já descrevem o jogo ao leitor de tela.
-    image.width = 248; image.height = 166;
-    image.loading = "lazy"; image.decoding = "async";
-    image.src = `assets/tabuleiros/${id}.png`;
-    const caption = card.querySelector("small:not(.game-card-progress)");
-    if (caption) caption.textContent = info.summary;
-    const mode = document.createElement("small");
-    mode.className = "game-card-mode";
-    mode.textContent = CATEGORY_GAMES.versus.includes(id) ? "Duelo" : "Solo";
-    card.prepend(image, mode);
-    card.classList.add("has-board-preview");
-
     const star = document.createElement("button");
     star.type = "button";
     star.className = "game-info-nav game-card-favorite";
