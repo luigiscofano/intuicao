@@ -255,7 +255,7 @@ Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
 
 ### 15 · CERCO
 
-Feche os caminhos do rival sem deixar suas próprias peças presas. Abra o Clássico 5 × 5 direto contra o bot ou em dupla no mesmo dispositivo; a preparação completa continua disponível. Um contorno identifica a barreira da última jogada, sem depender só da cor.
+Feche os caminhos do rival sem deixar suas próprias peças presas. Abra o Clássico 5 × 5 direto contra o bot ou em dupla no mesmo dispositivo; a preparação completa continua disponível. O cartão do time da vez recebe uma etiqueta, e um contorno identifica a barreira da última jogada.
 
 [![Área de jogo atual de CERCO](docs/imagens/galeria-atual/cerco.png)](docs/imagens/galeria-atual/cerco.png)
 
