@@ -491,7 +491,7 @@ Os esquemas são **ilustrativos**, não screenshots nem soluções completas. As
 - **Instruções em duas profundidades:** resumo e explicação expandida, acompanhados de exemplos animados.
 - **Controles coerentes:** confirmar, desfazer, refazer e retornar preservam o contrato específico de cada jogo.
 - **Resposta independente de cor:** rótulos, símbolos e indicadores ajudam a distinguir intenção e resultado.
-- **Movimento:** preferência por movimento reduzido é tratada pelo [módulo compartilhado](dist/motion-preference.mjs).
+- **Movimento:** em **Configurações → Movimento → Reduzir animações**, os exemplos de **Como jogar** ficam estáticos e os efeitos do jogo são reduzidos, sem mudar ações ou progresso. O [módulo compartilhado](dist/motion-preference.mjs) também respeita a preferência do aparelho.
 - **Teclado:** elementos interativos precisam manter nome acessível e foco visível.
 - **Conquistas:** progresso e missões integram o backup; veja os [critérios documentados](docs/conquistas/README.md).
 
