@@ -365,22 +365,34 @@ export function initCerco() {
   }
   function renderMeta({ celebrate = false } = {}) {
     if (!$("ce-teams")) return;
+    // A troca de turno só aparece quando o tabuleiro termina de mostrar a jogada.
+    const visibleState = animation?.before ?? state;
+    const activeTeam = visibleState.over ? null : visibleState.player;
+    const againstBot = config.mode === "bot";
+    const turnBadge = !againstBot ? "Vez" : activeTeam === 0 ? "Sua vez" : thinking ? "Bot pensando" : "Vez do bot";
     $("ce-teams").innerHTML = teamNames
-      .map(
-        (name, p) =>
-          `<div class="ce-team-card ce-team-${p}${state.player === p && !state.over ? " ce-current" : ""}">${piece(p, config)}<strong>${marks[p]} ${name}</strong></div>`,
-      )
+      .map((name, p) => {
+        const current = p === activeTeam;
+        return `<div class="ce-team-card ce-team-${p}${current ? " ce-current" : ""}">${piece(p, config)}<div class="ce-team-name"><strong>${marks[p]} ${name}</strong><span class="ce-turn-badge" aria-hidden="true">${current ? turnBadge : ""}</span></div></div>`;
+      })
       .join("");
-    $("ce-turn").textContent = state.over
-      ? `${teamNames[state.winner]} venceu!`
-      : thinking && botTurn()
-        ? "Time Amarelo está pensando…"
-        : `Vez do ${teamNames[state.player]}`;
-    $("ce-status").textContent =
-      message ||
-      (state.over
-        ? `${teamNames[state.winner]} venceu. A partida terminou.`
-        : "Selecione uma peça sua e depois um destino destacado.");
+    const turnText = visibleState.over
+      ? `${teamNames[visibleState.winner]} venceu!`
+      : againstBot
+        ? activeTeam === 0
+          ? "Sua vez: Time Verde"
+          : thinking ? "Bot do Time Amarelo está pensando…" : "Vez do bot: Time Amarelo"
+        : `Vez do ${teamNames[activeTeam]}`;
+    const turn = $("ce-turn");
+    if (turn.textContent !== turnText) turn.textContent = turnText;
+    if (!animation) {
+      const status = $("ce-status");
+      const statusText = message ||
+        (state.over
+          ? `${teamNames[state.winner]} venceu. A partida terminou.`
+          : "Selecione uma peça sua e depois um destino destacado.");
+      if (status.textContent !== statusText) status.textContent = statusText;
+    }
     $("ce-confirm").hidden = state.over;
     $("ce-confirm").disabled =
       destination < 0 || thinking || !!animation || botTurn() || restart.isOpen;

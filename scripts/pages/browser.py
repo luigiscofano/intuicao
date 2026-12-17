@@ -190,6 +190,25 @@ def check_cerco_quick_start(page, base, width):
     assert page.locator("[data-ce-cell]").count() == 25
     config = save()["config"]
     assert config["mode"] == "bot" and config["difficulty"] == "intermediate"
+    assert page.locator(".ce-team-0.ce-current .ce-turn-badge").inner_text() == "Sua vez"
+    assert page.locator("#ce-turn").inner_text() == "Sua vez: Time Verde"
+    # Registre o rótulo do bot mesmo se a busca terminar entre dois comandos.
+    page.evaluate("""() => {
+        const teams = document.querySelector('#ce-teams');
+        window.cercoBotTurnSeen = false;
+        new MutationObserver(records => {
+            for (const record of records) {
+                for (const node of record.addedNodes) {
+                    if (node.nodeType !== 1) continue;
+                    const badge = node.querySelector('.ce-turn-badge');
+                    if (node.matches('.ce-team-1.ce-current') &&
+                        ['Vez do bot', 'Bot pensando'].includes(badge?.textContent)) {
+                        window.cercoBotTurnSeen = true;
+                    }
+                }
+            }
+        }).observe(teams, { childList: true });
+    }""")
     assert save()["matchId"] != original["matchId"]
     assert save()["state"]["turn"] == 0
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -197,6 +216,9 @@ def check_cerco_quick_start(page, base, width):
     activate(page.locator('[data-ce-cell="5"]'))
     activate(page.locator("#ce-confirm"))
     page.wait_for_function("JSON.parse(localStorage.getItem('intuicao.cerco.v1')).state.turn === 2")
+    page.wait_for_function("window.cercoBotTurnSeen")
+    page.locator(".ce-team-0.ce-current .ce-turn-badge").wait_for()
+    assert page.locator("#ce-turn").inner_text() == "Sua vez: Time Verde"
 
 
 def check_cerco_latest_barrier(page, base, width):
@@ -246,6 +268,34 @@ def check_cerco_latest_barrier(page, base, width):
     page.reload()
     activate("#ce-resume")
     highlighted(20, 2)
+
+
+def check_cerco_turn_until_result(page, base, width):
+    def activate(selector):
+        control = page.locator(selector)
+        if width < 500:
+            control.tap()
+        else:
+            control.focus()
+            page.keyboard.press("Enter")
+
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(urljoin(base, "?game=cerco"))
+    activate("#ce-quick-local")
+    moves = [(2, 7), (22, 23), (7, 12), (24, 19), (12, 11), (19, 18),
+             (4, 9), (20, 21), (11, 16), (18, 17), (9, 14)]
+    for i, (origin, destination) in enumerate(moves):
+        team = "Verde" if i % 2 == 0 else "Amarelo"
+        active = page.locator(f".ce-team-{i % 2}.ce-current")
+        assert active.locator(".ce-turn-badge").inner_text() == "Vez"
+        assert page.locator("#ce-turn").inner_text() == f"Vez do Time {team}"
+        activate(f'[data-ce-cell="{origin}"]')
+        activate(f'[data-ce-cell="{destination}"]')
+        activate("#ce-confirm")
+        page.locator(f'[data-ce-cell="{origin}"].ce-latest-barrier').wait_for()
+    assert page.locator(".ce-team-card.ce-current").count() == 0
+    assert page.locator("#ce-turn").inner_text() == "Time Verde venceu!"
+    assert page.locator("#ce-rematch").is_visible()
 
 
 def check_elo_first_phase_guide(page, base, width):
@@ -557,6 +607,8 @@ def check_site(browser, base, out, label):
                     check_cerco_quick_start(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_latest_barrier(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as cerco:
+                    check_cerco_turn_until_result(cerco.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.
