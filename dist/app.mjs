@@ -13,7 +13,7 @@ import { legacyCutSelectionIds } from "./cut-campaign.mjs";
 import { isFaunaShape, getFaunaGeometry } from "./cut-fauna-geometry.mjs";
 import { rulesPreviewMarkup } from "./rules-preview.mjs";
 import { initCategoryNavigation } from "./category-navigation.mjs";
-import { getLightPhaseIndex, lightPhaseHref, setLightPhaseLocation } from "./light-phase-route.mjs";
+import { getLightPhaseIndex, lightPhaseHref, lightPhaseShareUrl, setLightPhaseLocation } from "./light-phase-route.mjs";
 import { parseLevelJSON } from "./level-json-common.mjs";
 import {
   validateOriginalLevel,
@@ -1362,6 +1362,19 @@ function configureOriginalRules() {
 }
 $("original-rules-panel").ontoggle = syncOriginalRules;
 // Atualiza a apresentação da partida a partir do estado atual.
+function syncLightPhaseShare() {
+  const share = $("light-phase-share");
+  const field = $("light-phase-address");
+  const address = game === "light" && !free && !customLevel
+    ? lightPhaseShareUrl(window.location?.href, currentLevel().id, dailyEntry?.day)
+    : null;
+  share.hidden = !address;
+  if (field.value === (address ?? "")) return;
+  field.value = address ?? "";
+  $("light-phase-fallback").hidden = true;
+  $("light-phase-share-status").textContent = "";
+}
+
 function render() {
   // A leitura do corte acompanha a meta no palco; Reflexos mantém seu lugar original.
   const metricHost =
@@ -1407,6 +1420,7 @@ function render() {
     game === "cut"
       ? "Também pode avaliar clicando na rodinha do mouse sobre o tabuleiro."
       : "";
+  syncLightPhaseShare();
   $("stage-label").textContent = customLevel
     ? "FASE PERSONALIZADA"
     : free
@@ -1974,6 +1988,28 @@ $("reset").onclick = () => {
     },
   });
   updateOriginalHistoryButtons();
+};
+$("light-phase-copy").onclick = async () => {
+  const status = $("light-phase-share-status");
+  const fallback = $("light-phase-fallback");
+  const field = $("light-phase-address");
+  const address = field.value;
+  if (!address) return;
+  status.textContent = "";
+  const isCurrent = () => field.value === address && !document.querySelector(".lab").hidden;
+  try {
+    await navigator.clipboard.writeText(address);
+    if (!isCurrent()) return;
+    fallback.hidden = true;
+    status.textContent = "Link da fase copiado.";
+  } catch {
+    if (!isCurrent()) return;
+    // O campo também permite copiar manualmente quando o navegador nega acesso.
+    fallback.hidden = false;
+    field.focus();
+    field.select();
+    status.textContent = "Selecione ou copie o endereço da fase no campo.";
+  }
 };
 $("selection-free").onclick = enterEndless;
 if ($("selection-daily")) $("selection-daily").onclick = enterDaily;

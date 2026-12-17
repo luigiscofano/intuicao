@@ -11,6 +11,12 @@ export function lightPhaseHref(id, day = null) {
   return `?${params}`;
 }
 
+// Recria o endereço público sem copiar filtros, âncoras ou dados da sessão.
+export function lightPhaseShareUrl(location, id, day = null) {
+  if (!location || !id) return null;
+  return new URL(lightPhaseHref(id, day), new URL(".", location)).href;
+}
+
 export function setLightPhaseLocation(browser, id, push = false, day = null) {
   if (!browser?.location?.href || !browser.history) return;
   const url = new URL(browser.location.href);

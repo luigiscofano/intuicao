@@ -35,6 +35,8 @@ Um puzzle de luz e espelhos em que você constrói percursos para raios colorido
 2. Dispare pelas fontes ou use Confirmar todos para ver o caminho.
 3. Acerte todos os alvos sem cruzar nem encostar raios de cores diferentes.
 
+Em uma fase de campanha, use **Copiar link da fase** abaixo do tabuleiro. Se a cópia automática não estiver disponível, copie pelo campo mostrado. O link abre a mesma fase (e data, no desafio diário) usando o progresso do navegador de quem o abriu, não o de quem copiou. **Modo Sem Parar** e fases importadas não têm endereço público.
+
 
 </details>
 

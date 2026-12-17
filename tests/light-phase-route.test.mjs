@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getLightPhaseIndex, lightPhaseHref, setLightPhaseLocation } from "../dist/light-phase-route.mjs";
+import { getLightPhaseIndex, lightPhaseHref, lightPhaseShareUrl, setLightPhaseLocation } from "../dist/light-phase-route.mjs";
 
 test("a rota da fase continua estável depois de reordenar o catálogo", () => {
   const a = { id: "light-v3-1" }, b = { id: "light-v5-legacy-2" };
@@ -33,4 +33,13 @@ test("o endereço diário fixa fase e data sem guardar detalhes da tentativa", (
   assert.match(browser.location.href, /&fase=fase-a&dia=2026-12-17$/);
   setLightPhaseLocation(browser, "fase-b");
   assert.equal(browser.location.href, "https://example.org/intuicao/?game=light&mesa=recent&fase=fase-b");
+});
+
+test("o link compartilhado preserva a base publicada, mas não os dados da aba", () => {
+  const location = "https://example.org/intuicao/index.html?game=light&mesa=recent&fase=antiga#painel";
+  assert.equal(lightPhaseShareUrl(location, "fase-a", "2026-12-17"),
+    "https://example.org/intuicao/?game=light&fase=fase-a&dia=2026-12-17");
+  assert.equal(lightPhaseShareUrl(location, "fase-b"),
+    "https://example.org/intuicao/?game=light&fase=fase-b");
+  assert.equal(lightPhaseShareUrl(location, null), null);
 });

@@ -2897,3 +2897,23 @@ button.action-hint:hover {
   min-width: 0;
   white-space: normal;
 }
+
+/* Compartilhamento fica fora da barra de ferramentas e não disputa espaço com o tabuleiro. */
+#light-phase-copy {
+  min-height: 44px;
+}
+#light-phase-fallback:not([hidden]) {
+  display: grid;
+  gap: .35rem;
+  margin-block: .4rem;
+}
+#light-phase-address {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  padding-inline: .65rem;
+}
+#light-phase-share-status:empty {
+  margin: 0;
+}
