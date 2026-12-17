@@ -17,7 +17,7 @@ for games, start, board in [
     ("repasse", ".level-tile", "#r-board"),
     ("pulso foz refugio mirante renovo", ".logic-level", "#lg-board"),
     ("desvio", "#c-start-duel", "#c-board"),
-    ("broto", "#b-start", "#b-board"), ("cerco", "#ce-start", "#ce-board"),
+    ("broto", "#b-start", "#b-board"), ("cerco", "#ce-quick-local", "#ce-board"),
     ("mosaico quinhao estalo acorde", "#nv-start", "#nv-board"),
 ]:
     SCREENS.update({game: (start, board) for game in games.split()})
@@ -164,7 +164,12 @@ def check_cerco_quick_start(page, base, width):
     page.goto(urljoin(base, "?game=cerco"))
     bot = page.get_by_role("button", name="Contra o bot", exact=True)
     local = page.get_by_role("button", name="Duas pessoas neste dispositivo", exact=True)
+    assert not page.locator("#ce-customize").evaluate("(details) => details.open")
+    assert page.locator("#ce-start").is_hidden()
+    activate(page.locator("#ce-customize-toggle"))
     page.locator('[data-vs-map="lago"]').click()
+    assert page.locator("#ce-customize").evaluate("(details) => details.open")
+    assert page.locator('[data-vs-map="lago"]').get_attribute("aria-pressed") == "true"
     activate(local)
     page.locator("#ce-board").wait_for()
     assert page.locator("[data-ce-cell]").count() == 25
@@ -282,6 +287,7 @@ def check_cerco_turn_until_result(page, base, width):
     page.emulate_media(reduced_motion="reduce")
     page.goto(urljoin(base, "?game=cerco"))
     # Use uma configuração personalizada para que um retorno aos padrões seja detectado.
+    activate("#ce-customize-toggle")
     page.locator("#ce-mascot-0").select_option(index=1)
     page.locator("#ce-mascot-1").select_option(index=2)
     activate("#ce-start")
@@ -324,6 +330,30 @@ def check_cerco_turn_until_result(page, base, width):
     activate("#ce-confirm")
     page.locator('[data-ce-cell="20"].ce-latest-barrier').wait_for()
     assert page.locator("#ce-turn").inner_text() == "Vez do Time Verde"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_cerco_custom_game(page, base, width):
+    page.goto(urljoin(base, "?game=cerco"))
+    toggle = page.locator("#ce-customize-toggle")
+    if width < 500:
+        toggle.tap()
+    else:
+        toggle.focus()
+        page.keyboard.press("Enter")
+    page.locator('[data-vs-map="lago"]').click()
+    page.locator("#ce-mode").select_option("training")
+    page.locator("#ce-start").click()
+    page.locator("#ce-board").wait_for()
+    assert "Lago" in page.locator(".ce-active-map").inner_text()
+    assert page.locator("#ce-hint").is_visible()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#ce-new").click()
+    toggle.wait_for()
+    assert page.locator("#ce-customize").evaluate("(details) => details.open")
+    assert toggle.evaluate("(el) => document.activeElement === el")
+    assert page.locator('[data-vs-map="lago"]').get_attribute("aria-pressed") == "true"
+    assert page.locator("#ce-mode").input_value() == "training"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
@@ -638,6 +668,8 @@ def check_site(browser, base, out, label):
                     check_cerco_latest_barrier(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_turn_until_result(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as cerco:
+                    check_cerco_custom_game(cerco.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.
