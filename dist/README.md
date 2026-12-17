@@ -47,6 +47,8 @@ Na raiz do repositório, use `python3 -m http.server 8766 --bind 127.0.0.1 --dir
 
 Na biblioteca, **Jogar Reflexos** leva ao seletor da campanha; os demais jogos ficam no catálogo logo abaixo.
 
+Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador. A URL da fase abre o mesmo tabuleiro em outro dispositivo, mas não leva o progresso junto.
+
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |

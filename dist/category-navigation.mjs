@@ -41,7 +41,7 @@ const cardGame = (card) =>
   card.dataset.logic ||
   card.dataset.versus;
 
-export function initCategoryNavigation({ hideGames }) {
+export function initCategoryNavigation({ hideGames, refreshLightFeature, restoreLightPhase }) {
   initMissionNotifications();
   const navigation = document.querySelector("#main > .games");
   const categories = document.getElementById("categories");
@@ -108,6 +108,7 @@ export function initCategoryNavigation({ hideGames }) {
         /^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(location.hash));
     if (retiredRoute) return { category: "versus" };
     return {
+      phase: game === "light" ? parameters.get("fase") : null,
       screen: parameters.get("screen") === "achievements" ? "achievements" : null,
       game: cards.some((card) => cardGame(card) === game) ? game : null,
       category: CATEGORY_GAMES[parameters.get("category")]
@@ -121,7 +122,7 @@ export function initCategoryNavigation({ hideGames }) {
     url.pathname = url.pathname.replace(/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
     if (/^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(url.hash))
       url.hash = "";
-    for (const key of ["game", "category", "screen"])
+    for (const key of ["game", "category", "screen", "fase"])
       url.searchParams.delete(key);
     if (game) url.searchParams.set("game", game);
     if (category) url.searchParams.set("category", category);
@@ -152,7 +153,10 @@ export function initCategoryNavigation({ hideGames }) {
     currentCategory = category;
     const playing = Boolean(game);
     const feature = document.getElementById("library-feature");
-    if (feature) feature.hidden = playing || Boolean(category) || libraryFilter !== "all";
+    if (feature) {
+      feature.hidden = playing || Boolean(category) || libraryFilter !== "all";
+      if (!feature.hidden) refreshLightFeature?.(feature);
+    }
     categories.hidden = playing;
     navigation.hidden = playing;
     // O retorno global só é necessário dentro de um jogo; os filtros já oferecem “Todos”.
@@ -248,6 +252,7 @@ export function initCategoryNavigation({ hideGames }) {
     restoring = true;
     try {
       cards.find((card) => cardGame(card) === route.game).click();
+      if (route.game === "light" && route.phase !== null) restoreLightPhase?.(route.phase);
     } finally {
       restoring = false;
     }

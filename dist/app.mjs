@@ -13,6 +13,7 @@ import { legacyCutSelectionIds } from "./cut-campaign.mjs";
 import { isFaunaShape, getFaunaGeometry } from "./cut-fauna-geometry.mjs";
 import { rulesPreviewMarkup } from "./rules-preview.mjs";
 import { initCategoryNavigation } from "./category-navigation.mjs";
+import { getLightPhaseIndex, lightPhaseHref, setLightPhaseLocation } from "./light-phase-route.mjs";
 import { parseLevelJSON } from "./level-json-common.mjs";
 import {
   validateOriginalLevel,
@@ -661,6 +662,30 @@ const lightCampaignNumber = (l, i) =>
   l.campaignNumber <= catalogue.light.length
     ? l.campaignNumber
     : i + 1;
+function refreshLightFeature(feature) {
+  const link = feature?.querySelector("a");
+  if (!link) return;
+  const id = lightCampaignProgress.snapshot().lastLevelId;
+  const index = getLightPhaseIndex(catalogue.light, id);
+  const savedLevel = catalogue.light[index];
+  link.setAttribute("href", lightPhaseHref(savedLevel?.id));
+  const title = feature.querySelector("h1");
+  if (title) title.textContent = savedLevel ? "Sua partida de Reflexos" : "Comece por Reflexos";
+  const label = savedLevel
+    ? `Continuar Reflexos · fase ${lightCampaignNumber(savedLevel, index)}`
+    : "Jogar Reflexos";
+  if (link.firstChild) link.firstChild.textContent = `${label} `;
+}
+
+function restoreLightPhase(id) {
+  const index = getLightPhaseIndex(catalogue.light, id);
+  if (index < 0) {
+    setLightPhaseLocation(globalThis.window, null);
+    return;
+  }
+  level = index;
+  start();
+}
 function lightCampaignSelection() {
   const progress = lightCampaignProgress.snapshot();
   let html = "";
@@ -763,6 +788,8 @@ function showSelection() {
           level = Number(b.dataset.level);
           free = false;
           start();
+          if (game === "light")
+            setLightPhaseLocation(globalThis.window, currentLevel().id, true);
         }),
     );
   renderOriginalImport();
@@ -1910,6 +1937,8 @@ $("level").onchange = (e) => {
   saveCampaign();
   level = Number(e.target.value);
   start();
+  if (game === "light" && !free && !customLevel)
+    setLightPhaseLocation(globalThis.window, currentLevel().id);
 };
 $("reset").onclick = () => {
   finishOriginalGesture(true);
@@ -1932,7 +1961,10 @@ $("reset").onclick = () => {
 };
 $("selection-free").onclick = enterEndless;
 if ($("selection-daily")) $("selection-daily").onclick = enterDaily;
-$("back-selection").onclick = showSelection;
+$("back-selection").onclick = () => {
+  showSelection();
+  if (game === "light") setLightPhaseLocation(globalThis.window, null);
+};
 $("toggle-controls").onclick = toggleControls;
 $("undo").onclick = () => travelOriginalHistory(-1);
 $("redo").onclick = () => travelOriginalHistory(1);
@@ -1969,6 +2001,7 @@ function navigateLevel(delta) {
   dailyEntry = null;
   level = next;
   start();
+  if (game === "light") setLightPhaseLocation(globalThis.window, currentLevel().id);
 }
 $("level-prev").onclick = () => navigateLevel(-1);
 $("level-next").onclick = () => navigateLevel(1);
@@ -2105,6 +2138,8 @@ const versus = createVersusRoute({
   },
 });
 initCategoryNavigation({
+  refreshLightFeature,
+  restoreLightPhase,
   hideGames() {
     versus.hide();
     logic.hide();

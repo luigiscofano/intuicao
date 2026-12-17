@@ -79,6 +79,40 @@ def new_context(browser, width, height):
     context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
     return context
 
+def check_light_resume(page, base, width):
+    # Selecione uma fase que não seja a primeira e altere um espelho real.
+    page.goto(urljoin(base, "?game=light"))
+    phase = page.locator(".level-tile:visible").nth(1)
+    if width < 500:
+        phase.tap()
+    else:
+        phase.click()
+    scene = page.locator("#scene")
+    mirror = scene.get_by_role("button", name="Espelho", exact=False).first
+    before = mirror.get_attribute("aria-label")
+    mirror.press("ArrowRight")
+    after = mirror.get_attribute("aria-label")
+    assert after != before
+    direct = page.url
+    assert "fase=" in direct
+    page.reload()
+    assert mirror.get_attribute("aria-label") == after
+    page.locator("#category-back").click()
+    resume = page.get_by_role("link", name="Continuar Reflexos", exact=False)
+    assert resume.is_visible()
+    if width < 500:
+        resume.tap()
+    else:
+        resume.focus()
+        page.keyboard.press("Enter")
+    assert page.url == direct
+    assert mirror.get_attribute("aria-label") == after
+    page.go_back()
+    resume.wait_for()
+    page.goto(urljoin(base, "?game=light&fase=nao-existe"))
+    page.locator(".level-tile:visible").first.wait_for()
+    assert "fase=" not in page.url
+
 def check_site(browser, base, out, label):
     origin = urlsplit(base).netloc
     errors = []
@@ -140,6 +174,8 @@ def check_site(browser, base, out, label):
                     page.locator("#b-board").wait_for()
                 page.locator("#category-back").click()
                 page.locator("#favorites-edit").wait_for()
+            if label == "pages":
+                check_light_resume(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))
             page.locator("#achievements").wait_for()
             capture(page, path / "conquistas.png")
