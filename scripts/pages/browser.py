@@ -88,14 +88,14 @@ def measure_first_play(browser, base, out):
         for _ in range(3):
             with new_context(browser, width, height) as context:
                 # Amplia o buffer antes do primeiro carregamento para não truncar a amostra.
-                context.add_init_script("""() => {
+                context.add_init_script("""(() => {
                     const capacity = 2000;
                     window.firstPlayResources = { capacity, saturated: false };
                     performance.setResourceTimingBufferSize(capacity);
                     performance.addEventListener('resourcetimingbufferfull', () => {
                         window.firstPlayResources.saturated = true;
                     });
-                }""")
+                })()""")
                 page = context.new_page()
                 page.emulate_media(reduced_motion="no-preference")
                 cdp = context.new_cdp_session(page)
