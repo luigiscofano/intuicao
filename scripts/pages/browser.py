@@ -108,6 +108,19 @@ def check_site(browser, base, out, label):
             ids = page.evaluate("""async () => (await import(new URL('game-catalog.mjs', document.baseURI))).ACTIVE_GAME_IDS""")
             assert set(ids) == set(SCREENS), f"Atualize a matriz de jogos: {ids}"
             capture(page, path / "biblioteca.png")
+            feature = page.locator("#library-feature")
+            assert feature.is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            play = feature.get_by_role("link", name="Jogar Reflexos")
+            if width < 500:
+                play.tap()
+            else:
+                play.focus()
+                page.keyboard.press("Enter")
+            page.locator(".level-tile:visible").first.wait_for()
+            assert not feature.is_visible()
+            page.go_back()
+            feature.wait_for()
             for game in ids:
                 print(f"{label} {width} {game}", flush=True)
                 page.goto(urljoin(base, "?game=" + game))

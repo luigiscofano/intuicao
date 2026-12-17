@@ -1,0 +1,44 @@
+/* O destaque pertence à biblioteca, não ao seletor nem ao tabuleiro. */
+#library-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-block: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #577061;
+  border-radius: 14px;
+  background: #23463c;
+  color: #fffaea;
+}
+
+#library-feature[hidden] { display: none; }
+.library-feature-copy h1 {
+  margin: 0.125rem 0 0.25rem;
+  color: inherit;
+  font: 650 clamp(1.5rem, 4vw, 2.25rem)/1.15 var(--font-title, Georgia);
+}
+
+.library-feature-copy p { margin: 0; font: 400 1rem/1.4 var(--font-ui, sans-serif); }
+.library-feature-copy p:first-child { font-weight: 650; color: #f6d277; }
+.library-feature-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding-inline: 0.9rem;
+  border-radius: 8px;
+  background: #f6d277;
+  color: #193c34;
+  font: 700 1rem/1.25 var(--font-ui, sans-serif);
+  text-decoration: none;
+}
+
+.library-feature-copy a:hover { background: #ffe399; }
+.library-feature-copy a:focus-visible { outline: 3px solid #fffaea; outline-offset: 3px; }
+.library-feature-board { display: block; width: 100%; }
+
+@media (max-width: 550px) {
+  #library-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 27%); }
+}

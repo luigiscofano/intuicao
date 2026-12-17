@@ -99,6 +99,8 @@ DIVISA, ÓRBITA, LASTRO, VAZANTE, ENLACE e DOBRA estão retirados do catálogo a
 <details>
 <summary>Expandir A marca na biblioteca</summary>
 
+Na abertura da biblioteca, **Jogar Reflexos** leva ao seletor da campanha; o catálogo completo continua logo abaixo.
+
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 
 Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.

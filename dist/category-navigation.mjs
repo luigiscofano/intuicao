@@ -151,6 +151,8 @@ export function initCategoryNavigation({ hideGames }) {
   ) {
     currentCategory = category;
     const playing = Boolean(game);
+    const feature = document.getElementById("library-feature");
+    if (feature) feature.hidden = playing || Boolean(category) || libraryFilter !== "all";
     categories.hidden = playing;
     navigation.hidden = playing;
     // O retorno global só é necessário dentro de um jogo; os filtros já oferecem “Todos”.
