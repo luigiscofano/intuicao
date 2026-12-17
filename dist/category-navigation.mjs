@@ -26,9 +26,9 @@ export const CATEGORY_GAMES = Object.freeze({
 const CARD_SELECTOR =
   "[data-game],[data-collection],[data-sintonia],[data-repasse],[data-orbita],[data-broto],[data-cerco],[data-logic],[data-versus]";
 const CATEGORY_NAMES = {
-  intuicao: "Intuição",
-  logica: "Raciocínio lógico",
-  versus: "Versus",
+  intuicao: "Visuais e espaciais",
+  logica: "Lógica",
+  versus: "Duelos",
 };
 const cardGame = (card) =>
   card.dataset.game ||
@@ -59,7 +59,12 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   let storage;
   try { storage = window.localStorage; } catch { /* Navegação privada. */ }
   let preferences = readLibraryPreferences(storage, allowedGames);
-  let libraryFilter = 'all';
+  let libraryFilter = "all";
+  let mesaFilter = "favorites";
+  let returnPosition = null;
+  const mesa = categories.querySelector("[data-mesa]");
+  const mesaOptions = document.getElementById("mesa-opcoes");
+  const editFavorites = document.getElementById("favorites-edit");
   const filters = document.getElementById('library-filters');
   const empty = document.getElementById('library-empty');
   const visibleCount = document.getElementById('library-visible-count');
@@ -67,7 +72,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   const favoriteList = favoritesDialog?.querySelector('[data-favorites-list]');
   const cardName = card => [...card.childNodes].filter(node => node.nodeType === 3)
     .map(node => node.textContent.trim()).filter(Boolean).join(' ') || cardGame(card);
-  const filterTitles = { all: 'Todos os jogos', favorites: 'Seus favoritos', recent: 'Jogos recentes' };
+  const filterTitles = { all: 'Todos os jogos', favorites: 'Minha mesa · Favoritos', recent: 'Minha mesa · Recentes' };
   let currentCategory = null;
 
   function refreshFavorites() {
@@ -87,9 +92,11 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   }
   filters?.addEventListener('click', event => {
     const button = event.target.closest('[data-library-filter]');
-    if (button) { libraryFilter = button.dataset.libraryFilter; returnToLibrary(currentCategory); }
+    if (!button) return;
+    mesaFilter = button.dataset.libraryFilter;
+    returnToLibrary(null, mesaFilter, { focus: false });
   });
-  document.getElementById('favorites-edit')?.addEventListener('click', () => {
+  editFavorites?.addEventListener('click', () => {
     refreshFavorites(); favoritesDialog?.showModal();
   });
   favoritesDialog?.querySelector('[data-dialog-close]')?.addEventListener('click', () => favoritesDialog.close());
@@ -108,6 +115,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
         /^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(location.hash));
     if (retiredRoute) return { category: "versus" };
     return {
+      filter: ["favorites", "recent"].includes(parameters.get("mesa")) ? parameters.get("mesa") : "all",
       phase: game === "light" ? parameters.get("fase") : null,
       screen: parameters.get("screen") === "achievements" ? "achievements" : null,
       game: cards.some((card) => cardGame(card) === game) ? game : null,
@@ -117,17 +125,18 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     };
   }
 
-  function recordRoute(category, game = null, screen = null) {
+  function recordRoute(category, game = null, position = null) {
     const url = new URL(location.href);
     url.pathname = url.pathname.replace(/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
     if (/^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(url.hash))
       url.hash = "";
-    for (const key of ["game", "category", "screen", "fase"])
+    for (const key of ["game", "category", "screen", "fase", "mesa"])
       url.searchParams.delete(key);
     if (game) url.searchParams.set("game", game);
     if (category) url.searchParams.set("category", category);
-    if (screen) url.searchParams.set("screen", screen);
-    if (url.href !== location.href) history.pushState(null, "", url);
+    if (libraryFilter !== "all") url.searchParams.set("mesa", libraryFilter);
+    const state = position ? { intuicaoLibraryPosition: position } : null;
+    if (url.href !== location.href) history.pushState(state, "", url);
   }
 
   function refreshCardProgress() {
@@ -165,6 +174,9 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     const backupPanel = document.getElementById("progress-backup-panel");
     if (backupPanel && !backupPanel.closest('#preferences-dialog')) backupPanel.hidden = playing;
     if (filters) filters.hidden = playing;
+    if (mesaOptions) mesaOptions.hidden = playing || libraryFilter === "all";
+    if (editFavorites) editFavorites.hidden = playing || libraryFilter === "all";
+    mesa?.setAttribute("aria-pressed", String(libraryFilter !== "all"));
     title.textContent = [libraryFilter !== 'all' ? filterTitles[libraryFilter] : null, CATEGORY_NAMES[category]].filter(Boolean).join(' · ') || filterTitles.all;
     document
       .querySelector("#main > .intro")
@@ -189,8 +201,8 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     for (const node of orderedNodes) navigation.append(node);
     navigation.classList.toggle('library-filtered', libraryFilter !== 'all');
     if (empty) { empty.hidden = playing || visibleIds.length > 0;
-      empty.textContent = libraryFilter === 'favorites' ? 'Nenhum favorito nesta categoria. Use Editar favoritos para escolher.'
-        : 'Ainda não há jogos recentes nesta categoria. Abra um jogo para encontrá-lo aqui.'; }
+      empty.textContent = libraryFilter === 'favorites' ? 'Sua mesa ainda não tem favoritos. Use Editar favoritos para escolher.'
+        : 'Nenhum jogo recente por aqui. Abra um jogo para encontrá-lo na sua mesa.'; }
     navigation.querySelectorAll('.game-section-title').forEach(heading => {
       heading.hidden = Boolean(category) || libraryFilter !== 'all';
     });
@@ -203,29 +215,50 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     categories.querySelectorAll("[data-category]").forEach((button) => {
       button.setAttribute(
         "aria-pressed",
-        String((button.dataset.category || null) === category),
+        String(libraryFilter === "all" && (button.dataset.category || null) === category),
       );
     });
     if (!playing) refreshCardProgress();
     if (focus && !playing) title?.focus({ preventScroll: true });
   }
 
-  function returnToLibrary(category = null) {
+  function restoreLibraryPosition(position) {
+    if (!Number.isFinite(position?.top)) return;
+    const card = cards.find((item) => cardGame(item) === position.game);
+    if (card && !card.hidden) card.focus({ preventScroll: true });
+    // Aguarda a grade voltar ao fluxo antes de repor a posição vertical.
+    window.requestAnimationFrame?.(() => {
+      if (!navigation.hidden) window.scrollTo({ top: position.top, behavior: "instant" });
+    });
+  }
+
+  function returnToLibrary(category, filter = "all", { focus = true, position = null } = {}) {
     hideGames();
-    recordRoute(category);
-    showView(category);
+    libraryFilter = filter;
+    recordRoute(category, null, position);
+    showView(category, { focus });
+    restoreLibraryPosition(position);
   }
 
   categories.addEventListener("click", (event) => {
+    if (event.target.closest("[data-mesa]"))
+      return returnToLibrary(null, mesaFilter, { focus: false });
     const button = event.target.closest("[data-category]");
-    if (button) returnToLibrary(button.dataset.category || null);
+    if (button) returnToLibrary(button.dataset.category || null, "all", { focus: false });
   });
-  back.onclick = () => returnToLibrary();
+  back.onclick = () => returnToLibrary(currentCategory, libraryFilter, { position: returnPosition });
+  navigation.addEventListener("click", (event) => {
+    const card = event.target.closest(CARD_SELECTOR);
+    if (!card || restoring || navigation.hidden) return;
+    // Captura antes de o jogo recolher a grade e alterar a altura da página.
+    returnPosition = { game: cardGame(card), top: window.scrollY ?? 0 };
+    history.replaceState({ ...history.state, intuicaoLibraryPosition: returnPosition }, "", location.href);
+  }, { capture: true });
   navigation.addEventListener("click", (event) => {
     const card = event.target.closest(CARD_SELECTOR);
     if (!card) return;
     const game = cardGame(card);
-    if (!restoring) recordRoute(currentCategory, game);
+    if (!restoring) recordRoute(currentCategory, game, returnPosition);
     preferences = saveLibraryPreferences(storage, recordRecentGame(preferences, game, allowedGames), allowedGames);
     showView(currentCategory, { focus: false, game });
   });
@@ -241,11 +274,15 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       history.replaceState(null, "", url);
     }
     hideGames();
-    showView(route.category || null, {
+    libraryFilter = route.retired ? "all" : route.filter ?? "all";
+    if (libraryFilter !== "all") mesaFilter = libraryFilter;
+    returnPosition = history.state?.intuicaoLibraryPosition ?? null;
+    showView(libraryFilter === "all" ? route.category || null : null, {
       focus: false,
       game: route.game,
     });
     if (!route.game) {
+      if (!route.screen) restoreLibraryPosition(returnPosition);
       if (route.screen === "achievements") achievementPanel?.open();
       return;
     }

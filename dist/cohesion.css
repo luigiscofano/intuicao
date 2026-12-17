@@ -6,7 +6,9 @@ body :is(button, a, input, select, summary):focus-visible { outline-color: var(-
 #main > .category-heading { padding-block: 18px 0; margin-bottom: 14px; gap: 12px; }
 .library-visible-count { color: #626f60; font-size: 13px; }
 #library-filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 22px; align-items: center; }
-#library-filters[hidden] { display: none; }
+#library-filters[hidden],
+#library-filters #mesa-opcoes[hidden],
+#library-filters #favorites-edit[hidden] { display: none; }
 .library-filter-options { display: flex; gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; max-width: 100%; }
 #library-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 15px; font-size: 15px; line-height: 1.25; font-weight: 600; white-space: nowrap; box-shadow: none; }
 #library-filters .library-filter-options button { background: transparent; border: 1px solid transparent; border-radius: 6px; color: #30412f; }

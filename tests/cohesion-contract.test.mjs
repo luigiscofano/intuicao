@@ -17,11 +17,16 @@ test('catálogo mantém exatamente os 19 jogos ativos, sem Divisa e Órbita', ()
   for (const id of ['pulso', 'refugio', 'renovo', 'mirante', 'foz', 'cerco', 'broto']) assert(gameIds.includes(id));
 });
 
-test('home não recebe bloco Continuar jogando nem miniaturas nos cards', () => {
+test('home usa um único Todos e agrupa favoritos e recentes em Minha mesa', () => {
   const home = html.slice(0, html.indexOf('<section id="selection"'));
   assert.doesNotMatch(home, /Continuar jogando|data-continue-game|id="continue-playing"/i);
   assert.doesNotMatch(catalog, /<img\b|<canvas\b|<svg\b|game-thumbnail|board-thumbnail/);
-  for (const kind of ['all', 'favorites', 'recent']) assert.match(home, new RegExp(`data-library-filter="${kind}"`));
+  // "Todos" é uma categoria, não um segundo filtro concorrente.
+  assert.equal([...home.matchAll(/data-category=""/g)].length, 1);
+  assert.doesNotMatch(home, /data-library-filter="all"/);
+  assert.match(home, /data-mesa[^>]*>Minha mesa<\/button>/);
+  const desk = home.match(/id="mesa-opcoes"[^>]*hidden[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+  for (const kind of ['favorites', 'recent']) assert.match(desk, new RegExp(`data-library-filter="${kind}"`));
 });
 
 test('skin centralizada usa apenas botões reais sem copiar tabuleiros nem valores do estado', () => {

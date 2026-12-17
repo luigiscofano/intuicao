@@ -70,8 +70,8 @@ function harness(url = "https://example.test/") {
     setAttribute(k, v) {
       this.attrs[k] = v;
     },
-    addEventListener(k, f) {
-      this.events[k] = f;
+    addEventListener(k, f, options) {
+      this.events[options?.capture ? k + ":capture" : k] = f;
     },
     focus() {
       this.focused = true;
@@ -150,13 +150,15 @@ function harness(url = "https://example.test/") {
     },
     location: new URL(url),
     history: {
-      replaceState(_, __, u) { context.location = new URL(u); },
-      pushState(_, __, u) {
-        context.location = new URL(u);
-      },
+      state: null,
+      replaceState(state, __, u) { this.state = state; context.location = new URL(u); },
+      pushState(state, __, u) { this.replaceState(state, __, u); },
     },
     document: { querySelector: (selector) => selector === "#main > .intro" ? intro : nav, getElementById: (id) => nodes[id] },
     window: {
+      scrollY: 0,
+      requestAnimationFrame(callback) { callback(); },
+      scrollTo({ top }) { this.scrollY = top; },
       addEventListener(k, f) {
         this[k] = f;
       },
@@ -185,8 +187,11 @@ function harness(url = "https://example.test/") {
       hidden++;
     },
   });
-  const click = (host, b) =>
-    host.events.click({ target: { closest: () => b } });
+  const click = (host, b) => {
+    const event = { target: { closest: selector => selector === "[data-mesa]" && !Object.hasOwn(b.dataset, "mesa") ? null : b } };
+    host.events["click:capture"]?.(event);
+    host.events.click(event);
+  };
   return {
     context,
     introClasses,
@@ -282,8 +287,8 @@ test("filtered game links, old removed-game routes, invalid filters and reload r
   const h = harness("https://example.test/?game=elo&category=logica");
   assert.equal(h.cards.filter((x) => !x.hidden).length, 10);
   h.back.onclick();
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
-  assert.equal(h.context.location.search, "");
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 10);
+  assert.equal(h.context.location.search, "?category=logica");
   assert.equal(
     harness("https://example.test/?game=trama").cards.filter((x) => !x.hidden)
       .length,
@@ -311,9 +316,9 @@ test("os cinco data-logic participam do filtro, progresso, clique e retorno à b
     assert.equal(h.context.location.searchParams.get("category"), "logica");
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
-    assert.equal(h.cards.filter((item) => !item.hidden).length, 19);
-    assert.equal(h.infos.filter((item) => !item.hidden).length, 19);
-    assert.equal(h.context.location.search, "");
+    assert.equal(h.cards.filter((item) => !item.hidden).length, 10);
+    assert.equal(h.infos.filter((item) => !item.hidden).length, 10);
+    assert.equal(h.context.location.search, "?category=logica");
     const direct = harness(
       `https://example.test/?game=${game}&category=logica`,
     );
@@ -348,7 +353,7 @@ test("os quatro versus compartilhados participam do filtro e conservam a rota ao
     assert.equal(h.context.location.searchParams.get("category"), "versus");
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
-    assert.equal(h.cards.filter((item) => !item.hidden).length, 19);
+    assert.equal(h.cards.filter((item) => !item.hidden).length, 7);
     const direct = harness(
       `https://example.test/?game=${game}&category=versus`,
     );
@@ -374,7 +379,9 @@ test("seletor compacto preserva controles sem ícones anunciados em duplicidade"
   assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="library-filters"'));
   assert.match(html, /class="library-filter-options" role="group" aria-label="Mostrar jogos"/);
   assert.match(html, /id="library-visible-count"[^>]*aria-live="polite"/);
-  for (const filter of ["all", "favorites", "recent"]) {
+  assert.match(html, /data-mesa[^>]*>Minha mesa<\/button>/);
+  assert.doesNotMatch(html, /data-library-filter="all"/);
+  for (const filter of ["favorites", "recent"]) {
     assert.match(html, new RegExp(`data-library-filter="${filter}"`));
   }
 });
@@ -416,4 +423,29 @@ test("introdução recolhe ao jogar e retorna ao sair, independentemente de conq
   h.back.onclick();
   assert.equal(h.nav.hidden, false);
   assert.equal(h.introClasses.has("library-intro-collapsed"), false);
+});
+
+test("voltar restaura categoria, cartão e rolagem sem redefinir a mesa", () => {
+  const h = harness();
+  h.click(h.categories, h.filters[2]);
+  h.context.window.scrollY = 260;
+  const card = h.cards.find((item) => cardId(item) === "renovo");
+  h.click(h.nav, card);
+  h.context.window.scrollY = 0;
+  h.back.onclick();
+  assert.equal(h.context.location.search, "?category=logica");
+  assert.equal(h.context.window.scrollY, 260);
+  assert.equal(card.focused, true);
+});
+
+test("Minha mesa usa o filtro validado na URL e os demais atalhos saem da mesa", () => {
+  const h = harness("https://example.test/?mesa=recent");
+  assert.equal(h.title.textContent, "Minha mesa · Recentes");
+  h.click(h.categories, h.filters[3]);
+  assert.equal(h.title.textContent, "Duelos");
+  assert.equal(h.context.location.search, "?category=versus");
+  h.click(h.categories, { dataset: { mesa: "" } });
+  assert.equal(h.context.location.search, "?mesa=recent");
+  assert.equal(h.title.textContent, "Minha mesa · Recentes");
+  assert.equal(harness("https://example.test/?mesa=desconhecido").count.textContent, "19 jogos");
 });
