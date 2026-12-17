@@ -103,6 +103,8 @@ Na abertura da biblioteca, **Jogar Reflexos** leva ao seletor da campanha; o cat
 
 Na seleção de Reflexos, **Jogar fase 1** aparece antes das instruções e dos outros modos. O atalho abre a mesma fase da grade e preserva o progresso; o botão **Continuar Reflexos** da biblioteca continua levando à última fase visitada.
 
+A primeira fase da campanha ensina junto ao tabuleiro: gire o espelho, use **Disparar raios** e veja onde a luz parou. O guia não impede jogar na ordem que preferir.
+
 Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador. A URL da fase abre o mesmo tabuleiro em outro dispositivo, mas não leva o progresso junto.
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. **Desafio de hoje** abre uma fase real de Reflexos, igual para todos no mesmo dia no horário de São Paulo. O desafio usa o progresso da própria fase e não cria um save separado. Em uma fase de campanha, **Copiar link da fase** compartilha só a fase e, no desafio diário, a data, nunca a tentativa. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.

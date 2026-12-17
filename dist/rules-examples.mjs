@@ -52,7 +52,7 @@ export const RULE_EXAMPLES = {
   light: {
     steps: [
       'Gire os espelhos para mudar a direção da luz. Suas posições são fixas; paredes interrompem o raio.',
-      'Leve cada raio ao alvo da mesma cor e símbolo. Clique nas fontes para disparar ou use Confirmar todos.',
+      'Leve cada raio ao alvo da mesma cor e símbolo. Clique nas fontes para disparar ou use Disparar raios.',
       'Todos os raios devem acertar seus alvos. Cores diferentes não podem se cruzar nem se tocar, mesmo em disparos separados.',
     ],
     svg: wrap(

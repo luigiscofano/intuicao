@@ -95,7 +95,7 @@ test("os 25 jogos têm orientação sem inventar controles", () => {
     [...ORIGINAL_IDS, ...LOGIC_IDS, ...VERSUS_IDS].sort(),
   );
   assert.equal(guidanceForGame("missing"), null);
-  assert.match(guidanceForGame("light"), /Confirmar todos/);
+  assert.match(guidanceForGame("light"), /Disparar raios/);
   assert.match(guidanceForGame("prumo"), /Momentos exatos/);
 });
 

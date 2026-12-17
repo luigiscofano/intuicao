@@ -190,3 +190,17 @@ body.approved-game-view #main .action-sidebar.action-sidebar .approved-secondary
 body.approved-game-view #main .action-sidebar.action-sidebar .approved-secondary-actions :is(button, summary) {
   flex: 0 0 auto;
 }
+
+/* A dica fica ao lado do palco, sem cobrir o raio ou interceptar a alça. */
+#light-first-phase-guide:not([hidden]) {
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--action-green);
+  background: var(--surface-muted);
+  color: var(--editorial-ink);
+  font: 600 1rem/1.4 var(--font-ui);
+}
+.scene-wrap:has(#light-first-phase-guide:not([hidden])[data-step="rotate"]) [data-rotate] {
+  stroke-width: 3;
+}

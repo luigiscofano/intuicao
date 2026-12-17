@@ -64,7 +64,7 @@ function lightHint(level, state, context) {
     return plan(
       focus,
       explanation,
-      `${next} ${scene.sources.length > 1 ? 'Dispare uma fonte de cada vez para observar ou use Confirmar todos; só todas as fontes completam a tentativa.' : 'Dispare a fonte ou use Confirmar todos para observar o caminho.'}`,
+      `${next} ${scene.sources.length > 1 ? 'Dispare uma fonte de cada vez para observar ou use Disparar raios; só todas as fontes completam a tentativa.' : 'Dispare a fonte ou use Disparar raios para observar o caminho.'}`,
     );
   }
   const world = context.ray;
@@ -92,7 +92,7 @@ function lightHint(level, state, context) {
       return plan(
         `Ainda falta observar ${missing.map((c) => `a fonte ${c}`).join(' e ')}.`,
         `Os disparos já feitos alcançam seus alvos, mas a tentativa é parcial. O conjunto só pode ser conferido depois de todas as fontes dispararem.`,
-        `Dispare ${missing.join(' e ')} ou use Confirmar todos. Compare os novos trechos com os rastros já presentes; editar qualquer espelho limpa todos os disparos.`,
+        `Dispare ${missing.join(' e ')} ou use Disparar raios. Compare os novos trechos com os rastros já presentes; editar qualquer espelho limpa todos os disparos.`,
       );
     }
     return plan(
@@ -100,7 +100,7 @@ function lightHint(level, state, context) {
       'Compare a entrada de cada raio no disco da mesma cor e símbolo, não apenas a proximidade do centro. Preserve também a separação entre trajetórias.',
       context.phase === 'result'
         ? 'A confirmação já verificou esta configuração. Você pode observar as reflexões sem precisar mudar os espelhos.'
-        : 'Use Confirmar todos para testar esta configuração. Uma dica não dispara os raios, registra uma tentativa nem conclui o desafio.',
+        : 'Use Disparar raios para testar esta configuração. Uma dica não dispara os raios, registra uma tentativa nem conclui o desafio.',
     );
   }
   const shade = color(ray.color),

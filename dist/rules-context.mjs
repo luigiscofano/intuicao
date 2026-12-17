@@ -22,7 +22,7 @@ const TEXT = {
   walls:
     'Paredes bloqueiam e absorvem a luz. Gire os espelhos para contornar os obstáculos; as bordas do palco também bloqueiam o raio.',
   multipleSources:
-    'Cada cor deve alcançar seu próprio alvo. Trajetórias de cores diferentes não podem se cruzar nem se tocar, mesmo em disparos separados. Clique em cada fonte ou use Confirmar todos; editar os ajustes limpa todos os raios.',
+    'Cada cor deve alcançar seu próprio alvo. Trajetórias de cores diferentes não podem se cruzar nem se tocar, mesmo em disparos separados. Clique em cada fonte ou use Disparar raios; editar os ajustes limpa todos os raios.',
   threeSources:
     'Agora há três fontes: todas precisam chegar aos alvos correspondentes, sem cruzar nem tocar as trajetórias das outras cores.',
   portals:

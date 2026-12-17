@@ -5,7 +5,7 @@ export const GAME_GUIDANCE = Object.freeze({
   ...LOGIC_GUIDANCE,
   ...VERSUS_GUIDANCE,
   light:
-    "Gire os espelhos pelas alças. Dispare uma fonte por vez ou use Confirmar todos para testar o conjunto.",
+    "Gire os espelhos pelas alças. Dispare uma fonte por vez ou use Disparar raios para testar o conjunto.",
   cut: "Ajuste a linha no tabuleiro e compare as áreas. Use Confirmar resposta para testar sua divisão.",
   elo: "Observe as pistas e escolha a ferramenta antes de editar a grade. As regras explicam as restrições deste nível.",
   prumo:

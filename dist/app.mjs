@@ -1411,7 +1411,7 @@ function render() {
   $("scene-title").textContent = titles[game][1];
   $("scene-desc").textContent =
     game === "light"
-      ? "Gire os espelhos pelas alças. Clique nas fontes, ou use Tab e Enter ou Espaço, para disparar um raio de cada vez. Confirmar todos dispara o conjunto. Editar limpa os rastros."
+      ? "Gire os espelhos pelas alças. Clique nas fontes, ou use Tab e Enter ou Espaço, para disparar um raio de cada vez. Disparar raios dispara o conjunto. Editar limpa os rastros."
       : "Use os controles rotulados abaixo ou ao lado. Arraste os elementos ajustáveis; o teclado também funciona nos controles. Clique na rodinha do mouse sobre o tabuleiro para avaliar a resposta.";
   $("level").innerHTML = catalogue[game]
     .map(
@@ -1445,7 +1445,7 @@ function render() {
     game === "light"
       ? free
         ? "Ajuste os espelhos para cada cor chegar ao seu alvo, sem cruzar outra cor. As posições são fixas. Acertar gera o próximo desafio."
-        : "Gire os espelhos. Clique em cada fonte para disparar separadamente, ou em Confirmar todos. Os raios ficam no palco; editar limpa todos. Cada cor deve alcançar seu próprio alvo, sem cruzar outra cor. Os símbolos também identificam cada par. Alvos aceitam 22 unidades de tolerância; espelhos e paredes têm posições fixas."
+        : "Gire os espelhos. Clique em cada fonte para disparar separadamente, ou em Disparar raios. Os raios ficam no palco; editar limpa todos. Cada cor deve alcançar seu próprio alvo, sem cruzar outra cor. Os símbolos também identificam cada par. Alvos aceitam 22 unidades de tolerância; espelhos e paredes têm posições fixas."
       : free
         ? `Deixe ${state.target}% da área preenchida no lado roxo. Tolerância: ±3 pontos percentuais. Acertar gera o próximo desafio.`
         : `Deixe ${state.target}% da área no lado roxo. Tolerância: ±3 pontos percentuais, incluindo o limite.`;
@@ -1488,7 +1488,7 @@ function renderLevelNotes() {
           '<div class="light-note"><strong>Como usar os portais</strong>Portais com a mesma letra formam um par. A luz entra em um e sai do outro mantendo a direção. Branco aceita todas as cores; os símbolos coloridos indicam as cores permitidas. Uma cor não permitida é bloqueada. O salto entre portais não cruza outros raios.</div>';
       if (state.sources?.length > 1)
         notes +=
-          '<div class="light-note"><strong>Disparo individual</strong>Clique na fonte de cada cor, ou use Tab e Enter/Espaço. O anel e o ✓ mostram quais já dispararam. Clicar novamente em uma fonte já usada não repete a tentativa; após o resultado, inicia outra. Só disparar todas as fontes conclui a tentativa. Confirmar todos dispara o conjunto de uma vez. Editar qualquer ajuste ou recomeçar limpa todos os raios.<br><strong>Caminhos separados</strong>Cada raio deve chegar ao alvo da mesma cor e símbolo. Cruzar ou encostar na trajetória de outra cor é colisão, mesmo em disparos separados. Raios parados não voltam a avançar.</div>';
+          '<div class="light-note"><strong>Disparo individual</strong>Clique na fonte de cada cor, ou use Tab e Enter/Espaço. O anel e o ✓ mostram quais já dispararam. Clicar novamente em uma fonte já usada não repete a tentativa; após o resultado, inicia outra. Só disparar todas as fontes conclui a tentativa. Disparar raios dispara o conjunto de uma vez. Editar qualquer ajuste ou recomeçar limpa todos os raios.<br><strong>Caminhos separados</strong>Cada raio deve chegar ao alvo da mesma cor e símbolo. Cruzar ou encostar na trajetória de outra cor é colisão, mesmo em disparos separados. Raios parados não voltam a avançar.</div>';
     }
   }
   if (game === "cut") notes = cutControlGuide();
@@ -1613,14 +1613,14 @@ function status(label, value, message, success) {
     phase === "animating"
       ? "Raio em percurso…"
       : game === "light"
-        ? "Confirmar todos"
+        ? "Disparar raios"
         : "Confirmar resposta";
   // O quadro de regras fica disponível durante a edição e o resultado.
   if (phase !== "result") {
     success = false;
     if (partial) {
       label = "Disparo parcial";
-      message = `${lightFired.length} de ${lightScene(state).sources.length} fontes disparadas. ${evaluation.ray.outcome === "collision" ? "Houve colisão; os raios pararam no impacto. " : ""}Clique em outra fonte ou em Confirmar todos. Editar limpa os rastros. Ainda não conta como tentativa completa.`;
+      message = `${lightFired.length} de ${lightScene(state).sources.length} fontes disparadas. ${evaluation.ray.outcome === "collision" ? "Houve colisão; os raios pararam no impacto. " : ""}Clique em outra fonte ou em Disparar raios. Editar limpa os rastros. Ainda não conta como tentativa completa.`;
     } else {
       label =
         phase === "animating"
@@ -1656,6 +1656,46 @@ function status(label, value, message, success) {
       ? "Voltar ao início ↺"
       : "Próximo desafio →";
 }
+function syncLightFirstPhaseGuide() {
+  const guide = $("light-first-phase-guide");
+  if (!guide) return;
+  const active = game === "light" && !free && !customLevel && !dailyEntry
+    && lightCampaignNumber(currentLevel(), level) === 1;
+  guide.hidden = !active;
+  if (!active) return;
+
+  // Derive a instrução da cena atual: retomar e desfazer não precisam de outro save.
+  const initial = currentLevel().objects;
+  const rotated = state.objects.some((piece, i) => piece.type === "mirror"
+    && piece.angle !== initial[i]?.angle);
+  let step = rotated ? "fire" : "rotate";
+  let text = rotated
+    ? "Agora use Disparar raios e observe o caminho da luz."
+    : "Gire o espelho pela alça ↻ ou pelas setas do teclado.";
+  if (phase === "animating") {
+    step = "observe";
+    text = "Acompanhe o raio até ele parar.";
+  } else if (phase === "result") {
+    step = "result";
+    const ray = evaluation.ray;
+    if (ray.status === "target") text = "O raio chegou ao alvo.";
+    else {
+      const firstRay = ray.rays[0];
+      const endpoint = firstRay?.segments.at(-1)?.b;
+      const { width, height } = lightScene(state);
+      const atBorder = endpoint && [endpoint.x, endpoint.y, width - endpoint.x, height - endpoint.y]
+        .some((distance) => Math.abs(distance) < 0.001);
+      if (atBorder || firstRay?.status === "escape")
+        text = "O raio parou na borda. Gire o espelho para mudar seu caminho.";
+      else if (firstRay?.status === "wall")
+        text = "O raio parou numa parede. Gire o espelho para mudar seu caminho.";
+      else text = "O raio não chegou ao alvo. Gire o espelho e tente outro caminho.";
+    }
+  }
+  guide.dataset.step = step;
+  if (guide.textContent !== text) guide.textContent = text;
+}
+
 function draw() {
   // Só descarta a orientação quando a configuração ou o disparo observado muda.
   // Selecionar uma alça ou abrir controles não consome nem reinicia as dicas.
@@ -1752,6 +1792,7 @@ function draw() {
   saveEndless();
   saveCustom();
   updateOriginalHistoryButtons();
+  syncLightFirstPhaseGuide();
   drawing.innerHTML = svg;
   if (focusedSource !== undefined)
     drawing
