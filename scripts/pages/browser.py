@@ -148,6 +148,52 @@ def check_light_daily(page, base, width):
     assert "fase=" not in page.url and "dia=" not in page.url
 
 
+def check_light_share(page, base, width):
+    page.goto(base)
+    daily = page.get_by_role("link", name="Desafio de hoje")
+    direct = urljoin(base, daily.get_attribute("href"))
+    page.goto(direct + "&mesa=recent#local")
+    mirror = page.locator("#scene").get_by_role("button", name="Espelho", exact=False).first
+    original = mirror.get_attribute("aria-label")
+    mirror.press("ArrowRight")
+    assert mirror.get_attribute("aria-label") != original
+    copy = page.get_by_role("button", name="Copiar link da fase")
+    assert copy.bounding_box()["height"] >= 44
+
+    def activate():
+        if width < 500:
+            copy.tap()
+        else:
+            copy.focus()
+            page.keyboard.press("Enter")
+
+    # Controle o resultado da API de clipboard sem depender de permissões do runner.
+    page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async value => { window.copiedPhase = value; }}
+    })""")
+    activate()
+    page.get_by_text("Link da fase copiado.", exact=True).wait_for()
+    assert page.evaluate("window.copiedPhase") == direct
+    page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async () => { throw Error('bloqueado'); }}
+    })""")
+    activate()
+    page.get_by_label("Endereço da fase").wait_for()
+    assert page.get_by_label("Endereço da fase").input_value() == direct
+    assert page.evaluate("document.activeElement.id") == "light-phase-address"
+    recipient = new_context(page.context.browser, width, 900 if width >= 500 else 844)
+    try:
+        other = recipient.new_page()
+        other.goto(direct)
+        other.locator("#scene").get_by_role("button", name="Espelho", exact=False).first.wait_for()
+        assert other.locator("#scene").get_by_role("button", name="Espelho", exact=False).first.get_attribute("aria-label") == original
+        assert "Desafio diário" in other.locator("#stage-label").text_content()
+    finally:
+        recipient.close()
+    page.locator("#free").click()
+    assert copy.is_hidden()
+
+
 def check_catalog_cards(page, base, width, output):
     page.goto(base)
     cards = page.locator("button.has-board-preview")
@@ -290,6 +336,7 @@ def check_site(browser, base, out, label):
             if label == "pages":
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
+                check_light_share(page, base, width)
                 check_catalog_cards(page, base, width, path)
                 check_library_desk(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))
