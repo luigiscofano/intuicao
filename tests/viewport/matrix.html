@@ -20,7 +20,7 @@ document.getElementById('run').onclick=async()=>{
     const chooser=d.querySelector('#nv-mode,#b-mode,#ce-mode,#c-duel-mode');
     if(!chooser||![...chooser.options].some(o=>o.value===mode)){reports.push({game,mode,skip:true});continue;}
     chooser.value=mode;chooser.dispatchEvent(new Event('change',{bubbles:true}));
-    target=d.querySelector('#nv-start,#b-start,#ce-start')||d.querySelector('.duel-maps [data-map]');
+    target=d.querySelector('#nv-start,#b-start,#ce-quick-local')||d.querySelector('.duel-maps [data-map]');
    }
    if(mode==='daily'||mode==='endless')target=[...d.querySelectorAll('button')].find(e=>visible(e)&&e.textContent.trim()===(mode==='daily'?'Jogar desafio diário':'Jogar sem parar'));
    if(!target){reports.push({game,mode,skip:true});continue;}

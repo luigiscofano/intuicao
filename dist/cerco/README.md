@@ -34,7 +34,7 @@ Leia `engine.mjs` para regras e estado, o catálogo ou mapa importado pela rota,
 <details>
 <summary>Expandir Executar e verificar</summary>
 
-Os atalhos rápidos (Clássico 5 × 5, bot intermediário ou local) chamam a mesma função de início e confirmação usada pelo seletor.
+Os atalhos rápidos (Clássico 5 × 5, bot intermediário ou local) chamam a mesma função de início e confirmação usada pelo seletor. Abra **Personalizar partida** para escolher mapa, modo, dificuldade e mascotes; **Trocar configuração** já abre essas opções.
 
 Sirva a pasta `dist` a partir da raiz do repositório. Este módulo não é uma aplicação independente e não tem instalação npm própria. Consulte [execução](../../docs/setup/README.md) e [testes](../../tests/README.md).
 

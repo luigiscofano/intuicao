@@ -14,6 +14,10 @@ async function load(game,edge='last'){
  const d=frame.contentDocument;
  const hostId=['light','cut'].includes(game)?'selection':['elo','prumo','pacto','desvio'].includes(game)?'collection':['sintonia','repasse','orbita','broto','cerco'].includes(game)?game:['divisa','pulso','foz','refugio','mirante','renovo'].includes(game)?'logic-games':'versus-games';
  const host=await until(()=>{const el=d.getElementById(hostId);return visible(el)&&el;});
+ if (game === 'cerco') {
+  const custom = await until(() => host.querySelector('#ce-customize'));
+  custom.open = true;
+ }
  const entry=await until(()=>[...host.querySelectorAll(campaign+',#nv-start,#b-start,#ce-start,[data-map]')].find(visible));
  const all=[...host.querySelectorAll(campaign)].filter(visible);
  if(all.length) (typeof edge==='number'?all.find(el=>Number(el.dataset.newLevel??el.dataset.level??el.dataset.sLevel??el.dataset.rLevel??el.dataset.oLevel)===edge-1)||all.at(-1):edge==='first'?all[0]:all.at(-1)).click();

@@ -6,9 +6,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));const visible=e=>e&&!e.closest('
 const reports=[];document.querySelector('button').onclick=async()=>{
  for(const game of games)for(const size of sizes){try{
  const fresh=document.createElement('iframe');fresh.setAttribute('credentialless','');frame.replaceWith(fresh);frame=fresh;frame.width=size[0];frame.height=size[1];frame.src=`index.html?game=${game}`;await new Promise(r=>frame.onload=r);const d=frame.contentDocument;
- for(let i=0;i<100&&!d.querySelector('#nv-start,#b-start,#ce-start,.duel-maps [data-map]');i++)await wait(50);
+ for(let i=0;i<100&&!d.querySelector('#nv-start,#b-start,#ce-quick-local,.duel-maps [data-map]');i++)await wait(50);
  const mode=d.querySelector('#nv-mode,#b-mode,#ce-mode,#c-duel-mode');if(mode){mode.value='local';mode.dispatchEvent(new Event('change',{bubbles:true}));}
- d.querySelector('#nv-start,#b-start,#ce-start,.duel-maps [data-map]')?.click();await wait(100);d.querySelector('dialog[open] [data-dialog-confirm]')?.click();await wait(600);
+ d.querySelector('#nv-start,#b-start,#ce-quick-local,.duel-maps [data-map]')?.click();await wait(100);d.querySelector('dialog[open] [data-dialog-confirm]')?.click();await wait(600);
  const measure=()=>{const b=d.querySelector(selectors[game]),r=b.getBoundingClientRect();if(r.width<1)throw Error('Tabuleiro ainda não visível');return {width:+r.width.toFixed(2),height:+r.height.toFixed(2),overflow:d.documentElement.scrollWidth>size[0]+1};};
  const initial=measure(),states=[{state:'initial',...initial}],click=async e=>{if(e&&!e.disabled){e.click();await wait(180);return true;}return false;};
  for(let turn=0;turn<(game==='mosaico'?25:8);turn++){

@@ -23,6 +23,25 @@
   max-width: 100%;
   white-space: normal;
 }
+#cerco .ce-customize {
+  margin: 0 0 16px;
+  padding: 0 12px;
+  border: 1px solid #d7ddcf;
+  border-radius: 12px;
+  min-width: 0;
+}
+#cerco .ce-customize > summary {
+  min-height: 44px;
+  align-content: center;
+  padding: 6px 0;
+  color: #30412f;
+  font-weight: 750;
+  cursor: pointer;
+}
+#cerco .ce-customize > summary:focus-visible {
+  outline: 2px solid #42693a;
+  outline-offset: 2px;
+}
 #cerco .lab-heading {
   margin: 12px 0;
 }
