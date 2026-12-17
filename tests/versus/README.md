@@ -2,6 +2,8 @@
 
 Regressões de motores e infraestrutura dos duelos: ações, replay, histórico, busca e persistência.
 
+A matriz do Pages testa em Quinhão, por teclado e toque, que a prévia não repete o anúncio do turno e que a confirmação final anuncia o resultado uma vez.
+
 [Visão geral](../../README.md) · [Mapa da documentação](../../docs/indice-pastas.md)
 
 ## Conteúdo
@@ -27,6 +29,7 @@ Regressões de motores e infraestrutura dos duelos: ações, replay, histórico,
 - [quinhao.test.mjs](quinhao.test.mjs)
 - [repeat-choice.test.mjs](repeat-choice.test.mjs)
 - [search-service.test.mjs](search-service.test.mjs)
+- [turn-announcement.test.mjs](turn-announcement.test.mjs)
 - [vazante.test.mjs](vazante.test.mjs)
 
 

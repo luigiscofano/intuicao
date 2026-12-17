@@ -217,7 +217,8 @@ export function initVersusGames() {
           <div class="collection-surface nv-surface">
             <div class="stage-tools"><button type="button" data-shell-action="preparation">← Preparar partida</button></div>
             <div id="nv-teams" class="nv-teams"></div>
-            <p id="nv-turn" tabindex="-1" class="nv-turn" aria-live="polite" aria-atomic="true"></p>
+            <p id="nv-turn" tabindex="-1" class="nv-turn"></p>
+            <p id="nv-turn-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="nv-objective">${esc(game.objective)}</p>
             <div id="nv-board" class="nv-board" tabindex="-1" aria-label="Tabuleiro de ${esc(game.name)}"></div>
             <div id="nv-move-controls" class="board-check-controls nv-move-controls" role="group" aria-label="Confirmar ou cancelar a jogada">
@@ -336,6 +337,7 @@ export function initVersusGames() {
       mascot: draw ? null : playConfig.mascots[result.winner],
       animate,
       resultKey: result,
+      announce: false, // O placar do turno já é a região viva do resultado.
     });
   }
 
@@ -352,11 +354,19 @@ export function initVersusGames() {
       )
       .join("");
     const status = game.view.getStatus(current);
-    find("turn").textContent = current.result
-      ? "Partida encerrada"
+    const announcement = current.result
+      ? current.result.winner === null
+        ? "Partida encerrada. Empate."
+        : `Partida encerrada. ${playerName(current.result.winner)} venceu.`
       : thinking
         ? `${playerName(current.player)} está analisando…`
         : `${playerMark(current.player)} Vez do ${playerName(current.player)}`;
+    // Uma prévia não muda de turno. Evite anunciá-lo novamente a cada seleção.
+    const live = find("turn-announcement");
+    const label = find("turn");
+    if (label.textContent !== announcement) label.textContent = announcement;
+    // Quinhão e Acorde ocultam o rótulo visual no celular, não o anúncio.
+    if (live.textContent !== announcement) live.textContent = announcement;
     find("rules-context-text").textContent = status;
     find("feedback").textContent = message || status;
     find("preview").hidden = !pendingMove;

@@ -59,6 +59,8 @@ Os controles usam botões nativos, nomes acessíveis, foco de teclado e indicaç
 que combinam cor com símbolos. As animações respeitam a preferência por movimento
 reduzido. VAZANTE usa os mascotes oficiais; eles não influenciam as regras.
 
+A indicação de turno é uma região viva estável: prévias não voltam a anunciar o mesmo turno. No fim, ela informa quem venceu ou se houve empate; o cartão de resultado exibe os detalhes sem duplicar esse anúncio.
+
 
 </details>
 

@@ -365,6 +365,66 @@ def check_foz_ignored_action(page, base, width):
     assert page.locator("#lg-undo").is_enabled()
 
 
+def check_versus_turn_announcement(page, base, width):
+    page.goto(urljoin(base, "?game=quinhao"))
+    page.locator("#nv-start:visible").wait_for()
+    # Gere um replay legal com o motor publicado, sem depender de dados de jogadores.
+    expected = page.evaluate("""async () => {
+        const url = (name) => new URL(name, document.baseURI);
+        const {loadVersusGame} = await import(url('versus/metadata.mjs'));
+        const {createSession, currentState, applySessionMove, serializeSession} =
+          await import(url('versus/session.mjs'));
+        const {gamePlayerName} = await import(url('versus/player-identities.mjs'));
+        const {engine} = await loadVersusGame('quinhao');
+        const config = {mode: 'local', difficulty: 'intermediate', mascots: ['capivara', 'tucano']};
+        let session = createSession(engine, config);
+        for (let i = 0; i < 16; i++) {
+          const move = engine.getLegalMoves(currentState(session))[0];
+          const next = applySessionMove(engine, session, move);
+          const result = currentState(next).result;
+          if (result) {
+            localStorage.setItem('intuicao.versus.v1', JSON.stringify({
+              version: 1, games: {quinhao: serializeSession(session, config)}
+            }));
+            const label = result.winner === null ? 'Empate.' : gamePlayerName('quinhao', result.winner) + ' venceu.';
+            return {label, basket: move.basket};
+          }
+          session = next;
+        }
+        throw new Error('Replay de Quinhão não chegou ao fim.');
+      }""")
+    page.reload()
+    page.locator('[data-shell-action="resume"]').click()
+    turn = page.locator("#nv-turn-announcement")
+    assert turn.get_attribute("aria-live") == "polite"
+    assert turn.evaluate("(node) => getComputedStyle(node).display !== 'none'")
+    turn.evaluate("""(node) => {
+        window.turnMutations = 0;
+        new MutationObserver(() => window.turnMutations++)
+          .observe(node, {childList: true, characterData: true, subtree: true});
+      }""")
+    # No celular, o anel substitui a lista de cestos da versão de computador.
+    selector = ".quinhao-basket" if width < 500 else ".quinhao-choice"
+    action = f'{{"type":"basket","basket":{expected["basket"]}}}'
+    choice = page.locator(f"#nv-board {selector}[data-action='{action}']:visible")
+    if width < 500:
+        choice.tap()
+    else:
+        choice.focus()
+        page.keyboard.press("Enter")
+    assert page.locator("#nv-confirm").is_enabled()
+    assert page.evaluate("window.turnMutations") == 0
+    confirm = page.locator("#nv-confirm")
+    if width < 500:
+        confirm.tap()
+    else:
+        confirm.focus()
+        page.keyboard.press("Enter")
+    assert turn.inner_text() == "Partida encerrada. " + expected["label"]
+    assert page.evaluate("window.turnMutations") == 1
+    assert page.locator("#nv-result .versus-victory").get_attribute("role") == "group"
+
+
 def check_foz_tab_stop(page, base):
     page.goto(urljoin(base, "?game=foz"))
     page.locator(".logic-level:visible").first.click()
@@ -783,6 +843,8 @@ def check_site(browser, base, out, label):
                     check_rules_example_motion(motion.new_page(), base, width)
                 with new_context(browser, width, height) as foz:
                     check_foz_ignored_action(foz.new_page(), base, width)
+                with new_context(browser, width, height) as versus:
+                    check_versus_turn_announcement(versus.new_page(), base, width)
                 if width >= 500:
                     with new_context(browser, width, height) as foz:
                         check_foz_tab_stop(foz.new_page(), base)
