@@ -281,7 +281,15 @@ def check_cerco_turn_until_result(page, base, width):
 
     page.emulate_media(reduced_motion="reduce")
     page.goto(urljoin(base, "?game=cerco"))
-    activate("#ce-quick-local")
+    # Use uma configuração personalizada para que um retorno aos padrões seja detectado.
+    page.locator("#ce-mascot-0").select_option(index=1)
+    page.locator("#ce-mascot-1").select_option(index=2)
+    activate("#ce-start")
+    page.locator("#ce-board").wait_for()
+    page.locator("#ce-rules").click()
+    # O toggle de <details> é entregue pelo navegador depois do clique.
+    page.locator("#ce-rules-sidebar").wait_for(state="hidden")
+    assert page.locator("#ce-rules").get_attribute("aria-expanded") == "false"
     moves = [(2, 7), (22, 23), (7, 12), (24, 19), (12, 11), (19, 18),
              (4, 9), (20, 21), (11, 16), (18, 17), (9, 14)]
     for i, (origin, destination) in enumerate(moves):
@@ -295,7 +303,28 @@ def check_cerco_turn_until_result(page, base, width):
         page.locator(f'[data-ce-cell="{origin}"].ce-latest-barrier').wait_for()
     assert page.locator(".ce-team-card.ce-current").count() == 0
     assert page.locator("#ce-turn").inner_text() == "Time Verde venceu!"
-    assert page.locator("#ce-rematch").is_visible()
+    assert page.locator("#ce-rematch").inner_text() == "Revanche"
+    assert "Time Amarelo começa." in page.locator("#ce-rematch-note").inner_text()
+    assert page.locator("#ce-retry").inner_text() == "Repetir abertura"
+    assert page.locator("#ce-new-result").inner_text() == "Trocar configuração"
+    before = page.evaluate("JSON.parse(localStorage.getItem('intuicao.cerco.v1'))")
+    activate("#ce-rematch")
+    after = page.evaluate("JSON.parse(localStorage.getItem('intuicao.cerco.v1'))")
+    assert after["matchId"] != before["matchId"]
+    assert after["config"] == before["config"]
+    assert after["state"].get("mapId") == before["state"].get("mapId")
+    assert after["state"]["starter"] == 1 and after["state"]["turn"] == 0
+    assert page.locator("#ce-turn").inner_text() == "Vez do Time Amarelo"
+    assert page.locator("#ce-board .ce-barrier").count() == 0
+    assert page.locator("#ce-selection-title").count() == 0
+    assert page.locator("#ce-rules-sidebar").is_hidden()
+    assert page.locator("#ce-title").evaluate("(heading) => heading === document.activeElement")
+    activate('[data-ce-cell="20"]')
+    activate('[data-ce-cell="15"]')
+    activate("#ce-confirm")
+    page.locator('[data-ce-cell="20"].ce-latest-barrier').wait_for()
+    assert page.locator("#ce-turn").inner_text() == "Vez do Time Verde"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def check_elo_first_phase_guide(page, base, width):

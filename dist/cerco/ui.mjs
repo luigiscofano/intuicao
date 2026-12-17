@@ -77,8 +77,6 @@ function icon(id) {
 function piece(player, config, ghost = false) {
   return `<span class="ce-piece ce-team-${player}${ghost ? " ce-ghost" : ""}" aria-hidden="true">${icon(config.mascots[player])}<span class="ce-team-mark">${marks[player]}</span></span>`;
 }
-const retryIcon =
-  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
 export function initCerco() {
   const host = document.getElementById("cerco"),
     $ = (id) => host.querySelector("#" + id),
@@ -228,7 +226,7 @@ export function initCerco() {
     enterPlay();
   }
   // Abre a área de jogo com a configuração escolhida.
-  function enterPlay() {
+  function enterPlay({ rematch = false } = {}) {
     playConfig = structuredClone(config);
     preparationApproved = false;
     cancelWork();
@@ -236,14 +234,15 @@ export function initCerco() {
     active = true;
     host.hidden = false;
     screen = "play";
-    rulesOpen = true;
+    // A revanche dá continuidade ao duelo, inclusive à preferência de ajuda.
+    if (!rematch) rulesOpen = true;
     clearSelection();
     focusCell = state.board.findIndex((v) => v === state.player);
     if (focusCell < 0) focusCell = 0;
     message = "";
     renderPlay();
     persist();
-    $("ce-title")?.focus({ preventScroll: true });
+    $("ce-title")?.focus({ preventScroll: !rematch });
     scheduleBot();
   }
   // Monta as orientações e exemplos de regras apresentados na partida.
@@ -418,14 +417,30 @@ export function initCerco() {
       return;
     }
     const lost = config.mode === "bot" && state.winner === 1;
-    result.innerHTML = `<div id="ce-victory"></div><div class="result-badge ce-result-badge${lost ? " ce-result-loss" : ""}"><div><strong>${teamNames[state.winner]} venceu${lost ? "." : "!"}</strong><span>${teamNames[1 - state.winner]} começou a vez sem movimentos.${lost ? " Você pode experimentar outra sequência." : ""}</span></div></div><div class="result-retry-actions"><button id="ce-retry" type="button" class="result-retry" aria-label="Reiniciar esta partida imediatamente" title="Reiniciar esta partida imediatamente">${retryIcon}</button></div><div class="level-actions"><button id="ce-rematch" class="primary">Revanche · inverter início</button><button id="ce-new-result">Nova partida</button></div>`;
+    const nextMatch = rematchCerco(state);
+    const nextStarter = nextMatch.starter;
+    const nextPlayer = config.mode === "bot"
+      ? nextStarter === 0 ? "Você começa pelo Time Verde." : "O bot começa pelo Time Amarelo."
+      : `${teamNames[nextStarter]} começa.`;
+    result.innerHTML = `
+      <div id="ce-victory"></div>
+      <div class="result-badge ce-result-badge${lost ? " ce-result-loss" : ""}">
+        <div><strong>${teamNames[state.winner]} venceu${lost ? "." : "!"}</strong>
+          <span>${teamNames[1 - state.winner]} começou a vez sem movimentos.${lost ? " Você pode experimentar outra sequência." : ""}</span></div>
+      </div>
+      <p id="ce-rematch-note" class="ce-rematch-note"><strong>${nextPlayer}</strong> Mesmo mapa, modo e mascotes.</p>
+      <div class="level-actions">
+        <button id="ce-rematch" type="button" class="primary" aria-describedby="ce-rematch-note">Revanche</button>
+        <button id="ce-retry" type="button" class="quiet" title="Jogar de novo com o mesmo time começando">Repetir abertura</button>
+        <button id="ce-new-result" type="button" class="quiet">Trocar configuração</button>
+      </div>`;
     $("ce-retry").onclick = resetNow;
     $("ce-rematch").onclick = () => {
       cancelWork();
-      state = rematchCerco(state);
+      state = nextMatch;
       missionRound = createCercoMissionRound();
       matchId = newId();
-      enterPlay();
+      enterPlay({ rematch: true });
     };
     $("ce-new-result").onclick = newPreparation;
     renderVersusVictory($("ce-victory"), {
