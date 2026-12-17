@@ -8,6 +8,8 @@ A matriz de publicação conta as mudanças no aviso de Reflexos: um anúncio ao
 
 O relatório `primeira-jogada.json` mede a rota biblioteca → Reflexos → fase 1 → disparo, com três perfis limpos por configuração, sinalização de saturação e separação entre bytes informados e indisponíveis. O cenário também garante que o catálogo histórico de ÓRBITA não seja carregado no caminho até o tabuleiro. Veja [método e limitações](../../docs/qualidade/PRIMEIRA-JOGADA.md).
 
+Se a validação de movimento reduzido em Reflexos, ação ignorada em Foz ou anúncios de Quinhão falhar, consulte o nome do cenário, a largura, a rota final e as falhas de rede ou de JavaScript nos logs do GitHub Actions. O diagnóstico preserva a falha original e não altera regras, tempos-limite nem tentativas.
+
 ## Conteúdo
 
 <details>
