@@ -51,6 +51,8 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
+Os cartões mostram uma captura do tabuleiro, o objetivo da jogada e o modo (Solo ou Duelo). Toque no cartão para jogar, na estrela para salvar em **Minha mesa**, ou em **Regras** para consultar as instruções sem abrir a partida.
+
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |

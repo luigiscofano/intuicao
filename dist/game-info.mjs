@@ -100,7 +100,12 @@ export function initGameInfo(doc = document) {
       card.dataset.versus;
     const b = makeTrigger(game);
     b.classList.add("game-info-nav");
-    nav.append(b);
+    if (card.classList.contains("has-board-preview")) {
+      b.classList.add("game-card-rules");
+      b.textContent = "Regras";
+      b.setAttribute("aria-label", `Regras de ${GAME_INFO[game].name}`);
+      (card.nextElementSibling?.classList.contains("game-card-favorite") ? card.nextElementSibling : card).after(b);
+    } else nav.append(b);
   }
   const placeNav = () => {
     for (const card of cards) {
@@ -116,6 +121,18 @@ export function initGameInfo(doc = document) {
         card.dataset.versus;
       const b = nav.querySelector(`[data-info-game="${game}"]`);
       b.hidden = card.hidden;
+      if (b.classList.contains("game-card-rules")) {
+        const star = b.previousElementSibling;
+        const right = card.offsetLeft + card.offsetWidth - 12;
+        const footer = card.offsetTop + card.offsetHeight - 56;
+        b.style.left = `${right - 76}px`;
+        b.style.top = `${footer}px`;
+        if (star?.classList.contains("game-card-favorite")) {
+          star.style.left = `${right - 128}px`;
+          star.style.top = `${footer}px`;
+        }
+        continue;
+      }
       // Ícone de 32px com margem interna de 16px, inclusive após filtrar.
       b.style.left = `${card.offsetLeft + card.offsetWidth - 48}px`;
       b.style.top = `${card.offsetTop + card.offsetHeight / 2 - 16}px`;
@@ -136,6 +153,7 @@ export function initGameInfo(doc = document) {
     );
   };
   const syncTitles = () => {
+    placeNav();
     const game = activeGame();
     if (!GAME_INFO[game]) return;
     for (const h of doc.querySelectorAll(
@@ -146,7 +164,6 @@ export function initGameInfo(doc = document) {
       b?.remove();
       h.append(makeTrigger(game));
     }
-    placeNav();
   };
   syncTitles();
   // Observa somente rotas e títulos; mudanças do tabuleiro não exigem nova informação.

@@ -105,6 +105,8 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
+Os cartões mostram uma captura do tabuleiro, o objetivo da jogada e o modo (Solo ou Duelo). Toque no cartão para jogar, na estrela para salvar em **Minha mesa**, ou em **Regras** para consultar as instruções sem abrir a partida.
+
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 
 Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.
