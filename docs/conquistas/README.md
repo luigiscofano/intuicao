@@ -15,7 +15,7 @@ As tabelas abaixo documentam as cinquenta missões da edição inicial. A imagem
 <details>
 <summary>Expandir Como usar</summary>
 
-Abra **Conquistas** na navegação do site. A tela começa em **Missões dos jogos**; escolha um jogo e, se desejar, filtre por **Conquistadas** ou **A descobrir**. Cada cartão apresenta o requisito completo e um link para o jogo. A seção **Gerais** conserva os dez marcos de progresso das campanhas.
+Abra **Conquistas** na navegação do site. A tela começa em **Missões dos jogos**; escolha um jogo e, se desejar, filtre por **Conquistadas** ou **A descobrir**. Cada cartão apresenta o requisito completo e um link para o jogo. A seção **Gerais** conserva os dez marcos de progresso das campanhas. A contagem usa somente campanhas ativas; não carrega o catálogo de ÓRBITA nem lê seu save. O backup continua incluindo o progresso arquivado.
 
 
 </details>

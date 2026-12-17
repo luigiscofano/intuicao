@@ -142,10 +142,14 @@ def measure_first_play(browser, base, out):
                         visibleBytes += resource.transferSize;
                         if (resource.transferSize === 0) zeroBytes++;
                     }
-                    return { board_ms: metrics.board, resources: resources.length, counts,
+                    const legacyOrbitaLoaded = resources.some(resource =>
+                        new URL(resource.name).pathname.endsWith('/orbita/catalog-legacy1000.mjs')
+                    );
+                    return { board_ms: metrics.board, resources: resources.length, counts, legacyOrbitaLoaded,
                              saturated: saturated || resources.length >= capacity,
                              zero_bytes: zeroBytes, visible_bytes: visibleBytes || null };
                 }""")
+                assert not playing["legacyOrbitaLoaded"], "O catálogo arquivado de ÓRBITA não pertence à abertura"
                 activate(shoot)
                 page.wait_for_function("window.firstPlayProbe.input !== null")
                 given = page.evaluate("window.firstPlayProbe")

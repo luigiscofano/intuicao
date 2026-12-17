@@ -62,7 +62,7 @@ Sirva a pasta `dist` a partir da raiz do repositório. Este módulo não é uma 
 <details>
 <summary>Expandir Cuidados de manutenção</summary>
 
-Preservar IDs das 72 fases não substituídas pelo catálogo compacto e não herdar conclusão nas oito novas definições. Algumas descrições históricas falam em 500/1.000 fases; a campanha ativa tem 80.
+Preservar IDs das 72 fases não substituídas pelo catálogo compacto e não herdar conclusão nas oito novas definições. Algumas descrições históricas falam em 500/1.000 fases; a última campanha publicada tinha 80. Com ÓRBITA retirado da seleção atual, o arquivo histórico permanece acessível no repositório, mas não faz parte do carregamento da biblioteca ou de Conquistas.
 
 Preserve a separação entre regra, animação e armazenamento. Não mova um módulo sem atualizar imports e testes que o referenciam. Catálogos anteriores podem ser necessários para interpretar saves antigos.
 
