@@ -287,7 +287,9 @@ def check_cerco_turn_until_result(page, base, width):
     activate("#ce-start")
     page.locator("#ce-board").wait_for()
     page.locator("#ce-rules").click()
-    assert page.locator("#ce-rules-sidebar").is_hidden()
+    # O toggle de <details> é entregue pelo navegador depois do clique.
+    page.locator("#ce-rules-sidebar").wait_for(state="hidden")
+    assert page.locator("#ce-rules").get_attribute("aria-expanded") == "false"
     moves = [(2, 7), (22, 23), (7, 12), (24, 19), (12, 11), (19, 18),
              (4, 9), (20, 21), (11, 16), (18, 17), (9, 14)]
     for i, (origin, destination) in enumerate(moves):
