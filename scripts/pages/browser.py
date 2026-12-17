@@ -336,7 +336,14 @@ def check_site(browser, base, out, label):
             if label == "pages":
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
-                check_light_share(page, base, width)
+                # A matriz anterior já jogou; o remetente deve começar sem save.
+                sender = new_context(browser, width, height)
+                try:
+                    sharing_page = sender.new_page()
+                    sharing_page.clock.set_fixed_time("2026-11-16T12:00:00Z")
+                    check_light_share(sharing_page, base, width)
+                finally:
+                    sender.close()
                 check_catalog_cards(page, base, width, path)
                 check_library_desk(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))
