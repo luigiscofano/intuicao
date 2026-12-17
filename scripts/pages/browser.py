@@ -2,12 +2,14 @@
 import argparse
 import json
 import os
+from collections import deque
+from contextlib import contextmanager
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as BrowserError, sync_playwright
 
 # Controles reais de seleção e tabuleiro. O catálogo de produção define os casos.
 SCREENS = {}
@@ -79,6 +81,47 @@ def new_context(browser, width, height):
     # Semente e data controladas somente no perfil de teste.
     context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
     return context
+
+@contextmanager
+def diagnosed_scenario(browser, base, width, height, name):
+    """Identifica se a falha nasceu na rede, no JavaScript ou na navegação."""
+    with new_context(browser, width, height) as context:
+        page = context.new_page()
+        failures = deque(maxlen=30)
+        origin = urlsplit(base).netloc
+
+        def on_response(response):
+            url = urlsplit(response.url)
+            if url.netloc == origin and response.status >= 400:
+                failures.append(f"HTTP {response.status} {url.path}")
+
+        def on_failed_request(request):
+            if request.failure != "net::ERR_ABORTED":
+                failures.append(f"{request.failure}: {urlsplit(request.url).path}")
+
+        page.on("response", on_response)
+        page.on("requestfailed", on_failed_request)
+        page.on("pageerror", lambda exc: failures.append(f"JavaScript: {str(exc)[:500]}"))
+        try:
+            yield page
+        except (AssertionError, BrowserError):
+            print(f"Falha no cenário {name} ({width} px): {page.url}", flush=True)
+            for failure in failures:
+                print(f"  {failure}", flush=True)
+            # A coleta não deve substituir a falha original se a página já encerrou.
+            try:
+                body = page.locator("body")
+                state = body.evaluate("""() => ({
+                    documento: document.readyState,
+                    titulo: document.title,
+                    painel: document.querySelector('.approved-game-section:not([hidden])')?.id,
+                    catalogoVisivel: !!document.querySelector('#categories')?.getClientRects().length
+                })""", timeout=1000)
+                print(f"  Estado final: {json.dumps(state, ensure_ascii=False)}", flush=True)
+            except BrowserError:
+                print("  Não foi possível consultar o estado da página.", flush=True)
+            raise
+
 
 def measure_first_play(browser, base, out):
     """Mede a rota pública sem inserir instrumentação no código entregue."""
@@ -1059,12 +1102,13 @@ def check_site(browser, base, out, label):
                 with new_context(browser, width, height) as motion:
                     check_rules_example_motion(motion.new_page(), base, width)
                 for system in (False, True):
-                    with new_context(browser, width, height) as motion:
-                        check_light_reduced_motion(motion.new_page(), base, width, system=system)
-                with new_context(browser, width, height) as foz:
-                    check_foz_ignored_action(foz.new_page(), base, width)
-                with new_context(browser, width, height) as versus:
-                    check_versus_turn_announcement(versus.new_page(), base, width)
+                    name = "Reflexos, movimento reduzido " + ("do sistema" if system else "do site")
+                    with diagnosed_scenario(browser, base, width, height, name) as scenario:
+                        check_light_reduced_motion(scenario, base, width, system=system)
+                with diagnosed_scenario(browser, base, width, height, "Foz, ação ignorada") as scenario:
+                    check_foz_ignored_action(scenario, base, width)
+                with diagnosed_scenario(browser, base, width, height, "Quinhão, anúncio de turno") as scenario:
+                    check_versus_turn_announcement(scenario, base, width)
                 if width >= 500:
                     with new_context(browser, width, height) as foz:
                         check_foz_tab_stop(foz.new_page(), base)
