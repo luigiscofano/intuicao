@@ -117,6 +117,8 @@ A CI mantém os cinco motores anteriores e acrescenta este recorte. Não executa
 <details>
 <summary>Expandir Movimento aprovado</summary>
 
+O teste [shot-audio.test.mjs](shot-audio.test.mjs) verifica opt-in, persistência em outro carregamento e navegação sem Web Audio. A matriz Pages verifica teclado/toque com um contexto de áudio instrumentado.
+
 A edição de 11/11/2026 acrescenta `ui-motion.test.mjs`, `victory-tiles.test.mjs` e `motion-preference.test.mjs` ao recorte de integração. O retrato de identidade passa a aceitar somente os dez arquivos de apresentação aprovados, preservando o restante de `dist/` byte a byte em relação ao PR 53. As expectativas históricas de confetes/zoom das campanhas são substituídas pela opção A; o resultado Versus continua intacto. Veja [escopo, 519 testes e limites visuais](../docs/movimento/VERIFICACAO-2026-11-11.md).
 
 

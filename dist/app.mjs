@@ -1,3 +1,4 @@
+import { shotAudio } from "./shot-audio.mjs";
 import { levelCompletionState } from "./level-completion-state.mjs";
 import {generateFreshChallenge} from './endless-variety.mjs';
 import { originalMissionRound, confirmOriginalMissionRound, evaluateApprovedOriginal } from "./achievements/approved-original.mjs";
@@ -955,6 +956,7 @@ function fireLightSource(index) {
 }
 // Apresenta a propagação dos raios calculada para a tentativa.
 function animateLight(token) {
+  void shotAudio.play();
   const total = evaluation.ray.animationDistance;
   phase = "animating";
   scene.setAttribute("aria-busy", "true");

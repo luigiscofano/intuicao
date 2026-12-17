@@ -1,3 +1,4 @@
+import { shotAudio } from './shot-audio.mjs';
 import { initMotionPreference } from './motion-preference.mjs';
 
 export const INTERFACE_SIZE_KEY = 'intuicao.interface-size.v1';
@@ -16,6 +17,11 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
     <section aria-labelledby="preferences-visual-title"><h3 id="preferences-visual-title">Visual do jogo</h3>
       <p data-skin-description></p><div data-skin-options class="preferences-options"></div></section>
     <section data-motion-slot aria-labelledby="preferences-motion-title"><h3 id="preferences-motion-title">Movimento</h3></section>
+    <section aria-labelledby="preferences-sound-title"><h3 id="preferences-sound-title">Som</h3>
+      <div class="sound-preferences">
+        <label><input id="shot-audio" type="checkbox" aria-describedby="shot-audio-description" /> Som dos disparos em Reflexos</label>
+        <p id="shot-audio-description">Desligado por padrão. Não toca ao abrir o jogo nem ao mover espelhos.</p>
+      </div></section>
     <section aria-labelledby="preferences-size-title"><h3 id="preferences-size-title">Tamanho da interface</h3>
       <div class="preferences-options" role="group" aria-label="Tamanho dos textos e controles">
         <button type="button" data-interface-size="standard">Padrão</button><button type="button" data-interface-size="large">Ampliado</button>
@@ -25,6 +31,7 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
   const motion = doc.querySelector('.motion-preferences');
   if (motion) dialog.querySelector('[data-motion-slot]').append(motion);
   initMotionPreference(doc, win);
+  shotAudio.bind(dialog.querySelector('#shot-audio'));
   const backup = doc.getElementById('progress-backup-panel');
   if (backup) { backup.hidden = false; dialog.querySelector('[data-backup-slot]').append(backup); }
   let storage;

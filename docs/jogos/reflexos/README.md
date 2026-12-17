@@ -4,6 +4,8 @@
 
 Um puzzle de luz e espelhos em que você constrói percursos para raios coloridos.
 
+Em **Configurações → Som**, você pode ativar um sinal breve para disparos individuais ou em conjunto. A preferência vem desligada e fica neste navegador; nenhum som é necessário para jogar.
+
 ## Área de jogo atual
 
 <details>
