@@ -312,7 +312,7 @@ A marca de azulejos substitui a antiga planta na apresentação do site. O lette
 | Papel quente | `#F4EDDD` | Base acolhedora que não compete com os tabuleiros |
 | Superfície clara | `#FFFAF0` | Leitura e controles |
 
-Os valores são referências presentes no código, não uma declaração de que toda folha CSS usa exclusivamente seis cores. A cascata de [Terra e Mata](dist/terra-mata.css), [coesão](dist/cohesion.css) e estilos específicos define a aparência final. Um ajuste deve ser conferido na tela, não apenas pelo primeiro valor encontrado.
+Os valores são referências presentes no código, não uma declaração de que toda folha CSS usa exclusivamente seis cores. A cascata de [Terra e Mata](dist/terra-mata.css), [coesão](dist/cohesion.css), do [sistema de apresentação](dist/presentation-system.css) e dos estilos específicos define a aparência final. Um ajuste deve ser conferido na tela, não apenas pelo primeiro valor encontrado.
 
 ### Azulejos, fauna e AIIJs
 
