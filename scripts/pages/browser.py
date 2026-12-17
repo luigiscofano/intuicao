@@ -150,6 +150,35 @@ def check_light_first_phase_guide(page, base, width):
         page.emulate_media(reduced_motion="no-preference")
 
 
+def check_elo_first_phase_guide(page, base, width):
+    page.goto(urljoin(base, "?game=elo"))
+    page.locator("[data-new-level='0']:visible").click()
+    status = page.locator("#c-status.elo-first-phase-status")
+    points = page.locator("[data-tool='value']")
+    discard = page.locator("[data-tool='pencil']")
+    first = page.locator("#c-board [data-cell='0']")
+    second = page.locator("#c-board [data-cell='22']")
+    assert status.is_visible() and "2/4 regiões com ponto · 0 ligações" in status.inner_text()
+    assert points.get_attribute("aria-pressed") == "true"
+    if width < 500:
+        discard.tap()
+        first.tap()
+    else:
+        discard.press("Enter")
+        assert discard.evaluate("(button) => document.activeElement === button")
+        first.press("Enter")
+    assert discard.get_attribute("aria-pressed") == "true"
+    assert "2/4 regiões com ponto" in status.inner_text()
+    assert first.locator(".discarded").is_visible()
+    points.click()
+    first.click()
+    assert "3/4 regiões com ponto · 2 ligações" in status.inner_text()
+    second.click()
+    assert "Confirmar resposta" in status.inner_text()
+    page.locator("#c-confirm").click()
+    assert "Correto!" in status.inner_text()
+
+
 def check_light_resume(page, base, width):
     # Selecione uma fase que não seja a primeira e altere um espelho real.
     page.goto(urljoin(base, "?game=light"))
@@ -424,6 +453,8 @@ def check_site(browser, base, out, label):
                 # O guia precisa começar sem uma tentativa salva.
                 with new_context(browser, width, height) as tutorial:
                     check_light_first_phase_guide(tutorial.new_page(), base, width)
+                with new_context(browser, width, height) as tutorial:
+                    check_elo_first_phase_guide(tutorial.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

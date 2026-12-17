@@ -223,3 +223,17 @@ body.approved-game-view #main .action-sidebar.action-sidebar .approved-secondary
 #light-victory h2 { margin: 0 0 4px; font-size: 1rem; }
 #light-victory p { margin: 0; font-size: .875rem; }
 #light-victory button:not([hidden]) { min-height: 44px; }
+
+/* Ferramenta selecionada e orientação não dependem apenas da cor. */
+.elo-tools-row [data-tool][aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#c-status.elo-first-phase-status {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid #37624a;
+  border-radius: 6px;
+  color: #233e30;
+  background: #edf3e9;
+}

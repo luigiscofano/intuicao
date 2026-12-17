@@ -74,6 +74,8 @@ Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no
 
 Reflexos e Corte certo usam módulos no nível superior. ELO e PRUMO compartilham partes de geometria; PACTO utiliza o motor de símbolos. Os [manuais de cada jogo](../docs/jogos/README.md) apontam os arquivos específicos.
 
+Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas regiões já têm ponto e quantas ligações foram feitas. **Pontos** e **Descartes** indicam a ferramenta ativa; um descarte não conta como ponto. Use **Confirmar resposta** para validar a volta.
+
 
 </details>
 
