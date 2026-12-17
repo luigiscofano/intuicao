@@ -114,6 +114,40 @@ def check_light_resume(page, base, width):
     page.locator(".level-tile:visible").first.wait_for()
     assert "fase=" not in page.url
 
+def check_light_daily(page, base, width):
+    page.goto(base)
+    entry = page.get_by_role("link", name="Desafio de hoje")
+    href = entry.get_attribute("href")
+    assert "fase=" in href and "dia=" in href
+    direct = urljoin(base, href)
+    if width < 500:
+        entry.tap()
+    else:
+        entry.focus()
+        page.keyboard.press("Enter")
+    page.wait_for_url(lambda url: url == direct)
+    marker = page.locator("#stage-label")
+    page.wait_for_function("document.querySelector('#stage-label').textContent.includes('Desafio diário')")
+    assert "Desafio diário" in marker.text_content()
+    board = page.locator("#scene")
+    mirror = board.get_by_role("button", name="Espelho", exact=False).first
+    before = mirror.get_attribute("aria-label")
+    mirror.press("ArrowRight")
+    changed = mirror.get_attribute("aria-label")
+    assert changed != before
+    page.reload()
+    assert "Desafio diário" in marker.text_content()
+    assert mirror.get_attribute("aria-label") == changed
+    # Um URL que não corresponde à data ainda abre a fase, mas sem o selo diário.
+    page.goto(direct.split("&dia=")[0] + "&dia=2026-02-30")
+    mirror.wait_for()
+    assert "Desafio diário" not in marker.text_content()
+    assert "dia=" not in page.url
+    page.goto(direct)
+    page.locator("#back-selection").click()
+    assert "fase=" not in page.url and "dia=" not in page.url
+
+
 def check_catalog_cards(page, base, width, output):
     page.goto(base)
     cards = page.locator("button.has-board-preview")
@@ -255,6 +289,7 @@ def check_site(browser, base, out, label):
                 page.locator("#categories").wait_for()
             if label == "pages":
                 check_light_resume(page, base, width)
+                check_light_daily(page, base, width)
                 check_catalog_cards(page, base, width, path)
                 check_library_desk(page, base, width)
             page.goto(urljoin(base, "?screen=achievements"))

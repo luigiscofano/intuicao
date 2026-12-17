@@ -24,3 +24,13 @@ test("a fase não vaza para outro jogo, e voltar ao seletor limpa só a fase", (
   setLightPhaseLocation(browser, null);
   assert.equal(browser.location.href, "https://example.org/intuicao/?game=light&category=intuicao");
 });
+
+test("o endereço diário fixa fase e data sem guardar detalhes da tentativa", () => {
+  assert.equal(lightPhaseHref("fase-a", "2026-12-17"), "?game=light&fase=fase-a&dia=2026-12-17");
+  const browser = { location: { href: "https://example.org/intuicao/?game=light&mesa=recent" }, history: {} };
+  browser.history.replaceState = (_, __, url) => { browser.location.href = url.href; };
+  setLightPhaseLocation(browser, "fase-a", false, "2026-12-17");
+  assert.match(browser.location.href, /&fase=fase-a&dia=2026-12-17$/);
+  setLightPhaseLocation(browser, "fase-b");
+  assert.equal(browser.location.href, "https://example.org/intuicao/?game=light&mesa=recent&fase=fase-b");
+});
