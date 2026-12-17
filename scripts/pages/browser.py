@@ -105,7 +105,8 @@ def check_light_resume(page, base, width):
     else:
         resume.focus()
         page.keyboard.press("Enter")
-    assert page.url == direct
+    # A navegação nativa do link pode começar depois do fim do evento de teclado/toque.
+    page.wait_for_url(lambda url: url == direct)
     assert mirror.get_attribute("aria-label") == after
     page.go_back()
     resume.wait_for()
