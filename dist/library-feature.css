@@ -42,3 +42,12 @@
 @media (max-width: 550px) {
   #library-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 27%); }
 }
+
+/* O diário é uma entrada secundária; a retomada continua em destaque. */
+.library-feature-copy #light-daily-link {
+  background: transparent;
+  color: #fffaea;
+  border: 1px solid #94a99a;
+}
+.library-feature-copy #light-daily-link:hover { background: #315a4c; }
+.library-feature-copy #light-daily-link[hidden] { display: none; }

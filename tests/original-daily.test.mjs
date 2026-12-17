@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dailyChallenge } from '../dist/daily-challenge.mjs';
+import { dailyChallenge, dailyChallengeForDay } from '../dist/daily-challenge.mjs';
 import { lightLevels, cutLevels } from '../dist/levels.mjs';
 import { dailyLevelIndex } from '../dist/logica/ui.mjs';
 
@@ -8,6 +8,9 @@ const before = new Date('2026-11-11T02:59:59.999Z');
 const after = new Date('2026-11-11T03:00:00.000Z');
 assert.equal(dailyChallenge('light', before).day, '2026-11-10');
 assert.equal(dailyChallenge('light', after).day, '2026-11-11');
+assert.deepEqual(dailyChallengeForDay('light', '2026-11-11', 80), dailyChallenge('light', after));
+for (const day of [null, '', '2026-02-30', '2026-11-1', '2026-13-11', '2026-11-11T12:00:00Z'])
+  assert.equal(dailyChallengeForDay('light', day, 80), null);
 assert.deepEqual(dailyChallenge(' LIGHT ', after), dailyChallenge('light', after));
 assert.deepEqual(dailyChallenge('cut', after), dailyChallenge('cut', new Date('2026-11-12T02:59:59Z')));
 for (const game of ['light', 'cut']) {

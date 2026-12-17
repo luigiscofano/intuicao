@@ -151,6 +151,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     if (retiredRoute) return { category: "versus" };
     return {
       filter: ["favorites", "recent"].includes(parameters.get("mesa")) ? parameters.get("mesa") : "all",
+      day: game === "light" ? parameters.get("dia") : null,
       phase: game === "light" ? parameters.get("fase") : null,
       screen: parameters.get("screen") === "achievements" ? "achievements" : null,
       game: cards.some((card) => cardGame(card) === game) ? game : null,
@@ -165,7 +166,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     url.pathname = url.pathname.replace(/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
     if (/^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(url.hash))
       url.hash = "";
-    for (const key of ["game", "category", "screen", "fase", "mesa"])
+    for (const key of ["game", "category", "screen", "fase", "dia", "mesa"])
       url.searchParams.delete(key);
     if (game) url.searchParams.set("game", game);
     if (category) url.searchParams.set("category", category);
@@ -336,7 +337,8 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     restoring = true;
     try {
       cards.find((card) => cardGame(card) === route.game).click();
-      if (route.game === "light" && route.phase !== null) restoreLightPhase?.(route.phase);
+      if (route.game === "light" && (route.phase !== null || route.day !== null))
+        restoreLightPhase?.(route.phase, route.day);
     } finally {
       restoring = false;
     }

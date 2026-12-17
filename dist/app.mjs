@@ -5,7 +5,7 @@ import { recordApprovedAttemptWin } from "./achievements/approved-store.mjs";
 import { recordMissionUnlocks } from "./achievements/mission-store.mjs";
 import { createVersusRoute } from "./versus/route.mjs";
 import { createLogicRoute } from "./logica/route.mjs";
-import { dailyChallenge } from "./daily-challenge.mjs";
+import { dailyChallenge, dailyChallengeForDay } from "./daily-challenge.mjs";
 import { campaignLevelName } from "./campaign-level-names.mjs";
 import { writeProgress } from "./progress-write-guard.mjs";
 // Integração de Reflexos e Corte certo: seleção, edição, histórico e apresentação.
@@ -128,6 +128,7 @@ function newSeed() {
 }
 // Abre o modo livre com o estado salvo ou um novo desafio.
 function enterEndless() {
+  if (game === "light" && dailyEntry) setLightPhaseLocation(globalThis.window, null);
   dailyEntry = null;
   finishOriginalGesture(false);
   endDrag();
@@ -663,6 +664,7 @@ const lightCampaignNumber = (l, i) =>
     ? l.campaignNumber
     : i + 1;
 function refreshLightFeature(feature) {
+  refreshLightDailyLink(feature);
   const link = feature?.querySelector("a");
   if (!link) return;
   const id = lightCampaignProgress.snapshot().lastLevelId;
@@ -677,13 +679,24 @@ function refreshLightFeature(feature) {
   if (link.firstChild) link.firstChild.textContent = `${label} `;
 }
 
-function restoreLightPhase(id) {
+function refreshLightDailyLink(feature = $("library-feature")) {
+  const link = feature?.querySelector("#light-daily-link");
+  if (!link) return;
+  const today = dailyChallenge("light", new Date(), catalogue.light.length);
+  link.setAttribute("href", lightPhaseHref(catalogue.light[today.index].id, today.day));
+  link.hidden = false;
+}
+
+function restoreLightPhase(id, day = null) {
   const index = getLightPhaseIndex(catalogue.light, id);
   if (index < 0) {
     setLightPhaseLocation(globalThis.window, null);
     return;
   }
   level = index;
+  const challenge = dailyChallengeForDay("light", day, catalogue.light.length);
+  dailyEntry = challenge?.index === index ? challenge : null;
+  if (day !== null && !dailyEntry) setLightPhaseLocation(globalThis.window, id);
   start();
 }
 function lightCampaignSelection() {
@@ -803,6 +816,8 @@ function enterDaily() {
   level = challenge.index;
   dailyEntry = challenge;
   start();
+  if (game === "light")
+    setLightPhaseLocation(globalThis.window, currentLevel().id, true, challenge.day);
 }
 
 let phase = "editing",
@@ -1929,6 +1944,7 @@ document.querySelectorAll("[data-game]").forEach(
 $("free").textContent = "Modo Sem Parar";
 $("free").onclick = enterEndless;
 $("challenge").onclick = () => {
+  if (game === "light" && dailyEntry) setLightPhaseLocation(globalThis.window, null);
   free = false;
   showSelection();
 };
@@ -2136,6 +2152,12 @@ const versus = createVersusRoute({
     collection.hide();
     hideOriginalForSibling();
   },
+});
+// Ao retomar uma aba ou acionar o link depois da meia-noite, recalcule o dia civil.
+$("light-daily-link")?.addEventListener("click", () => refreshLightDailyLink());
+globalThis.addEventListener?.("pageshow", () => refreshLightDailyLink());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshLightDailyLink();
 });
 initCategoryNavigation({
   refreshLightFeature,
