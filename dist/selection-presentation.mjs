@@ -98,7 +98,9 @@ export function presentSelection(root,game){
  const hasCustomSetup=game==='cerco'&&Boolean(root.querySelector(':scope > #ce-customize'));
  if(!campaign&&!hasCustomSetup){setup=section(root,'setup','Prepare a partida','Escolha as opções disponíveis para este jogo.');const mapSetup=root.querySelector(':scope > .vs-map-setup');if(mapSetup)move(mapSetup,setup);for(const toolbar of root.querySelectorAll(':scope > .collection-toolbar'))if(!toolbar.classList.contains('selection-actions'))move(toolbar,setup);for(const item of root.querySelectorAll(SETUP))move(item,setup);const startDuel=root.querySelector('#c-start-duel');if(startDuel)move(startDuel,setup);const tactical=root.querySelector('#c-tactical');if(tactical)move(tactical,setup);for(const item of [...root.children])if(item.matches('.b-resume-panel, .ce-resume-card'))move(item,setup);}
  for(const toolbar of root.querySelectorAll('.selection-actions, .logic-mode-actions'))toolbar.hidden=![...toolbar.children].some(n=>!n.hidden);
- const imports=[...root.querySelectorAll(':scope > details')];
+ // O painel de Cerco fica após os atalhos; movê-lo aqui derruba o foco do resumo.
+ const imports=[...root.querySelectorAll(':scope > details')]
+  .filter(panel=>!hasCustomSetup||panel.id!=='ce-customize');
  // Mantém a ordem de leitura e de Tab no DOM, além da ordem visual.
  let anchor=null;for(const item of [rulesBlock,modes,levels,setup,...imports].filter(Boolean).reverse()){if(item.nextElementSibling!==anchor)root.insertBefore(item,anchor);anchor=item;}
  presentCampaignProgress(root,game);
