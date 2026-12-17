@@ -36,7 +36,12 @@ test('Divisa mantém save normalizado e Órbita continua no backup', () => {
   assert.ok(PROGRESS_KEYS.includes('intuicao.orbita.v1'));
 });
 test('conquistas não oferecem links para jogos retirados nem escrevem saves', () => {
-  const data=readAchievements({getItem:()=>null,setItem(){throw Error('escrita indevida');}});
+  const consulted = [];
+  const data = readAchievements({
+    getItem(key) { consulted.push(key); return null; },
+    setItem() { throw Error('escrita indevida'); },
+  });
+  assert.ok(!consulted.includes('intuicao.orbita.v1'), 'conquistas não precisam ler a campanha arquivada');
   assert.equal(data.games.length,12);
   assert.equal(data.available,960);
   assert.equal(data.missions.length,51);

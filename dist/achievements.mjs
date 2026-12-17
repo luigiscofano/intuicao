@@ -1,7 +1,7 @@
 import { isRetiredGame } from "./retired-games.mjs";
 import { LOGIC_CAMPAIGNS } from "./logica/catalog-summary.mjs";
 import { normalizeLogicData, LOGIC_STORAGE_KEY } from "./logica/storage.mjs";
-// Projeção somente de leitura: preserva saves e compara identidades, nunca posições.
+// Projeta somente campanhas ativas; catálogos e saves arquivados ficam fora do carregamento.
 import { lightLevels, cutLevels } from "./levels.mjs";
 import { GEOMETRY_LEVELS } from "./geometry-levels.mjs";
 import { SYMBOL_LEVELS } from "./symbol-levels.mjs";
@@ -13,10 +13,8 @@ import {
   CAMPAIGN as repasse,
   DIFFICULTIES as repasseTiers,
 } from "./repasse/campaign.mjs";
-import { CAMPAIGN as orbita, campaignTier } from "./orbita/campaign.mjs";
 import { normalizeSintoniaData } from "./sintonia/ui.mjs";
 import { normalizeRepasseData } from "./repasse/ui.mjs";
-import { normalizeOrbitaData } from "./orbita/ui.mjs";
 import { readApprovedAttempts } from "./achievements/approved-store.mjs";
 import { MISSION_CATALOG } from "./achievements/catalog.mjs";
 import { campaignMissionUnlocks } from "./achievements/campaign-missions.mjs";
@@ -82,12 +80,6 @@ export const ACHIEVEMENT_GAMES = Object.freeze([
     name: "REPASSE",
     levels: repasse,
     tier: (l) => repasseTiers[l.difficulty],
-  },
-  {
-    id: "orbita",
-    name: "ÓRBITA",
-    levels: orbita,
-    tier: (_, i) => campaignTier(i + 1)?.name,
   },
 ].filter((game) => !isRetiredGame(game.id)));
 const campaignCount = ACHIEVEMENT_GAMES.length;
@@ -202,7 +194,6 @@ export function readAchievements(storage) {
   for (const [game, normalize] of [
     ["sintonia", normalizeSintoniaData],
     ["repasse", normalizeRepasseData],
-    ["orbita", normalizeOrbitaData],
   ]) {
     const data = read(`intuicao.${game}.v1`);
     try {
