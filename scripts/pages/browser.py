@@ -87,6 +87,15 @@ def measure_first_play(browser, base, out):
         samples = []
         for _ in range(3):
             with new_context(browser, width, height) as context:
+                # Amplia o buffer antes do primeiro carregamento para não truncar a amostra.
+                context.add_init_script("""(() => {
+                    const capacity = 2000;
+                    window.firstPlayResources = { capacity, saturated: false };
+                    performance.setResourceTimingBufferSize(capacity);
+                    performance.addEventListener('resourcetimingbufferfull', () => {
+                        window.firstPlayResources.saturated = true;
+                    });
+                })()""")
                 page = context.new_page()
                 page.emulate_media(reduced_motion="no-preference")
                 cdp = context.new_cdp_session(page)
@@ -123,8 +132,19 @@ def measure_first_play(browser, base, out):
                         requestAnimationFrame(observe);
                     }, { capture: true, once: true });
                     const resources = performance.getEntriesByType('resource');
-                    return { board_ms: metrics.board, resources: resources.length,
-                             transfer_bytes: resources.reduce((total, entry) => total + entry.transferSize, 0) };
+                    const { capacity, saturated } = window.firstPlayResources;
+                    const counts = Object.create(null);
+                    let visibleBytes = 0;
+                    let zeroBytes = 0;
+                    for (const resource of resources) {
+                        const initiator = resource.initiatorType || 'outro';
+                        counts[initiator] = (counts[initiator] || 0) + 1;
+                        visibleBytes += resource.transferSize;
+                        if (resource.transferSize === 0) zeroBytes++;
+                    }
+                    return { board_ms: metrics.board, resources: resources.length, counts,
+                             saturated: saturated || resources.length >= capacity,
+                             zero_bytes: zeroBytes, visible_bytes: visibleBytes || null };
                 }""")
                 activate(shoot)
                 page.wait_for_function("window.firstPlayProbe.input !== null")
@@ -134,12 +154,21 @@ def measure_first_play(browser, base, out):
                     "tabuleiro_ms": round(playing["board_ms"] - nav, 1),
                     "primeira_acao_ms": round(given["firstAction"] - nav, 1),
                     "resposta_ms": round(given["input"], 1),
-                    "recursos_ate_tabuleiro": playing["resources"],
-                    "bytes_reportados_ate_tabuleiro": playing["transfer_bytes"],
+                    "recursos_ate_tabuleiro": None if playing["saturated"] else playing["resources"],
+                    "bytes_visiveis_ate_tabuleiro": None if playing["saturated"] else playing["visible_bytes"],
+                    "entradas_sem_bytes_informados": playing["zero_bytes"],
+                    "buffer_saturado": playing["saturated"],
+                    "entradas_registradas": playing["resources"],
+                    "entradas_por_iniciador": playing["counts"],
                 })
+        summary = {}
+        for key in ("biblioteca_ms", "tabuleiro_ms", "primeira_acao_ms", "resposta_ms",
+                    "recursos_ate_tabuleiro", "bytes_visiveis_ate_tabuleiro", "entradas_sem_bytes_informados"):
+            values = [sample[key] for sample in samples]
+            summary[key] = round(median(values), 1) if None not in values else None
+        summary["amostras_com_buffer_saturado"] = sum(sample["buffer_saturado"] for sample in samples)
         results[profile] = {
-            "viewport": [width, height], "cpu": cpu, "amostras": samples,
-            "medianas": {key: round(median(sample[key] for sample in samples), 1) for key in samples[0]},
+            "viewport": [width, height], "cpu": cpu, "amostras": samples, "medianas": summary,
         }
     out.mkdir(parents=True, exist_ok=True)
     (out / "primeira-jogada.json").write_text(json.dumps({"origem": base, "perfis": results}, indent=2) + "\n")
