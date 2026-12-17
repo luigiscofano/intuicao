@@ -59,6 +59,8 @@ O PNG da marca atual tem 1800 × 420 pixels, transparência e proporção 30:7. 
 
 Os azulejos usam verde, amarelo ocre e azul profundo. A base quente suaviza o contraste sem tornar todas as superfícies pastel. Cores das dificuldades têm significado específico e não devem ser reutilizadas arbitrariamente como estado de acerto. Confira dificuldade, seleção e conclusão separadamente.
 
+No [sistema de apresentação](../../dist/presentation-system.css), confirme em verde, reserve o ocre claro para reiniciar e mantenha a decoração de azulejo no filete do cabeçalho da categoria. Os rótulos continuam legíveis sem cor e os cartões clássicos, tabuleiros e peças mantêm seus estilos próprios.
+
 
 </details>
 

@@ -35,3 +35,11 @@ test('cabeçalho preserva Informações sobre o jogo sem legendas duplicadas', (
   assert.doesNotMatch(css, /\.lab-heading\s*\{[^}]*display: none/);
   assert.match(css, /:is\(\.s-level-name, \.r-level-name, \.o-level-name, \.logic-level-name\)/);
 });
+
+test('a mesma linguagem visual distingue ações sem pintar as peças', () => {
+  assert.match(css, /approved-band-line[^}]*repeating-linear-gradient/);
+  assert.match(css, /approved-game-heading \.approved-game-title,[\s\S]*?color: var\(--editorial-ink/);
+  const actions = read('action-sidebar.css');
+  assert.match(actions, /background:var\(--action-green\)/);
+  assert.match(actions, /background:var\(--action-ochre-wash\)/);
+});

@@ -333,6 +333,11 @@ def check_site(browser, base, out, label):
                 capture(page, path / f"{game}-selecao.png")
                 button.click()
                 page.locator(board).wait_for()
+                if game == "light":
+                    # O título editorial segue o sistema compartilhado, fora do tabuleiro.
+                    title = page.locator(".approved-game-heading .approved-game-title:visible").first
+                    title.wait_for()
+                    assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(48, 65, 47)"
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()

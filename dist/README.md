@@ -56,6 +56,7 @@ Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |
+| [presentation-system.css](presentation-system.css) | Papel, títulos editoriais, faixa de azulejo e tokens das ações comuns |
 | [app.mjs](app.mjs) | Integração principal dos experimentos e navegação |
 | [collection-ui.mjs](collection-ui.mjs) | Interface compartilhada de ELO, PRUMO, PACTO e DESVIO |
 | [sintonia/](sintonia/README.md) | Coordenação de comandos e mecanismos |

@@ -8,6 +8,9 @@
   --action-green: #39654c;
   --action-blue: #244b63;
   --action-ochre: #89651b;
+  --action-ochre-wash: #fcf4de;
+  --action-ochre-line: #bd902d;
+  --editorial-ink: #30412f;
   --identity-paper: var(--surface-paper);
   --identity-cream: var(--surface-surround);
 }
@@ -94,6 +97,21 @@ body.approved-game-view #main .action-sidebar.action-sidebar [data-sidebar-actio
   border-color: var(--surface-line);
 }
 
+/* A assinatura de azulejo reaparece na faixa de categoria, fora do tabuleiro.
+   Desenhe no fundo do filete existente para não acrescentar altura ou interação. */
+.approved-game-band > .approved-band-line {
+  background: repeating-linear-gradient(
+    135deg, var(--surface-line) 0 5px, transparent 5px 8px,
+    #d5be86 8px 13px, transparent 13px 16px
+  );
+}
+
+.approved-game-heading .approved-game-title,
+:is(#about-dialog, #game-info-dialog, #fauna-dialog, #preferences-dialog, #favorites-dialog) h2 {
+  color: var(--editorial-ink);
+}
+.approved-game-heading .approved-game-title { text-wrap: balance; }
+
 /* O título legado também hospeda Informações sobre o jogo e metadados de modo.
    Mantemos esses acessos visíveis, com peso secundário em vez de esconder nós. */
 body.approved-game-view #main .approved-game-section > .lab-heading {
@@ -112,6 +130,7 @@ body.approved-game-view #main .approved-game-section > .lab-heading
   display: none;
 }
 @media (forced-colors: active) {
+  .approved-game-band > .approved-band-line { background: CanvasText; }
   body > header .doc-link,
   #main > .games > button:not(.game-info-nav),
   body.approved-game-view #main .approved-workspace > .approved-play-surface {
