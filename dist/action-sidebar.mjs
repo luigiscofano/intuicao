@@ -43,7 +43,7 @@ export function arrangeActionSidebar({ doc, section, panel, control, game, versu
     if (group) move(group, primary);
     else move(confirm, primary);
   }
-  identify(confirm, 'confirm', versus ? 'Confirmar jogada' : game === 'light' ? 'Confirmar todos' : 'Confirmar resposta');
+  identify(confirm, 'confirm', versus ? 'Confirmar jogada' : game === 'light' ? 'Disparar raios' : 'Confirmar resposta');
   identify(control('undo'), 'undo', 'Desfazer');
   identify(control('redo'), 'redo', 'Refazer');
   const restart = control('restart') || control('reset');

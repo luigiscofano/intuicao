@@ -13,7 +13,7 @@ export const GAME_INFO = {
       "Leve cada raio ao alvo da mesma cor e símbolo.",
     rules: [
       "Gire os espelhos. Eles mudam a direção da luz, mas não saem do lugar.",
-      "Clique em uma fonte para disparar ou use Confirmar todos. Todos os raios precisam chegar aos seus alvos.",
+      "Clique em uma fonte para disparar ou use Disparar raios. Todos os raios precisam chegar aos seus alvos.",
       "Raios de cores diferentes não podem se cruzar nem se tocar, mesmo se forem disparados separadamente. Paredes e bordas interrompem a luz.",
       "Quando houver portais, a mesma letra indica entrada e saída. A luz sai na mesma direção. Alguns portais só aceitam certas cores; o salto entre eles não conta como caminho.",
       "A tentativa termina após todos os disparos. Ao mudar um ajuste, os raios são limpos para você tentar de novo.",

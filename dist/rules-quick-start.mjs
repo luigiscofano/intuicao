@@ -5,7 +5,7 @@ const guide = (goal, steps, example, cue) => ({ goal, steps, example, cue });
 export const QUICK_START = {
   light: guide('Leve cada raio ao alvo da mesma cor e símbolo.', [
     'Gire os espelhos. Eles mudam a direção da luz, mas não saem do lugar.',
-    'Dispare pelas fontes ou use Confirmar todos para ver o caminho.',
+    'Dispare pelas fontes ou use Disparar raios para ver o caminho.',
     'Acerte todos os alvos sem cruzar nem encostar raios de cores diferentes.'
   ], 'O espelho faz a luz virar e alcançar o alvo.', ['Veja a fonte e o alvo', 'Gire e dispare', 'O raio chega ao alvo']),
   cut: guide('Deixe a porcentagem pedida da figura no lado roxo.', [

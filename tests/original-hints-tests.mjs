@@ -37,7 +37,7 @@ h=hint('light',{},reflected,observed(reflected));assert.match(h.focusText,/borda
 h=hint('light',{},reflected,{phase:'result',ray:traceLightWorld(reflected,{maxBounces:0})});assert.match(h.explanation,/limite seguro/);
 const separate={objects:[],sources:[source(100,100,0),source(100,300,0,'blue')],targets:[target(700,100),target(700,300,'blue')],portals:[]};
 const partial=traceLightAttempt(separate,[0]);h=hint('light',{},separate,{phase:'partial',ray:partial});assert.match(h.focusText,/falta.*azul/);assert.match(h.explanation,/parcial/);
-h=hint('light',{},separate,{phase:'editing'});assert.match(h.nextStep,/Confirmar todos/);assert.doesNotMatch(JSON.stringify(h),/Vitória|venc|concluído/);
+h=hint('light',{},separate,{phase:'editing'});assert.match(h.nextStep,/Disparar raios/);assert.doesNotMatch(JSON.stringify(h),/Vitória|venc|concluído/);
 for(const s of [collision,blocked,wall,reflected,separate]){const editing=hint('light',{},s,{phase:'editing'});assert.match(editing.explanation,/ainda precisa ser observado/);assert.doesNotMatch(JSON.stringify(editing),/termina na|se cruzam|último que|atingiu o limite/);assert.deepEqual(hint('light',{},s,{phase:'editing',ray:traceLightWorld(s)}),editing,'A stale ray must not reveal a predicted trajectory during editing');}
 h=hint('light',{},separate,{phase:'animating'});assert.match(h.explanation,/Espere o disparo/);
 const many={...separate,sources:Array.from({length:9},(_,i)=>source(50,40+i*40,0))};h=hint('light',{},many);assert.match(h.explanation,/limite/);
@@ -52,5 +52,5 @@ for(const game of ['light','cut'])for(const seed of [1,9,32,197,2026])for(const 
 }
 const src=readFileSync(new URL('../dist/original-hints.mjs',import.meta.url),'utf8');
 assert.doesNotMatch(src,/original-answers|solve|\.solution\b|\.solutionTravel\b|\.basicSolution\b|\.hint\b|ANSWERS|requestAnimationFrame|localStorage|traceLightWorld|traceLightAttempt/);
-assert.match(src,/\['partial','result'\]\.includes\(context.phase\)/);
+assert.match(src,/\['partial',\s*'result'\]\.includes\(context.phase\)/);
 console.log(JSON.stringify({passed:true,checks,distinctInitialLightHints:signatures.size,maxMilliseconds:Math.round(maxMilliseconds*100)/100}));

@@ -105,6 +105,39 @@ def check_light_first_phase(page, base, width):
     assert page.locator("#light-first-phase").is_hidden()
 
 
+def check_light_first_phase_guide(page, base, width):
+    page.emulate_media(reduced_motion="reduce")
+    try:
+        page.goto(urljoin(base, "?game=light"))
+        page.locator("#light-first-phase").click()
+        guide = page.locator("#light-first-phase-guide")
+        assert guide.get_attribute("data-step") == "rotate"
+        mirror = page.locator("#scene").get_by_role("button", name="Espelho", exact=False).first
+        mirror.press("ArrowRight")
+        assert guide.get_attribute("data-step") == "fire"
+        # Desfazer volta à posição inicial e muda a dica sem depender de outro save.
+        page.get_by_role("button", name="Desfazer", exact=True).click()
+        assert guide.get_attribute("data-step") == "rotate"
+        fire = page.get_by_role("button", name="Disparar raios", exact=True)
+        if width < 500:
+            fire.tap()
+        else:
+            fire.press("Enter")
+        assert guide.get_attribute("data-step") == "result"
+        assert "parou na borda" in guide.inner_text()
+        # O ângulo inicial (-76°) precisa de 31 passos para o centro do alvo (-45°).
+        for _ in range(31):
+            mirror.press("ArrowRight")
+        fire.click()
+        assert guide.inner_text() == "O raio chegou ao alvo."
+        page.go_back()
+        page.locator("#light-first-phase").wait_for()
+        page.locator("#level-grid .level-tile").nth(1).click()
+        assert guide.is_hidden()
+    finally:
+        page.emulate_media(reduced_motion="no-preference")
+
+
 def check_light_resume(page, base, width):
     # Selecione uma fase que não seja a primeira e altere um espelho real.
     page.goto(urljoin(base, "?game=light"))
@@ -376,6 +409,9 @@ def check_site(browser, base, out, label):
                 page.locator("#categories").wait_for()
             if label == "pages":
                 check_light_first_phase(page, base, width)
+                # O guia precisa começar sem uma tentativa salva.
+                with new_context(browser, width, height) as tutorial:
+                    check_light_first_phase_guide(tutorial.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

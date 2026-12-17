@@ -32,8 +32,10 @@ Um puzzle de luz e espelhos em que você constrói percursos para raios colorido
 <summary>Expandir Como começar</summary>
 
 1. Gire os espelhos. Eles mudam a direção da luz, mas não saem do lugar.
-2. Dispare pelas fontes ou use Confirmar todos para ver o caminho.
+2. Dispare pelas fontes ou use Disparar raios para ver o caminho.
 3. Acerte todos os alvos sem cruzar nem encostar raios de cores diferentes.
+
+A primeira fase da campanha mostra uma dica junto ao tabuleiro: como girar a alça, quando disparar e onde o raio parou. Nada obriga a seguir a ordem da dica. Você pode testar antes de girar, e outros modos não exibem esse guia.
 
 Em uma fase de campanha, use **Copiar link da fase** abaixo do tabuleiro. Se a cópia automática não estiver disponível, copie pelo campo mostrado. O link abre a mesma fase (e data, no desafio diário) usando o progresso do navegador de quem o abriu, não o de quem copiou. **Modo Sem Parar** e fases importadas não têm endereço público.
 
@@ -46,7 +48,7 @@ Em uma fase de campanha, use **Copiar link da fase** abaixo do tabuleiro. Se a c
 <summary>Expandir Regras completas</summary>
 
 1. Gire os espelhos. Eles mudam a direção da luz, mas não saem do lugar.
-2. Clique em uma fonte para disparar ou use Confirmar todos. Todos os raios precisam chegar aos seus alvos.
+2. Clique em uma fonte para disparar ou use Disparar raios. Todos os raios precisam chegar aos seus alvos.
 3. Raios de cores diferentes não podem se cruzar nem se tocar, mesmo se forem disparados separadamente. Paredes e bordas interrompem a luz.
 4. Quando houver portais, a mesma letra indica entrada e saída. A luz sai na mesma direção. Alguns portais só aceitam certas cores; o salto entre eles não conta como caminho.
 5. A tentativa termina após todos os disparos. Ao mudar um ajuste, os raios são limpos para você tentar de novo.
