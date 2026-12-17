@@ -4,7 +4,7 @@ Testes e verificações de navegador. Dependem do servidor e ambiente descritos 
 
 [Visão geral](../../README.md) · [Mapa da documentação](../../docs/indice-pastas.md)
 
-A matriz de publicação conta as mudanças no aviso de Reflexos: um anúncio ao disparar e um no resultado, sem repetição durante o percurso. O cenário usa teclado e toque emulado.
+A matriz de publicação conta as mudanças no aviso de Reflexos: um anúncio ao disparar e um no resultado, sem repetição durante o percurso. O cenário usa teclado e toque emulado. Com movimento reduzido pelo site ou pelo aparelho, há raio e resultado visíveis, sem estado de espera intermediário.
 
 O relatório `primeira-jogada.json` mede a rota biblioteca → Reflexos → fase 1 → disparo, com três perfis limpos por configuração. Veja [método e limitações](../../docs/qualidade/PRIMEIRA-JOGADA.md).
 

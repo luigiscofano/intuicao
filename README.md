@@ -494,7 +494,7 @@ Os esquemas são **ilustrativos**, não screenshots nem soluções completas. As
 - **Som:** em **Configurações → Som**, é possível ativar um efeito curto apenas ao disparar em Reflexos. Vem desligado, não toca ao abrir o jogo e não faz parte do backup.
 - **Leitores de tela:** Reflexos anuncia o início e o resultado do disparo, sem repetir o aviso durante a animação. Corte certo mantém os anúncios de resultado, sem reanunciar o mesmo texto a cada redesenho.
 - **Primeira jogada:** o [protocolo de medição](docs/qualidade/PRIMEIRA-JOGADA.md) separa abertura, início e resposta do jogo, sem coletar dados de visitantes.
-- **Movimento:** em **Configurações → Movimento → Reduzir animações**, os exemplos de **Como jogar** ficam estáticos e os efeitos do jogo são reduzidos, sem mudar ações ou progresso. O [módulo compartilhado](dist/motion-preference.mjs) também respeita a preferência do aparelho.
+- **Movimento:** em **Configurações → Movimento → Reduzir animações**, os exemplos de **Como jogar** ficam estáticos e os efeitos do jogo são reduzidos, sem mudar ações ou progresso. Em **Reflexos**, o raio aparece por inteiro logo após o disparo, sem animação de percurso. O [módulo compartilhado](dist/motion-preference.mjs) também respeita a preferência do aparelho.
 - **Teclado:** elementos interativos precisam manter nome acessível e foco visível.
 - **Conquistas:** progresso e missões integram o backup; veja os [critérios documentados](docs/conquistas/README.md).
 
