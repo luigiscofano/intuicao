@@ -386,7 +386,8 @@ def check_versus_turn_announcement(page, base, width):
             localStorage.setItem('intuicao.versus.v1', JSON.stringify({
               version: 1, games: {quinhao: serializeSession(session, config)}
             }));
-            return result.winner === null ? 'Empate.' : gamePlayerName('quinhao', result.winner) + ' venceu.';
+            const label = result.winner === null ? 'Empate.' : gamePlayerName('quinhao', result.winner) + ' venceu.';
+            return {label, basket: move.basket};
           }
           session = next;
         }
@@ -402,7 +403,10 @@ def check_versus_turn_announcement(page, base, width):
         new MutationObserver(() => window.turnMutations++)
           .observe(node, {childList: true, characterData: true, subtree: true});
       }""")
-    choice = page.locator("#nv-board .quinhao-choice:visible").first
+    # No celular, o anel substitui a lista de cestos da versão de computador.
+    selector = ".quinhao-basket" if width < 500 else ".quinhao-choice"
+    action = f'{{"type":"basket","basket":{expected["basket"]}}}'
+    choice = page.locator(f"#nv-board {selector}[data-action='{action}']:visible")
     if width < 500:
         choice.tap()
     else:
@@ -416,7 +420,7 @@ def check_versus_turn_announcement(page, base, width):
     else:
         confirm.focus()
         page.keyboard.press("Enter")
-    assert turn.inner_text() == f"Partida encerrada. {expected}"
+    assert turn.inner_text() == "Partida encerrada. " + expected["label"]
     assert page.evaluate("window.turnMutations") == 1
     assert page.locator("#nv-result .versus-victory").get_attribute("role") == "group"
 
