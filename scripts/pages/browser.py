@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
 
@@ -78,6 +79,73 @@ def new_context(browser, width, height):
     # Semente e data controladas somente no perfil de teste.
     context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
     return context
+
+def measure_first_play(browser, base, out):
+    """Mede a rota pública sem inserir instrumentação no código entregue."""
+    results = {}
+    for profile, width, height, cpu in [("desktop", 1280, 900, 1), ("celular-emulado", 390, 844, 4)]:
+        samples = []
+        for _ in range(3):
+            with new_context(browser, width, height) as context:
+                page = context.new_page()
+                page.emulate_media(reduced_motion="no-preference")
+                cdp = context.new_cdp_session(page)
+                cdp.send("Emulation.setCPUThrottlingRate", {"rate": cpu})
+                page.goto(base, wait_until="domcontentloaded")
+                open_game = page.locator("#library-feature").get_by_role("link", name="Jogar Reflexos")
+                open_game.wait_for()
+                nav, home_ms = page.evaluate("[performance.timeOrigin, performance.now()]")
+                def activate(locator):
+                    if width < 500:
+                        locator.tap()
+                    else:
+                        locator.click()
+                activate(open_game)
+                activate(page.get_by_role("button", name="Jogar fase 1", exact=True))
+                shoot = page.get_by_role("button", name="Disparar raios", exact=True)
+                shoot.wait_for()
+                # Observe do início do evento de entrada ao primeiro quadro com resposta visível.
+                playing = page.evaluate("""() => {
+                    const metrics = { board: performance.timeOrigin + performance.now(), input: null };
+                    window.firstPlayProbe = metrics;
+                    document.querySelector('#confirm').addEventListener('click', () => {
+                        const began = performance.now();
+                        function observe() {
+                            const stage = document.querySelector('#light-first-phase-guide').dataset.step;
+                            if (stage === 'observe' || stage === 'result') {
+                                const observed = performance.now();
+                                metrics.firstAction = performance.timeOrigin + observed;
+                                metrics.input = observed - began;
+                                return;
+                            }
+                            requestAnimationFrame(observe);
+                        }
+                        requestAnimationFrame(observe);
+                    }, { capture: true, once: true });
+                    const resources = performance.getEntriesByType('resource');
+                    return { board_ms: metrics.board, resources: resources.length,
+                             transfer_bytes: resources.reduce((total, entry) => total + entry.transferSize, 0) };
+                }""")
+                activate(shoot)
+                page.wait_for_function("window.firstPlayProbe.input !== null")
+                given = page.evaluate("window.firstPlayProbe")
+                samples.append({
+                    "biblioteca_ms": round(home_ms, 1),
+                    "tabuleiro_ms": round(playing["board_ms"] - nav, 1),
+                    "primeira_acao_ms": round(given["firstAction"] - nav, 1),
+                    "resposta_ms": round(given["input"], 1),
+                    "recursos_ate_tabuleiro": playing["resources"],
+                    "bytes_reportados_ate_tabuleiro": playing["transfer_bytes"],
+                })
+        results[profile] = {
+            "viewport": [width, height], "cpu": cpu, "amostras": samples,
+            "medianas": {key: round(median(sample[key] for sample in samples), 1) for key in samples[0]},
+        }
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "primeira-jogada.json").write_text(json.dumps({"origem": base, "perfis": results}, indent=2) + "\n")
+    for profile, result in results.items():
+        print(f"Primeira jogada · {profile} · n=3: {json.dumps(result['medianas'])}", flush=True)
+
 
 def check_light_first_phase(page, base, width):
     page.goto(urljoin(base, "?game=light"))
@@ -1046,6 +1114,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROME_BIN", "/usr/bin/google-chrome"))
         if args.reference:
             check_site(browser, args.reference, args.evidencias, "referencia")
+        measure_first_play(browser, args.site, args.evidencias)
         check_site(browser, args.site, args.evidencias, "pages")
         if args.reference:
             compare(args.evidencias)
