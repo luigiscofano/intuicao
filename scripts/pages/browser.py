@@ -150,6 +150,55 @@ def check_light_first_phase_guide(page, base, width):
         page.emulate_media(reduced_motion="no-preference")
 
 
+def check_cerco_quick_start(page, base, width):
+    def activate(button):
+        if width < 500:
+            button.tap()
+        else:
+            button.focus()
+            page.keyboard.press("Enter")
+
+    def save():
+        return page.evaluate("JSON.parse(localStorage.getItem('intuicao.cerco.v1'))")
+
+    page.goto(urljoin(base, "?game=cerco"))
+    bot = page.get_by_role("button", name="Contra o bot", exact=True)
+    local = page.get_by_role("button", name="Duas pessoas neste dispositivo", exact=True)
+    page.locator('[data-vs-map="lago"]').click()
+    activate(local)
+    page.locator("#ce-board").wait_for()
+    assert page.locator("[data-ce-cell]").count() == 25
+    assert "Clássico" in page.locator(".ce-active-map").inner_text()
+    assert save()["config"]["mode"] == "local"
+    activate(page.locator('[data-ce-cell="0"]'))
+    activate(page.locator('[data-ce-cell="5"]'))
+    activate(page.locator("#ce-confirm"))
+    page.locator('[data-ce-cell="0"].ce-barrier').wait_for()
+    original = save()
+    assert original["state"]["turn"] == 1
+    page.reload()
+    local.wait_for()
+    assert page.locator("#ce-resume").is_visible()
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    activate(bot)
+    protected = save()
+    for key in ("matchId", "state", "config"):
+        assert protected[key] == original[key]
+    page.once("dialog", lambda dialog: dialog.accept())
+    activate(bot)
+    page.locator("#ce-board").wait_for()
+    assert page.locator("[data-ce-cell]").count() == 25
+    config = save()["config"]
+    assert config["mode"] == "bot" and config["difficulty"] == "intermediate"
+    assert save()["matchId"] != original["matchId"]
+    assert save()["state"]["turn"] == 0
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    activate(page.locator('[data-ce-cell="0"]'))
+    activate(page.locator('[data-ce-cell="5"]'))
+    activate(page.locator("#ce-confirm"))
+    page.wait_for_function("JSON.parse(localStorage.getItem('intuicao.cerco.v1')).state.turn === 2")
+
+
 def check_elo_first_phase_guide(page, base, width):
     page.goto(urljoin(base, "?game=elo"))
     page.locator("[data-new-level='0']:visible").click()
@@ -455,6 +504,8 @@ def check_site(browser, base, out, label):
                     check_light_first_phase_guide(tutorial.new_page(), base, width)
                 with new_context(browser, width, height) as tutorial:
                     check_elo_first_phase_guide(tutorial.new_page(), base, width)
+                with new_context(browser, width, height) as cerco:
+                    check_cerco_quick_start(cerco.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

@@ -175,7 +175,7 @@ export function initCerco() {
   function renderSelection() {
     middle?.destroy();
     middle = null;
-    host.innerHTML = `<div class="level-screen ce-selection"><h2 id="ce-selection-title" tabindex="-1">CERCO ·</h2><p>Faça a última jogada: quem ficar sem movimentos na sua vez perde.</p>${rulesPreviewMarkup("cerco")}${renderMapSelection({ id: 'cerco', maps: CERCO_MAPS, selectedId: selectedMap, preview: terrainMapPreview, note: '● Jogador 1 · ◆ Jogador 2. Pedras são paredes fixas; recortes ficam fora do tabuleiro.' })}<div class="ce-setup-teams">${teamNames.map((name, p) => `<section class="ce-setup-team ce-team-${p}"><strong>${marks[p]} ${name}</strong><div id="ce-mascot-preview-${p}" class="ce-setup-piece">${piece(p, config)}</div><label>Mascote<select id="ce-mascot-${p}" aria-label="Mascote do ${name}">${FAUNA_ART.map((a) => `<option value="${a.id}" ${config.mascots[p] === a.id ? "selected" : ""}>${esc(FAUNA_INFO[a.id]?.name || a.id)}</option>`).join("")}</select></label></section>`).join("")}</div><div class="collection-toolbar ce-setup-controls"><label>Modo <select id="ce-mode"><option value="local" ${config.mode === "local" ? "selected" : ""}>Dois jogadores locais</option><option value="competitive" ${config.mode === "competitive" ? "selected" : ""}>Duelo local competitivo</option><option value="bot" ${config.mode === "bot" ? "selected" : ""}>Contra o bot</option><option value="training" ${config.mode === "training" ? "selected" : ""}>Treino com análise</option></select></label><label id="ce-difficulty-label" ${config.mode === "bot" ? "" : "hidden"}>Bot <select id="ce-difficulty"><option value="beginner" ${config.difficulty === "beginner" ? "selected" : ""}>Explorador</option><option value="intermediate" ${config.difficulty === "intermediate" ? "selected" : ""}>Intermediário</option><option value="strong" ${config.difficulty === "strong" ? "selected" : ""}>Avançado · busca limitada</option></select></label><button id="ce-start" class="primary">Iniciar partida</button></div><p class="collection-small">Mascotes são apenas visuais e podem ser iguais. Começa o Time Verde. Contra o bot, você controla o Verde.</p>${invalidSave ? '<p role="status">O registro de CERCO é inválido ou incompatível. Ele foi preservado; iniciar uma nova partida o substituirá. Outros jogos não foram alterados.</p>' : ""}${state && !state.over && !invalidSave ? '<section class="ce-resume-card" aria-labelledby="ce-resume-question"><p id="ce-resume-question">Deseja retomar a partida interrompida?</p><button id="ce-resume" type="button">Retomar partida interrompida</button></section>' : ""}</div>`;
+    host.innerHTML = `<div class="level-screen ce-selection"><h2 id="ce-selection-title" tabindex="-1">CERCO ·</h2><p>Faça a última jogada: quem ficar sem movimentos na sua vez perde.</p>${state && !state.over && !invalidSave ? '<section class="ce-resume-card" aria-labelledby="ce-resume-question"><p id="ce-resume-question">Deseja retomar a partida interrompida?</p><button id="ce-resume" type="button">Retomar partida interrompida</button></section>' : ""}<section class="ce-quick-start" aria-labelledby="ce-quick-title"><h3 id="ce-quick-title">Partida rápida · Clássico 5 × 5</h3><p>O Verde começa. No modo solo, o bot é intermediário.</p><div class="ce-quick-actions"><button id="ce-quick-bot" type="button" class="primary">Contra o bot</button><button id="ce-quick-local" type="button">Duas pessoas neste dispositivo</button></div></section>${rulesPreviewMarkup("cerco")}${renderMapSelection({ id: 'cerco', maps: CERCO_MAPS, selectedId: selectedMap, preview: terrainMapPreview, note: '● Jogador 1 · ◆ Jogador 2. Pedras são paredes fixas; recortes ficam fora do tabuleiro.' })}<div class="ce-setup-teams">${teamNames.map((name, p) => `<section class="ce-setup-team ce-team-${p}"><strong>${marks[p]} ${name}</strong><div id="ce-mascot-preview-${p}" class="ce-setup-piece">${piece(p, config)}</div><label>Mascote<select id="ce-mascot-${p}" aria-label="Mascote do ${name}">${FAUNA_ART.map((a) => `<option value="${a.id}" ${config.mascots[p] === a.id ? "selected" : ""}>${esc(FAUNA_INFO[a.id]?.name || a.id)}</option>`).join("")}</select></label></section>`).join("")}</div><div class="collection-toolbar ce-setup-controls"><label>Modo <select id="ce-mode"><option value="local" ${config.mode === "local" ? "selected" : ""}>Dois jogadores locais</option><option value="competitive" ${config.mode === "competitive" ? "selected" : ""}>Duelo local competitivo</option><option value="bot" ${config.mode === "bot" ? "selected" : ""}>Contra o bot</option><option value="training" ${config.mode === "training" ? "selected" : ""}>Treino com análise</option></select></label><label id="ce-difficulty-label" ${config.mode === "bot" ? "" : "hidden"}>Bot <select id="ce-difficulty"><option value="beginner" ${config.difficulty === "beginner" ? "selected" : ""}>Explorador</option><option value="intermediate" ${config.difficulty === "intermediate" ? "selected" : ""}>Intermediário</option><option value="strong" ${config.difficulty === "strong" ? "selected" : ""}>Avançado · busca limitada</option></select></label><button id="ce-start" class="primary">Iniciar partida</button></div><p class="collection-small">Mascotes são apenas visuais e podem ser iguais. Começa o Time Verde. Contra o bot, você controla o Verde.</p>${invalidSave ? '<p role="status">O registro de CERCO é inválido ou incompatível. Ele foi preservado; iniciar uma nova partida o substituirá. Outros jogos não foram alterados.</p>' : ""}</div>`;
     bindMapSelection(host, { maps: CERCO_MAPS, selectedId: selectedMap, onSelect(map) {
       selectedMap = map.id;
       renderSelection();
@@ -203,23 +203,29 @@ export function initCerco() {
         selectedMap = getCercoMap(state).id;
         enterPlay();
       };
-    $("ce-start").onclick = () => {
-      if (
-        state &&
-        !state.over &&
-        !preparationApproved &&
-        !globalThis.confirm?.(
-          "Iniciar uma nova partida descarta as jogadas da partida salva. Deseja continuar?",
-        )
+    $("ce-quick-bot").onclick = () => startMatch("classic", { ...config, mode: "bot", difficulty: "intermediate" });
+    $("ce-quick-local").onclick = () => startMatch("classic", { ...config, mode: "local" });
+    $("ce-start").onclick = () => startMatch(selectedMap, config);
+  }
+  // Os atalhos passam pela mesma proteção de partida salva que a preparação completa.
+  function startMatch(mapId, nextConfig) {
+    if (
+      state &&
+      !state.over &&
+      !preparationApproved &&
+      !globalThis.confirm?.(
+        "Iniciar uma nova partida descarta as jogadas da partida salva. Deseja continuar?",
       )
-        return;
-      cancelWork();
-      state = createCerco(0, selectedMap);
-      missionRound = createCercoMissionRound();
-      matchId = newId();
-      invalidSave = false;
-      enterPlay();
-    };
+    )
+      return;
+    cancelWork();
+    selectedMap = mapId;
+    config = nextConfig;
+    state = createCerco(0, selectedMap);
+    missionRound = createCercoMissionRound();
+    matchId = newId();
+    invalidSave = false;
+    enterPlay();
   }
   // Abre a área de jogo com a configuração escolhida.
   function enterPlay() {
