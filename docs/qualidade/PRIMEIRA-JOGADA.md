@@ -9,7 +9,8 @@ O workflow de GitHub Pages mede o artefato local e, depois de publicar, mede a U
 - Três perfis novos por configuração (três amostras): Chromium desktop 1280 × 900 sem redução de CPU e celular emulado 390 × 844 com toque e CPU 4× mais lenta no mesmo executor; não simulamos uma rede móvel específica.
 - Tempos desde a navegação: convite visível, tabuleiro disponível, primeira ação reconhecida. O teste não tem tempo de leitura e inclui a sobrecarga do Playwright; não representa a decisão de um jogador.
 - Resposta à ação: do evento de disparo até o primeiro quadro em que o aviso é atualizado. Não é o tempo integral da animação, o INP de visitantes nem medição física da tela.
-- Quantidade de recursos e soma de `transferSize` até a fase; não incluem o documento HTML principal, e recursos externos nem sempre informam bytes.
+- A contagem usa as entradas de [Resource Timing](https://www.w3.org/TR/resource-timing/), sem o HTML principal nem requisições ainda em curso quando o tabuleiro fica disponível. O cenário aumenta para 2.000 entradas antes da navegação, registra o agrupamento por iniciador e sinaliza saturação; nesse caso os totais não entram na mediana.
+- `bytes_visiveis_ate_tabuleiro` é a soma dos valores expostos, não o tráfego total. `entradas_sem_bytes_informados` conta valores zero, que podem vir de cache ou limitação do navegador. Quando todos os valores são zero, o total sai como `null`, e não como prova de que nada foi transferido.
 - Consulte `primeira-jogada.json` nos artefatos da [execução de Pages](https://github.com/luigiscofano/intuicao/actions/workflows/pages.yml) para amostras e medianas. Compare a mesma origem, perfil, versão de navegador e classe de executor em várias execuções antes de atribuir uma diferença ao código. Nenhum limite rígido de latência falha o PR por uma única medição.
 
 ## Teste de usabilidade com cinco pessoas
