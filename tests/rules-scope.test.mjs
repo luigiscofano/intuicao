@@ -24,10 +24,16 @@ test('25 cartões não alteram motores, saves, campanhas, arte ou demais superf�
   assert.equal(normalize(current).replace(/\n[ \t]*\n/g,'\n'),normalize(previous).replace(/\n[ \t]*\n/g,'\n'),file);
  }
 });
-test('textos e geometrias dos onze exemplos existentes permanecem idênticos',async()=>{
+test('os onze exemplos preservam texto e geometria, salvo o novo rótulo de Reflexos',async()=>{
  const source=git(['show',base+':dist/rules-examples.mjs']);
  const prior=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const {RULE_EXAMPLES}=await import('../dist/rules-examples.mjs');
  assert.equal(Object.keys(prior.RULE_EXAMPLES).length,11);
- for(const [game,example] of Object.entries(prior.RULE_EXAMPLES)) assert.deepEqual(RULE_EXAMPLES[game],example,game);
+ for(const [game,example] of Object.entries(prior.RULE_EXAMPLES)){
+  // A ajuda de Reflexos usa o rótulo atual; todo o resto continua no retrato histórico.
+  const expected=game==='light'
+   ? {...example,steps:example.steps.map(step=>step.replace('Confirmar todos.','Disparar raios.'))}
+   : example;
+  assert.deepEqual(RULE_EXAMPLES[game],expected,game);
+ }
 });
