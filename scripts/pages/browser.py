@@ -365,6 +365,39 @@ def check_foz_ignored_action(page, base, width):
     assert page.locator("#lg-undo").is_enabled()
 
 
+def check_foz_tab_stop(page, base):
+    page.goto(urljoin(base, "?game=foz"))
+    page.locator(".logic-level:visible").first.click()
+    board = page.locator("#lg-board")
+    board.wait_for()
+    tab_stop = board.locator('[data-cell][tabindex="0"]')
+    assert tab_stop.count() == 1
+    first = tab_stop.get_attribute("data-cell")
+    board.focus()
+    page.keyboard.press("Tab")
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("ArrowRight")
+    assert tab_stop.get_attribute("data-cell") != first
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("End")
+    last = tab_stop.get_attribute("data-cell")
+    assert last != first
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("Enter")
+    assert page.locator("#lg-undo").is_enabled()
+    assert tab_stop.get_attribute("data-cell") == last
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("Control+z")
+    assert page.locator("#lg-undo").is_disabled()
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("Tab")
+    assert not board.evaluate("(board) => board.contains(document.activeElement)")
+    page.keyboard.press("Shift+Tab")
+    assert tab_stop.evaluate("(cell) => document.activeElement === cell")
+    page.keyboard.press("Home")
+    assert tab_stop.get_attribute("data-cell") == first
+
+
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
@@ -750,6 +783,9 @@ def check_site(browser, base, out, label):
                     check_rules_example_motion(motion.new_page(), base, width)
                 with new_context(browser, width, height) as foz:
                     check_foz_ignored_action(foz.new_page(), base, width)
+                if width >= 500:
+                    with new_context(browser, width, height) as foz:
+                        check_foz_tab_stop(foz.new_page(), base)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

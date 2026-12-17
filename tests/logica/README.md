@@ -47,7 +47,7 @@ Regressões de regras, campanhas, interface e preservação da família lógica.
 - [shared.test.mjs](shared.test.mjs)
 
 
-A matriz de navegador do Pages verifica também os avisos de ação ignorada do **Foz**: foz fixa, direção sem canal e recuperação com uma seta válida, com teclado e toque.
+A matriz de navegador do Pages verifica também os avisos de ação ignorada do **Foz**: foz fixa, direção sem canal e recuperação com uma seta válida, com teclado e toque. No computador também verifica uma única parada de Tab, Home/End, marcação, desfazer e retorno ao último ponto.
 
 </details>
 

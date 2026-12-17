@@ -37,6 +37,8 @@ Oriente os canais para que toda gota alcance a foz, respeitando o número de pas
 
 Se não houver canal na direção escolhida, tente outra direção ou use **Alternar seta**. A foz **0** não recebe seta de saída. Esses avisos não contam como erro nem como jogada.
 
+**No teclado:** use **Tab** para entrar e sair do tabuleiro, as **setas** para andar entre os pontos e **Enter** ou **Espaço** para marcar. **Home** e **End** levam ao primeiro e ao último ponto editável. Ao desfazer ou refazer por atalho, o foco continua no mesmo ponto.
+
 
 </details>
 
