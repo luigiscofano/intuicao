@@ -4,6 +4,25 @@
   padding: 20px 22px;
   background: #f8f9f3;
 }
+#cerco .ce-quick-start {
+  margin: 16px 0 20px;
+  padding: 12px 0 16px;
+  border-block-end: 1px solid #d7ddcf;
+}
+#cerco .ce-quick-start h3,
+#cerco .ce-quick-start p {
+  margin: 0 0 8px;
+}
+#cerco .ce-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#cerco .ce-quick-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
 #cerco .lab-heading {
   margin: 12px 0;
 }
@@ -806,7 +825,7 @@
     font-size: 20px;
   }
 }
-/* Retomar é uma escolha explícita, depois de todas as opções da preparação. */
+/* Retomar a partida salva continua separado dos atalhos de nova partida. */
 #cerco .ce-resume-card {
   margin-top: 22px;
   padding: 14px 16px;
