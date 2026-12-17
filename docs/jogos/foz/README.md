@@ -35,6 +35,8 @@ Oriente os canais para que toda gota alcance a foz, respeitando o número de pas
 2. Siga as setas: o caminho precisa chegar ao 0, sem ficar dando voltas.
 3. Um número conta os trechos até a foz. Caminhos podem se juntar.
 
+Se não houver canal na direção escolhida, tente outra direção ou use **Alternar seta**. A foz **0** não recebe seta de saída. Esses avisos não contam como erro nem como jogada.
+
 
 </details>
 

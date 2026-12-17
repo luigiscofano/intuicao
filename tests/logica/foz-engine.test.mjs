@@ -105,3 +105,16 @@ test('FOZ: view identifica casas acessíveis e mantém a foz fora da edição', 
   assert.match(markup, /viewBox="0 0 /);
   assert.doesNotMatch(markup, /\bonclick=/);
 });
+
+test('orientação do Foz explica foz fixa e canal ausente sem criar nova regra', async () => {
+  const { CAMPAIGN, describeIgnoredAction } = await import('../../dist/logica/games/foz/index.mjs');
+  const level = CAMPAIGN[0];
+  const index = level.root === 0 ? 1 : 0;
+  assert.match(describeIgnoredAction(level, { type: 'cell', index: level.root, tool: 'cycle' }), /foz 0 é fixa/);
+  assert.match(describeIgnoredAction(level, { type: 'cell', index, tool: 'up' }), /Não há canal/);
+  const [a, b] = level.channels.find(([from]) => from !== level.root);
+  const tool = new Map([[-1, 'left'], [1, 'right'], [-level.width, 'up'], [level.width, 'down']]).get(b - a);
+  assert.ok(tool);
+  assert.equal(describeIgnoredAction(level, { type: 'cell', index: a, tool }), '');
+  assert.equal(describeIgnoredAction(level, { type: 'cell', index, tool: 'clear' }), '');
+});

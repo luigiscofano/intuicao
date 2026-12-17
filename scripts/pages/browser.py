@@ -333,6 +333,38 @@ def check_cerco_turn_until_result(page, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_foz_ignored_action(page, base, width):
+    page.goto(urljoin(base, "?game=foz"))
+    page.locator(".logic-level:visible").first.click()
+    board = page.locator("#lg-board")
+    board.wait_for()
+    fixed = board.locator('[data-cell][aria-disabled="true"]')
+    if width < 500:
+        # O alvo fixo conta como aria-disabled, mas o toque mostra orientação.
+        fixed.locator(".foz-focus").tap(force=True)
+    else:
+        fixed.focus()
+        page.keyboard.press("Enter")
+    feedback = page.locator("#lg-feedback")
+    assert "foz 0 é fixa" in feedback.inner_text()
+    assert page.locator("#lg-undo").is_disabled()
+
+    page.locator('[data-logic-tool="up"]').click()
+    top_row = board.locator('[data-cell="0"][aria-disabled="false"], [data-cell="1"][aria-disabled="false"]').first
+    if width < 500:
+        top_row.locator(".foz-focus").tap()
+    else:
+        top_row.focus()
+        page.keyboard.press("Enter")
+    assert "Não há canal" in feedback.inner_text()
+    assert page.locator("#lg-undo").is_disabled()
+
+    page.locator('[data-logic-tool="cycle"]').click()
+    top_row.locator(".foz-focus").click()
+    assert feedback.inner_text() == ""
+    assert page.locator("#lg-undo").is_enabled()
+
+
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
@@ -716,6 +748,8 @@ def check_site(browser, base, out, label):
                     check_cerco_custom_game(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as motion:
                     check_rules_example_motion(motion.new_page(), base, width)
+                with new_context(browser, width, height) as foz:
+                    check_foz_ignored_action(foz.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

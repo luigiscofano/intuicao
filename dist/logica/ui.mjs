@@ -187,8 +187,9 @@ export function initLogicGames() {
     find('redo').disabled = session.cursor === session.states.length - 1;
     find('answer').hidden = session.failures < 3;
     find('answer').textContent = session.assisted ? 'Reaplicar gabarito' : 'Ver gabarito';
-    find('feedback').textContent = message;
-    find('feedback').dataset.outcome = outcome;
+    const feedback = find('feedback');
+    if (feedback.textContent !== message) feedback.textContent = message;
+    feedback.dataset.outcome = outcome;
     if (mode === 'endless') renderGenerationStatus();
     const warning = find('storage-warning');
     warning.hidden = !storage.warning;
@@ -217,7 +218,15 @@ export function initLogicGames() {
   function edit(action, focusIndex = null) {
     if (!session || restart.isOpen || !active) return;
     const next = applySessionAction(adapter, level, session, action);
-    if (next === session) return;
+    if (next === session) {
+      // Um gesto ignorado pode ter explicação, mas não vira erro, jogada ou save.
+      const note = adapter.describeIgnoredAction?.(level, action);
+      if (note && outcome !== 'win') {
+        message = note;
+        renderStatus();
+      }
+      return;
+    }
     advancement.cancel();
     cancelGeneration();
     session = next;
