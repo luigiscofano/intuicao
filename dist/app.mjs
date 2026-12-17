@@ -1650,6 +1650,23 @@ function status(label, value, message, success) {
       currentLevel().id,
     );
   }
+  const lightCampaign = game === "light" && !free && !customLevel && !dailyEntry;
+  const victory = lightCampaign && phase === "result" && success;
+  const hasNext = level + 1 < catalogue[game].length;
+  // Nesta campanha, a ação de avanço só aparece junto da vitória real.
+  if ($("light-victory")) {
+    $("light-victory").hidden = !victory;
+    $("light-victory-next").hidden = !victory || !hasNext;
+    $("light-victory-levels").hidden = !victory || hasNext;
+    if (victory) {
+      const detail = hasNext
+        ? "Todos os alvos foram iluminados. Siga para o próximo desafio."
+        : "Todos os alvos foram iluminados na última fase.";
+      if ($("light-victory-detail").textContent !== detail)
+        $("light-victory-detail").textContent = detail;
+    }
+  }
+  $("next").hidden = free || !!customLevel || lightCampaign;
   $("next").disabled = phase !== "result" || !success;
   $("next").textContent =
     level === catalogue[game].length - 1
@@ -2107,6 +2124,16 @@ function navigateLevel(delta) {
 }
 $("level-prev").onclick = () => navigateLevel(-1);
 $("level-next").onclick = () => navigateLevel(1);
+$("light-victory-next").onclick = () => {
+  if ($("light-victory-next").hidden) return;
+  navigateLevel(1);
+  $("confirm").focus({ preventScroll: true });
+};
+$("light-victory-levels").onclick = () => {
+  if ($("light-victory-levels").hidden) return;
+  showSelection();
+  $("light-first-phase").focus();
+};
 $("next").onclick = () => {
   if (
     game === "cut" &&

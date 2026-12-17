@@ -119,21 +119,33 @@ def check_light_first_phase_guide(page, base, width):
         page.get_by_role("button", name="Desfazer", exact=True).click()
         assert guide.get_attribute("data-step") == "rotate"
         fire = page.get_by_role("button", name="Disparar raios", exact=True)
+        advance = page.get_by_role("button", name="Próxima fase", exact=True)
+        assert advance.is_hidden()
         if width < 500:
             fire.tap()
         else:
             fire.press("Enter")
         assert guide.get_attribute("data-step") == "result"
         assert "parou na borda" in guide.inner_text()
+        assert advance.is_hidden()
         # O ângulo inicial (-76°) precisa de 31 passos para o centro do alvo (-45°).
         for _ in range(31):
             mirror.press("ArrowRight")
         fire.click()
         assert guide.inner_text() == "O raio chegou ao alvo."
-        page.go_back()
-        page.locator("#light-first-phase").wait_for()
-        page.locator("#level-grid .level-tile").nth(1).click()
+        assert page.get_by_role("heading", name="Fase concluída").is_visible()
+        first_phase_url = page.url
+        if width < 500:
+            advance.tap()
+        else:
+            advance.press("Enter")
+        assert "fase=" in page.url and page.url != first_phase_url
         assert guide.is_hidden()
+        assert advance.is_hidden()
+        assert page.locator("#confirm").evaluate("(button) => document.activeElement === button")
+        next_phase_url = page.url
+        page.reload()
+        assert page.url == next_phase_url and advance.is_hidden()
     finally:
         page.emulate_media(reduced_motion="no-preference")
 

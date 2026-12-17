@@ -37,6 +37,8 @@ Um puzzle de luz e espelhos em que você constrói percursos para raios colorido
 
 A primeira fase da campanha mostra uma dica junto ao tabuleiro: como girar a alça, quando disparar e onde o raio parou. Nada obriga a seguir a ordem da dica. Você pode testar antes de girar, e outros modos não exibem esse guia.
 
+Ao acertar todos os alvos, **Fase concluída** aparece abaixo do tabuleiro. Use **Próxima fase** para seguir ou **Ver fases** ao chegar à última.
+
 Em uma fase de campanha, use **Copiar link da fase** abaixo do tabuleiro. Se a cópia automática não estiver disponível, copie pelo campo mostrado. O link abre a mesma fase (e data, no desafio diário) usando o progresso do navegador de quem o abriu, não o de quem copiou. **Modo Sem Parar** e fases importadas não têm endereço público.
 
 

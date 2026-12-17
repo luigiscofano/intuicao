@@ -204,3 +204,22 @@ body.approved-game-view #main .action-sidebar.action-sidebar .approved-secondary
 .scene-wrap:has(#light-first-phase-guide:not([hidden])[data-step="rotate"]) [data-rotate] {
   stroke-width: 3;
 }
+
+/* O resultado fica fora do SVG para não cobrir a trajetória vencedora. */
+#light-victory:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 8px 12px;
+  padding: 12px 16px;
+  border: 1px solid #9eafa2;
+  border-inline-start: 4px solid #37624a;
+  border-radius: 10px;
+  color: #233e30;
+  background: #edf3e9;
+}
+#light-victory h2 { margin: 0 0 4px; font-size: 1rem; }
+#light-victory p { margin: 0; font-size: .875rem; }
+#light-victory button:not([hidden]) { min-height: 44px; }
