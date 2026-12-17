@@ -502,6 +502,64 @@ def check_rules_example_motion(page, base, width):
     assert "aparelho" in page.locator("#motion-description").inner_text()
 
 
+def check_light_shot_audio(page, base, width):
+    page.emulate_media(reduced_motion="reduce")
+    # Valida quando o app pede áudio, não sintetiza nem mede o volume do dispositivo.
+    page.add_init_script("""(() => {
+        window.shotAudioProbe = { contexts: 0, tones: 0 };
+        const param = { setValueAtTime() {}, linearRampToValueAtTime() {},
+                        exponentialRampToValueAtTime() {} };
+        window.AudioContext = class {
+            state = 'running';
+            currentTime = 0;
+            constructor() { window.shotAudioProbe.contexts++; }
+            createOscillator() {
+                return { frequency: param, connect() {}, disconnect() {}, stop() {},
+                         start() { window.shotAudioProbe.tones++; } };
+            }
+            createGain() { return { gain: param, connect() {}, disconnect() {} }; }
+        };
+    })()""")
+    def activate(control, key="Enter"):
+        if width < 500:
+            control.tap()
+        else:
+            control.press(key)
+
+    def probe(contexts, tones):
+        assert page.evaluate("() => window.shotAudioProbe") == {"contexts": contexts, "tones": tones}
+
+    page.goto(urljoin(base, "?game=light"))
+    activate(page.locator("#light-first-phase"))
+    fire = page.get_by_role("button", name="Disparar raios", exact=True)
+    mirror = page.locator("#scene").get_by_role("button", name="Espelho", exact=False).first
+    settings = page.locator("#preferences-open")
+    audio = page.locator("#shot-audio")
+    close = page.locator("[data-preferences-close]")
+    activate(fire)
+    probe(0, 0)
+    activate(settings)
+    assert not audio.is_checked()
+    activate(audio, "Space")
+    assert audio.is_checked()
+    activate(close)
+    mirror.press("ArrowRight")
+    probe(0, 0)
+    activate(fire)
+    probe(1, 1)
+
+    page.reload()
+    fire.wait_for()
+    probe(0, 0)
+    activate(settings)
+    assert audio.is_checked()
+    activate(audio, "Space")
+    assert not audio.is_checked()
+    activate(close)
+    activate(fire)
+    probe(0, 0)
+
+
 def check_cerco_custom_game(page, base, width):
     page.goto(urljoin(base, "?game=cerco"))
     toggle = page.locator("#ce-customize-toggle")
@@ -839,6 +897,8 @@ def check_site(browser, base, out, label):
                     check_cerco_turn_until_result(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_custom_game(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as audio:
+                    check_light_shot_audio(audio.new_page(), base, width)
                 with new_context(browser, width, height) as motion:
                     check_rules_example_motion(motion.new_page(), base, width)
                 with new_context(browser, width, height) as foz:
