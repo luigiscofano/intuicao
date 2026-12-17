@@ -4,6 +4,8 @@ Testes e verificações de navegador. Dependem do servidor e ambiente descritos 
 
 [Visão geral](../../README.md) · [Mapa da documentação](../../docs/indice-pastas.md)
 
+A matriz de publicação conta as mudanças no aviso de Reflexos: um anúncio ao disparar e um no resultado, sem repetição durante o percurso. O cenário usa teclado e toque emulado.
+
 ## Conteúdo
 
 <details>

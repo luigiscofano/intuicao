@@ -502,6 +502,29 @@ def check_rules_example_motion(page, base, width):
     assert "aparelho" in page.locator("#motion-description").inner_text()
 
 
+def check_light_result_announcements(page, base, width):
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(urljoin(base, "?game=light"))
+    page.locator("#light-first-phase").click()
+    page.locator("#feedback").evaluate("""(feedback) => {
+        window.resultAnnouncements = [];
+        const observer = new MutationObserver((records) => {
+            records.forEach(() => window.resultAnnouncements.push(feedback.textContent));
+        });
+        observer.observe(feedback, { childList: true });
+    }""")
+    fire = page.get_by_role("button", name="Disparar raios", exact=True)
+    if width < 500:
+        fire.tap()
+    else:
+        fire.press("Enter")
+    page.wait_for_function("() => document.querySelector('#light-first-phase-guide').dataset.step === 'result'")
+    announcements = page.evaluate("() => window.resultAnnouncements")
+    assert len(announcements) == 2, announcements
+    assert announcements[0].startswith("Aguarde a luz")
+    assert announcements[1].startswith("Ainda não.")
+
+
 def check_light_shot_audio(page, base, width):
     page.emulate_media(reduced_motion="reduce")
     # Valida quando o app pede áudio, não sintetiza nem mede o volume do dispositivo.
@@ -897,6 +920,8 @@ def check_site(browser, base, out, label):
                     check_cerco_turn_until_result(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_custom_game(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as announcement:
+                    check_light_result_announcements(announcement.new_page(), base, width)
                 with new_context(browser, width, height) as audio:
                     check_light_shot_audio(audio.new_page(), base, width)
                 with new_context(browser, width, height) as motion:

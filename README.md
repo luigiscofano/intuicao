@@ -492,6 +492,7 @@ Os esquemas são **ilustrativos**, não screenshots nem soluções completas. As
 - **Controles coerentes:** confirmar, desfazer, refazer e retornar preservam o contrato específico de cada jogo.
 - **Resposta independente de cor:** rótulos, símbolos e indicadores ajudam a distinguir intenção e resultado. No [Foz](docs/jogos/foz/README.md), um aviso explica quando a direção escolhida não tem canal ou quando o ponto é fixo. No teclado, Tab entra ou sai do tabuleiro do Foz de uma vez; as setas percorrem os pontos. Nos quatro duelos do módulo compartilhado, escolher uma prévia não repete o anúncio do turno; o mesmo campo informa o vencedor ou o empate no final.
 - **Som:** em **Configurações → Som**, é possível ativar um efeito curto apenas ao disparar em Reflexos. Vem desligado, não toca ao abrir o jogo e não faz parte do backup.
+- **Leitores de tela:** Reflexos anuncia o início e o resultado do disparo, sem repetir o aviso durante a animação. Corte certo mantém os anúncios de resultado, sem reanunciar o mesmo texto a cada redesenho.
 - **Movimento:** em **Configurações → Movimento → Reduzir animações**, os exemplos de **Como jogar** ficam estáticos e os efeitos do jogo são reduzidos, sem mudar ações ou progresso. O [módulo compartilhado](dist/motion-preference.mjs) também respeita a preferência do aparelho.
 - **Teclado:** elementos interativos precisam manter nome acessível e foco visível.
 - **Conquistas:** progresso e missões integram o backup; veja os [critérios documentados](docs/conquistas/README.md).
