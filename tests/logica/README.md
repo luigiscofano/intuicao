@@ -47,6 +47,8 @@ Regressões de regras, campanhas, interface e preservação da família lógica.
 - [shared.test.mjs](shared.test.mjs)
 
 
+A matriz de navegador do Pages verifica também os avisos de ação ignorada do **Foz**: foz fixa, direção sem canal e recuperação com uma seta válida, com teclado e toque.
+
 </details>
 
 ## Manutenção
