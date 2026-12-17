@@ -1637,13 +1637,16 @@ function status(label, value, message, success) {
   }
   $("metric-label").textContent = label;
   $("metric").textContent = value;
-  $("feedback").textContent =
+  const feedback = $("feedback");
+  const announcement =
     placementMessage ||
     (phase === "result"
       ? (success ? "Vitória! " : "Ainda não. ") + message
       : message);
-  $("feedback").classList.toggle("success", success);
-  $("feedback").classList.toggle(
+  // O raio redesenha o palco a cada quadro; o leitor de tela só precisa de mudanças de estado.
+  if (feedback.textContent !== announcement) feedback.textContent = announcement;
+  feedback.classList.toggle("success", success);
+  feedback.classList.toggle(
     "sr-only",
     phase === "result" && !success && !placementMessage,
   );

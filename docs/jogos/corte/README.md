@@ -16,6 +16,8 @@ Um puzzle de estimativa de áreas em que uma linha ou curva divide uma figura.
 
 </details>
 
+Quando o tabuleiro é redesenhado, o leitor de tela só recebe um novo aviso se o texto de feedback mudar.
+
 ## Objetivo
 
 <details>
