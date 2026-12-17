@@ -593,6 +593,37 @@ def check_light_result_announcements(page, base, width):
     assert announcements[1].startswith("Ainda não.")
 
 
+def check_light_reduced_motion(page, base, width, *, system):
+    page.emulate_media(reduced_motion="reduce" if system else "no-preference")
+
+    def activate(control, key="Enter"):
+        if width < 500:
+            control.tap()
+        else:
+            control.press(key)
+
+    page.goto(urljoin(base, "?game=light"))
+    activate(page.locator("#light-first-phase"))
+    if not system:
+        activate(page.locator("#preferences-open"))
+        activate(page.locator("#motion-reduce"), "Space")
+        activate(page.locator("[data-preferences-close]"))
+
+    scene = page.locator("#scene")
+    scene.evaluate("""(scene) => {
+        window.lightBusyTransitions = [];
+        new MutationObserver(records => window.lightBusyTransitions.push(
+            ...records.map(record => record.oldValue)
+        )).observe(scene, { attributes: true, attributeFilter: ['aria-busy'], attributeOldValue: true });
+    }""")
+    activate(page.get_by_role("button", name="Disparar raios", exact=True))
+    assert page.locator("#light-first-phase-guide").get_attribute("data-step") == "result"
+    assert scene.get_attribute("aria-busy") == "false"
+    assert "true" not in page.evaluate("() => window.lightBusyTransitions")
+    assert scene.locator("[data-ray]").count() > 0
+    assert page.locator("#feedback").inner_text().startswith("Ainda não.")
+
+
 def check_light_shot_audio(page, base, width):
     page.emulate_media(reduced_motion="reduce")
     # Valida quando o app pede áudio, não sintetiza nem mede o volume do dispositivo.
@@ -994,6 +1025,9 @@ def check_site(browser, base, out, label):
                     check_light_shot_audio(audio.new_page(), base, width)
                 with new_context(browser, width, height) as motion:
                     check_rules_example_motion(motion.new_page(), base, width)
+                for system in (False, True):
+                    with new_context(browser, width, height) as motion:
+                        check_light_reduced_motion(motion.new_page(), base, width, system=system)
                 with new_context(browser, width, height) as foz:
                     check_foz_ignored_action(foz.new_page(), base, width)
                 with new_context(browser, width, height) as versus:

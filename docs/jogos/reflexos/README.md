@@ -39,6 +39,8 @@ Em **Configurações → Som**, você pode ativar um sinal breve para disparos i
 
 A primeira fase da campanha mostra uma dica junto ao tabuleiro: como girar a alça, quando disparar e onde o raio parou. Nada obriga a seguir a ordem da dica. Você pode testar antes de girar, e outros modos não exibem esse guia.
 
+**Movimento reduzido:** se estiver ativo nas configurações do site ou do aparelho, o disparo mostra imediatamente o trajeto completo e o resultado ou estado da tentativa. As regras e a avaliação são as mesmas.
+
 Ao acertar todos os alvos, **Fase concluída** aparece abaixo do tabuleiro. Use **Próxima fase** para seguir ou **Ver fases** ao chegar à última.
 
 Em uma fase de campanha, use **Copiar link da fase** abaixo do tabuleiro. Se a cópia automática não estiver disponível, copie pelo campo mostrado. O link abre a mesma fase (e data, no desafio diário) usando o progresso do navegador de quem o abriu, não o de quem copiou. **Modo Sem Parar** e fases importadas não têm endereço público.

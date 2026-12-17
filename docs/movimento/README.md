@@ -15,6 +15,15 @@ Especificações e verificações de movimento. Uma proposta não deve ser anunc
 
 </details>
 
+## Preferência atual
+
+<details>
+<summary>Expandir Preferência atual</summary>
+
+Em **Reflexos**, reduzir movimento nas configurações ou no aparelho mantém o raio e a resposta visíveis, mas sem desenhar o percurso aos poucos. A decisão usa a mesma [preferência compartilhada](../../dist/ui-motion.mjs) dos outros efeitos.
+
+</details>
+
 ## Manutenção
 
 <details>

@@ -1,3 +1,4 @@
+import { prefersReducedUIMotion } from "./ui-motion.mjs";
 import { shotAudio } from "./shot-audio.mjs";
 import { levelCompletionState } from "./level-completion-state.mjs";
 import {generateFreshChallenge} from './endless-variety.mjs';
@@ -957,21 +958,21 @@ function fireLightSource(index) {
 // Apresenta a propagação dos raios calculada para a tentativa.
 function animateLight(token) {
   void shotAudio.play();
+  // Com menos movimento, preserve o caminho completo e a avaliação sem anunciar espera.
+  if (prefersReducedUIMotion(document, globalThis)) {
+    finishResult();
+    return;
+  }
   const total = evaluation.ray.animationDistance;
   phase = "animating";
   scene.setAttribute("aria-busy", "true");
   lightDistance = 0;
   draw();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    lightDistance = Infinity;
-    finishResult();
-    return;
-  }
   const began = performance.now();
   function tick(now) {
     if (token !== animationToken || phase !== "animating") return;
     lightDistance = (now - began) * 0.5;
-    if (lightDistance >= total) {
+    if (lightDistance >= total || prefersReducedUIMotion(document, globalThis)) {
       finishResult();
       return;
     }
