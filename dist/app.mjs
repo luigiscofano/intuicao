@@ -755,6 +755,16 @@ function cutCampaignSelection() {
   }
   return html;
 }
+// O atalho de entrada e a grade passam pelo mesmo fluxo de campanha e de URL.
+function startSelectedCampaignLevel(index) {
+  if (!catalogue[game]?.[index]) return;
+  level = index;
+  free = false;
+  start();
+  if (game === "light")
+    setLightPhaseLocation(globalThis.window, currentLevel().id, true);
+}
+
 // Abre a seleção de desafios e atualiza os controles de navegação.
 function showSelection() {
   dailyEntry = null;
@@ -793,18 +803,17 @@ function showSelection() {
     game === "light" ? lightCampaignSelection() : cutCampaignSelection();
   $("selection-rules").innerHTML = rulesPreviewMarkup(game);
   $("level-grid").innerHTML = html;
-  $("level-grid")
-    .querySelectorAll("[data-level]")
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          level = Number(b.dataset.level);
-          free = false;
-          start();
-          if (game === "light")
-            setLightPhaseLocation(globalThis.window, currentLevel().id, true);
-        }),
-    );
+  $("level-grid").querySelectorAll("[data-level]").forEach((button) => {
+    button.onclick = () => startSelectedCampaignLevel(Number(button.dataset.level));
+  });
+  const firstPhase = $("light-first-phase");
+  const firstIndex = game === "light"
+    ? catalogue.light.findIndex((item, index) => lightCampaignNumber(item, index) === 1)
+    : -1;
+  if (firstPhase) {
+    firstPhase.hidden = firstIndex < 0;
+    firstPhase.onclick = firstIndex < 0 ? null : () => startSelectedCampaignLevel(firstIndex);
+  }
   renderOriginalImport();
   $("selection-title").focus();
 }
