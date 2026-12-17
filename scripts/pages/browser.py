@@ -79,6 +79,32 @@ def new_context(browser, width, height):
     context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
     return context
 
+def check_light_first_phase(page, base, width):
+    page.goto(urljoin(base, "?game=light"))
+    entry = page.get_by_role("button", name="Jogar fase 1", exact=True)
+    entry.wait_for()
+    for control in ("#selection-rules", "#selection-daily", "#selection-free"):
+        assert entry.evaluate(
+            "(el, selector) => !!(el.compareDocumentPosition(document.querySelector(selector)) & Node.DOCUMENT_POSITION_FOLLOWING)",
+            control)
+    if width < 500:
+        entry.tap()
+    else:
+        entry.focus()
+        page.keyboard.press("Enter")
+    page.locator("#scene").wait_for()
+    direct = page.url
+    assert "fase=" in direct and "dia=" not in direct
+    page.go_back()
+    entry.wait_for()
+    assert "fase=" not in page.url
+    page.locator('#level-grid [data-level="0"]').click()
+    assert page.url == direct
+    page.goto(urljoin(base, "?game=cut"))
+    page.locator("#level-grid .level-tile:visible").first.wait_for()
+    assert page.locator("#light-first-phase").is_hidden()
+
+
 def check_light_resume(page, base, width):
     # Selecione uma fase que não seja a primeira e altere um espelho real.
     page.goto(urljoin(base, "?game=light"))
@@ -349,6 +375,7 @@ def check_site(browser, base, out, label):
                 page.locator("#category-back").click()
                 page.locator("#categories").wait_for()
             if label == "pages":
+                check_light_first_phase(page, base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.
