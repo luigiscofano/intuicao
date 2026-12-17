@@ -19,9 +19,15 @@ export function initMotionPreference(doc = globalThis.document, win = doc?.defau
     setReducedMotion(manual, doc);
     checkbox.checked = manual || Boolean(media?.matches);
     checkbox.disabled = Boolean(media?.matches);
-    if (description) description.textContent = media?.matches
-      ? 'Seu aparelho já solicita menos movimento. Essa preferência é respeitada.'
-      : 'Menos deslocamentos, giros e partículas. As confirmações continuam visíveis.';
+    if (description) {
+      // Um único ajuste controla os exemplos e os efeitos do jogo, sem botões extras nos cartões.
+      const effect = 'Os exemplos de “Como jogar” ficam estáticos e as confirmações continuam visíveis.';
+      description.textContent = media?.matches
+        ? `Seu aparelho já pede menos movimento. ${effect}`
+        : manual
+          ? `Redução ativa neste navegador. ${effect}`
+          : `Ative para reduzir deslocamentos, giros e partículas. ${effect}`;
+    }
   }
   checkbox.addEventListener('change', () => {
     manual = checkbox.checked;

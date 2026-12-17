@@ -333,6 +333,50 @@ def check_cerco_turn_until_result(page, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_rules_example_motion(page, base, width):
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(urljoin(base, "?game=cerco"))
+    example = page.locator('.rules-preview:visible').first
+    marker = example.locator(".rp-tap").first
+    example.scroll_into_view_if_needed()
+    page.wait_for_function(
+        "() => document.querySelector('.rules-preview.rp-playing .rp-tap')?.getAnimations().length > 0"
+    )
+
+    def activate(control, key="Enter"):
+        if width < 500:
+            control.tap()
+        else:
+            control.focus()
+            page.keyboard.press(key)
+
+    settings = page.locator("#preferences-open")
+    reduce = page.locator("#motion-reduce")
+    activate(settings)
+    assert not reduce.is_checked()
+    activate(reduce, "Space")
+    assert reduce.is_checked()
+    assert "exemplos" in page.locator("#motion-description").inner_text()
+    activate(page.locator("[data-preferences-close]"))
+    example.locator(".rp-reduced-note").wait_for()
+    assert marker.evaluate("(el) => getComputedStyle(el).animationName") == "none"
+
+    page.reload()
+    example.locator(".rp-reduced-note").wait_for()
+    activate(settings)
+    assert reduce.is_checked()
+    activate(reduce, "Space")
+    assert not reduce.is_checked()
+    activate(page.locator("[data-preferences-close]"))
+    example.locator(".rp-reduced-note").wait_for(state="hidden")
+
+    page.emulate_media(reduced_motion="reduce")
+    example.locator(".rp-reduced-note").wait_for()
+    activate(settings)
+    assert reduce.is_disabled() and reduce.is_checked()
+    assert "aparelho" in page.locator("#motion-description").inner_text()
+
+
 def check_cerco_custom_game(page, base, width):
     page.goto(urljoin(base, "?game=cerco"))
     toggle = page.locator("#ce-customize-toggle")
@@ -670,6 +714,8 @@ def check_site(browser, base, out, label):
                     check_cerco_turn_until_result(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_custom_game(cerco.new_page(), base, width)
+                with new_context(browser, width, height) as motion:
+                    check_rules_example_motion(motion.new_page(), base, width)
                 check_light_resume(page, base, width)
                 check_light_daily(page, base, width)
                 # A matriz anterior já jogou; o remetente deve começar sem save.

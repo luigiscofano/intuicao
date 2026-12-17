@@ -30,7 +30,10 @@ test('lê e persiste apenas a preferência visual, nunca saves', () => {
   assert.deepEqual(f.reads, [MOTION_PREFERENCE_KEY]);
   assert.deepEqual(f.writes, []);
   assert.equal(f.checkbox.checked, true);
-  f.change(false); f.change(true);
+  assert.match(f.description.textContent, /Redução ativa neste navegador.*exemplos.*estáticos/);
+  f.change(false);
+  assert.match(f.description.textContent, /Ative para reduzir/);
+  f.change(true);
   assert.deepEqual(f.writes, [[MOTION_PREFERENCE_KEY, 'system'], [MOTION_PREFERENCE_KEY, 'reduce']]);
   assert.equal(f.attrs.get('data-ui-reduced-motion'), 'true');
 });
