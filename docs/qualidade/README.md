@@ -1,5 +1,7 @@
 # Qualidade da publicação no GitHub
 
+[Como medimos a primeira jogada](PRIMEIRA-JOGADA.md) · Medição automática e protocolo de usabilidade.
+
 ## Atualização da preparação de publicação — 01/11/2026
 
 <details>
