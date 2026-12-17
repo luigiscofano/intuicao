@@ -45,6 +45,8 @@ Na raiz do repositório, use `python3 -m http.server 8766 --bind 127.0.0.1 --dir
 <details>
 <summary>Expandir Como navegar</summary>
 
+Na biblioteca, **Jogar Reflexos** leva ao seletor da campanha; os demais jogos ficam no catálogo logo abaixo.
+
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |
