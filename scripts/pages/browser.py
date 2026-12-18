@@ -1177,7 +1177,7 @@ def check_site(browser, base, out, label):
                     assert lane.count() == page.locator("#c-board .grid-cell.legal").count()
                     assert lane.first.evaluate("(tile) => getComputedStyle(tile).backgroundImage").startswith("linear-gradient")
                 if game == "pulso":
-                    page.locator('[data-pulso-skin="identity"]').click()
+                    page.get_by_role("button", name="Compasso", exact=True).click()
                     compass = page.locator(".pulso-board--identity")
                     assert compass.locator('[aria-label^="Linha 1:"]').is_visible()
                     assert compass.locator('rect[stroke="#244b63"]').first.get_attribute("y") == "68"
