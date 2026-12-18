@@ -187,9 +187,11 @@ Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
 ### 06 · SINTONIA
 
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 Leve todos os animais aos seus destinos ao mesmo tempo.
 
-[![Área de jogo atual de SINTONIA](docs/imagens/galeria-atual/sintonia.png)](docs/imagens/galeria-atual/sintonia.png)
+[![Área de jogo de SINTONIA antes do refinamento visual](docs/imagens/galeria-atual/sintonia.png)](docs/imagens/galeria-atual/sintonia.png)
 
 [Objetivo, regras, controles e implementação](docs/jogos/sintonia/README.md).
 

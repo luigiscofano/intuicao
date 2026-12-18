@@ -1113,6 +1113,28 @@ def check_site(browser, base, out, label):
                     assert page.evaluate("localStorage.getItem('intuicao.visual.pacto.v1')") == "classic"
                     appearance.select_option("updated")
                     assert view.get_attribute("data-game-appearance") == "updated"
+                if label == "pages" and game == "sintonia":
+                    view = page.locator("#sintonia")
+                    appearance = view.get_by_role("combobox", name="Visual do jogo")
+                    assert appearance.input_value() == "updated"
+                    board_before = page.locator("#s-boards").element_handle()
+                    # Capture o estado durante o change; o jogo também pode gravar metadados ao terminar de abrir.
+                    appearance.evaluate("""control => {
+                        const snapshot = () => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.sintonia.v1'));
+                        const parent = control.closest('label');
+                        parent.addEventListener('change', () => control.saveBeforeVisual = snapshot(), {capture: true, once: true});
+                        parent.addEventListener('change', () => control.saveAfterVisual = snapshot(), {once: true});
+                    }""")
+                    updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart")
+                    appearance.select_option("classic")
+                    assert view.get_attribute("data-game-appearance") == "classic"
+                    assert page.locator("#s-boards").evaluate("(board, before) => board === before", board_before)
+                    assert view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart") != updated_style
+                    snapshots = appearance.evaluate("control => [control.saveBeforeVisual, control.saveAfterVisual]")
+                    assert snapshots[0] is not None and snapshots[0] == snapshots[1]
+                    assert page.evaluate("localStorage.getItem('intuicao.visual.sintonia.v1')") == "classic"
+                    appearance.select_option("updated")
+                    assert view.get_attribute("data-game-appearance") == "updated"
                 if game == "light":
                     # O título editorial segue o sistema compartilhado, fora do tabuleiro.
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first
