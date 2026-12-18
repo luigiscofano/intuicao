@@ -271,7 +271,9 @@ O Desvio mantém os azulejos verdes e reserva o contorno mais forte para a sele�
 
 Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
 
-[![Área de jogo atual de BROTO](docs/imagens/galeria-atual/broto.png)](docs/imagens/galeria-atual/broto.png)
+[![Captura da edição anterior de BROTO](docs/imagens/galeria-atual/broto.png)](docs/imagens/galeria-atual/broto.png)
+
+A marca de flor indica as casas afetadas durante a prévia e o florescimento. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/broto/README.md).
 

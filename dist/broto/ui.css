@@ -778,3 +778,14 @@
   #broto .b-expanded .b-axes>span { width:10px; height:10px; font-size:9px; border-radius:2px; }
   #broto .b-expanded .b-owner-symbol { font-size:7px; }
 }
+
+/* Pequena marca de floração, sem duplicar o movimento da peça. */
+#broto .b-bloom-marker {
+  position: absolute;
+  inset: 2px 4px auto auto;
+  color: #785314;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  line-height: 1;
+  pointer-events: none;
+}
+#broto .b-selected .b-bloom-marker { color: #30412f; }
