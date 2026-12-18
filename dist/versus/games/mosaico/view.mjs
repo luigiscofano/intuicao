@@ -113,6 +113,9 @@ export function renderBoard(state, context = {}) {
       return `<button type="button" class="mosaico-cell${tile === null ? " mosaico-empty" : ""}${pending ? " mosaico-pending" : ""}" ${actionAttributes({ type: "cell", cell })} aria-label="${escapeHTML(label)}" aria-pressed="${pending}" ${disabled || state.result || !empty ? "disabled" : ""}>${tile === null ? '<span class="mosaico-empty-center" aria-hidden="true">·</span>' : tileArtwork(tile)}<span class="mosaico-cell-name" aria-hidden="true">${coord(cell, state)}</span></button>`;
     })
     .join("");
+  // Realça a junção da jogada efetiva, sem repetir a animação durante prévias.
+  const recentSealIds = new Set((state.lastMove?.completed ?? [])
+    .filter(({ owner }) => owner >= 0).map(({ index }) => index));
   const sealsMarkup = seals
     .map((seal) => {
       const newlyCompleted = seal.complete && !beforeSeals[seal.index].complete;
@@ -121,7 +124,7 @@ export function renderBoard(state, context = {}) {
         : seal.owner === -1
           ? "–"
           : playerMark(seal.owner);
-      return `<span class="mosaico-seal${seal.complete ? " mosaico-seal-complete" : ""}${newlyCompleted ? " mosaico-new-seal" : ""}" data-owner="${seal.owner ?? "none"}" style="left:${(seal.column + 1) * 100 / map.cols}%;top:${(seal.row + 1) * 100 / map.rows}%" role="img" aria-label="${escapeHTML(sealLabel(seal, state))}">${symbol}</span>`;
+      return `<span class="mosaico-seal${seal.complete ? " mosaico-seal-complete" : ""}${newlyCompleted ? " mosaico-new-seal" : ""}${!pendingMove && recentSealIds.has(seal.index) ? " mosaico-last-score" : ""}" data-owner="${seal.owner ?? "none"}" style="left:${(seal.column + 1) * 100 / map.cols}%;top:${(seal.row + 1) * 100 / map.rows}%" role="img" aria-label="${escapeHTML(sealLabel(seal, state))}">${symbol}</span>`;
     })
     .join("");
   return `<div class="mosaico-layout" style="--mosaico-columns:${map.cols};--mosaico-rows:${map.rows}">

@@ -291,7 +291,9 @@ A última passagem fechada ganha um × e contorno tracejado. A captura acima ant
 
 Gire e coloque azulejos para formar encontros com mais cantos da sua cor.
 
-[![Área de jogo atual de MOSAICO](docs/imagens/galeria-atual/mosaico.png)](docs/imagens/galeria-atual/mosaico.png)
+[![Captura da edição anterior de MOSAICO](docs/imagens/galeria-atual/mosaico.png)](docs/imagens/galeria-atual/mosaico.png)
+
+O selo que pontuou na última jogada mantém um contorno depois da confirmação. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/mosaico/README.md).
 
