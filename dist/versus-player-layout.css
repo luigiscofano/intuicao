@@ -155,3 +155,7 @@ body.approved-game-view .quinhao-offer-position {
   color: #fffaf0;
   font: 700 0.68rem/1 system-ui, sans-serif;
 }
+
+/* A prévia pontilhada distingue o plano da cadeia efetivamente disparada. */
+body.approved-game-view .estalo-pulse-path polyline { stroke: #39674a; }
+body.approved-game-view .estalo-pulse-path--preview polyline { stroke-dasharray: 9 7; }

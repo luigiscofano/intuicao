@@ -311,7 +311,9 @@ A ordem 1–3 aparece nos cestos da oferta e em seus rótulos. A captura acima a
 
 Abra todas as suas vagens antes do rival, planejando a sequência das setas.
 
-[![Área de jogo atual de ESTALO](docs/imagens/galeria-atual/estalo.png)](docs/imagens/galeria-atual/estalo.png)
+[![Captura da edição anterior de ESTALO](docs/imagens/galeria-atual/estalo.png)](docs/imagens/galeria-atual/estalo.png)
+
+A linha pontilhada sinaliza a prévia; a cadeia confirmada permanece contínua. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/estalo/README.md).
 

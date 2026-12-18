@@ -104,3 +104,6 @@ continuam guardando o ID do mapa e rejeitando IDs desconhecidos.
 
 </details>
 
+## Leitura do tabuleiro
+
+O traçado pontilhado identifica a prévia do disparo; depois de confirmar, o traçado da última cadeia é contínuo. Os números indicam a ordem nas casas, também informada em seus rótulos.
