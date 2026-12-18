@@ -221,7 +221,9 @@ No visual Compasso, as cotas e contagens acompanham a borda da grade, relacionan
 
 Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.
 
-[![Área de jogo atual de FOZ](docs/imagens/galeria-atual/foz.png)](docs/imagens/galeria-atual/foz.png)
+[![Captura da edição anterior de FOZ](docs/imagens/galeria-atual/foz.png)](docs/imagens/galeria-atual/foz.png)
+
+Canais claros mostram as possibilidades, e setas escuras distinguem o caminho efetivamente indicado pelo jogador. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/foz/README.md).
 

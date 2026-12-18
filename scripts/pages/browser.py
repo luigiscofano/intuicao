@@ -1181,6 +1181,9 @@ def check_site(browser, base, out, label):
                     compass = page.locator(".pulso-board--identity")
                     assert compass.locator('[aria-label^="Linha 1:"]').is_visible()
                     assert compass.locator('rect[stroke="#244b63"]').first.get_attribute("y") == "68"
+                if game == "foz":
+                    channel = page.locator(".foz-water-channel path").last
+                    assert channel.get_attribute("stroke-width") == "8"
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()

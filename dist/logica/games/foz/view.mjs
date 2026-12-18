@@ -19,13 +19,14 @@ export function renderBoard(level, current, { selectedTool = 'cycle' } = {}) {
     for (let col = 0; col < level.width; col += 1) parts.push(rect(x0 + col * step, y0 + row * step, size, size, C.cell, C.edge));
   }
   for (let col = 0; col < level.width; col += 1) parts.push(text(x0 + col * step + size / 2, 28, String.fromCharCode(65 + col), 20));
-  for (const [a, b] of level.channels) { const [ax, ay] = pos(a); const [bx, by] = pos(b); parts.push(`<g class="foz-water-channel" aria-hidden="true"><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#9cb5b3" stroke-width="17" stroke-linecap="round"/><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#d5e3df" stroke-width="14" stroke-linecap="round"/></g>`); }
+  // Os canais indicam possibilidades; as setas do jogador têm prioridade visual.
+  for (const [a, b] of level.channels) { const [ax, ay] = pos(a); const [bx, by] = pos(b); parts.push(`<g class="foz-water-channel" aria-hidden="true"><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#bacfca" stroke-width="11" stroke-linecap="round"/><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#e1ebe7" stroke-width="8" stroke-linecap="round"/></g>`); }
   state.arrows.forEach((target, source) => {
     if (target === -1) return;
     const [ax, ay] = pos(source); const [bx, by] = pos(target); const length = Math.hypot(bx - ax, by - ay);
     const dx = (bx - ax) / length; const dy = (by - ay) / length; const px = -dy; const py = dx;
     const endX = bx - dx * 36; const endY = by - dy * 36;
-    parts.push(`<path d="M${ax + dx * 34},${ay + dy * 34} L${endX - dx * 8},${endY - dy * 8}" fill="none" stroke="${C.green}" stroke-width="5.5" stroke-linecap="round"/><path d="M${endX},${endY} L${endX - dx * 13 + px * 8},${endY - dy * 13 + py * 8} L${endX - dx * 13 - px * 8},${endY - dy * 13 - py * 8} Z" fill="${C.green}"/>`);
+    parts.push(`<path class="foz-player-arrow" d="M${ax + dx * 34},${ay + dy * 34} L${endX - dx * 8},${endY - dy * 8}" fill="none" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round"/><path d="M${endX},${endY} L${endX - dx * 14 + px * 9},${endY - dy * 14 + py * 9} L${endX - dx * 14 - px * 9},${endY - dy * 14 - py * 9} Z" fill="${C.ink}"/>`);
   });
   state.arrows.forEach((target, index) => {
     const [x, y] = pos(index); const root = index === level.root; const hasClue = Object.hasOwn(level.clues, index); const tone = root ? C.amber : hasClue ? C.sage : C.cell; const border = root ? C.amberEdge : hasClue ? C.sageEdge : C.frame;
