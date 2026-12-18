@@ -6,21 +6,72 @@
   background: #fffdf5;
 }
 :is(.board-elo,.board-prumo) .grid-cell {
-  border-color: #465d4d;
   color: #203b2c;
 }
+.board-prumo .grid-cell {
+  border-color: #465d4d;
+}
+/* As fronteiras continuam legíveis sem depender dos tons das regiões. */
+#c-board.board-elo {
+  --elo-grid-ink: #a6ad9c;
+  --elo-region-ink: #526a59;
+  --elo-circuit-ink: #173e30;
+}
+#c-board.board-elo .grid-cell {
+  border: 0 solid var(--elo-grid-ink);
+  border-block-start-width: 1px;
+  border-inline-start-width: 1px;
+}
+#c-board.board-elo .elo-region-top { border-block-start: 2px solid var(--elo-region-ink); }
+#c-board.board-elo .elo-region-left { border-inline-start: 2px solid var(--elo-region-ink); }
+#c-board.board-elo .elo-region-bottom { border-block-end: 2px solid var(--elo-region-ink); }
+#c-board.board-elo .elo-region-right { border-inline-end: 2px solid var(--elo-region-ink); }
+
 .board-elo .region-letter {
+  visibility: hidden;
   opacity: 1;
-  font-weight: 700;
-  color: #344633;
+  font-weight: 650;
+  color: #53654f;
 }
-.board-elo .elo-token {
-  color: #173e30;
-  text-shadow: 0 1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,0 -1px 0 #fff;
+.board-elo .region-letter.is-region-label,
+.board-elo .grid-cell:focus-visible .region-letter {
+  visibility: visible;
 }
-.board-elo .elo-edge {
-  stroke: #173e30;
+#c-board.board-elo .elo-token {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  inline-size: .72em;
+  block-size: .72em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--elo-circuit-ink);
+  box-shadow: 0 0 0 1px #fffdf5;
+}
+#c-board.board-elo .elo-token-fixed {
+  background: #fffdf5;
+  border: .13em solid var(--elo-circuit-ink);
+}
+#c-board.board-elo .elo-token-fixed::after {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: var(--elo-circuit-ink);
+}
+#c-board.board-elo .elo-edge {
+  stroke: var(--elo-circuit-ink);
+  stroke-width: 7;
   filter: drop-shadow(0 1px 0 #fffdf5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ui-reduced-motion="true"]) #c-board.board-elo .elo-edge-enter {
+    animation: elo-link-enter 160ms ease-out both;
+  }
+}
+@keyframes elo-link-enter {
+  from { opacity: .4; }
+  to { opacity: 1; }
 }
 .board-elo .discarded {
   color: #3d4940;

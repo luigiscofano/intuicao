@@ -6,6 +6,7 @@ import { generateCollectionEndless } from '../dist/endless-collection.mjs';
 import { normalizeCollectionLevel, COLLECTION_JSON_EXAMPLES } from '../dist/collection-json.mjs';
 import {
   eloRegionColors,
+  eloDisplayColors,
   eloRegionAdjacency,
   eloRegionColorReport,
   ELO_REGION_MIN_DELTA_E,
@@ -44,9 +45,19 @@ function check(level, kind) {
   const copy = JSON.parse(snapshot);
   assert.deepEqual(eloRegionColors(copy), colors, 'deterministic independent of object identity');
   assert.equal(eloRegionColors(level), colors, 'cached result stays stable');
+  const displayColors = eloDisplayColors(level);
+  assert.deepEqual(eloDisplayColors(copy), displayColors);
+  assert.equal(displayColors.length, colors.length);
+  for (const fill of displayColors) {
+    assert.ok(eloTextContrast(fill, '#53654f') >= 4.5, 'as letras contrastam com o papel');
+    assert.ok(eloTextContrast(fill, '#173e30') >= 4.5, 'o circuito contrasta com o papel');
+  }
   const graph = eloRegionAdjacency(level);
   for (let r = 0; r < graph.length; r++)
-    for (const n of graph[r]) assert.notEqual(colors[r], colors[n]);
+    for (const n of graph[r]) {
+      assert.notEqual(colors[r], colors[n]);
+      assert.notEqual(displayColors[r], displayColors[n]);
+    }
   summary[kind]++;
   summary.borders += report.edges;
   summary.minDeltaE = Math.min(summary.minDeltaE, report.minDeltaE);

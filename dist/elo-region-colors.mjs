@@ -261,3 +261,16 @@ export function eloRegionColorReport(level) {
 export function eloRegionColors(level) {
   return eloRegionColorReport(level).colors;
 }
+
+/** O tabuleiro e a legenda usam tintas de papel; a atribuição de regiões continua a mesma. */
+export function eloDisplayColors(level) {
+  const paper = [255, 253, 245];
+  const foundation = ["#f3e8cb", "#f1dfd5", "#dbe9dd", "#e0e7ef"];
+  return eloRegionColors(level).map((color) => {
+    const index = ELO_REGION_BASE_PALETTE.indexOf(color);
+    if (index >= 0) return foundation[index];
+    return "#" + rgb(color).map((channel, i) =>
+      Math.round(channel * 0.3 + paper[i] * 0.7).toString(16).padStart(2, "0"),
+    ).join("");
+  });
+}

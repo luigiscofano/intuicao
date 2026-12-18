@@ -783,6 +783,7 @@ def check_cerco_custom_game(page, base, width):
 
 
 def check_elo_first_phase_guide(page, base, width):
+    page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=elo"))
     page.locator("[data-new-level='0']:visible").click()
     status = page.locator("#c-status.elo-first-phase-status")
@@ -792,6 +793,10 @@ def check_elo_first_phase_guide(page, base, width):
     second = page.locator("#c-board [data-cell='22']")
     assert status.is_visible() and "2/4 regiões com ponto · 0 ligações" in status.inner_text()
     assert points.get_attribute("aria-pressed") == "true"
+    board = page.locator("#c-board.board-elo")
+    assert board.locator(".is-region-label").count() == 4
+    assert board.locator(".elo-token-fixed").count() == 2
+    assert board.locator(".elo-token-player").count() == 0
     if width < 500:
         discard.tap()
         first.tap()
@@ -805,10 +810,38 @@ def check_elo_first_phase_guide(page, base, width):
     points.click()
     first.click()
     assert "3/4 regiões com ponto · 2 ligações" in status.inner_text()
+    assert first.locator(".elo-token-player").is_visible()
+    links = board.locator(".elo-edge-enter")
+    assert links.count() == 2
+    assert links.first.evaluate("(line) => getComputedStyle(line).animationName") == "elo-link-enter"
+    old_links = links.evaluate_all("(lines) => lines.map(line => line.dataset.eloLink)")
+    page.emulate_media(reduced_motion="reduce")
     second.click()
+    for link in old_links:
+        assert "elo-edge-enter" not in board.locator(f"[data-elo-link='{link}']").get_attribute("class")
+    assert board.locator(".elo-edge-enter").count() == 2
+    assert board.locator(".elo-edge-enter").first.evaluate(
+        "(line) => getComputedStyle(line).animationName"
+    ) == "none"
     assert "Confirmar resposta" in status.inner_text()
     page.locator("#c-confirm").click()
     assert "Correto!" in status.inner_text()
+
+
+def check_elo_dense_board(page, base, path, width):
+    page.goto(urljoin(base, "?game=elo"))
+    page.locator("[data-new-level='79']:visible").click()
+    board = page.locator("#c-board.board-elo")
+    assert board.is_visible()
+    labels = board.locator(".is-region-label")
+    assert labels.count() > 4
+    assert board.locator(".elo-forbidden, .elo-exclusive, .elo-passage, .elo-board-label").count() > 0
+    assert labels.first.evaluate("(label) => getComputedStyle(label).visibility") == "visible"
+    assert board.locator(".elo-region-top").first.evaluate(
+        "(cell) => getComputedStyle(cell).borderTopWidth"
+    ) == "2px"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    capture(page, path / f"elo-denso-{width}.png")
 
 
 def check_light_resume(page, base, width):
@@ -1087,6 +1120,7 @@ def check_site(browser, base, out, label):
                     check_light_first_phase_guide(tutorial.new_page(), base, width)
                 with new_context(browser, width, height) as tutorial:
                     check_elo_first_phase_guide(tutorial.new_page(), base, width)
+                    check_elo_dense_board(tutorial.new_page(), base, path, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_quick_start(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
