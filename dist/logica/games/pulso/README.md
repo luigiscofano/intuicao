@@ -1,5 +1,7 @@
 # PULSO
 
+No visual Compasso, as cotas e contagens acompanham a borda da grade, relacionando cada número à coluna ou linha certa. O modo Normal continua disponível.
+
 ## Regras e representação
 
 <details>

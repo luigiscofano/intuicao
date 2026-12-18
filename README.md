@@ -211,7 +211,9 @@ Retire todas as peças e faça cada caixa da borda receber o valor exato da meta
 
 Coloque três marcas por linha, com o mesmo espaço entre elas, e acerte as quantidades das colunas.
 
-[![Área de jogo atual de PULSO](docs/imagens/galeria-atual/pulso.png)](docs/imagens/galeria-atual/pulso.png)
+[![Captura da edição anterior de PULSO](docs/imagens/galeria-atual/pulso.png)](docs/imagens/galeria-atual/pulso.png)
+
+No visual Compasso, as cotas e contagens acompanham a borda da grade, relacionando cada número à coluna ou linha certa. O modo Normal continua disponível. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/pulso/README.md).
 

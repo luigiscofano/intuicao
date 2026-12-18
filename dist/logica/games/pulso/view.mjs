@@ -5,7 +5,7 @@ import { readPulsoSkin } from './skin.mjs';
 const COLORS = Object.freeze({
   green: '#39654c', blue: '#244b63', gold: '#cca034', paper: '#fffaf0', muted: '#566553',
 });
-const GRID = Object.freeze({ step: 56, size: 52, left: 30, top: 80, summaryWidth: 116 });
+const GRID = Object.freeze({ step: 56, size: 52, left: 30, top: 73, summaryWidth: 102 });
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -53,7 +53,8 @@ function renderQuota(level, state, column) {
 
 function renderRowSummary(level, state, row, gridWidth) {
   const y = GRID.top + row * GRID.step;
-  const x = GRID.left + gridWidth + 25;
+  // Mantém a contagem junto à linha e favorece o tamanho da grade no celular.
+  const x = GRID.left + gridWidth + 15;
   const summary = rowSummary(level, state, row);
   const spacing = summary.gaps
     ? `${summary.gaps[0]} ${summary.equal ? '=' : '≠'} ${summary.gaps[1]} casas`
@@ -117,7 +118,7 @@ function renderIdentity(level, state, selectedTool) {
         <rect x="${GRID.left - 5}" y="${GRID.top - 5}" width="${gridWidth + 10}" height="${gridHeight + 10}"
           fill="none" stroke="${COLORS.blue}" stroke-width="1.5"/>
         ${summaries.join('')}${cells.join('')}
-        ${renderTileSignature(GRID.left + gridWidth + 12, GRID.top - 26)}
+        ${renderTileSignature(GRID.left + gridWidth + 9, GRID.top - 26)}
         ${renderTileSignature(4, GRID.top + gridHeight + 8)}
       </svg>
     </div>
