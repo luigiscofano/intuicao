@@ -1,5 +1,7 @@
 # Catálogo atual · 19 jogos
 
+- **PACTO:** no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 Numeração pública contínua, seguindo a ordem das categorias. Os IDs internos, links e registros de progresso não mudaram.
 
 01. Reflexos

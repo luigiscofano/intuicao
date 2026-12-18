@@ -177,6 +177,8 @@ Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.
 
 ### 05 · PACTO
 
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
 [![Área de jogo atual de PACTO](docs/imagens/galeria-atual/pacto.png)](docs/imagens/galeria-atual/pacto.png)
