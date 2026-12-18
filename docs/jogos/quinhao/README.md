@@ -136,3 +136,6 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 
 </details>
 
+## Leitura do tabuleiro
+
+Os três cestos da oferta recebem marcas numeradas de 1 a 3, inclusive quando a sequência cruza o início do anel. Os rótulos dos cestos também informam a posição na oferta.

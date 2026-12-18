@@ -301,7 +301,9 @@ O selo que pontuou na última jogada mantém um contorno depois da confirmação
 
 Ofereça três cestos. O rival fica com um, e você recebe os outros dois.
 
-[![Área de jogo atual de QUINHÃO](docs/imagens/galeria-atual/quinhao.png)](docs/imagens/galeria-atual/quinhao.png)
+[![Captura da edição anterior de QUINHÃO](docs/imagens/galeria-atual/quinhao.png)](docs/imagens/galeria-atual/quinhao.png)
+
+A ordem 1–3 aparece nos cestos da oferta e em seus rótulos. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/quinhao/README.md).
 
