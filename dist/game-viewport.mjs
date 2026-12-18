@@ -1,6 +1,6 @@
 import { FIT_BOARD_SELECTOR } from './board-fit.mjs';
 
-export const PLAY_PARTS = '.approved-game-heading, .approved-play-surface, .approved-action-panel';
+export const PLAY_PARTS = '.approved-game-heading, .table-shell-objective, .approved-play-surface, .approved-action-panel';
 export function centeredScrollTop(top, height, viewport, scrollY, maximum) {
   return Math.max(0, Math.min(maximum, scrollY + top - Math.max(0, (viewport - height) / 2)));
 }
