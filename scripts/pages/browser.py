@@ -1131,11 +1131,15 @@ def check_site(browser, base, out, label):
                 assert page.locator("#achievements-open, #achievements-dialog, #achievements, .mission-notice").count() == 0
                 settings = page.get_by_role("button", name="Configurações")
                 assert settings.is_visible()
-                activate(settings)
+                if width < 500:
+                    settings.tap()
+                else:
+                    settings.focus()
+                    page.keyboard.press("Enter")
                 preferences = page.locator("#preferences-dialog")
                 preferences.wait_for()
                 assert "conquistas" not in preferences.inner_text().lower()
-                activate(page.locator("[data-preferences-close]"))
+                page.locator("[data-preferences-close]").click()
             if label == "pages" and width == 1280:
                 for alias, category in [("trama","versus"), ("vertice","versus"),
                                         ("orbita","logica"), ("divisa","logica"),
@@ -1186,9 +1190,9 @@ def check_backup(browser, source, target):
         new.locator("[data-backup-file]").set_input_files(file)
         preview = new.locator("[data-backup-preview]")
         preview.locator("li").first.wait_for()
-        if urlsplit(target).hostname in {"127.0.0.1", "luigiscofano.github.io"}:
-            assert "registros históricos dos jogos" in preview.inner_text().lower()
-            assert "conquistas" not in preview.inner_text().lower()
+        preview_text = preview.inner_text().lower()
+        assert "registros históricos dos jogos" in preview_text
+        assert "conquistas" not in preview_text
         assert new.locator("[data-backup-apply]").is_disabled()
         with new.expect_download() as recovery:
             new.locator("[data-backup-recovery]").click()
