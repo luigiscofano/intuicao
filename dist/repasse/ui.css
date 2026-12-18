@@ -615,3 +615,46 @@
   background-image: none;
   background-color: #f8f9f3;
 }
+
+/* Peças e metas lideram; o roteiro da fase permanece recolhível e discreto. */
+#repasse[data-game-appearance="updated"] .r-tutorial {
+  background:transparent;
+  box-shadow:none;
+  border:0;
+  border-left:2px solid #b9c5aa;
+  border-radius:0;
+  padding-block:4px;
+  margin-top:6px;
+  margin-bottom:10px;
+}
+#repasse[data-game-appearance="updated"] .r-box-target {
+  color:#3f523e;
+  font-weight:760;
+}
+#repasse[data-game-appearance="updated"] .r-transfer-trail {
+  position:absolute;
+  transform-origin:left center;
+  transform:translateY(-50%) rotate(var(--r-trail-angle));
+  border-top:2px dashed #81551d;
+  opacity:.8;
+  pointer-events:none;
+}
+#repasse:not([data-game-appearance="updated"]) .r-transfer-trail { display:none; }
+#repasse[data-game-appearance="updated"] .r-transfer {
+  z-index:1;
+}
+#repasse[data-game-appearance="updated"] .r-receiving {
+  outline:2px solid #81551d;
+  outline-offset:1px;
+}
+@media(min-width:681px) {
+  #repasse[data-game-appearance="updated"] .r-surface .r-board {
+    width:min(100%,calc(var(--r-inner-cols)*89px + 104px + (var(--r-inner-cols) + 1)*7px));
+    grid-template-columns:52px repeat(var(--r-inner-cols),minmax(var(--r-cell-min,44px),1fr)) 52px;
+    grid-template-rows:52px repeat(var(--r-inner-rows),auto) 52px;
+    gap:7px;
+  }
+  #repasse[data-game-appearance="updated"] .r-surface .r-box-target {
+    font-size:12px;
+  }
+}

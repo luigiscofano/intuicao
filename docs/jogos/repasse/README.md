@@ -1,5 +1,7 @@
 # REPASSE
 
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 
 Um puzzle de planejamento em que retirar uma peça transforma os valores e os caminhos das próximas.

@@ -197,9 +197,11 @@ Leve todos os animais aos seus destinos ao mesmo tempo.
 
 ### 07 · REPASSE
 
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.
 
-[![Área de jogo atual de REPASSE](docs/imagens/galeria-atual/repasse.png)](docs/imagens/galeria-atual/repasse.png)
+[![Área de jogo de REPASSE antes do refinamento visual](docs/imagens/galeria-atual/repasse.png)](docs/imagens/galeria-atual/repasse.png)
 
 [Objetivo, regras, controles e implementação](docs/jogos/repasse/README.md).
 
