@@ -140,3 +140,19 @@ body.approved-game-view .mosaico-last-score {
   box-shadow: 0 0 0 2px #fffaf0, 0 0 0 4px #30412f;
   z-index: 1;
 }
+
+/* Os três cestos compartilham a marca de oferta; o número mostra a ordem. */
+body.approved-game-view .quinhao-offer-position {
+  position: absolute;
+  inset: auto 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid #fffaf0;
+  border-radius: 50%;
+  background: #39674a;
+  color: #fffaf0;
+  font: 700 0.68rem/1 system-ui, sans-serif;
+  pointer-events: none;
+}

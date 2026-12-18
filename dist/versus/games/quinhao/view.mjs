@@ -86,7 +86,8 @@ export function renderBoard(state, context = {}) {
     : `Oferta ${Math.min(state.round + 1, 8)} de 8`;
   const baskets = points
     .map(({ id, fruit, x, y, mobile }) => {
-      const inOffer = offered.includes(id);
+      const offerPosition = offered.indexOf(id);
+      const inOffer = offerPosition >= 0;
       const allowed = state.phase === "offer" || state.offer.includes(id);
       const lastOfferStart =
         state.baskets.length === 3 ? state.baskets[0].id : id;
@@ -96,8 +97,8 @@ export function renderBoard(state, context = {}) {
         state.phase === "offer"
           ? `Oferecer cestos ${ids.join(", ")}. Primeiro cesto: ${id}, ${FRUITS[fruit]}.`
           : `Escolher cesto ${id}, ${FRUITS[fruit]}.`;
-      return `<button type="button" class="quinhao-basket${inOffer ? " is-offered" : ""}" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;--basket-column:${mobile.column};--basket-row:${mobile.row}" ${actionAttributes({ type: "basket", basket: id })} ${disabled || !allowed ? "disabled" : ""} aria-label="${escapeHTML(label)}">
-      <span class="quinhao-basket-number" aria-hidden="true">${id}</span>${fruitArt(fruit, true)}
+      return `<button type="button" class="quinhao-basket${inOffer ? " is-offered" : ""}" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;--basket-column:${mobile.column};--basket-row:${mobile.row}" ${actionAttributes({ type: "basket", basket: id })} ${disabled || !allowed ? "disabled" : ""} aria-label="${escapeHTML(`${label}${inOffer ? ` Posição ${offerPosition + 1} de 3 na oferta.` : ""}`)}">
+      <span class="quinhao-basket-number" aria-hidden="true">${id}</span>${fruitArt(fruit, true)}${inOffer ? `<span class="quinhao-offer-position" aria-hidden="true">${offerPosition + 1}</span>` : ""}
     </button>`;
     })
     .join("");
