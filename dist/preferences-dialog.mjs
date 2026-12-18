@@ -13,7 +13,7 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
   dialog.setAttribute('aria-labelledby', 'preferences-title');
   dialog.innerHTML = `
     <div class="preferences-heading"><h2 id="preferences-title">Configurações</h2><button type="button" data-preferences-close aria-label="Fechar configurações">Fechar</button></div>
-    <p class="preferences-intro">Suas preferências ficam neste navegador. Elas não alteram fases, partidas ou conquistas.</p>
+    <p class="preferences-intro">Suas preferências ficam neste navegador. Elas não alteram as fases, as partidas nem o progresso salvo.</p>
     <section aria-labelledby="preferences-visual-title"><h3 id="preferences-visual-title">Visual do jogo</h3>
       <p data-skin-description></p><div data-skin-options class="preferences-options"></div></section>
     <section data-motion-slot aria-labelledby="preferences-motion-title"><h3 id="preferences-motion-title">Movimento</h3></section>
