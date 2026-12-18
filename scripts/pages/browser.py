@@ -1110,6 +1110,7 @@ def check_site(browser, base, out, label):
                     updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.grid-cell:not(.fixed)')).backgroundColor")
                     appearance.select_option("classic")
                     assert view.get_attribute("data-game-appearance") == "classic"
+                    assert page.locator(".table-shell-objective:visible").count() == 0
                     assert page.locator("#c-board").evaluate("(board, before) => board === before", board_before)
                     assert view.evaluate("el => getComputedStyle(el.querySelector('.grid-cell:not(.fixed)')).backgroundColor") != updated_style
                     assert page.evaluate("Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.pacto.v1')") == saved_before
@@ -1131,6 +1132,7 @@ def check_site(browser, base, out, label):
                     updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart")
                     appearance.select_option("classic")
                     assert view.get_attribute("data-game-appearance") == "classic"
+                    assert page.locator(".table-shell-objective:visible").count() == 0
                     assert page.locator("#s-boards").evaluate("(board, before) => board === before", board_before)
                     assert view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart") != updated_style
                     snapshots = appearance.evaluate("control => [control.saveBeforeVisual, control.saveAfterVisual]")
@@ -1153,6 +1155,7 @@ def check_site(browser, base, out, label):
                     updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.r-tutorial')).borderLeftWidth")
                     appearance.select_option("classic")
                     assert view.get_attribute("data-game-appearance") == "classic"
+                    assert page.locator(".table-shell-objective:visible").count() == 0
                     assert page.locator("#r-board").evaluate("(board, before) => board === before", board_before)
                     assert view.evaluate("el => getComputedStyle(el.querySelector('.r-tutorial')).borderLeftWidth") != updated_style
                     snapshots = appearance.evaluate("control => [control.saveBeforeVisual, control.saveAfterVisual]")
@@ -1160,6 +1163,29 @@ def check_site(browser, base, out, label):
                     assert page.evaluate("localStorage.getItem('intuicao.visual.repasse.v1')") == "classic"
                     appearance.select_option("updated")
                     assert view.get_attribute("data-game-appearance") == "updated"
+                table_objective = page.locator(".table-shell-objective:visible")
+                if label == "pages" and game not in {"light", "cut"}:
+                    table_objective.wait_for()
+                    assert table_objective.inner_text().strip()
+                    if width == 390 and game in {"desvio", "mosaico"}:
+                        # Em janela baixa, o painel não disputa largura com o tabuleiro.
+                        page.set_viewport_size({"width": 390, "height": 480})
+                        try:
+                            page.wait_for_function("""() => {
+                              const active = [...document.querySelectorAll(".table-shell-objective")]
+                                .find(node => node.getClientRects().length);
+                              const table = active?.parentElement;
+                              const surface = table?.querySelector(".approved-play-surface");
+                              const actions = table?.querySelector(".approved-action-panel");
+                              if (!surface || !actions) return false;
+                              const board = surface.getBoundingClientRect();
+                              const panel = actions.getBoundingClientRect();
+                              return board.width >= 300 && panel.top >= board.bottom && panel.width >= 300;
+                            }""")
+                        finally:
+                            page.set_viewport_size({"width": width, "height": height})
+                elif label == "pages":
+                    assert table_objective.count() == 0
                 if game == "light":
                     # O título editorial segue o sistema compartilhado, fora do tabuleiro.
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first

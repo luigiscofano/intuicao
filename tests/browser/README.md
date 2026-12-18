@@ -34,6 +34,8 @@ A passagem pelos jogos em computador e celular emulado também confere o tratame
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Renovo.
 
+A matriz confere o objetivo na mesa atualizada e o preserva ausente nas composições originais. Em Desvio e Mosaico, testa também 390 × 480 px: tabuleiro com pelo menos 300 px e ações abaixo sem ocupar uma coluna lateral.
+
 ## Conteúdo
 
 <details>

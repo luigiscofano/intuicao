@@ -5,6 +5,7 @@ import { arrangeActionSidebar } from './action-sidebar.mjs';
 import { VERSUS_GAMES } from "./versus/metadata.mjs";
 import { LOGIC_GAMES } from "./logica/metadata.mjs";
 import { GAME_GUIDANCE } from "./contextual-guidance.mjs";
+import { GAME_INFO } from "./game-info-content.mjs";
 
 // A composição visual reutiliza os nós dos controles: não duplica ações nem saves.
 export const GAME_PRESENTATION = Object.freeze({
@@ -197,6 +198,9 @@ export function initApprovedGameShell(doc = document, win = window) {
       const section = workspace.closest(".collection-lab, .lab");
       if (!section) return;
       section.classList.add("approved-game-section");
+      // As duas referências conservam a composição original.
+      const hasTableRefresh = game !== "light" && game !== "cut";
+      section.classList.toggle("table-shell-refresh", hasTableRefresh);
       workspace.classList.add("approved-workspace");
       surface.classList.add("approved-play-surface");
       const prefix = presentation.prefix;
@@ -222,6 +226,15 @@ export function initApprovedGameShell(doc = document, win = window) {
           element(doc, "div", "approved-heading-actions"),
         );
         section.insertBefore(heading, workspace);
+      }
+      const objectiveText = GAME_INFO[game]?.summary || GAME_GUIDANCE[game];
+      if (hasTableRefresh && objectiveText) {
+        let objective = section.querySelector(".table-shell-objective");
+        if (!objective) {
+          objective = element(doc, "p", "table-shell-objective");
+          section.insertBefore(objective, workspace);
+        }
+        setText(objective, objectiveText);
       }
       let panel = workspace.querySelector(".approved-action-panel");
       if (!panel) {

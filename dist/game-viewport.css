@@ -220,3 +220,29 @@ body.approved-game-view #main .viewport-game :is(.logic-board, .scene-wrap, .col
     grid-row:2 !important;
   }
 }
+
+/* O objetivo e a moldura pertencem à mesa, não às peças de cada jogo. */
+body.approved-game-view #main .table-shell-objective {
+  margin: 0 0 10px;
+  color: var(--approved-ink, #30412f);
+  font-size: clamp(.875rem, 1.6vw, 1rem);
+  line-height: 1.4;
+}
+body.approved-game-view #main [data-game-appearance="classic"] .table-shell-objective {
+  display: none;
+}
+body.approved-game-view #main .table-shell-refresh:not([data-game-appearance="classic"], [data-game-appearance="classic"] *) > .approved-workspace > .approved-play-surface {
+  border-color: var(--surface-line, #d9ddcf);
+  box-shadow: none;
+}
+
+/* Em janela estreita e baixa, deixe a página rolar em vez de espremer o tabuleiro. */
+@media (max-width: 650px) {
+  body.approved-game-view #main .viewport-game.table-shell-refresh:not([data-game-appearance="classic"], [data-game-appearance="classic"] *) > .approved-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.approved-game-view #main .viewport-game.table-shell-refresh:not([data-game-appearance="classic"], [data-game-appearance="classic"] *) .approved-workspace > .approved-action-panel {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+}
