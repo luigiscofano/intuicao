@@ -19,13 +19,17 @@ export function renderBoard(level, current, { selectedTool = 'select' } = {}) {
     }
   }
   for (let col = 0; col < level.width; col += 1) parts.push(text(x0 + col * step + size / 2, 29, String.fromCharCode(65 + col), 17));
-  for (const [a, b] of state.links) { const [ax, ay] = position(a); const [bx, by] = position(b); parts.push(`<path d="M${ax},${ay} L${bx},${by}" fill="none" stroke="${C.green}" stroke-width="7" stroke-linecap="round"/>`); }
+  // As ligações confirmadas são mais escuras que a grade e as molduras decorativas.
+  for (const [a, b] of state.links) {
+    const [ax, ay] = position(a), [bx, by] = position(b);
+    parts.push(`<path class="renovo-connection" d="M${ax},${ay} L${bx},${by}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>`);
+  }
   parts.push(`<g class="renovo-gesture-preview" pointer-events="none" aria-hidden="true"></g>`);
   for (const [key, kind] of Object.entries(level.pieces)) {
     const index = Number(key); const [x, y] = position(index); const selected = index === state.selected; const name = { S: 'semente', B: 'botão', F: 'folha' }[kind];
     const degree = state.links.filter((edge) => edge.includes(index)).length;
     const aria = `${label(index, level.width)}, ${name} ${kind === 'B' ? 'fixo' : 'fixa'}, ${degree} ${degree === 1 ? 'ligação' : 'ligações'}.${selected ? ' Peça selecionada; escolha a outra.' : selectedTool === 'clear' ? ' Clique para limpar suas ligações.' : ' Clique para selecionar.'}`;
-    const border = kind === 'B' ? C.gold : kind === 'F' ? C.blue : C.green;
+    const border = selected ? C.blue : C.edge;
     parts.push(`<g data-cell="${index}" role="button" tabindex="0" aria-pressed="${selected}" aria-label="${safe(aria)}">`, rect(x - 27, y - 27, 54, 54, C.paper, border, 2, '', 1.2), symbol(kind, x, y));
     if (selected) parts.push(rect(x - 31, y - 31, 62, 62, 'none', C.blue, 2, 'stroke-dasharray="4 5"'));
     parts.push(rect(x - size / 2 + 1, y - size / 2 + 1, size - 2, size - 2, 'none', 'none', 9, 'class="renovo-focus" pointer-events="all"'), '</g>');

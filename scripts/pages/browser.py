@@ -1190,6 +1190,9 @@ def check_site(browser, base, out, label):
                 if game == "mirante":
                     assert page.locator(".mirante-sightline").count() > 0
                     assert page.locator(".mirante-sightline").count() == page.locator(".mirante-observer").count()
+                if game == "renovo":
+                    first_frame = page.locator("#lg-board g[data-cell] > rect").first
+                    assert first_frame.get_attribute("stroke") == "#c6d1c5"
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()

@@ -1,5 +1,7 @@
 # RENOVO
 
+Os traços das ligações confirmadas ganham prioridade sobre molduras discretas; os três símbolos e o destaque da seleção continuam reconhecíveis.
+
 Jogo de ligações entre sementes, botões e folhas. Visual C1 Vereda leve aprovado: todas as células em #f4f5ec; semente orgânica P1 verde com hilo creme; botão B3 dourado em espiral; folha azul com nervura central e quatro tracinhos creme. As formas informam o tipo sem depender da cor. A AIIJ C1 do hero preserva os arquivos aprovados, inclusive seus símbolos mais simples, sem redesenho.
 
 ## Regras preservadas
