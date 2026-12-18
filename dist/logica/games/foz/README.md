@@ -1,5 +1,7 @@
 # FOZ
 
+Canais claros mostram as possibilidades, e setas escuras distinguem o caminho efetivamente indicado pelo jogador.
+
 Jogo de orientação de canais para uma única foz. A interface usa o vocabulário visual CERCO: placa branca, células marfim, suportes sálvia, foz âmbar e pinos nas pistas. Números, setas e círculo duplo conservam o significado sem depender da cor.
 
 ## Regras preservadas
