@@ -251,7 +251,9 @@ Um pequeno traço liga a seta de cada observador à borda da sua linha ou coluna
 
 Ligue semente, botão e folha em trios, sem cruzar as linhas.
 
-[![Área de jogo atual de RENOVO](docs/imagens/galeria-atual/renovo.png)](docs/imagens/galeria-atual/renovo.png)
+[![Captura da edição anterior de RENOVO](docs/imagens/galeria-atual/renovo.png)](docs/imagens/galeria-atual/renovo.png)
+
+Os traços das ligações confirmadas ganham prioridade sobre molduras discretas; os três símbolos e o destaque da seleção continuam reconhecíveis. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/renovo/README.md).
 

@@ -4,14 +4,16 @@
 
 Una cada semente a uma folha por um botão, formando trios que dobram uma vez e não se cruzam.
 
-## Área de jogo atual
+## Visual do tabuleiro
 
 <details>
-<summary>Expandir Área de jogo atual</summary>
+<summary>Expandir Visual do tabuleiro</summary>
+
+Os traços das ligações confirmadas ganham prioridade sobre molduras discretas; os três símbolos e o destaque da seleção continuam reconhecíveis.
 
 [![RENOVO: captura real da área de jogo](../../imagens/galeria-atual/renovo.png)](../../imagens/galeria-atual/renovo.png)
 
-*Captura local do código atual, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
+*Captura local da edição anterior a este ajuste visual, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
 
 
 </details>
