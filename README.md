@@ -89,7 +89,7 @@ A numeração é editorial, de 01 a 19. Os IDs técnicos permanecem estáveis pa
 
 **Campanha e duelo não são a mesma experiência.** As campanhas oferecem níveis; os Versus trabalham com mapas, preparação de partida, turnos e vencedor. Não recebem Desafio diário nem Modo sem parar. Os detalhes de cada modo e seus limites estão nos respectivos manuais; modos contínuos não devem ser confundidos automaticamente com geração ilimitada de fases inéditas.
 
-DIVISA, ÓRBITA, LASTRO, VAZANTE, ENLACE e DOBRA estão retirados do catálogo atual. Seus arquivos e registros continuam preservados. O catálogo histórico de ÓRBITA não carrega na biblioteca nem em **Conquistas**. Veja a [retirada no código](dist/retired-games.mjs) e o [registro histórico](docs/README-historico-2026-11-16.md).
+DIVISA, ÓRBITA, LASTRO, VAZANTE, ENLACE e DOBRA estão retirados do catálogo atual. Seus arquivos e registros continuam preservados. O catálogo histórico de ÓRBITA não carrega na biblioteca nem no cálculo legado de conquistas. Veja a [retirada no código](dist/retired-games.mjs) e o [registro histórico](docs/README-historico-2026-11-16.md).
 
 
 </details>
@@ -467,7 +467,7 @@ AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reún
 
 [Inventário completo, arquivos e critérios de uso](docs/identidade/aiij/README.md). Cada manual individual também apresenta sua própria AIIJ.
 
-Ícones de ação devem expressar função: voltar, desfazer, refazer, confirmar e informação. O [painel lateral](dist/action-sidebar.mjs), os [ícones de navegação](dist/game-nav-icons.mjs) e a [marca de conquistas](dist/platform-assets/conquistas-selo-botanico.svg) são pontos de referência, não oportunidades para criar outra linguagem a cada tela.
+Ícones de ação devem expressar função: voltar, desfazer, refazer, confirmar e informação. O [painel lateral](dist/action-sidebar.mjs) e os [ícones de navegação](dist/game-nav-icons.mjs) são pontos de referência, não oportunidades para criar outra linguagem a cada tela. A [marca de conquistas](dist/platform-assets/conquistas-selo-botanico.svg) fica arquivada como referência histórica.
 
 ### Manuais visuais
 
@@ -496,7 +496,7 @@ Os esquemas são **ilustrativos**, não screenshots nem soluções completas. As
 - **Primeira jogada:** o [protocolo de medição](docs/qualidade/PRIMEIRA-JOGADA.md) separa abertura, início e resposta do jogo, sem coletar dados de visitantes.
 - **Movimento:** em **Configurações → Movimento → Reduzir animações**, os exemplos de **Como jogar** ficam estáticos e os efeitos do jogo são reduzidos, sem mudar ações ou progresso. Em **Reflexos**, o raio aparece por inteiro logo após o disparo, sem animação de percurso. O [módulo compartilhado](dist/motion-preference.mjs) também respeita a preferência do aparelho.
 - **Teclado:** elementos interativos precisam manter nome acessível e foco visível.
-- **Conquistas:** progresso e missões integram o backup; veja os [critérios documentados](docs/conquistas/README.md).
+- **Progresso e backup:** o site não mostra mais a galeria de Conquistas, os avisos de missões nem seus contadores nos cartões. O progresso das campanhas e os registros locais de missões continuam no backup; veja os [critérios históricos](docs/conquistas/README.md).
 
 A acessibilidade é um processo de verificação, não uma garantia absoluta de conformidade. A cobertura e suas limitações estão em [qualidade](docs/qualidade/README.md) e [testes](tests/README.md).
 

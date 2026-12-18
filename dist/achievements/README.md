@@ -1,5 +1,7 @@
 # Conquistas e missões do Intuição
 
+> **Interface arquivada.** A aplicação não monta a galeria nem as notificações de Conquistas. Os módulos de registro, consulta legada e compatibilidade com backups permanecem; o README abaixo conserva o contrato e a descrição da interface anterior.
+
 **Luigi Scofano de Araujo**
 
 Este módulo reúne dez conquistas gerais e sessenta e quatro missões específicas dos 25 jogos. A galeria usa setenta e quatro emblemas SVG distintos. As regras dos jogos continuam em seus motores; o sistema de conquistas observa evidências que esses motores e os registros de campanha já oferecem.

@@ -10,6 +10,8 @@ O relatório `primeira-jogada.json` mede a rota biblioteca → Reflexos → fase
 
 Se a validação de movimento reduzido em Reflexos, ação ignorada em Foz ou anúncios de Quinhão falhar, consulte o nome do cenário, a largura, a rota final e as falhas de rede ou de JavaScript nos logs do GitHub Actions. O diagnóstico preserva a falha original e não altera regras, tempos-limite nem tentativas.
 
+A matriz de publicação também verifica em desktop e celular emulado que `?screen=achievements` retorna à biblioteca sem montar galeria ou avisos, mantendo Configurações disponível. A verificação de backup continua restaurando os registros antigos e exige a descrição neutra desses registros na prévia de importação publicada.
+
 ## Conteúdo
 
 <details>

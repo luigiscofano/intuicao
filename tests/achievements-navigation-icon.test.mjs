@@ -2,12 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-test('Conquistas mantém sua rota e recebe somente o selo decorativo aprovado', () => {
-  const button = read('dist/index.html').match(/<button[^>]*id="achievements-open"[\s\S]*?<\/button>/)[0];
-  assert.match(button, /Conquistas/);
-  assert.match(button, /class="header-achievements"/);
-  assert.match(button, /alt="" aria-hidden="true"/);
-  assert.doesNotMatch(button, /✦/);
+test('selo histórico de Conquistas permanece arquivado, mas não aparece no cabeçalho', () => {
+  const html = read('dist/index.html');
+  assert.doesNotMatch(html, /achievements-open|header-achievements|conquistas-selo-botanico\.svg/);
   const svg = read('dist/platform-assets/conquistas-selo-botanico.svg');
   assert.equal((svg.match(/<path /g) || []).length, 3);
   for (const [, color] of svg.matchAll(/(?:fill|stroke)="([^"]+)"/g)) {
