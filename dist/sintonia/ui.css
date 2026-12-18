@@ -226,3 +226,46 @@ body:has(#sintonia:not([hidden])>.level-screen)>footer{position:relative;z-index
 #sintonia .s-board-heading{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 14px;align-items:start;justify-content:normal;gap:2px;min-height:0}
 #sintonia .s-board-heading h3{min-width:0;overflow-wrap:anywhere}
 #sintonia .s-board-heading>span{display:block;height:14px;line-height:14px;font-weight:750;white-space:nowrap}
+
+/* Os mapas e o comando compartilhado ficam na mesma leitura vertical. */
+#sintonia[data-game-appearance="updated"] .s-board-surface {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  justify-items:center;
+  align-items:start;
+  padding-inline:clamp(6px,2vw,18px);
+  background:#fffdf6;
+}
+#sintonia[data-game-appearance="updated"] .s-board-surface>.s-play-area {
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  min-width:0;
+}
+#sintonia[data-game-appearance="updated"] .s-boards {
+  column-gap:clamp(8px,2vw,20px);
+  justify-items:center;
+}
+#sintonia[data-game-appearance="updated"] .s-boards > .s-animal-board {
+  text-align:center;
+}
+#sintonia[data-game-appearance="updated"] .s-board-surface>.s-command-row {
+  grid-column:1;
+  grid-row:2;
+  width:100%;
+  margin:0;
+  padding:8px 0 0;
+  border-top:1px solid #dde1d2;
+  justify-content:center;
+}
+#sintonia[data-game-appearance="updated"] .s-board-surface>.result-motion {
+  grid-column:1;
+  grid-row:3;
+  width:100%;
+}
+@media (max-width:470px) {
+  #sintonia[data-game-appearance="updated"] .s-board-surface>.s-command-row {
+    column-gap:8px;
+  }
+}

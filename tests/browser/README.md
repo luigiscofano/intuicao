@@ -16,6 +16,8 @@ A verificação de ELO joga a primeira fase com teclado ou toque, confere a dife
 
 Para PACTO, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
 
+Para SINTONIA, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
+
 ## Conteúdo
 
 <details>
