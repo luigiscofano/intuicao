@@ -10,6 +10,9 @@ test('80 fases preservam posições, formas, estoque e alvos acessíveis', () =>
     const svg = renderBoard(level, initialState(level));
     assert.equal((svg.match(/role="button"/g) || []).length, level.rows * level.cols);
     assert.equal((svg.match(/class="mirante-observer"/g) || []).length, Object.values(level.observers).flat().filter(v => v !== null).length);
+    const sightlines = [...svg.matchAll(/<path class="mirante-sightline"[^>]*>/g)];
+    assert.equal(sightlines.length, Object.values(level.observers).flat().filter(v => v !== null).length);
+    for (const [line] of sightlines) assert.match(line, /pointer-events="none" aria-hidden="true"/);
     assert.equal((svg.match(/tabindex="0"/g) || []).length, level.rows * level.cols);
     assert.doesNotMatch(svg, /undefined|NaN|onclick|oncontextmenu/);
     const geometry = miranteGeometry(level);

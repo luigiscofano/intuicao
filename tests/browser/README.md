@@ -30,6 +30,8 @@ A passagem pelos jogos em computador e celular emulado também confere o tratame
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Refúgio.
 
+A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Mirante.
+
 ## Conteúdo
 
 <details>

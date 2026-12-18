@@ -84,8 +84,8 @@ test('interface atual preserva controles e arte do MIRANTE sem congelar a casca 
  assert.match(read('dist/approved-game-shell.mjs'), /hero\.append\(band\)/);
  assert.doesNotMatch(read('dist/approved-game-shell.mjs'), /const tiles = element/);
  assert.match(read('dist/approved-game-shell.css'), /\.approved-tiles\.approved-tiles--mirante[^}]*mirante-aiij-a\.png/s);
- // A coesão não recebe autorização para reescrever motor, catálogo, arte ou interação do jogo.
- for (const file of ['engine.mjs', 'campaign.mjs', 'index.mjs', 'view.mjs', 'view.css', 'art.mjs']) {
+ // O renderizador tem o escopo visual autorizado verificado em tests/logica; motor, catálogo, arte e controles não mudam.
+ for (const file of ['engine.mjs', 'campaign.mjs', 'index.mjs', 'view.css', 'art.mjs']) {
    const path = `dist/logica/games/mirante/${file}`;
    // Desconta apenas a assinatura decorativa aprovada posteriormente.
    const source = read(path)

@@ -1187,6 +1187,9 @@ def check_site(browser, base, out, label):
                 if game == "refugio":
                     assert page.locator(".refugio-board pattern").first.get_attribute("width") == "10"
                     assert page.locator(".refugio-board pattern path").first.get_attribute("stroke-opacity") == ".64"
+                if game == "mirante":
+                    assert page.locator(".mirante-sightline").count() > 0
+                    assert page.locator(".mirante-sightline").count() == page.locator(".mirante-observer").count()
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()
