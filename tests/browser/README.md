@@ -14,6 +14,8 @@ A matriz de publicação também verifica em desktop e celular emulado que `?scr
 
 A verificação de ELO joga a primeira fase com teclado ou toque, confere a diferença entre pino e peça e verifica a animação só das novas ligações, incluindo o sistema em movimento reduzido. A matriz também carrega a fase 80 e guarda a imagem do tabuleiro e de suas pistas nos dois tamanhos.
 
+Para PACTO, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
+
 ## Conteúdo
 
 <details>
