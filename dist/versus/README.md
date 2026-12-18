@@ -168,3 +168,6 @@ com jogadores.
 
 </details>
 
+## Placar no tabuleiro
+
+Mosaico, Quinhão, Estalo e Acorde compartilham o tratamento compacto de turno e placar com Broto e Cerco. Os símbolos e nomes dos jogadores permanecem legíveis sem depender apenas das cores. Cada duelo mantém sua apresentação de peças e seus controles.
