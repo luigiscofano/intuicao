@@ -159,3 +159,9 @@ body.approved-game-view .quinhao-offer-position {
 /* A prévia pontilhada distingue o plano da cadeia efetivamente disparada. */
 body.approved-game-view .estalo-pulse-path polyline { stroke: #39674a; }
 body.approved-game-view .estalo-pulse-path--preview polyline { stroke-dasharray: 9 7; }
+
+/* Linha pontilhada só na prévia, em contraste com o eixo legal atual. */
+body.approved-game-view .acorde-cell--next-row { border-block-end: 2px dashed #23566a; }
+body.approved-game-view .acorde-cell--next-column { border-inline-end: 2px dashed #23566a; }
+body.approved-game-view .acorde-next-axis { color: #23566a; }
+body.approved-game-view .acorde-instrument-heading:has(.acorde-next-axis) { flex-wrap: wrap; }

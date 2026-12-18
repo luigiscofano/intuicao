@@ -102,7 +102,7 @@ function compactCollections(state, preview) {
   </table>`;
 }
 
-function renderCell(state, cell, legalCells, pendingMove, disabled) {
+function renderCell(state, cell, legalCells, pendingMove, disabled, nextAxis) {
   const symbol = state.board[cell];
   const active = getActiveAxis(state);
   const inAxis =
@@ -110,8 +110,13 @@ function renderCell(state, cell, legalCells, pendingMove, disabled) {
       ? Math.floor(cell / getAcordeMap(state).cols) === active.index
       : cell % getAcordeMap(state).cols === active.index;
   const selected = pendingMove?.type === "collect" && pendingMove.cell === cell;
+  const map = getAcordeMap(state);
+  const onNextAxis = nextAxis && (nextAxis.kind === "row"
+    ? Math.floor(cell / map.cols) === nextAxis.index
+    : cell % map.cols === nextAxis.index);
   const classes = [
     "acorde-cell",
+    onNextAxis ? `acorde-cell--next-${nextAxis.kind}` : "",
     inAxis && !state.result ? "acorde-cell--active" : "",
     selected ? "acorde-cell--selected" : "",
     symbol === null ? "acorde-cell--empty" : "",
@@ -143,6 +148,10 @@ export function renderBoard(state, context = {}) {
   );
   const pendingMove = context.pendingMove ?? null;
   const preview = context.previewState ?? null;
+  // A prévia não muda os destinos válidos do turno atual.
+  const nextAxis = pendingMove?.type === "collect" && preview && !preview.result
+    ? getActiveAxis(preview)
+    : null;
   const disabled = Boolean(context.disabled || state.result);
   const columns =
     '<span class="acorde-axis-corner" aria-hidden="true"></span>' +
@@ -160,7 +169,7 @@ export function renderBoard(state, context = {}) {
     return (
       label +
       Array.from({ length: map.cols }, (_, column) =>
-        renderCell(state, row * map.cols + column, legalCells, pendingMove, disabled),
+        renderCell(state, row * map.cols + column, legalCells, pendingMove, disabled, nextAxis),
       ).join("")
     );
   }).join("");
@@ -169,6 +178,7 @@ export function renderBoard(state, context = {}) {
     <div class="acorde-instrument-heading">
       <span>${playerMark(state.player)} ${state.result ? "Instrumento encerrado" : `${playerName(state.player)} · ${axisLabel(state)}`}</span>
       <span>${state.board.filter((symbol) => symbol !== null).length} sinos restantes</span>
+      ${nextAxis ? `<span class="acorde-next-axis">${playerMark(preview.player)} Próxima: ${axisLabel(preview)}</span>` : ""}
     </div>
     <div class="acorde-board" role="group" aria-label="Instrumento de ${map.rows} linhas e ${map.cols} colunas. ${escapeHTML(getStatus(state))}">
       ${columns}${rows}
