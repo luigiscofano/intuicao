@@ -20,6 +20,8 @@ Para SINTONIA, a matriz confere a alternância de **Visual** sem recriar o tabul
 
 Para REPASSE, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
 
+A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Prumo.
+
 ## Conteúdo
 
 <details>

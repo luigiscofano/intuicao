@@ -1890,7 +1890,7 @@ export function initCollection({ hideOriginal }) {
           label += ", toque para posicionar ou mover";
       } else if (game === "prumo") {
         const a = s.assignments[i];
-        color = a < 0 ? "#fffefa" : COLORS[a % COLORS.length];
+        color = "#fffefa";
         content =
           a < 0
             ? ""
@@ -1961,6 +1961,24 @@ export function initCollection({ hideOriginal }) {
           if (c === level.cols - 1) classes.push("elo-region-right");
         } else {
           borders = `border-top-width:${topBoundary ? 3 : 1}px;border-left-width:${leftBoundary ? 3 : 1}px;border-bottom-width:${r === level.rows - 1 ? 3 : 1}px;border-right-width:${c === level.cols - 1 ? 3 : 1}px;`;
+        }
+      }
+      if (game === "prumo") {
+        const row = Math.floor(i / level.cols), col = i % level.cols;
+        const assignments = s.assignments, piece = assignments[i];
+        const edges = [
+          ["top", row > 0 ? i - level.cols : -1],
+          ["left", col > 0 ? i - 1 : -1],
+          ["bottom", row + 1 < level.rows ? i + level.cols : -1],
+          ["right", col + 1 < level.cols ? i + 1 : -1],
+        ];
+        // A cor pertence ao apoio e ao perímetro, não às casas preenchidas.
+        if (piece >= 0) {
+          const tone = COLORS[piece % COLORS.length];
+          borders += edges
+            .filter(([, neighbor]) => neighbor < 0 || assignments[neighbor] !== piece)
+            .map(([side]) => `border-${side}:2px solid color-mix(in srgb,${tone},#344d40 55%);`)
+            .join("");
         }
       }
       cells += `<button data-cell="${i}" class="grid-cell ${classes.join(" ")}" style="background:${color};${borders}${checkFadeByCell.has(i) ? `--pacto-fade-offset:-${checkFadeByCell.get(i)}ms;` : ""}${pactoErrors?.fadeByCell.has(i) ? `--pacto-fade-offset:-${pactoErrors.fadeByCell.get(i)}ms;` : ""}" aria-label="${esc(label)}"${game === "desvio" ? ` aria-pressed="${duelPreview === i}"` : ""}${errorsByCell.has(i) ? ` aria-invalid="true" aria-describedby="${game === "prumo" ? "c-check-status" : "c-live-errors c-check-status"}"` : ""} title="${esc(label)}">${content}${showCoordinates ? `<span class="cell-coordinate">${coord(i, level)}</span>` : ""}</button>`;
@@ -2034,7 +2052,7 @@ export function initCollection({ hideOriginal }) {
       level.supports.forEach((p, i) => {
         const x = 50 + p.x2 * 50,
           y = 50 + p.y2 * 50;
-        a += `<g data-support="${i}" tabindex="0" role="button" aria-label="Selecionar apoio ${String.fromCharCode(65 + i)}" class="support-marker ${selected === i ? "selected-support" : ""}" transform="translate(${x} ${y})"><circle r="19" fill="#fffefa" stroke="#344c3c" stroke-width="2"/><text text-anchor="middle" y="7" font-size="21" font-weight="700">${String.fromCharCode(65 + i)}</text></g>`;
+        a += `<g data-support="${i}" tabindex="0" role="button" aria-label="Selecionar apoio ${String.fromCharCode(65 + i)}" class="support-marker ${selected === i ? "selected-support" : ""}" style="--prumo-support:${COLORS[i % COLORS.length]}" transform="translate(${x} ${y})"><circle r="19" fill="#fffefa" stroke="#344c3c" stroke-width="2"/><text text-anchor="middle" y="7" font-size="21" font-weight="700">${String.fromCharCode(65 + i)}</text></g>`;
       });
     return `<svg class="board-overlay" preserveAspectRatio="none" viewBox="0 0 ${w} ${h}" aria-label="Conexões e apoios">${a}</svg>`;
   }
