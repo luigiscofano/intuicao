@@ -11,7 +11,7 @@ Um puzzle de lógica em que pontos de regiões diferentes formam um circuito fec
 
 [![ELO: captura real da área de jogo](../../imagens/galeria-atual/elo.png)](../../imagens/galeria-atual/elo.png)
 
-*Captura local do código atual, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
+*Captura local da apresentação anterior, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
 
 
 </details>
@@ -93,6 +93,8 @@ Essas são intenções de design e oportunidades de prática, não resultados ac
 
 <details>
 <summary>Expandir Identidade visual e leitura</summary>
+
+O tabuleiro usa tons suaves de papel e contornos entre regiões. A letra aparece no começo de cada região e volta a aparecer na casa com foco de teclado; os rótulos de todas as casas ainda incluem a região. Pinos fixos têm aro com centro marcado, enquanto pontos jogados são preenchidos. Só ligações recém-formadas recebem animação breve, desativada na preferência de movimento reduzido do sistema ou do Intuição.
 
 As cores, peças e ilustrações ajudam a distinguir estados e ações. A arte não concede poderes ou altera as regras. Veja a [galeria da identidade](../../identidade/README.md) e os [recursos de fauna e flora](../../../README.md#fauna-flora-e-objetos-com-funcao).
 

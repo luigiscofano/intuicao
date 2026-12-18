@@ -12,6 +12,8 @@ Se a validação de movimento reduzido em Reflexos, ação ignorada em Foz ou an
 
 A matriz de publicação também verifica em desktop e celular emulado que `?screen=achievements` retorna à biblioteca sem montar galeria ou avisos, mantendo Configurações disponível. A verificação de backup continua restaurando os registros antigos e exige a descrição neutra desses registros na prévia de importação publicada.
 
+A verificação de ELO joga a primeira fase com teclado ou toque, confere a diferença entre pino e peça e verifica a animação só das novas ligações, incluindo o sistema em movimento reduzido. A matriz também carrega a fase 80 e guarda a imagem do tabuleiro e de suas pistas nos dois tamanhos.
+
 ## Conteúdo
 
 <details>

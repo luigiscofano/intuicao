@@ -159,9 +159,11 @@ Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.
 
 Coloque um ponto em cada região e forme um único caminho fechado.
 
+O tabuleiro de ELO agora usa papel em tons suaves, divisas legíveis e um circuito em destaque; o aro ajuda a reconhecer o pino fixo sem depender da cor. As regras e os saves não mudaram.
+
 Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas regiões já têm ponto e quantas ligações foram feitas. **Pontos** e **Descartes** indicam a ferramenta ativa; um descarte não conta como ponto. Use **Confirmar resposta** para validar a volta.
 
-[![Área de jogo atual de ELO](docs/imagens/galeria-atual/elo.png)](docs/imagens/galeria-atual/elo.png)
+[![Área de jogo de ELO antes do refinamento do tabuleiro](docs/imagens/galeria-atual/elo.png)](docs/imagens/galeria-atual/elo.png)
 
 [Objetivo, regras, controles e implementação](docs/jogos/elo/README.md).
 
