@@ -10,7 +10,7 @@ export function createGameAppearance(host, game, scope = globalThis) {
   } catch {
     // Em navegação restrita, a preferência permanece disponível nesta sessão.
   }
-  const apply = () => { host.setAttribute("data-game-appearance", current); };
+  const apply = () => { host.setAttribute?.("data-game-appearance", current); };
   function mount(anchor, position = "beforeend") {
     apply();
     if (!anchor?.insertAdjacentHTML) return;
@@ -35,5 +35,5 @@ export function createGameAppearance(host, game, scope = globalThis) {
       }
     };
   }
-  return { mount, leave: () => { host.removeAttribute("data-game-appearance"); } };
+  return { mount, leave: () => { host.removeAttribute?.("data-game-appearance"); } };
 }
