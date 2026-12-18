@@ -117,37 +117,19 @@ function harness(url = "https://example.test/") {
     ),
     categories = el();
   categories.querySelectorAll = () => filters;
-  const tabs = el(),
-    buttons = ["games", "achievements"].map((x) => el({ screen: x }));
-  tabs.querySelectorAll = () => buttons;
-  const title = el(),
-    back = el(),
-    awards = el();
-  awards.querySelector = () => title;
+  const title = el(), back = el();
   const nodes = {
     categories,
     "category-back": back,
     "category-title": title,
     "library-visible-count": el(),
-    achievements: awards,
-    "library-navigation": tabs,
   };
-  let hidden = 0,
-    renders = 0;
+  let hidden = 0;
   const context = {
     URL,
     URLSearchParams,
     LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, retiredGameFromLocation, retiredGameCategory,
     VERSUS_GAME_IDS: VERSUS_IDS,
-    MISSION_UNLOCK_EVENT: "intuicao:missions-unlocked",
-    initMissionNotifications() {},
-    initAchievementsPanel() {
-      awards.hidden = true;
-      return {
-        open() { awards.hidden = false; renders++; },
-        close() { awards.hidden = true; },
-      };
-    },
     location: new URL(url),
     history: {
       state: null,
@@ -165,16 +147,12 @@ function harness(url = "https://example.test/") {
     },
     readAchievements() {
       return {
-        missions: [],
         games: ids
           .filter(
             (id) => !["desvio", "broto", "cerco", ...VERSUS_IDS].includes(id),
           )
           .map((id) => ({ id, completed: 3, total: 80 })),
       };
-    },
-    renderAchievements() {
-      renders++;
     },
   };
   vm.createContext(context);
@@ -202,17 +180,11 @@ function harness(url = "https://example.test/") {
     nav,
     categories,
     filters,
-    tabs,
-    buttons,
     title,
     back,
-    awards,
     click,
     get hidden() {
       return hidden;
-    },
-    get renders() {
-      return renders;
     },
   };
 }
@@ -247,7 +219,6 @@ test("a biblioteca mostra 19 jogos e preserva integralmente os 10 cartões origi
   const h = harness();
   assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
   assert.equal(h.title.textContent, "Todos os jogos");
-  assert.ok(h.awards.hidden);
   assert.equal(h.cards.filter((x) => x.clicked).length, 0);
 });
 test("filters and all-games return preserve cards and info visibility", () => {
@@ -264,16 +235,26 @@ test("filters and all-games return preserve cards and info visibility", () => {
   }
   assert.equal(h.hidden, 5);
 });
-test("rota legada de conquistas abre painel sobre a biblioteca", () => {
+test("links de conquistas abrem a biblioteca sem painel e preservam a rota de jogo", () => {
   const h = harness("https://example.test/?screen=achievements");
+  assert.equal(h.context.location.search, "");
   assert.equal(h.nav.hidden, false);
-  assert.equal(h.awards.hidden, false);
-  assert.equal(h.renders, 1);
   assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
-  h.context.location = new URL("https://example.test/?category=logica");
+  assert.equal(h.introClasses.has("library-intro-collapsed"), false);
+  assert.doesNotMatch(html, /id="achievements(?:-open)?"/);
+
+  h.context.location = new URL("https://example.test/?screen=achievements&game=elo");
   h.context.window.popstate();
-  assert.equal(h.awards.hidden, true);
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 10);
+  assert.equal(h.context.location.search, "?game=elo");
+  assert.equal(h.cards.find((card) => cardId(card) === "elo").clicked, 1);
+});
+test("os cartões mostram progresso de campanha, sem resumo de missões", () => {
+  const h = harness();
+  const campaign = h.cards.find((card) => cardId(card) === "elo");
+  const duel = h.cards.find((card) => cardId(card) === "cerco");
+  assert.equal(campaign.progress.textContent, "Campanha · 3 / 80 concluídos");
+  assert.equal(duel.progress.hidden, true);
+  assert.equal(duel.progress.textContent, "");
 });
 test("as rotas diretas dos 19 jogos acionam exatamente o handler correspondente", () => {
   for (const game of ALL_IDS) {
@@ -404,18 +385,7 @@ test("título antecede filtros na linha compacta da biblioteca", () => {
   assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="library-controls"'));
 });
 
-// A opção A aprovada abre Conquistas como consulta, não como uma tela substituta.
-test("painel de conquistas não recolhe a introdução da biblioteca", () => {
-  const h = harness("https://example.test/?screen=achievements");
-  assert.equal(h.awards.hidden, false);
-  assert.equal(h.nav.hidden, false);
-  assert.equal(h.introClasses.has("library-intro-collapsed"), false);
-  h.context.location = new URL("https://example.test/?category=logica");
-  h.context.window.popstate();
-  assert.equal(h.awards.hidden, true);
-  assert.equal(h.introClasses.has("library-intro-collapsed"), false);
-});
-test("introdução recolhe ao jogar e retorna ao sair, independentemente de conquistas", () => {
+test("introdução recolhe ao jogar e retorna ao sair", () => {
   const h = harness();
   h.click(h.nav, h.cards[0]);
   assert.equal(h.nav.hidden, true);

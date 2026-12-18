@@ -1124,9 +1124,12 @@ def check_site(browser, base, out, label):
                     sender.close()
                 check_catalog_cards(page, base, width, path)
                 check_library_desk(page, base, width)
-            page.goto(urljoin(base, "?screen=achievements"))
-            page.locator("#achievements").wait_for()
-            capture(page, path / "conquistas.png")
+            if label == "pages":
+                page.goto(urljoin(base, "?screen=achievements"))
+                page.wait_for_url(base)
+                page.locator("#library-feature").wait_for()
+                assert page.locator("#achievements-open, #achievements-dialog, #achievements, .mission-notice").count() == 0
+                assert page.get_by_role("button", name="Configurações").is_visible()
             if label == "pages" and width == 1280:
                 for alias, category in [("trama","versus"), ("vertice","versus"),
                                         ("orbita","logica"), ("divisa","logica"),

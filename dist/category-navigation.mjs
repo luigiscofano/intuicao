@@ -1,10 +1,8 @@
 import { GAME_INFO } from "./game-info-content.mjs";
-import { initAchievementsPanel } from "./achievements-panel.mjs";
 import { readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, LIBRARY_PREFERENCES_KEY } from './library-preferences.mjs';
 import { retiredGameFromLocation, retiredGameCategory } from "./retired-games.mjs";
 import { VERSUS_GAME_IDS } from "./versus/metadata.mjs";
 import { readAchievements } from "./achievements.mjs";
-import { initMissionNotifications } from "./achievements/notifications.mjs";
 
 // A navegação controla somente a tela. Cada jogo continua responsável pelo save.
 export const CATEGORY_GAMES = Object.freeze({
@@ -43,15 +41,12 @@ const cardGame = (card) =>
   card.dataset.versus;
 
 export function initCategoryNavigation({ hideGames, refreshLightFeature, restoreLightPhase }) {
-  initMissionNotifications();
   const navigation = document.querySelector("#main > .games");
   const categories = document.getElementById("categories");
   const back = document.getElementById("category-back");
   const title = document.getElementById("category-title");
-  const achievements = document.getElementById("achievements");
-  const achievementPanel = initAchievementsPanel(document, window);
   // Permite montar os jogos isoladamente, inclusive nos testes legados.
-  if (!navigation || !categories || !back || !title || !achievements)
+  if (!navigation || !categories || !back || !title)
     return;
 
   const originalLibraryNodes = [...navigation.children];
@@ -139,7 +134,6 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       filter: ["favorites", "recent"].includes(parameters.get("mesa")) ? parameters.get("mesa") : "all",
       day: game === "light" ? parameters.get("dia") : null,
       phase: game === "light" ? parameters.get("fase") : null,
-      screen: parameters.get("screen") === "achievements" ? "achievements" : null,
       game: cards.some((card) => cardGame(card) === game) ? game : null,
       category: CATEGORY_GAMES[parameters.get("category")]
         ? parameters.get("category")
@@ -169,11 +163,10 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       const campaign = progress.games.find(
         (game) => game.id === cardGame(card),
       );
-      const missions = progress.missions.filter(mission =>
-        mission.gameId === cardGame(card) || mission.gameIds?.includes(cardGame(card)));
+      summary.hidden = !campaign;
       summary.textContent = campaign
         ? `Campanha · ${campaign.completed} / ${campaign.total} concluídos`
-        : `Missões · ${missions.filter(mission => mission.unlocked).length} / ${missions.length} conquistadas`;
+        : "";
     }
   }
 
@@ -298,6 +291,12 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   });
 
   function restoreRoute() {
+    // Links antigos continuam abrindo a biblioteca ou o jogo, sem reabrir a galeria.
+    const legacyUrl = new URL(location.href);
+    if (legacyUrl.searchParams.get("screen") === "achievements") {
+      legacyUrl.searchParams.delete("screen");
+      history.replaceState(history.state, "", legacyUrl);
+    }
     const route = routeFromLocation();
     if (route.retired) {
       const url = new URL(location.href);
@@ -316,8 +315,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       game: route.game,
     });
     if (!route.game) {
-      if (!route.screen) restoreLibraryPosition(returnPosition);
-      if (route.screen === "achievements") achievementPanel?.open();
+      restoreLibraryPosition(returnPosition);
       return;
     }
     restoring = true;
@@ -328,10 +326,9 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     } finally {
       restoring = false;
     }
-    if (route.screen === "achievements") achievementPanel?.open();
   }
 
-  window.addEventListener("popstate", () => { achievementPanel?.close(); restoreRoute(); });
+  window.addEventListener("popstate", restoreRoute);
   window.addEventListener("storage", event => {
     if (event.key === LIBRARY_PREFERENCES_KEY) {
       preferences = readLibraryPreferences(storage, allowedGames);

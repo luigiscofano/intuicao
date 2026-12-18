@@ -119,7 +119,7 @@ body:not(.approved-game-view) > main {
 #main > .intro.library-intro-collapsed {
   display: none !important;
 }
-#main > .games > button .game-card-progress {
+#main > .games > button .game-card-progress:not([hidden]) {
   display: block;
   margin-top: 12px;
   font-size: 13px;

@@ -1,5 +1,7 @@
 # Conquistas do Intuição
 
+> **Arquivo histórico.** O site atual não exibe a galeria de Conquistas, avisos ou contadores de missões. Links antigos abrem a biblioteca ou o jogo indicado. Os registros existentes e as regras de backup continuam preservados; as instruções e capturas abaixo descrevem a interface anterior.
+
 **Luigi Scofano de Araujo · edição de 11 de novembro de 2026**
 
 O sistema reúne **74 conquistas**: dez marcos gerais e **64 missões**. A [ampliação aprovada](MISSOES-APROVADAS-2026-11-11.md) acrescenta quatorze objetivos aos cinquenta originais; Colheita dupla reutiliza a missão de BROTO existente.
