@@ -4,14 +4,16 @@
 
 Separe os marcos em espaços livres, usando apenas barreiras que realmente separam dois refúgios.
 
-## Área de jogo atual
+## Visual do tabuleiro
 
 <details>
-<summary>Expandir Área de jogo atual</summary>
+<summary>Expandir Visual do tabuleiro</summary>
+
+A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os estados de casa continuam distinguindo barreira, livre e indecidida.
 
 [![REFÚGIO: captura real da área de jogo](../../imagens/galeria-atual/refugio.png)](../../imagens/galeria-atual/refugio.png)
 
-*Captura local do código atual, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
+*Captura local da edição anterior a este ajuste visual, com estado de demonstração, sem cursor ou dados pessoais. [Proveniência e limites](../../imagens/galeria-atual/README.md). Não representa uma solução nem comprova todos os estados da partida.*
 
 
 </details>

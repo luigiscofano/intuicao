@@ -1,5 +1,7 @@
 # REFÚGIO
 
+A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os estados de casa continuam distinguindo barreira, livre e indecidida.
+
 Jogo individual de separação por barreiras com função local. Módulos puros sem
 DOM, armazenamento ou resolução automática da campanha no carregamento. O host
 administra navegação, histórico, reinício, tentativas e gabarito explícito.

@@ -29,7 +29,8 @@ function renderBoardSvg(level, state, { selectedTool = 'cycle', skin = 'normal' 
   const id = `refugio-${String(level.id || 'board').replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const pieces = [`<svg class="refugio-board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" role="group" aria-labelledby="${id}-title" aria-describedby="${id}-desc" data-tool="${escape(selectedTool)}">`];
   pieces.push(`<title id="${id}-title">Tabuleiro de REFÚGIO, ${level.rows} linhas e ${level.cols} colunas</title><desc id="${id}-desc">Cada região livre deve conter um marco. Cada barreira deve tocar exatamente duas regiões diferentes. Círculo significa livre, hachura significa barreira, ponto pequeno significa indecisão e pino no canto significa pista fixa. Números identificam os marcos, sem indicar área.</desc>`);
-  pieces.push(`<defs><pattern id="${id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="${C.sage}"/><path d="M-2 7L7 -2M0 9L9 0" stroke="${C.sageEdge}" stroke-width="1.5"/></pattern></defs>`);
+  // O contorno continua distinguindo a barreira mesmo com a trama mais leve.
+  pieces.push(`<defs><pattern id="${id}-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${C.sage}"/><path d="M-2 2L2 -2M0 10L10 0M8 12L12 8" stroke="${C.sageEdge}" stroke-width="1.2" stroke-opacity=".64"/></pattern></defs>`);
   pieces.push(`<rect x="${x0 - 14}" y="${y0 - 14}" width="${gridWidth + 28}" height="${gridHeight + 28}" rx="17" fill="#FFFFFF" stroke="${C.frame}" stroke-width="2"/>`);
   for (let col = 0; col < level.cols; col += 1) pieces.push(text(x0 + col * pitch + size / 2, y0 - 32, String.fromCharCode(65 + col), 20, 'font-weight="700"'));
   for (let row = 0; row < level.rows; row += 1) pieces.push(text(x0 - 32, y0 + row * pitch + size / 2, row + 1, 20, 'font-weight="700"'));

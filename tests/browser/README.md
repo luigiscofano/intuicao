@@ -28,6 +28,8 @@ A passagem pelos jogos em computador e celular emulado também confere o tratame
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Foz.
 
+A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Refúgio.
+
 ## Conteúdo
 
 <details>

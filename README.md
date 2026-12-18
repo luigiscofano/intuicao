@@ -231,7 +231,9 @@ Canais claros mostram as possibilidades, e setas escuras distinguem o caminho ef
 
 Separe o espaço em refúgios. Cada um precisa ter um único marco.
 
-[![Área de jogo atual de REFÚGIO](docs/imagens/galeria-atual/refugio.png)](docs/imagens/galeria-atual/refugio.png)
+[![Captura da edição anterior de REFÚGIO](docs/imagens/galeria-atual/refugio.png)](docs/imagens/galeria-atual/refugio.png)
+
+A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os estados de casa continuam distinguindo barreira, livre e indecidida. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/refugio/README.md).
 
