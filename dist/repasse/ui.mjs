@@ -1,3 +1,5 @@
+import { createGameAppearance } from "../game-appearance.mjs";
+import { prefersReducedUIMotion } from "../ui-motion.mjs";
 import { boardCornerMarkup } from '../logica/board-signature.mjs';
 import { levelCompletionState } from "../level-completion-state.mjs";
 import { campaignLevelName } from "../campaign-level-names.mjs";
@@ -374,6 +376,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     document.querySelector('main').append(host);
   }
   const $ = (id) => host.querySelector('#' + id);
+  const appearance = createGameAppearance(host, 'repasse');
   let data;
   try {
     data = normalizeRepasseData(JSON.parse(localStorage.getItem(REPASSE_STORAGE_KEY) || 'null'));
@@ -643,6 +646,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       data.endless?.current?.level
         ? resumeEndless()
         : newEndless(bounded(data.endless?.startDifficulty, 0, 7));
+    appearance.mount($('r-selection-title'), 'afterend');
     bindImport();
     save();
     $('r-selection-title').focus({ preventScroll: true });
@@ -1294,6 +1298,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       advancedMarkup() +
       '</aside></div></div>';
     host.querySelector('.r-board-navigation').after(host.querySelector('.level-actions'));
+    appearance.mount(host.querySelector('.lab-heading > div'));
     motion = createResultMotion($('r-motion'), $('r-board-surface'), globalThis, {
       getVictoryState: current,
       onRetry: restartCurrentImmediately,
@@ -1649,7 +1654,10 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       x: from.left - rect.left + from.width / 2,
       y: from.top - rect.top + from.height / 2,
     };
-    const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    const updatedVisual = host.getAttribute?.('data-game-appearance') === 'updated';
+    const reduced = updatedVisual
+      ? prefersReducedUIMotion(document, globalThis)
+      : globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
     for (const transfer of result.transfers) {
       const target =
         transfer.to.kind === 'piece'
@@ -1662,6 +1670,18 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
           y: targetRect.top - rect.top + targetRect.height / 2,
         };
       target.classList.add('r-receiving');
+      if (updatedVisual) {
+        // O caminho usa o mesmo destino do motor; não calcula um repasse paralelo.
+        const trail = document.createElement('span');
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        trail.className = 'r-transfer-trail';
+        trail.style.left = start.x + 'px';
+        trail.style.top = start.y + 'px';
+        trail.style.width = Math.hypot(dx, dy) + 'px';
+        trail.style.setProperty('--r-trail-angle', Math.atan2(dy, dx) + 'rad');
+        layer.append(trail);
+      }
       const amount = document.createElement('span');
       amount.className = 'r-transfer' + (reduced ? ' r-transfer-static' : '');
       amount.textContent = '+' + transfer.value;

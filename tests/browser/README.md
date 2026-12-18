@@ -18,6 +18,8 @@ Para PACTO, a matriz confere a alternância de **Visual** sem recriar o tabuleir
 
 Para SINTONIA, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
 
+Para REPASSE, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
+
 ## Conteúdo
 
 <details>

@@ -1,5 +1,7 @@
 # Módulos de REPASSE
 
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
 Este diretório implementa ordem de remoção e propagação de valores. Comece pelo [manual completo](../../docs/jogos/repasse/README.md), que reúne regras, exemplo, estado do catálogo e pontos de entrada.
 
 ## Ler na ordem
