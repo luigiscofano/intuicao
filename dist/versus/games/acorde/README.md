@@ -90,3 +90,6 @@ Na revanche, as pessoas trocam de cor/eixo; não existe regra de troca na abertu
 
 </details>
 
+## Leitura do tabuleiro
+
+Durante a prévia de recolha, o eixo do próximo jogador aparece com uma borda pontilhada e um rótulo. As escolhas permitidas continuam sendo as do turno atual até a confirmação; uma coleta que encerra a partida não antecipa outro turno.

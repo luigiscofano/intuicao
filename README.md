@@ -321,7 +321,9 @@ A linha pontilhada sinaliza a prévia; a cadeia confirmada permanece contínua. 
 
 Recolha sinos até formar um par de cada um de três símbolos diferentes.
 
-[![Área de jogo atual de ACORDE](docs/imagens/galeria-atual/acorde.png)](docs/imagens/galeria-atual/acorde.png)
+[![Captura da edição anterior de ACORDE](docs/imagens/galeria-atual/acorde.png)](docs/imagens/galeria-atual/acorde.png)
+
+A prévia mostra com tracejado qual será o eixo do próximo jogador. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/acorde/README.md).
 
