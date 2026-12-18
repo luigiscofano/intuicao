@@ -90,7 +90,8 @@ test("controles compartilham a linha e se montam antes da casca dos jogos", () =
     html.indexOf('src="approved-opening.mjs"') <
       html.indexOf('src="approved-game-shell.mjs"'),
   );
-  assert.match(html, /id="achievements-open"/);
+  assert.match(html, /id="preferences-open"/);
+  assert.doesNotMatch(html, /id="achievements-open"/);
   assert.doesNotMatch(html, /id="library-navigation"/);
 });
 test('abertura removida sem perder o acesso aos mascotes em Sobre', () => {

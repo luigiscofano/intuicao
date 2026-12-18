@@ -54,10 +54,11 @@ test('atalho da notificação abre painel sem navegação e preserva modificador
   h.doc.events.click({...event,ctrlKey:true});assert.equal(h.renders,0);
   h.doc.events.click(event);assert.equal(prevented,1);assert.equal(h.renders,1);
 });
-test('menu mantém Sobre e controles de pelo menos44px, sem abas antigas',()=>{
+test('menu mantém Sobre e Configurações com alvos de pelo menos 44px',()=>{
   const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
-  const css=readFileSync(new URL('../dist/achievements-panel.css',import.meta.url),'utf8');
-  assert.match(html,/id="about-open"/);assert.match(html,/id="achievements-open"/);
+  const css=readFileSync(new URL('../dist/header-utilities.css',import.meta.url),'utf8');
+  assert.match(html,/id="about-open"/);assert.match(html,/id="preferences-open"/);
+  assert.doesNotMatch(html,/id="achievements(?:-open)?"/);
   assert.doesNotMatch(html,/data-screen="(?:games|achievements)"/);
   assert.match(css,/min-height:44px/);assert.doesNotMatch(css,/#about-open[^}]*display:\s*none/);
 });
