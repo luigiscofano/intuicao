@@ -387,6 +387,7 @@ test("presentation module only reads visual preference, without progress writes,
     "./versus/metadata.mjs",
     "./logica/metadata.mjs",
     "./contextual-guidance.mjs",
+    "./game-info-content.mjs",
   ]);
 });
 
@@ -640,4 +641,22 @@ test('retorno de campanha mantém alvo de toque44px e estilo compacto de referê
  const css = readFileSync(new URL('../dist/approved-game-shell.css', import.meta.url),'utf8');
  assert.match(css, /button\.campaign-levels-return[\s\S]*min-height: 44px/);
  assert.match(css, /button\.campaign-levels-return:focus-visible/);
+});
+
+test("mesa atualizada usa um único objetivo antes do tabuleiro, sem alterar as referências", () => {
+  const f = fixture("elo");
+  initApprovedGameShell(f.doc, f.win);
+  f.update();
+  const objectives = f.section.querySelectorAll(".table-shell-objective");
+  assert.equal(objectives.length, 1);
+  assert.ok(objectives[0].textContent.trim());
+  assert.equal(objectives[0].nextSibling, f.workspace);
+  assert.ok(f.section.classList.contains("table-shell-refresh"));
+
+  for (const game of ["light", "cut"]) {
+    const original = fixture(game);
+    initApprovedGameShell(original.doc, original.win);
+    assert.equal(original.section.querySelector(".table-shell-objective"), null);
+    assert.equal(original.section.classList.contains("table-shell-refresh"), false);
+  }
 });
