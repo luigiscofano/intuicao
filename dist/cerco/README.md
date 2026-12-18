@@ -58,3 +58,6 @@ Preserve a separação entre regra, animação e armazenamento. Não mova um mó
 
 </details>
 
+## Leitura do tabuleiro
+
+A última barreira recebe um × e um contorno tracejado, diferentes da barra das demais casas fechadas. Com movimento reduzido, a barreira e o turno seguinte aparecem sem a transição da peça.

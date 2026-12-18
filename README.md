@@ -281,7 +281,9 @@ A marca de flor indica as casas afetadas durante a prévia e o florescimento. A 
 
 Feche os caminhos do rival sem deixar suas próprias peças presas. Abra o Clássico 5 × 5 direto contra o bot ou em dupla no mesmo dispositivo; a preparação completa fica em **Personalizar partida**. O cartão do time da vez recebe uma etiqueta, e um contorno identifica a barreira da última jogada. Ao concluir, a revanche começa direto no mesmo mapa e inverte o time inicial.
 
-[![Área de jogo atual de CERCO](docs/imagens/galeria-atual/cerco.png)](docs/imagens/galeria-atual/cerco.png)
+[![Captura da edição anterior de CERCO](docs/imagens/galeria-atual/cerco.png)](docs/imagens/galeria-atual/cerco.png)
+
+A última passagem fechada ganha um × e contorno tracejado. A captura acima antecede o ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/cerco/README.md).
 
