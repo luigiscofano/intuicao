@@ -24,6 +24,8 @@ A passagem pelos jogos em computador e celular emulado também confere o tratame
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Desvio.
 
+A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Pulso.
+
 ## Conteúdo
 
 <details>
