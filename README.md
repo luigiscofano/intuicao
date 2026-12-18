@@ -251,7 +251,9 @@ Ligue semente, botão e folha em trios, sem cruzar as linhas.
 
 Deixe o adversário sem casa disponível para escolher.
 
-[![Área de jogo atual de DESVIO](docs/imagens/galeria-atual/desvio.png)](docs/imagens/galeria-atual/desvio.png)
+[![Captura da edição anterior de DESVIO](docs/imagens/galeria-atual/desvio.png)](docs/imagens/galeria-atual/desvio.png)
+
+O Desvio mantém os azulejos verdes e reserva o contorno mais forte para a seleção. Uma faixa discreta acompanha somente as casas legais no eixo do turno. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/desvio/README.md).
 

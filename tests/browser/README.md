@@ -22,6 +22,8 @@ Para REPASSE, a matriz confere a alternância de **Visual** sem recriar o tabule
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Prumo.
 
+A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Desvio.
+
 ## Conteúdo
 
 <details>
