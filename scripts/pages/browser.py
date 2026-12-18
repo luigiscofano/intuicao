@@ -393,7 +393,10 @@ def check_cerco_latest_barrier(page, base, width):
         assert page.locator("#ce-board .ce-latest-barrier").count() == 1
         assert page.locator("#ce-board .ce-barrier").count() == count
         assert "Barreira da última jogada" in mark.get_attribute("aria-label")
-        assert mark.evaluate("(cell) => getComputedStyle(cell, '::after').borderTopStyle") == "solid"
+        assert mark.evaluate("(cell) => getComputedStyle(cell, '::after').borderTopStyle") == "dashed"
+        assert mark.locator(".ce-barrier-mark").inner_text() == "×"
+        previous = page.locator("#ce-board .ce-barrier:not(.ce-latest-barrier) .ce-barrier-mark")
+        assert previous.all_inner_texts() == ["—"] * (count - 1)
 
     # Exercite a animação no desktop e o fechamento instantâneo no celular.
     if width >= 500:
