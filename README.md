@@ -171,7 +171,9 @@ Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas re
 
 Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.
 
-[![Área de jogo atual de PRUMO](docs/imagens/galeria-atual/prumo.png)](docs/imagens/galeria-atual/prumo.png)
+[![Captura da edição anterior de PRUMO](docs/imagens/galeria-atual/prumo.png)](docs/imagens/galeria-atual/prumo.png)
+
+A grade do Prumo usa fundo de papel; a cor dos apoios reaparece no contorno de cada peça, e as letras continuam identificando a configuração mesmo sem cor. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/prumo/README.md).
 

@@ -1162,6 +1162,11 @@ def check_site(browser, base, out, label):
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first
                     title.wait_for()
                     assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(48, 65, 47)"
+                if game == "prumo":
+                    fixed = page.locator("#c-board .protected-support").first
+                    assert fixed.evaluate("(cell) => getComputedStyle(cell).backgroundColor") == "rgb(255, 254, 250)"
+                    assert fixed.locator(".assignment-letter").get_attribute("class") == "assignment-letter"
+                    assert page.locator("#c-board .support-marker").first.is_visible()
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()

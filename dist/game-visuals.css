@@ -350,6 +350,13 @@
   color: #382047;
 }
 
+/* Prumo: as letras e o perímetro identificam peças também sem a cor. */
+.board-prumo .grid-cell { border-color: #c2c9ba; }
+.board-prumo .support-marker:not(.selected-support):not(:focus-visible) circle {
+  fill: color-mix(in srgb, var(--prumo-support, #fff9e5), #fff9e5 65%);
+  stroke: color-mix(in srgb, var(--prumo-support, #3d5341), #344d40 55%);
+}
+
 /* O seletor muda apenas a aparência; fica na faixa do jogo, fora do tabuleiro. */
 .game-appearance-control {
   display:inline-flex;
