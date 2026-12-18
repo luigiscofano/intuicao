@@ -65,7 +65,7 @@ export function renderBoard(state, context = {}) {
       const label = original
         ? `${coordinate(cell, state.columns ?? 4)}, vagem ${playerName(original.owner)}, seta ${DIRECTIONS[original.direction].arrow}${available ? ". Selecionar como origem." : "."}`
         : `${coordinate(cell, state.columns ?? 4)}, casca aberta. Interrompe o pulso.`;
-      return `<button type="button" class="estalo-cell${visible ? "" : " is-open"}${selectedCell === cell ? " is-selected" : ""}${step >= 0 ? " is-recent" : ""}" style="--estalo-step:${Math.max(step, 0)}" ${actionAttributes({ type: "cell", cell })} ${available ? "" : "disabled"} aria-label="${escapeHTML(label)}">
+      return `<button type="button" class="estalo-cell${visible ? "" : " is-open"}${selectedCell === cell ? " is-selected" : ""}${step >= 0 ? " is-recent" : ""}" style="--estalo-step:${Math.max(step, 0)}" ${actionAttributes({ type: "cell", cell })} ${available ? "" : "disabled"} aria-label="${escapeHTML(`${label}${step >= 0 ? ` Etapa ${step + 1} de ${chain.length} da ${preview ? "prévia" : "última cadeia"}.` : ""}`)}">
       ${podArt(visible)}${step >= 0 ? `<span class="estalo-chain-order" aria-hidden="true">${step + 1}</span>` : ""}${!visible ? '<span class="estalo-open-label" aria-hidden="true">aberta</span>' : ""}
     </button>`;
     })
@@ -74,7 +74,7 @@ export function renderBoard(state, context = {}) {
     ? preview.scores.map((score, player) => score - state.scores[player])
     : null;
   return `<section class="estalo-area" aria-label="Canteiro de vagens" style="--estalo-columns:${columns};--estalo-rows:${rows}">
-    <div class="estalo-workspace"><div class="estalo-coordinates"><div class="estalo-column-labels" aria-hidden="true">${Array.from({ length: columns }, (_, index) => String.fromCharCode(65 + index)).map((letter) => `<span>${letter}</span>`).join("")}</div><div class="estalo-board-row"><div class="estalo-row-labels" aria-hidden="true">${Array.from({ length: rows }, (_, index) => index + 1).map((row) => `<span>${row}</span>`).join("")}</div><div class="estalo-playfield"><svg class="estalo-pulse-path" viewBox="0 0 ${columns * 100} ${rows * 100}" aria-hidden="true"><polyline points="${points}" fill="none" stroke="#73965E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${cells}</div></div></div>
+    <div class="estalo-workspace"><div class="estalo-coordinates"><div class="estalo-column-labels" aria-hidden="true">${Array.from({ length: columns }, (_, index) => String.fromCharCode(65 + index)).map((letter) => `<span>${letter}</span>`).join("")}</div><div class="estalo-board-row"><div class="estalo-row-labels" aria-hidden="true">${Array.from({ length: rows }, (_, index) => index + 1).map((row) => `<span>${row}</span>`).join("")}</div><div class="estalo-playfield"><svg class="estalo-pulse-path${preview ? " estalo-pulse-path--preview" : ""}" viewBox="0 0 ${columns * 100} ${rows * 100}" aria-hidden="true"><polyline points="${points}" fill="none" stroke="#73965E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${cells}</div></div></div>
     <aside class="estalo-tools" aria-label="Direção da abertura">${aimControls(state, context.selection, pending, disabled)}</aside></div>
     ${preview ? `<p class="estalo-preview-note">Prévia da cadeia: <strong>● Jogador 1 +${gains[0]}</strong> <strong>◆ Jogador 2 +${gains[1]}</strong>. A ordem aparece nas casas.</p>` : '<p class="estalo-tip">A seta conduz o pulso. Uma casca aberta interrompe o caminho.</p>'}
   </section>`;

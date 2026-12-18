@@ -135,3 +135,6 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 
 </details>
 
+## Leitura do tabuleiro
+
+O traçado pontilhado identifica a prévia do disparo; depois de confirmar, o traçado da última cadeia é contínuo. Os números indicam a ordem nas casas, também informada em seus rótulos.
