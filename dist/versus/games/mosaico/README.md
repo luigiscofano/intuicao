@@ -52,3 +52,6 @@ Os testes cobrem a sequência ilustrada de A1/B1/A2/B2, uma colocação que reso
 
 </details>
 
+## Leitura do tabuleiro
+
+O selo que pontuou na última jogada mantém um contorno destacado quando a prévia é fechada. Uma junção concluída sem maioria não recebe esse contorno de pontuação.

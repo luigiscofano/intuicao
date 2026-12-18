@@ -135,3 +135,6 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 
 </details>
 
+## Leitura do tabuleiro
+
+O selo que pontuou na última jogada mantém um contorno destacado quando a prévia é fechada. Uma junção concluída sem maioria não recebe esse contorno de pontuação.

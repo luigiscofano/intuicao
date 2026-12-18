@@ -134,3 +134,9 @@
   body.approved-game-view #main .approved-versus-surface .estalo-tools { min-height: 74px; }
   body.approved-game-view #main .approved-versus-surface:has(.estalo-area) .nv-preview:not([hidden]) ~ .nv-feedback { display: none; }
 }
+
+/* O selo confirmado continua legível depois que a prévia deixa a tela. */
+body.approved-game-view .mosaico-last-score {
+  box-shadow: 0 0 0 2px #fffaf0, 0 0 0 4px #30412f;
+  z-index: 1;
+}
