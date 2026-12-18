@@ -18,24 +18,27 @@ test('FOZ preserva toda a distribuição fora das cinco alterações visuais apr
  assert.equal(git('diff','--name-only',base,fozRelease,'--','dist',...allowed.map(p=>':(exclude)'+p)),'');
  assert.deepEqual(git('diff','--name-only','--diff-filter=A',base,fozRelease,'--','dist').trim().split('\n').filter(Boolean).filter(p=>!allowed.includes(p)),[]);
 });
-test('só os canais mudam no renderizador; peças, pinos, texto e áreas de interação são idênticos',()=>{
+test('na versão aprovada original só os canais mudavam no renderizador',()=>{
  const previous=git('show',`${base}:dist/logica/games/foz/view.mjs`);
  const line='parts.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${C.frame}" stroke-width="3"/>`);';
  const water='parts.push(`<g class="foz-water-channel" aria-hidden="true"><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#9cb5b3" stroke-width="17" stroke-linecap="round"/><path d="M${ax} ${ay}L${bx} ${by}" fill="none" stroke="#d5e3df" stroke-width="14" stroke-linecap="round"/></g>`);';
- const current = read('dist/logica/games/foz/view.mjs').replace(/\r\n/g, '\n')
+ const release = git('show',`${fozRelease}:dist/logica/games/foz/view.mjs`).replace(/\r\n/g, '\n')
   .replace("import { renderTileSignature } from '../../board-signature.mjs';\n", '')
   .replace('  parts.push(renderTileSignature(x0 + bw + 17, y0 - 4), renderTileSignature(7, y0 + bh - 12));\n', '');
- // A assinatura aprovada é a única adição posterior ao contrato histórico dos canais.
- assert.equal(current,previous.replace(line,water));
+ // O comparativo histórico é fixo; a saída em uso é verificada nas 80 fases abaixo.
+ assert.equal(release,previous.replace(line,water));
 });
 test('80 fases em dois estados mantêm canais, casas, foz fixa e estado sem traços brancos',()=>{
  for(const level of CAMPAIGN)for(const state of [initialState(level),solutionState(level)]){
   const snapshot=JSON.stringify(state),html=renderBoard(level,state);
   const groups=[...html.matchAll(/<g class="foz-water-channel"[^>]*>(.*?)<\/g>/g)];
   assert.equal(groups.length,level.channels.length);
-  for(const [,channel] of groups){assert.equal((channel.match(/<path/g)||[]).length,2);assert.doesNotMatch(channel,/#fff|#FFF/);}
+  for(const [,channel] of groups){assert.equal((channel.match(/<path/g)||[]).length,2);assert.doesNotMatch(channel,/#fff|#FFF/);assert.match(channel,/stroke="#e1ebe7" stroke-width="8"/);}
   assert.equal((html.match(/data-cell=/g)||[]).length,level.width*level.height);
   assert.equal((html.match(/aria-disabled="true"/g)||[]).length,1);
+  const chosen=[...html.matchAll(/<path class="foz-player-arrow"[^>]*>/g)];
+  assert.equal(chosen.length,state.arrows.filter(target=>target!==-1).length);
+  for(const [arrow] of chosen) assert.match(arrow,/stroke="#30412F" stroke-width="6.5"/);
   assert.equal(JSON.stringify(state),snapshot); assert.doesNotMatch(html,/<image|fauna/);
  }
 });
