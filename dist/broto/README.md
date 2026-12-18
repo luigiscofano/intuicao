@@ -47,3 +47,6 @@ Preserve a separação entre regra, animação e armazenamento. Não mova um mó
 
 </details>
 
+## Leitura do tabuleiro
+
+A marca de flor indica as casas que floresceriam na prévia e acompanha o florescimento confirmado durante a animação. Com movimento reduzido, o tabuleiro e o placar passam diretamente ao resultado, sem atraso.

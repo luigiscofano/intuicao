@@ -224,3 +224,6 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 
 </details>
 
+## Leitura do tabuleiro
+
+A marca de flor indica as casas que floresceriam na prévia e acompanha o florescimento confirmado durante a animação. Com movimento reduzido, o tabuleiro e o placar passam diretamente ao resultado, sem atraso.

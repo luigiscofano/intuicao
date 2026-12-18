@@ -1,3 +1,4 @@
+import { prefersReducedUIMotion } from "../ui-motion.mjs";
 import { renderMapSelection, bindMapSelection, terrainMapPreview } from "../versus/map-selection.mjs";
 import { sproutMarkup } from "./piece-art.mjs";
 import { recordMissionUnlocks } from "../achievements/mission-store.mjs";
@@ -306,7 +307,7 @@ export function initBroto() {
             occupied = !!logical,
             ghost = isPreview && selected === cell,
             bloom = bloomCells.has(cell) && (isPreview || phase >= 2);
-          return `<button type="button" data-b-cell="${cell}" class="b-cell${selected === cell ? " b-selected" : ""}${receiverCells.has(cell) ? " b-receiver" : ""}${bloom ? " b-will-bloom" : ""}" aria-label="${coordinate(cell, map.cols)}. ${logical ? pieceLabel(logical) : "Casa vazia."}${ghost ? " Prévia selecionada." : ""}${isPreview && bloom ? " Floresceria neste plantio." : ""}" aria-disabled="${occupied || state.roundOver || !!animation}" tabindex="${cell === focusCell ? 0 : -1}">${piece ? pieceMarkup(piece, { ghost, bloom }) : '<span class="b-empty" aria-hidden="true">·</span>'}</button>`;
+          return `<button type="button" data-b-cell="${cell}" class="b-cell${selected === cell ? " b-selected" : ""}${receiverCells.has(cell) ? " b-receiver" : ""}${bloom ? " b-will-bloom" : ""}" aria-label="${coordinate(cell, map.cols)}. ${logical ? pieceLabel(logical) : "Casa vazia."}${ghost ? " Prévia selecionada." : ""}${bloom ? (isPreview ? " Floresceria neste plantio." : " Floresceu neste plantio.") : ""}" aria-disabled="${occupied || state.roundOver || !!animation}" tabindex="${cell === focusCell ? 0 : -1}">${piece ? pieceMarkup(piece, { ghost, bloom }) : '<span class="b-empty" aria-hidden="true">·</span>'}${bloom ? '<span class="b-bloom-marker" aria-hidden="true">✿</span>' : ""}</button>`;
         })
         .join("") +
       (events
@@ -457,7 +458,7 @@ export function initBroto() {
       .join(" ")}`;
     stopEffects();
     const token = revision;
-    if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedUIMotion(document, globalThis)) {
       renderBoard();
       renderMeta();
       updateFocus(true);
