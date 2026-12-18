@@ -1,3 +1,4 @@
+import { prefersReducedUIMotion } from "../ui-motion.mjs";
 import { renderMapSelection, bindMapSelection, terrainMapPreview } from "../versus/map-selection.mjs";
 import { createCercoMissionRound, invalidateCercoMissionRound, observeCercoMission } from "../achievements/approved-collection.mjs";
 import { recordMissionUnlocks } from "../achievements/mission-store.mjs";
@@ -349,7 +350,7 @@ export function initCerco() {
           occupant === 0 || occupant === 1
             ? piece(occupant, config)
             : occupant === "barrier"
-              ? '<span class="ce-barrier-mark" aria-hidden="true">—</span>'
+              ? `<span class="ce-barrier-mark" aria-hidden="true">${latestBarrier ? "×" : "—"}</span>`
               : '<span class="ce-empty" aria-hidden="true">·</span>';
         if (preview) content = piece(state.player, config, true);
         let label = `${coord(cell, map.cols)}. ${occupant === null ? "Casa vazia" : occupant === "barrier" ? "Barreira neutra" : `Peça do ${teamNames[occupant]}, ${FAUNA_INFO[config.mascots[occupant]]?.name}`}.`;
@@ -567,7 +568,7 @@ export function initCerco() {
     persist();
     const token = revision,
       sameMatch = matchId;
-    if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedUIMotion(document, globalThis)) {
       renderBoard();
       renderMeta();
       restoreFocus(!computer);
