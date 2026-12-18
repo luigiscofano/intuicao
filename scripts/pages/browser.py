@@ -1167,6 +1167,15 @@ def check_site(browser, base, out, label):
                     assert fixed.evaluate("(cell) => getComputedStyle(cell).backgroundColor") == "rgb(255, 254, 250)"
                     assert fixed.locator(".assignment-letter").get_attribute("class") == "assignment-letter"
                     assert page.locator("#c-board .support-marker").first.is_visible()
+                if game == "desvio":
+                    selected = page.locator("#c-board .grid-cell.legal").first
+                    selected.click()
+                    assert page.locator("#c-board .grid-cell.preview").count() == 1
+                    page.locator("#c-confirm").click()
+                    lane = page.locator("#c-board .desvio-legal-row, #c-board .desvio-legal-col")
+                    assert lane.count() > 0
+                    assert lane.count() == page.locator("#c-board .grid-cell.legal").count()
+                    assert lane.first.evaluate("(tile) => getComputedStyle(tile).backgroundImage").startswith("linear-gradient")
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
                     assert page.locator("#b-confirm").is_disabled()

@@ -1785,6 +1785,8 @@ export function initCollection({ hideOriginal }) {
     board.className = `collection-board board-${game}${game === "elo" && (level.rows >= 10 || level.cols >= 10) ? " elo-large" : ""}`;
     let cells = "";
     const legal = game === "desvio" ? legalDesvioMoves(level, s) : [];
+    // A faixa discreta indica o eixo do turno atual; a prévia mantém o contorno da peça.
+    const legalLane = game === "desvio" && s.winner === null ? s.restriction : null;
     const pactoErrors = isSymbol()
       ? pactoFeedback.sync(
           validateSymbolEditing(level, s.values).violations,
@@ -1905,6 +1907,10 @@ export function initCollection({ hideOriginal }) {
           available ? "available" : "consumed",
           legal.includes(i) ? "legal" : "unavailable",
         );
+        if (legal.includes(i) && legalLane?.axis === "row" && Math.floor(i / level.cols) === legalLane.index)
+          classes.push("desvio-legal-row");
+        if (legal.includes(i) && legalLane?.axis === "col" && i % level.cols === legalLane.index)
+          classes.push("desvio-legal-col");
         if (duelPreview === i) {
           classes.push("preview");
           content += '<span class="desvio-selection-mark" aria-hidden="true">✓</span>';
