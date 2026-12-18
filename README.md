@@ -241,7 +241,9 @@ A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os est
 
 Coloque as formas para que cada seta da borda veja primeiro a forma pedida.
 
-[![Área de jogo atual de MIRANTE](docs/imagens/galeria-atual/mirante.png)](docs/imagens/galeria-atual/mirante.png)
+[![Captura da edição anterior de MIRANTE](docs/imagens/galeria-atual/mirante.png)](docs/imagens/galeria-atual/mirante.png)
+
+Um pequeno traço liga a seta de cada observador à borda da sua linha ou coluna, sem realçar ou revelar uma peça da solução. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/mirante/README.md).
 

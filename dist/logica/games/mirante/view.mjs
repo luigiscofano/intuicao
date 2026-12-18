@@ -17,13 +17,19 @@ export function miranteGeometry(level) {
 export function renderBoard(level, state, { selectedTool = 'cycle' } = {}) {
   const { size, step, ox, oy, boardWidth, boardHeight, width, height, minimumWidth } = miranteGeometry(level);
   const content = [rect(0, 0, width, height, C.paper), rect(ox - 8, oy - 8, boardWidth + 16, boardHeight + 16, C.paper, '#74907a', 4, 1.4)];
-  for (let col = 0; col < level.cols; col++) content.push(text(ox + col * step + size / 2, oy - 10, String.fromCharCode(65 + col)));
-  for (let row = 0; row < level.rows; row++) content.push(text(ox - 17, oy + row * step + 37, row + 1));
+
   const positions = {
     left: lane => [36, oy + lane * step + 30, 71, oy + lane * step + 30, 'right'],
     right: lane => [width - 36, oy + lane * step + 30, width - 71, oy + lane * step + 30, 'left'],
     top: lane => [ox + lane * step + 30, 32, ox + lane * step + 30, 67, 'down'],
     bottom: lane => [ox + lane * step + 30, oy + boardHeight + 66, ox + lane * step + 30, oy + boardHeight + 29, 'up'],
+  };
+  // Leva cada seta até a borda da própria raia, sem cruzar números ou peças.
+  const laneEnd = {
+    left: [ox - 8, null],
+    right: [ox + boardWidth + 8, null],
+    top: [null, oy - 8],
+    bottom: [null, oy + boardHeight + 8],
   };
   const sideNames = { left: 'à esquerda', right: 'à direita', top: 'acima', bottom: 'abaixo' };
   for (const [side, observers] of Object.entries(level.observers)) observers.forEach((value, lane) => {
@@ -31,8 +37,17 @@ export function renderBoard(level, state, { selectedTool = 'cycle' } = {}) {
     const [x, y, ax, ay, direction] = positions[side](lane);
     const laneName = side === 'left' || side === 'right' ? `linha ${lane + 1}` : `coluna ${String.fromCharCode(65 + lane)}`;
     const label = `Observador fixo ${sideNames[side]}, ${laneName}: primeira peça ${value === 1 ? 'círculo' : 'triângulo'}`;
-    content.push(`<g class="mirante-observer" role="img" aria-label="${label}"><title>${label}</title>${miranteObserver(value, x, y)}${arrow(ax, ay, direction)}</g>`);
+    const [edgeX, edgeY] = laneEnd[side];
+    const line = edgeX === null
+      ? `M${ax} ${ay + (direction === 'down' ? 12 : -12)}V${edgeY}m-5 0h10`
+      : `M${ax + (direction === 'right' ? 12 : -12)} ${ay}H${edgeX}m0-5v10`;
+    content.push(`<g class="mirante-observer" role="img" aria-label="${label}"><title>${label}</title><path class="mirante-sightline" d="${line}" stroke="#748d79" stroke-width="1.6" fill="none" pointer-events="none" aria-hidden="true"/>${miranteObserver(value, x, y)}${arrow(ax, ay, direction)}</g>`);
   });
+  // Um filete de papel por baixo do texto separa as coordenadas da mira.
+  content.push('<g aria-hidden="true" style="paint-order:stroke fill;stroke:' + C.paper + ';stroke-width:5px;stroke-linejoin:round">');
+  for (let col = 0; col < level.cols; col++) content.push(text(ox + col * step + size / 2, oy - 10, String.fromCharCode(65 + col)));
+  for (let row = 0; row < level.rows; row++) content.push(text(ox - 17, oy + row * step + 37, row + 1));
+  content.push('</g>');
   state.cells.forEach((value, index) => {
     const row = Math.floor(index / level.cols), col = index % level.cols, x = ox + col * step, y = oy + row * step;
     const label = `${String.fromCharCode(65 + col)}${row + 1}: ${value === null ? 'indecisa' : value === 0 ? 'vazia' : value === 1 ? 'círculo' : 'triângulo'}`;

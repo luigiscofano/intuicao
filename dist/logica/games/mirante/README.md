@@ -1,5 +1,7 @@
 # MIRANTE
 
+Um pequeno traço liga a seta de cada observador à borda da sua linha ou coluna, sem realçar ou revelar uma peça da solução.
+
 ## Regras e representação
 
 <details>
