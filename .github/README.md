@@ -8,14 +8,14 @@ Projeto de **Luigi Scofano de Araujo**. O Intuição transforma relações abstr
 
 [Jogar no site público](https://luigiscofano.github.io/intuicao/) · [Código](https://github.com/luigiscofano/intuicao) · [Documentação](../docs/README.md) · [Instalação](../docs/setup/README.md) · [Contribuir](../CONTRIBUTING.md)
 
-> **Catálogo conferido em 16/11/2026: 19 jogos ativos, sendo 12 campanhas e 7 Versus.** Documentos datados, PDFs e módulos retirados são preservados como histórico, não como anúncio de funcionalidades atuais. A referência é [game-catalog.mjs](../dist/game-catalog.mjs).
+> **Catálogo oficial: 15 jogos ativos, sendo 8 campanhas e 7 Versus.** Documentos datados, PDFs e módulos retirados são preservados como histórico, não como anúncio de funcionalidades atuais. A referência é [game-catalog.mjs](../dist/game-catalog.mjs).
 
 ## Manuais visuais para impressão
 
 <details>
 <summary>Expandir Manuais visuais para impressão</summary>
 
-Uma folha A4 para cada um dos **19 jogos**, com objetivo, exemplo ilustrado e controles essenciais. Os diagramas são didáticos, não capturas da interface; Pulso usa o modo **Normal**. A coleção não altera os jogos.
+O acervo da edição de 19 jogos tem uma folha A4 para cada jogo, com objetivo, exemplo ilustrado e controles essenciais. Os diagramas são didáticos, não capturas da interface; Pulso usa o modo **Normal**. A coleção não altera os jogos.
 
 - [Baixar o PDF completo de 19 páginas](../docs/manuais-visuais-impressao/pdf/Intuicao_Manuais_Visuais_19_Jogos.pdf).
 - [Abrir o índice, PDFs individuais e instruções de impressão](../docs/manuais-visuais-impressao/README.md).
@@ -29,8 +29,9 @@ Uma folha A4 para cada um dos **19 jogos**, com objetivo, exemplo ilustrado e co
 ## Navegação
 
 - [Proposta e objetivos](#proposta-e-objetivos)
-- [Os 19 jogos](#os-19-jogos)
-- [Galeria atual dos 19 jogos](#galeria-atual-dos-19-jogos)
+- [Os 15 jogos oficiais](#os-15-jogos-oficiais)
+- [Galeria dos jogos oficiais](#galeria-dos-jogos-oficiais)
+- [Jogos legados](#jogos-legados)
 - [Identidade visual e brasilidade](#identidade-visual-e-brasilidade)
 - [Fauna, flora e objetos com função](#fauna-flora-e-objetos-com-funcao)
 - [Experiência e acessibilidade](#experiência-e-acessibilidade)
@@ -58,34 +59,30 @@ A curiosidade é o fio condutor. As referências brasileiras aparecem na fauna, 
 
 </details>
 
-## Os 19 jogos
+## Os 15 jogos oficiais
 
 <details>
-<summary>Expandir Os 19 jogos</summary>
+<summary>Expandir Os 15 jogos oficiais</summary>
 
-A numeração é editorial, de 01 a 19. Os IDs técnicos permanecem estáveis para não quebrar links e saves. A presença de uma pasta antiga não significa que aquele jogo continua disponível.
+A numeração é editorial, de 01 a 15. Os IDs técnicos permanecem estáveis para não quebrar links e saves. A presença de uma pasta antiga não significa que aquele jogo continua disponível.
 
 | Nº | Jogo | Família | Documentação |
 |---:|---|---|---|
 | 01 | Reflexos | Intuição | [Manual](../docs/jogos/reflexos/README.md) |
 | 02 | Corte certo | Intuição | [Manual](../docs/jogos/corte/README.md) |
-| 03 | ELO | Raciocínio lógico | [Manual](../docs/jogos/elo/README.md) |
-| 04 | PRUMO | Raciocínio lógico | [Manual](../docs/jogos/prumo/README.md) |
-| 05 | PACTO | Raciocínio lógico | [Manual](../docs/jogos/pacto/README.md) |
-| 06 | SINTONIA | Raciocínio lógico | [Manual](../docs/jogos/sintonia/README.md) |
-| 07 | REPASSE | Raciocínio lógico | [Manual](../docs/jogos/repasse/README.md) |
-| 08 | PULSO | Raciocínio lógico | [Motor e campanha](../docs/jogos/pulso/README.md) |
-| 09 | FOZ | Raciocínio lógico | [Motor e campanha](../docs/jogos/foz/README.md) |
-| 10 | REFÚGIO | Raciocínio lógico | [Motor e campanha](../docs/jogos/refugio/README.md) |
-| 11 | MIRANTE | Raciocínio lógico | [Motor e campanha](../docs/jogos/mirante/README.md) |
-| 12 | RENOVO | Raciocínio lógico | [Motor e campanha](../docs/jogos/renovo/README.md) |
-| 13 | DESVIO | Versus | [Manual](../docs/jogos/desvio/README.md) |
-| 14 | BROTO | Versus | [Manual](../docs/jogos/broto/README.md) |
-| 15 | CERCO | Versus | [Manual](../docs/jogos/cerco/README.md) |
-| 16 | MOSAICO | Versus | [Implementação](../docs/jogos/mosaico/README.md) |
-| 17 | QUINHÃO | Versus | [Implementação](../docs/jogos/quinhao/README.md) |
-| 18 | ESTALO | Versus | [Implementação](../docs/jogos/estalo/README.md) |
-| 19 | ACORDE | Versus | [Implementação](../docs/jogos/acorde/README.md) |
+| 03 | PACTO | Raciocínio lógico | [Manual](../docs/jogos/pacto/README.md) |
+| 04 | SINTONIA | Raciocínio lógico | [Manual](../docs/jogos/sintonia/README.md) |
+| 05 | REPASSE | Raciocínio lógico | [Manual](../docs/jogos/repasse/README.md) |
+| 06 | FOZ | Raciocínio lógico | [Motor e campanha](../docs/jogos/foz/README.md) |
+| 07 | REFÚGIO | Raciocínio lógico | [Motor e campanha](../docs/jogos/refugio/README.md) |
+| 08 | RENOVO | Raciocínio lógico | [Motor e campanha](../docs/jogos/renovo/README.md) |
+| 09 | DESVIO | Versus | [Manual](../docs/jogos/desvio/README.md) |
+| 10 | BROTO | Versus | [Manual](../docs/jogos/broto/README.md) |
+| 11 | CERCO | Versus | [Manual](../docs/jogos/cerco/README.md) |
+| 12 | MOSAICO | Versus | [Implementação](../docs/jogos/mosaico/README.md) |
+| 13 | QUINHÃO | Versus | [Implementação](../docs/jogos/quinhao/README.md) |
+| 14 | ESTALO | Versus | [Implementação](../docs/jogos/estalo/README.md) |
+| 15 | ACORDE | Versus | [Implementação](../docs/jogos/acorde/README.md) |
 
 **Campanha e duelo não são a mesma experiência.** As campanhas oferecem níveis; os Versus trabalham com mapas, preparação de partida, turnos e vencedor. Não recebem Desafio diário nem Modo sem parar. Os detalhes de cada modo e seus limites estão nos respectivos manuais; modos contínuos não devem ser confundidos automaticamente com geração ilimitada de fases inéditas.
 
@@ -101,7 +98,7 @@ DIVISA, ÓRBITA, LASTRO, VAZANTE, ENLACE e DOBRA estão retirados do catálogo a
 
 ![Biblioteca real com os 19 jogos em suas categorias](../docs/imagens/galeria-atual/home.png)
 
-Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.
+Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos daquela edição aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.
 
 
 </details>
@@ -118,10 +115,10 @@ Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 j
 
 </details>
 
-## Galeria atual dos 19 jogos
+## Galeria dos jogos oficiais
 
 <details>
-<summary>Expandir Galeria atual dos 19 jogos</summary>
+<summary>Expandir Galeria dos jogos oficiais</summary>
 
 Capturas reais do código versionado, abertas em navegador isolado com estado de demonstração. Não são mockups. Não usam dados pessoais, não alteram saves do usuário e não incluem o cursor. [Data, revisão, dimensões e limites da captura](../docs/imagens/galeria-atual/README.md). Clique na imagem para ampliar; cada título leva ao manual específico.
 
@@ -141,23 +138,7 @@ Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/corte/README.md).
 
-### 03 · ELO
-
-Coloque um ponto em cada região e forme um único caminho fechado.
-
-[![Área de jogo atual de ELO](../docs/imagens/galeria-atual/elo.png)](../docs/imagens/galeria-atual/elo.png)
-
-[Objetivo, regras, controles e implementação](../docs/jogos/elo/README.md).
-
-### 04 · PRUMO
-
-Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.
-
-[![Área de jogo atual de PRUMO](../docs/imagens/galeria-atual/prumo.png)](../docs/imagens/galeria-atual/prumo.png)
-
-[Objetivo, regras, controles e implementação](../docs/jogos/prumo/README.md).
-
-### 05 · PACTO
+### 03 · PACTO
 
 Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
@@ -165,7 +146,7 @@ Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/pacto/README.md).
 
-### 06 · SINTONIA
+### 04 · SINTONIA
 
 Leve todos os animais aos seus destinos ao mesmo tempo.
 
@@ -173,7 +154,7 @@ Leve todos os animais aos seus destinos ao mesmo tempo.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/sintonia/README.md).
 
-### 07 · REPASSE
+### 05 · REPASSE
 
 Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.
 
@@ -181,15 +162,7 @@ Retire todas as peças e faça cada caixa da borda receber o valor exato da meta
 
 [Objetivo, regras, controles e implementação](../docs/jogos/repasse/README.md).
 
-### 08 · PULSO
-
-Coloque três marcas por linha, com o mesmo espaço entre elas, e acerte as quantidades das colunas.
-
-[![Área de jogo atual de PULSO](../docs/imagens/galeria-atual/pulso.png)](../docs/imagens/galeria-atual/pulso.png)
-
-[Objetivo, regras, controles e implementação](../docs/jogos/pulso/README.md).
-
-### 09 · FOZ
+### 06 · FOZ
 
 Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.
 
@@ -197,7 +170,7 @@ Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/foz/README.md).
 
-### 10 · REFÚGIO
+### 07 · REFÚGIO
 
 Separe o espaço em refúgios. Cada um precisa ter um único marco.
 
@@ -205,15 +178,7 @@ Separe o espaço em refúgios. Cada um precisa ter um único marco.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/refugio/README.md).
 
-### 11 · MIRANTE
-
-Coloque as formas para que cada seta da borda veja primeiro a forma pedida.
-
-[![Área de jogo atual de MIRANTE](../docs/imagens/galeria-atual/mirante.png)](../docs/imagens/galeria-atual/mirante.png)
-
-[Objetivo, regras, controles e implementação](../docs/jogos/mirante/README.md).
-
-### 12 · RENOVO
+### 08 · RENOVO
 
 Ligue semente, botão e folha em trios, sem cruzar as linhas.
 
@@ -221,7 +186,7 @@ Ligue semente, botão e folha em trios, sem cruzar as linhas.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/renovo/README.md).
 
-### 13 · DESVIO
+### 09 · DESVIO
 
 Deixe o adversário sem casa disponível para escolher.
 
@@ -229,7 +194,7 @@ Deixe o adversário sem casa disponível para escolher.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/desvio/README.md).
 
-### 14 · BROTO
+### 10 · BROTO
 
 Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
 
@@ -237,7 +202,7 @@ Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/broto/README.md).
 
-### 15 · CERCO
+### 11 · CERCO
 
 Feche os caminhos do rival sem deixar suas próprias peças presas.
 
@@ -245,7 +210,7 @@ Feche os caminhos do rival sem deixar suas próprias peças presas.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/cerco/README.md).
 
-### 16 · MOSAICO
+### 12 · MOSAICO
 
 Gire e coloque azulejos para formar encontros com mais cantos da sua cor.
 
@@ -253,7 +218,7 @@ Gire e coloque azulejos para formar encontros com mais cantos da sua cor.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/mosaico/README.md).
 
-### 17 · QUINHÃO
+### 13 · QUINHÃO
 
 Ofereça três cestos. O rival fica com um, e você recebe os outros dois.
 
@@ -261,7 +226,7 @@ Ofereça três cestos. O rival fica com um, e você recebe os outros dois.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/quinhao/README.md).
 
-### 18 · ESTALO
+### 14 · ESTALO
 
 Abra todas as suas vagens antes do rival, planejando a sequência das setas.
 
@@ -269,7 +234,7 @@ Abra todas as suas vagens antes do rival, planejando a sequência das setas.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/estalo/README.md).
 
-### 19 · ACORDE
+### 15 · ACORDE
 
 Recolha sinos até formar um par de cada um de três símbolos diferentes.
 
@@ -277,6 +242,54 @@ Recolha sinos até formar um par de cada um de três símbolos diferentes.
 
 [Objetivo, regras, controles e implementação](../docs/jogos/acorde/README.md).
 
+
+</details>
+
+## Jogos legados
+
+<details>
+<summary>Expandir Jogos legados</summary>
+
+Elo, Prumo, Pulso e Mirante pertencem à edição anterior. Não fazem parte do Intuição oficial; links antigos voltam à biblioteca. As regras, imagens, manuais, arquivos-fonte e registros de progresso foram preservados. Os números abaixo são da edição de 19 jogos.
+
+| Nº histórico | Jogo | Família | Documentação |
+|---:|---|---|---|
+| 03 | ELO | Raciocínio lógico | [Manual](../docs/jogos/elo/README.md) |
+| 04 | PRUMO | Raciocínio lógico | [Manual](../docs/jogos/prumo/README.md) |
+| 08 | PULSO | Raciocínio lógico | [Motor e campanha](../docs/jogos/pulso/README.md) |
+| 11 | MIRANTE | Raciocínio lógico | [Motor e campanha](../docs/jogos/mirante/README.md) |
+
+### ELO
+
+Coloque um ponto em cada região e forme um único caminho fechado.
+
+[![Área de jogo atual de ELO](../docs/imagens/galeria-atual/elo.png)](../docs/imagens/galeria-atual/elo.png)
+
+[Objetivo, regras, controles e implementação](../docs/jogos/elo/README.md).
+
+### PRUMO
+
+Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.
+
+[![Área de jogo atual de PRUMO](../docs/imagens/galeria-atual/prumo.png)](../docs/imagens/galeria-atual/prumo.png)
+
+[Objetivo, regras, controles e implementação](../docs/jogos/prumo/README.md).
+
+### PULSO
+
+Coloque três marcas por linha, com o mesmo espaço entre elas, e acerte as quantidades das colunas.
+
+[![Área de jogo atual de PULSO](../docs/imagens/galeria-atual/pulso.png)](../docs/imagens/galeria-atual/pulso.png)
+
+[Objetivo, regras, controles e implementação](../docs/jogos/pulso/README.md).
+
+### MIRANTE
+
+Coloque as formas para que cada seta da borda veja primeiro a forma pedida.
+
+[![Área de jogo atual de MIRANTE](../docs/imagens/galeria-atual/mirante.png)](../docs/imagens/galeria-atual/mirante.png)
+
+[Objetivo, regras, controles e implementação](../docs/jogos/mirante/README.md).
 
 </details>
 
@@ -419,7 +432,7 @@ Esses arquivos integram o acervo visual. Sua presença no repositório não sign
 
 O azulejo funciona como assinatura recorrente: marca, dificuldade, cantos e celebração. A repetição cria parentesco; posição, escala e contraste precisam respeitar o conteúdo principal.
 
-AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** dos 19 jogos atuais, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
+AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** da edição de 19 jogos, incluindo os jogos legados, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
 
 | Reflexos | Corte certo | ELO |
 |---|---|---|
@@ -511,7 +524,7 @@ O site é uma **aplicação estática modular**. HTML, CSS, JavaScript ES Module
 
 ### Organização do código: fronteiras reais
 
-A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; ELO, PRUMO e PACTO usam a coleção; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; cinco campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
+A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; PACTO e DESVIO usam a coleção, que preserva ELO e PRUMO como legados; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; três campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
 
 | Responsabilidade | Código de referência | Contrato |
 |---|---|---|

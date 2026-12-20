@@ -1,5 +1,7 @@
 # PULSO
 
+> **Jogo legado.** Este manual registra uma edição anterior. O jogo saiu do [catálogo oficial](../README.md) e não abre no site atual.
+
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 
 Marque três batidas igualmente espaçadas em cada linha e faça as colunas atingirem suas cotas.

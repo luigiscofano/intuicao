@@ -1,6 +1,6 @@
 # Família de seis jogos lógicos
 
-> Estado atual: cinco jogos ativos nesta família: Pulso, Foz, Refúgio, Mirante e Renovo. Divisa continua no código por preservação histórica. As referências a seis implementações abaixo incluem esse arquivo histórico.
+> Estado atual: Foz, Refúgio e Renovo continuam ativos. Divisa, Pulso e Mirante são legados, preservados no código e no armazenamento. As seis implementações abaixo documentam a edição original.
 
 Esta pasta contém DIVISA, PULSO, FOZ, REFÚGIO, MIRANTE e RENOVO: seis campanhas de 80 fases, sob uma interface comum. Não inclui LAÇO nem RODÍZIO. [Regras, galeria e funcionamento para o jogador](../../docs/logica/README.md).
 

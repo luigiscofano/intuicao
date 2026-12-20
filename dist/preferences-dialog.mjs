@@ -55,11 +55,11 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
   const updateSkins = () => {
     const host = dialog.querySelector('[data-skin-options]');
     host.replaceChildren();
-    const current = [...doc.querySelectorAll('button[data-pulso-skin], button[data-refugio-skin]')]
+    const current = [...doc.querySelectorAll('button[data-refugio-skin]')]
       .filter(button => !button.closest('[hidden]'));
     dialog.querySelector('[data-skin-description]').textContent = current.length
       ? 'A escolha usa o controle do jogo aberto e preserva a jogada atual.'
-      : 'Abra Pulso ou Refúgio para escolher entre o visual normal e a identidade própria. Os demais jogos mantêm seu visual atual.';
+      : 'Abra Refúgio para escolher entre o visual normal e a identidade própria. Os demais jogos mantêm seu visual atual.';
     for (const original of current) {
       const button = doc.createElement('button');
       button.type = 'button'; button.textContent = original.textContent;

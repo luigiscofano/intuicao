@@ -1238,7 +1238,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
           (data.endless.solved === 1 ? ' CONCLUÍDO' : ' CONCLUÍDOS')
         : mode === 'custom'
           ? 'EDITOR · FASE PERSONALIZADA'
-          : 'EXPERIMENTO 07') +
+          : 'EXPERIMENTO 05') +
       '</p><h2 id="r-title" tabindex="-1">REPASSE ·</h2><p class="r-level-name">' +
       esc(mode === 'campaign' ? campaignLevelName('repasse', level) : (level.name ?? 'A ordem dos repasses')) +
       ' <span>' +

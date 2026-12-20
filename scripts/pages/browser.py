@@ -15,10 +15,10 @@ from playwright.sync_api import Error as BrowserError, sync_playwright
 SCREENS = {}
 for games, start, board in [
     ("light cut", ".level-tile", "#scene"),
-    ("elo prumo pacto", "[data-new-level]", "#c-board"),
+    ("pacto", "[data-new-level]", "#c-board"),
     ("sintonia", "[data-s-level]", "#s-boards"),
     ("repasse", ".level-tile", "#r-board"),
-    ("pulso foz refugio mirante renovo", ".logic-level", "#lg-board"),
+    ("foz refugio renovo", ".logic-level", "#lg-board"),
     ("desvio", "#c-start-duel", "#c-board"),
     ("broto", "#b-start", "#b-board"), ("cerco", "#ce-quick-local", "#ce-board"),
     ("mosaico quinhao estalo acorde", "#nv-start", "#nv-board"),
@@ -1077,7 +1077,11 @@ def check_site(browser, base, out, label):
             page.goto(base)
             page.locator("#preferences-open").wait_for()
             ids = page.evaluate("""async () => (await import(new URL('game-catalog.mjs', document.baseURI))).ACTIVE_GAME_IDS""")
-            assert set(ids) == set(SCREENS), f"Atualize a matriz de jogos: {ids}"
+            if label == "pages":
+                assert set(ids) == set(SCREENS), f"Atualize a matriz de jogos: {ids}"
+            else:
+                # A edição de referência ainda pode expor campanhas arquivadas.
+                ids = [game for game in ids if game in SCREENS]
             capture(page, path / "biblioteca.png")
             feature = page.locator("#library-feature")
             assert feature.is_visible()
@@ -1191,11 +1195,6 @@ def check_site(browser, base, out, label):
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first
                     title.wait_for()
                     assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(48, 65, 47)"
-                if game == "prumo":
-                    fixed = page.locator("#c-board .protected-support").first
-                    assert fixed.evaluate("(cell) => getComputedStyle(cell).backgroundColor") == "rgb(255, 254, 250)"
-                    assert fixed.locator(".assignment-letter").get_attribute("class") == "assignment-letter"
-                    assert page.locator("#c-board .support-marker").first.is_visible()
                 if game == "desvio":
                     selected = page.locator("#c-board .grid-cell.legal").first
                     selected.click()
@@ -1205,20 +1204,12 @@ def check_site(browser, base, out, label):
                     assert lane.count() > 0
                     assert lane.count() == page.locator("#c-board .grid-cell.legal").count()
                     assert lane.first.evaluate("(tile) => getComputedStyle(tile).backgroundImage").startswith("linear-gradient")
-                if game == "pulso":
-                    page.get_by_role("button", name="Compasso", exact=True).click()
-                    compass = page.locator(".pulso-board--identity")
-                    assert compass.locator('[aria-label^="Linha 1:"]').is_visible()
-                    assert compass.locator('rect[stroke="#244b63"]').first.get_attribute("y") == "68"
                 if game == "foz":
                     channel = page.locator(".foz-water-channel path").last
                     assert channel.get_attribute("stroke-width") == "8"
                 if game == "refugio":
                     assert page.locator(".refugio-board pattern").first.get_attribute("width") == "10"
                     assert page.locator(".refugio-board pattern path").first.get_attribute("stroke-opacity") == ".64"
-                if game == "mirante":
-                    assert page.locator(".mirante-sightline").count() > 0
-                    assert page.locator(".mirante-sightline").count() == page.locator(".mirante-observer").count()
                 if game == "renovo":
                     first_frame = page.locator("#lg-board g[data-cell] > rect").first
                     assert first_frame.get_attribute("stroke") == "#c6d1c5"
@@ -1237,9 +1228,6 @@ def check_site(browser, base, out, label):
                 # O guia precisa começar sem uma tentativa salva.
                 with new_context(browser, width, height) as tutorial:
                     check_light_first_phase_guide(tutorial.new_page(), base, width)
-                with new_context(browser, width, height) as tutorial:
-                    check_elo_first_phase_guide(tutorial.new_page(), base, width)
-                    check_elo_dense_board(tutorial.new_page(), base, path, width)
                 with new_context(browser, width, height) as cerco:
                     check_cerco_quick_start(cerco.new_page(), base, width)
                 with new_context(browser, width, height) as cerco:
@@ -1293,6 +1281,14 @@ def check_site(browser, base, out, label):
                 preferences.wait_for()
                 assert "conquistas" not in preferences.inner_text().lower()
                 page.locator("[data-preferences-close]").click()
+            if label == "pages":
+                # Nenhum atalho antigo deve reabrir uma campanha no catálogo oficial.
+                for retired in ("elo", "prumo", "pulso", "mirante"):
+                    for alias in (f"?game={retired}&fase=1", f"#game={retired}", f"{retired}/"):
+                        page.goto(urljoin(base, alias))
+                        page.locator('[data-category="logica"][aria-pressed="true"]').wait_for()
+                        assert page.locator(f'[data-collection="{retired}"], [data-logic="{retired}"]').count() == 0
+                        assert page.locator("#collection, #logic-games").filter(visible=True).count() == 0
             if label == "pages" and width == 1280:
                 for alias, category in [("trama","versus"), ("vertice","versus"),
                                         ("orbita","logica"), ("divisa","logica"),

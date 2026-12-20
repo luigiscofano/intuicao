@@ -1,3 +1,4 @@
+import { isRetiredGame } from "./retired-games.mjs";
 import { createGameAppearance } from "./game-appearance.mjs";
 import { boardCornerMarkup } from './logica/board-signature.mjs';
 import { levelCompletionState } from "./level-completion-state.mjs";
@@ -365,8 +366,8 @@ export function initCollection({ hideOriginal }) {
     persist();
   }
   function activate(g) {
+    if (!Object.hasOwn(META, g) || isRetiredGame(g)) return false;
     cancelEndlessAdvance();
-    if (!Object.hasOwn(META, g)) return false;
     paint = false;
     paintUsed.clear();
     persist();

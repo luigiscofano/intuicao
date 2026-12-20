@@ -4,16 +4,16 @@ import { readFileSync } from 'node:fs';
 import { RETIRED_GAME_IDS, retiredGameFromLocation } from '../dist/retired-games.mjs';
 import { CATEGORY_GAMES } from '../dist/category-navigation.mjs';
 import { createOrbitaRoute } from '../dist/orbita/route.mjs';
-import { normalizeLogicData } from '../dist/logica/storage.mjs';
+import { createLogicStorage, normalizeLogicData, saveSession, LOGIC_STORAGE_KEY } from '../dist/logica/storage.mjs';
 import { readAchievements } from '../dist/achievements.mjs';
 import { PROGRESS_KEYS } from '../dist/progress-backup.mjs';
 
-test('catálogo oferece 19 jogos e nenhum retirado', () => {
+test('catálogo oferece 15 jogos e nenhum retirado', () => {
   const ids=Object.values(CATEGORY_GAMES).flat();
-  assert.equal(ids.length,19);
+  assert.equal(ids.length,15);
   for (const id of RETIRED_GAME_IDS) assert.ok(!ids.includes(id));
   const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
-  assert.doesNotMatch(html,/data-(?:logic|orbita|versus)="(?:divisa|orbita|lastro|vazante|enlace|dobra)"/);
+  assert.doesNotMatch(html,/data-(?:collection|logic|orbita|versus)="(?:divisa|orbita|lastro|vazante|enlace|dobra|elo|prumo|pulso|mirante)"/);
 });
 test('links antigos são reconhecidos sem afetar jogos ativos', () => {
   for (const id of RETIRED_GAME_IDS) {
@@ -22,7 +22,7 @@ test('links antigos são reconhecidos sem afetar jogos ativos', () => {
       assert.equal(retiredGameFromLocation(url),id);
     }
   }
-  assert.equal(retiredGameFromLocation(new URL('https://example.org/?game=pulso')),null);
+  assert.equal(retiredGameFromLocation(new URL('https://example.org/?game=foz')),null);
 });
 test('Órbita não abre nem lê ou regrava o armazenamento', () => {
   const route=createOrbitaRoute({hideOthers(){throw Error('não deve abrir');}});
@@ -42,9 +42,9 @@ test('conquistas não oferecem links para jogos retirados nem escrevem saves', (
     setItem() { throw Error('escrita indevida'); },
   });
   assert.ok(!consulted.includes('intuicao.orbita.v1'), 'conquistas não precisam ler a campanha arquivada');
-  assert.equal(data.games.length,12);
-  assert.equal(data.available,960);
-  assert.equal(data.missions.length,51);
+  assert.equal(data.games.length,8);
+  assert.equal(data.available,640);
+  assert.equal(data.missions.length,42);
   for (const id of RETIRED_GAME_IDS) {
     assert.ok(!data.games.some(g=>g.id===id));
     assert.ok(!data.missions.some(m=>m.gameIds.includes(id)));
@@ -83,4 +83,22 @@ test('rotas diretas dos duelos retirados não carregam jogos nem gravam partidas
    await route.open('lastro');await route.open('vazante');await route.open('enlace');await route.open('dobra');
    assert.equal(route.isOpen(),false);
  } finally {globalThis.document=old;}
+});
+
+test('salvar Foz não descarta progressos de Pulso e Mirante', () => {
+  const archived = Object.fromEntries(['pulso', 'mirante'].map(id => [id, {
+    completed: { [id + '-1']: { version: 1, assisted: false, completedAt: '2026-12-19' } },
+    sessions: { [id + '-2']: { states: [{ marks: [1] }], cursor: 0 } },
+    lastLevelId: id + '-2',
+  }]));
+  let raw = JSON.stringify({ version: 1, games: archived });
+  const storage = {
+    getItem(key) { return key === LOGIC_STORAGE_KEY ? raw : null; },
+    setItem(key, value) { assert.equal(key, LOGIC_STORAGE_KEY); raw = value; },
+  };
+  const session = createLogicStorage(storage);
+  saveSession(session.data, 'foz', { id: 'foz-1' }, { states: [{ marks: [2] }], cursor: 0 });
+  assert.equal(session.save(), true);
+  for (const id of Object.keys(archived))
+    assert.deepEqual(JSON.parse(raw).games[id], archived[id]);
 });

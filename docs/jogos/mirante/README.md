@@ -1,5 +1,7 @@
 # MIRANTE
 
+> **Jogo legado.** Este manual registra uma edição anterior. O jogo saiu do [catálogo oficial](../README.md) e não abre no site atual.
+
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 
 Distribua poucas peças para que todos os observadores vejam a forma certa, aproveitando a mesma peça em várias direções sem esconder quem ainda precisa ser visto.

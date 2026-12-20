@@ -8,14 +8,14 @@ Projeto de **Luigi Scofano de Araujo**. O Intuição transforma relações abstr
 
 [Jogar no site público](https://luigiscofano.github.io/intuicao/) · [Código](https://github.com/luigiscofano/intuicao) · [Documentação](docs/README.md) · [Instalação](docs/setup/README.md) · [Contribuir](CONTRIBUTING.md)
 
-> **Catálogo conferido em 16/11/2026: 19 jogos ativos, sendo 12 campanhas e 7 Versus.** Documentos datados, PDFs e módulos retirados são preservados como histórico, não como anúncio de funcionalidades atuais. A referência é [game-catalog.mjs](dist/game-catalog.mjs).
+> **Catálogo oficial: 15 jogos ativos, sendo 8 campanhas e 7 Versus.** Documentos datados, PDFs e módulos retirados são preservados como histórico, não como anúncio de funcionalidades atuais. A referência é [game-catalog.mjs](dist/game-catalog.mjs).
 
 ## Manuais visuais para impressão
 
 <details>
 <summary>Expandir Manuais visuais para impressão</summary>
 
-Uma folha A4 para cada um dos **19 jogos**, com objetivo, exemplo ilustrado e controles essenciais. Os diagramas são didáticos, não capturas da interface; Pulso usa o modo **Normal**. A coleção não altera os jogos.
+O acervo da edição de 19 jogos tem uma folha A4 para cada jogo, com objetivo, exemplo ilustrado e controles essenciais. Os diagramas são didáticos, não capturas da interface; Pulso usa o modo **Normal**. A coleção não altera os jogos.
 
 - [Baixar o PDF completo de 19 páginas](docs/manuais-visuais-impressao/pdf/Intuicao_Manuais_Visuais_19_Jogos.pdf).
 - [Abrir o índice, PDFs individuais e instruções de impressão](docs/manuais-visuais-impressao/README.md).
@@ -29,8 +29,9 @@ Uma folha A4 para cada um dos **19 jogos**, com objetivo, exemplo ilustrado e co
 ## Navegação
 
 - [Proposta e objetivos](#proposta-e-objetivos)
-- [Os 19 jogos](#os-19-jogos)
-- [Galeria atual dos 19 jogos](#galeria-atual-dos-19-jogos)
+- [Os 15 jogos oficiais](#os-15-jogos-oficiais)
+- [Galeria dos jogos oficiais](#galeria-dos-jogos-oficiais)
+- [Jogos legados](#jogos-legados)
 - [Identidade visual e brasilidade](#identidade-visual-e-brasilidade)
 - [Fauna, flora e objetos com função](#fauna-flora-e-objetos-com-funcao)
 - [Experiência e acessibilidade](#experiência-e-acessibilidade)
@@ -58,34 +59,30 @@ A curiosidade é o fio condutor. As referências brasileiras aparecem na fauna, 
 
 </details>
 
-## Os 19 jogos
+## Os 15 jogos oficiais
 
 <details>
-<summary>Expandir Os 19 jogos</summary>
+<summary>Expandir Os 15 jogos oficiais</summary>
 
-A numeração é editorial, de 01 a 19. Os IDs técnicos permanecem estáveis para não quebrar links e saves. A presença de uma pasta antiga não significa que aquele jogo continua disponível.
+A numeração é editorial, de 01 a 15. Os IDs técnicos permanecem estáveis para não quebrar links e saves. A presença de uma pasta antiga não significa que aquele jogo continua disponível.
 
 | Nº | Jogo | Família | Documentação |
 |---:|---|---|---|
 | 01 | Reflexos | Intuição | [Manual](docs/jogos/reflexos/README.md) |
 | 02 | Corte certo | Intuição | [Manual](docs/jogos/corte/README.md) |
-| 03 | ELO | Raciocínio lógico | [Manual](docs/jogos/elo/README.md) |
-| 04 | PRUMO | Raciocínio lógico | [Manual](docs/jogos/prumo/README.md) |
-| 05 | PACTO | Raciocínio lógico | [Manual](docs/jogos/pacto/README.md) |
-| 06 | SINTONIA | Raciocínio lógico | [Manual](docs/jogos/sintonia/README.md) |
-| 07 | REPASSE | Raciocínio lógico | [Manual](docs/jogos/repasse/README.md) |
-| 08 | PULSO | Raciocínio lógico | [Motor e campanha](docs/jogos/pulso/README.md) |
-| 09 | FOZ | Raciocínio lógico | [Motor e campanha](docs/jogos/foz/README.md) |
-| 10 | REFÚGIO | Raciocínio lógico | [Motor e campanha](docs/jogos/refugio/README.md) |
-| 11 | MIRANTE | Raciocínio lógico | [Motor e campanha](docs/jogos/mirante/README.md) |
-| 12 | RENOVO | Raciocínio lógico | [Motor e campanha](docs/jogos/renovo/README.md) |
-| 13 | DESVIO | Versus | [Manual](docs/jogos/desvio/README.md) |
-| 14 | BROTO | Versus | [Manual](docs/jogos/broto/README.md) |
-| 15 | CERCO | Versus | [Manual](docs/jogos/cerco/README.md) |
-| 16 | MOSAICO | Versus | [Implementação](docs/jogos/mosaico/README.md) |
-| 17 | QUINHÃO | Versus | [Implementação](docs/jogos/quinhao/README.md) |
-| 18 | ESTALO | Versus | [Implementação](docs/jogos/estalo/README.md) |
-| 19 | ACORDE | Versus | [Implementação](docs/jogos/acorde/README.md) |
+| 03 | PACTO | Raciocínio lógico | [Manual](docs/jogos/pacto/README.md) |
+| 04 | SINTONIA | Raciocínio lógico | [Manual](docs/jogos/sintonia/README.md) |
+| 05 | REPASSE | Raciocínio lógico | [Manual](docs/jogos/repasse/README.md) |
+| 06 | FOZ | Raciocínio lógico | [Motor e campanha](docs/jogos/foz/README.md) |
+| 07 | REFÚGIO | Raciocínio lógico | [Motor e campanha](docs/jogos/refugio/README.md) |
+| 08 | RENOVO | Raciocínio lógico | [Motor e campanha](docs/jogos/renovo/README.md) |
+| 09 | DESVIO | Versus | [Manual](docs/jogos/desvio/README.md) |
+| 10 | BROTO | Versus | [Manual](docs/jogos/broto/README.md) |
+| 11 | CERCO | Versus | [Manual](docs/jogos/cerco/README.md) |
+| 12 | MOSAICO | Versus | [Implementação](docs/jogos/mosaico/README.md) |
+| 13 | QUINHÃO | Versus | [Implementação](docs/jogos/quinhao/README.md) |
+| 14 | ESTALO | Versus | [Implementação](docs/jogos/estalo/README.md) |
+| 15 | ACORDE | Versus | [Implementação](docs/jogos/acorde/README.md) |
 
 O turno e o placar usam a mesma apresentação compacta em Broto, Cerco, Mosaico, Quinhão, Estalo e Acorde, com nomes e símbolos que não dependem apenas das cores dos times.
 
@@ -119,7 +116,7 @@ Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 
-Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.
+Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 jogos daquela edição aparecem em suas categorias. A imagem mostra a interface existente naquela revisão, não um mockup. É a captura original utilizada na página do manual indicada pelo autor.
 
 
 </details>
@@ -136,10 +133,10 @@ Captura real da biblioteca, 16/11/2026, sem cursor e sem dados pessoais. Os 19 j
 
 </details>
 
-## Galeria atual dos 19 jogos
+## Galeria dos jogos oficiais
 
 <details>
-<summary>Expandir Galeria atual dos 19 jogos</summary>
+<summary>Expandir Galeria dos jogos oficiais</summary>
 
 Capturas reais do código versionado, abertas em navegador isolado com estado de demonstração. Não são mockups. Não usam dados pessoais, não alteram saves do usuário e não incluem o cursor. [Data, revisão, dimensões e limites da captura](docs/imagens/galeria-atual/README.md). Clique na imagem para ampliar; cada título leva ao manual específico.
 
@@ -159,7 +156,154 @@ Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.
 
 [Objetivo, regras, controles e implementação](docs/jogos/corte/README.md).
 
-### 03 · ELO
+### 03 · PACTO
+
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
+Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
+
+[![Área de jogo atual de PACTO](docs/imagens/galeria-atual/pacto.png)](docs/imagens/galeria-atual/pacto.png)
+
+[Objetivo, regras, controles e implementação](docs/jogos/pacto/README.md).
+
+### 04 · SINTONIA
+
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
+Leve todos os animais aos seus destinos ao mesmo tempo.
+
+[![Área de jogo de SINTONIA antes do refinamento visual](docs/imagens/galeria-atual/sintonia.png)](docs/imagens/galeria-atual/sintonia.png)
+
+[Objetivo, regras, controles e implementação](docs/jogos/sintonia/README.md).
+
+### 05 · REPASSE
+
+no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+
+Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.
+
+[![Área de jogo de REPASSE antes do refinamento visual](docs/imagens/galeria-atual/repasse.png)](docs/imagens/galeria-atual/repasse.png)
+
+[Objetivo, regras, controles e implementação](docs/jogos/repasse/README.md).
+
+### 06 · FOZ
+
+Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.
+
+[![Captura da edição anterior de FOZ](docs/imagens/galeria-atual/foz.png)](docs/imagens/galeria-atual/foz.png)
+
+Canais claros mostram as possibilidades, e setas escuras distinguem o caminho efetivamente indicado pelo jogador. A imagem acima é da edição anterior ao ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/foz/README.md).
+
+### 07 · REFÚGIO
+
+Separe o espaço em refúgios. Cada um precisa ter um único marco.
+
+[![Captura da edição anterior de REFÚGIO](docs/imagens/galeria-atual/refugio.png)](docs/imagens/galeria-atual/refugio.png)
+
+A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os estados de casa continuam distinguindo barreira, livre e indecidida. A imagem acima é da edição anterior ao ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/refugio/README.md).
+
+### 08 · RENOVO
+
+Ligue semente, botão e folha em trios, sem cruzar as linhas.
+
+[![Captura da edição anterior de RENOVO](docs/imagens/galeria-atual/renovo.png)](docs/imagens/galeria-atual/renovo.png)
+
+Os traços das ligações confirmadas ganham prioridade sobre molduras discretas; os três símbolos e o destaque da seleção continuam reconhecíveis. A imagem acima é da edição anterior ao ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/renovo/README.md).
+
+### 09 · DESVIO
+
+Deixe o adversário sem casa disponível para escolher.
+
+[![Captura da edição anterior de DESVIO](docs/imagens/galeria-atual/desvio.png)](docs/imagens/galeria-atual/desvio.png)
+
+O Desvio mantém os azulejos verdes e reserva o contorno mais forte para a seleção. Uma faixa discreta acompanha somente as casas legais no eixo do turno. A imagem acima é da edição anterior ao ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/desvio/README.md).
+
+### 10 · BROTO
+
+Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
+
+[![Captura da edição anterior de BROTO](docs/imagens/galeria-atual/broto.png)](docs/imagens/galeria-atual/broto.png)
+
+A marca de flor indica as casas afetadas durante a prévia e o florescimento. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/broto/README.md).
+
+### 11 · CERCO
+
+Feche os caminhos do rival sem deixar suas próprias peças presas. Abra o Clássico 5 × 5 direto contra o bot ou em dupla no mesmo dispositivo; a preparação completa fica em **Personalizar partida**. O cartão do time da vez recebe uma etiqueta, e um contorno identifica a barreira da última jogada. Ao concluir, a revanche começa direto no mesmo mapa e inverte o time inicial.
+
+[![Captura da edição anterior de CERCO](docs/imagens/galeria-atual/cerco.png)](docs/imagens/galeria-atual/cerco.png)
+
+A última passagem fechada ganha um × e contorno tracejado. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/cerco/README.md).
+
+### 12 · MOSAICO
+
+Gire e coloque azulejos para formar encontros com mais cantos da sua cor.
+
+[![Captura da edição anterior de MOSAICO](docs/imagens/galeria-atual/mosaico.png)](docs/imagens/galeria-atual/mosaico.png)
+
+O selo que pontuou na última jogada mantém um contorno depois da confirmação. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/mosaico/README.md).
+
+### 13 · QUINHÃO
+
+Ofereça três cestos. O rival fica com um, e você recebe os outros dois.
+
+[![Captura da edição anterior de QUINHÃO](docs/imagens/galeria-atual/quinhao.png)](docs/imagens/galeria-atual/quinhao.png)
+
+A ordem 1–3 aparece nos cestos da oferta e em seus rótulos. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/quinhao/README.md).
+
+### 14 · ESTALO
+
+Abra todas as suas vagens antes do rival, planejando a sequência das setas.
+
+[![Captura da edição anterior de ESTALO](docs/imagens/galeria-atual/estalo.png)](docs/imagens/galeria-atual/estalo.png)
+
+A linha pontilhada sinaliza a prévia; a cadeia confirmada permanece contínua. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/estalo/README.md).
+
+### 15 · ACORDE
+
+Recolha sinos até formar um par de cada um de três símbolos diferentes.
+
+[![Captura da edição anterior de ACORDE](docs/imagens/galeria-atual/acorde.png)](docs/imagens/galeria-atual/acorde.png)
+
+A prévia mostra com tracejado qual será o eixo do próximo jogador. A captura acima antecede o ajuste.
+
+[Objetivo, regras, controles e implementação](docs/jogos/acorde/README.md).
+
+
+</details>
+
+## Jogos legados
+
+<details>
+<summary>Expandir Jogos legados</summary>
+
+Elo, Prumo, Pulso e Mirante pertencem à edição anterior. Não fazem parte do Intuição oficial; links antigos voltam à biblioteca. As regras, imagens, manuais, arquivos-fonte e registros de progresso foram preservados. Os números abaixo são da edição de 19 jogos.
+
+| Nº histórico | Jogo | Família | Documentação |
+|---:|---|---|---|
+| 03 | ELO | Raciocínio lógico | [Manual](docs/jogos/elo/README.md) |
+| 04 | PRUMO | Raciocínio lógico | [Manual](docs/jogos/prumo/README.md) |
+| 08 | PULSO | Raciocínio lógico | [Motor e campanha](docs/jogos/pulso/README.md) |
+| 11 | MIRANTE | Raciocínio lógico | [Motor e campanha](docs/jogos/mirante/README.md) |
+
+### ELO
 
 Coloque um ponto em cada região e forme um único caminho fechado.
 
@@ -171,7 +315,7 @@ Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas re
 
 [Objetivo, regras, controles e implementação](docs/jogos/elo/README.md).
 
-### 04 · PRUMO
+### PRUMO
 
 Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.
 
@@ -181,37 +325,7 @@ A grade do Prumo usa fundo de papel; a cor dos apoios reaparece no contorno de c
 
 [Objetivo, regras, controles e implementação](docs/jogos/prumo/README.md).
 
-### 05 · PACTO
-
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
-
-Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
-
-[![Área de jogo atual de PACTO](docs/imagens/galeria-atual/pacto.png)](docs/imagens/galeria-atual/pacto.png)
-
-[Objetivo, regras, controles e implementação](docs/jogos/pacto/README.md).
-
-### 06 · SINTONIA
-
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
-
-Leve todos os animais aos seus destinos ao mesmo tempo.
-
-[![Área de jogo de SINTONIA antes do refinamento visual](docs/imagens/galeria-atual/sintonia.png)](docs/imagens/galeria-atual/sintonia.png)
-
-[Objetivo, regras, controles e implementação](docs/jogos/sintonia/README.md).
-
-### 07 · REPASSE
-
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
-
-Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.
-
-[![Área de jogo de REPASSE antes do refinamento visual](docs/imagens/galeria-atual/repasse.png)](docs/imagens/galeria-atual/repasse.png)
-
-[Objetivo, regras, controles e implementação](docs/jogos/repasse/README.md).
-
-### 08 · PULSO
+### PULSO
 
 Coloque três marcas por linha, com o mesmo espaço entre elas, e acerte as quantidades das colunas.
 
@@ -221,27 +335,7 @@ No visual Compasso, as cotas e contagens acompanham a borda da grade, relacionan
 
 [Objetivo, regras, controles e implementação](docs/jogos/pulso/README.md).
 
-### 09 · FOZ
-
-Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.
-
-[![Captura da edição anterior de FOZ](docs/imagens/galeria-atual/foz.png)](docs/imagens/galeria-atual/foz.png)
-
-Canais claros mostram as possibilidades, e setas escuras distinguem o caminho efetivamente indicado pelo jogador. A imagem acima é da edição anterior ao ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/foz/README.md).
-
-### 10 · REFÚGIO
-
-Separe o espaço em refúgios. Cada um precisa ter um único marco.
-
-[![Captura da edição anterior de REFÚGIO](docs/imagens/galeria-atual/refugio.png)](docs/imagens/galeria-atual/refugio.png)
-
-A hachura das barreiras é mais espaçada e leve; o contorno, a legenda e os estados de casa continuam distinguindo barreira, livre e indecidida. A imagem acima é da edição anterior ao ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/refugio/README.md).
-
-### 11 · MIRANTE
+### MIRANTE
 
 Coloque as formas para que cada seta da borda veja primeiro a forma pedida.
 
@@ -250,87 +344,6 @@ Coloque as formas para que cada seta da borda veja primeiro a forma pedida.
 Um pequeno traço liga a seta de cada observador à borda da sua linha ou coluna, sem realçar ou revelar uma peça da solução. A imagem acima é da edição anterior ao ajuste.
 
 [Objetivo, regras, controles e implementação](docs/jogos/mirante/README.md).
-
-### 12 · RENOVO
-
-Ligue semente, botão e folha em trios, sem cruzar as linhas.
-
-[![Captura da edição anterior de RENOVO](docs/imagens/galeria-atual/renovo.png)](docs/imagens/galeria-atual/renovo.png)
-
-Os traços das ligações confirmadas ganham prioridade sobre molduras discretas; os três símbolos e o destaque da seleção continuam reconhecíveis. A imagem acima é da edição anterior ao ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/renovo/README.md).
-
-### 13 · DESVIO
-
-Deixe o adversário sem casa disponível para escolher.
-
-[![Captura da edição anterior de DESVIO](docs/imagens/galeria-atual/desvio.png)](docs/imagens/galeria-atual/desvio.png)
-
-O Desvio mantém os azulejos verdes e reserva o contorno mais forte para a seleção. Uma faixa discreta acompanha somente as casas legais no eixo do turno. A imagem acima é da edição anterior ao ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/desvio/README.md).
-
-### 14 · BROTO
-
-Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.
-
-[![Captura da edição anterior de BROTO](docs/imagens/galeria-atual/broto.png)](docs/imagens/galeria-atual/broto.png)
-
-A marca de flor indica as casas afetadas durante a prévia e o florescimento. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/broto/README.md).
-
-### 15 · CERCO
-
-Feche os caminhos do rival sem deixar suas próprias peças presas. Abra o Clássico 5 × 5 direto contra o bot ou em dupla no mesmo dispositivo; a preparação completa fica em **Personalizar partida**. O cartão do time da vez recebe uma etiqueta, e um contorno identifica a barreira da última jogada. Ao concluir, a revanche começa direto no mesmo mapa e inverte o time inicial.
-
-[![Captura da edição anterior de CERCO](docs/imagens/galeria-atual/cerco.png)](docs/imagens/galeria-atual/cerco.png)
-
-A última passagem fechada ganha um × e contorno tracejado. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/cerco/README.md).
-
-### 16 · MOSAICO
-
-Gire e coloque azulejos para formar encontros com mais cantos da sua cor.
-
-[![Captura da edição anterior de MOSAICO](docs/imagens/galeria-atual/mosaico.png)](docs/imagens/galeria-atual/mosaico.png)
-
-O selo que pontuou na última jogada mantém um contorno depois da confirmação. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/mosaico/README.md).
-
-### 17 · QUINHÃO
-
-Ofereça três cestos. O rival fica com um, e você recebe os outros dois.
-
-[![Captura da edição anterior de QUINHÃO](docs/imagens/galeria-atual/quinhao.png)](docs/imagens/galeria-atual/quinhao.png)
-
-A ordem 1–3 aparece nos cestos da oferta e em seus rótulos. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/quinhao/README.md).
-
-### 18 · ESTALO
-
-Abra todas as suas vagens antes do rival, planejando a sequência das setas.
-
-[![Captura da edição anterior de ESTALO](docs/imagens/galeria-atual/estalo.png)](docs/imagens/galeria-atual/estalo.png)
-
-A linha pontilhada sinaliza a prévia; a cadeia confirmada permanece contínua. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/estalo/README.md).
-
-### 19 · ACORDE
-
-Recolha sinos até formar um par de cada um de três símbolos diferentes.
-
-[![Captura da edição anterior de ACORDE](docs/imagens/galeria-atual/acorde.png)](docs/imagens/galeria-atual/acorde.png)
-
-A prévia mostra com tracejado qual será o eixo do próximo jogador. A captura acima antecede o ajuste.
-
-[Objetivo, regras, controles e implementação](docs/jogos/acorde/README.md).
-
 
 </details>
 
@@ -473,7 +486,7 @@ Esses arquivos integram o acervo visual. Sua presença no repositório não sign
 
 O azulejo funciona como assinatura recorrente: marca, dificuldade, cantos e celebração. A repetição cria parentesco; posição, escala e contraste precisam respeitar o conteúdo principal.
 
-AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** dos 19 jogos atuais, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
+AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** da edição de 19 jogos, incluindo os jogos legados, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
 
 | Reflexos | Corte certo | ELO |
 |---|---|---|
@@ -568,7 +581,7 @@ O site é uma **aplicação estática modular**. HTML, CSS, JavaScript ES Module
 
 ### Organização do código: fronteiras reais
 
-A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; ELO, PRUMO e PACTO usam a coleção; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; cinco campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
+A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; PACTO e DESVIO usam a coleção, que preserva ELO e PRUMO como legados; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; três campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
 
 | Responsabilidade | Código de referência | Contrato |
 |---|---|---|
