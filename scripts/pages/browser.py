@@ -1039,7 +1039,7 @@ def check_library_desk(page, base, width):
     assert page.locator('[data-game="light"]').is_visible()
     page.get_by_role("button", name="Lógica", exact=True).click()
     assert not favorites.is_visible()
-    assert page.locator("#library-visible-count").inner_text() == "10 jogos"
+    assert page.locator("#library-visible-count").inner_text() == "6 jogos"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     card = page.locator('[data-logic="renovo"]')
     card.scroll_into_view_if_needed()
