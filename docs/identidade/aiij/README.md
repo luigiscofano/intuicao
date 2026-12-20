@@ -2,7 +2,7 @@
 
 [Identidade](../README.md) · [Projeto](../../../README.md) · [Manuais dos jogos](../../jogos/README.md)
 
-AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** dos 19 jogos atuais, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
+AIIJ significa **Arte de Ilustração Individual do Jogo**. Esta coleção reúne as **19 artes aprovadas** da edição de 19 jogos, incluindo os legados Elo, Prumo, Pulso e Mirante, com links para os arquivos reais versionados. A ilustração introduz a identidade do jogo, não representa um botão, solução ou tabuleiro. As seis artes preexistentes foram preservadas e as treze novas composições foram aprovadas individualmente.
 
 | Reflexos | Corte certo | ELO |
 |---|---|---|

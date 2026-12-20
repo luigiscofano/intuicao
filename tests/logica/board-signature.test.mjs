@@ -6,7 +6,7 @@ import { LOGIC_GAMES, loadLogicGame } from '../../dist/logica/metadata.mjs';
 
 test('todas as campanhas lógicas ativas possuem duas assinaturas passivas dentro do SVG', async () => {
   const games = LOGIC_GAMES.filter(game => ACTIVE_GAME_IDS.includes(game.id));
-  assert.deepEqual(games.map(game => game.id), ['pulso', 'foz', 'refugio', 'mirante', 'renovo']);
+  assert.deepEqual(games.map(game => game.id), ['foz', 'refugio', 'renovo']);
   for (const { id } of games) {
     const game = await loadLogicGame(id);
     for (const level of game.CAMPAIGN) {
@@ -31,11 +31,11 @@ test('todas as campanhas lógicas ativas possuem duas assinaturas passivas dentr
   }
 });
 
-test('os dez jogos da categoria pública usam assinaturas sem alcançar Versus', () => {
+test('os seis jogos da categoria pública usam assinaturas sem alcançar Versus', () => {
   const read = path => readFileSync(new URL('../../dist/' + path, import.meta.url), 'utf8');
   const navigation = read('category-navigation.mjs');
   const category = navigation.match(/logica: \[([\s\S]*?)\]/)[1];
-  assert.deepEqual([...category.matchAll(/"([a-z]+)"/g)].map(match => match[1]), ['elo','prumo','pacto','sintonia','repasse','pulso','foz','refugio','mirante','renovo']);
+  assert.deepEqual([...category.matchAll(/"([a-z]+)"/g)].map(match => match[1]), ['pacto','sintonia','repasse','foz','refugio','renovo']);
   assert.ok(read('collection-ui.mjs').includes('game !== "desvio" ? boardCornerMarkup() : ""'));
   for (const file of ['sintonia/ui.mjs','repasse/ui.mjs']) assert.ok(read(file).includes('boardCornerMarkup()'));
   const css=read('logic-board-corners.css');

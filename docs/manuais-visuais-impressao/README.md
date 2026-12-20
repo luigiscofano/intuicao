@@ -1,6 +1,6 @@
 # Manuais visuais para impressão
 
-Coleção dos **19 jogos ativos do Intuição**, com uma folha A4 por jogo. A coleção acrescenta documentação ao projeto: não muda jogos, regras, controles, progresso ou páginas do site.
+Coleção da **edição de 19 jogos do Intuição**, incluindo Elo, Prumo, Pulso e Mirante, hoje [jogos legados](../jogos/README.md#jogos-legados), com uma folha A4 por jogo. A coleção acrescenta documentação ao projeto: não muda jogos, regras, controles, progresso ou páginas do site.
 
 **[Baixar coleção completa em PDF · 19 páginas](pdf/Intuicao_Manuais_Visuais_19_Jogos.pdf)**
 

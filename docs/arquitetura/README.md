@@ -25,7 +25,7 @@ O site é uma **aplicação estática modular**. HTML, CSS, JavaScript ES Module
 <details>
 <summary>Expandir Organização do código: fronteiras reais</summary>
 
-A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; ELO, PRUMO e PACTO usam a coleção; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; cinco campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
+A estrutura nasceu de famílias de jogos diferentes. Não se presume que todos passem pelo mesmo motor: Reflexos e Corte certo usam módulos da entrada; PACTO e DESVIO usam a coleção, que preserva ELO e PRUMO como legados; Sintonia, Repasse, Broto e Cerco mantêm adaptadores próprios; três campanhas ativas compartilham a infraestrutura de `logica`; quatro duelos ativos usam a infraestrutura de `versus`. Módulos retirados continuam versionados e não devem reaparecer por uma enumeração de diretório.
 
 | Responsabilidade | Código de referência | Contrato |
 |---|---|---|

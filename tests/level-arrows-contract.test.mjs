@@ -3,16 +3,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CATEGORY_GAMES } from "../dist/category-navigation.mjs";
 import { GAME_PRESENTATION } from "../dist/approved-game-shell.mjs";
-test("as doze campanhas ativas possuem navegação de níveis e excluem os sete duelos", () => {
+test("as oito campanhas ativas possuem navegação de níveis e excluem os sete duelos", () => {
   const games = Object.entries(GAME_PRESENTATION)
-    .filter(([, g]) => g.category !== "Versus")
+    .filter(([, g]) => g.category !== "Versus" && g.number)
     .map(([id]) => id);
-  assert.equal(games.length, 12);
+  assert.equal(games.length, 8);
   const active = [...CATEGORY_GAMES.intuicao, ...CATEGORY_GAMES.logica];
   assert.deepEqual(games.slice().sort(), active.slice().sort());
   assert.ok(!games.includes("divisa") && !games.includes("orbita"));
-  assert.deepEqual(Object.keys(GAME_PRESENTATION).sort(), Object.values(CATEGORY_GAMES).flat().sort());
-  assert.equal(Object.keys(GAME_PRESENTATION).length - games.length, 7);
+  assert.deepEqual(Object.keys(GAME_PRESENTATION).filter(id => GAME_PRESENTATION[id].number).sort(), Object.values(CATEGORY_GAMES).flat().sort());
+  assert.equal(Object.values(GAME_PRESENTATION).filter(g => g.number).length - games.length, 7);
 });
 test("setas lógicas ficam fora do tabuleiro nas faixas responsivas comuns", () => {
   const s = readFileSync("dist/logica/ui.mjs", "utf8");

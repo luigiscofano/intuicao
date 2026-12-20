@@ -7,13 +7,13 @@ import { CATEGORY_GAMES } from '../dist/category-navigation.mjs';
 import { VERSUS_GAMES } from '../dist/versus/metadata.mjs';
 import { LOGIC_GAMES } from '../dist/logica/metadata.mjs';
 
-test('catálogo ativo mantém 19 IDs únicos em ordem por categoria', () => {
-  assert.equal(ACTIVE_GAME_COUNT, 19);
-  assert.equal(new Set(ACTIVE_GAME_IDS).size, 19);
+test('catálogo ativo mantém 15 IDs únicos em ordem por categoria', () => {
+  assert.equal(ACTIVE_GAME_COUNT, 15);
+  assert.equal(new Set(ACTIVE_GAME_IDS).size, 15);
   assert.deepEqual(Object.values(CATEGORY_GAMES).flat(), ACTIVE_GAME_IDS);
   assert.equal(gameDisplayNumber('orbita'), undefined);
 });
-test('cards e cabeçalhos usam índices consecutivos de 01 a 19', () => {
+test('cards e cabeçalhos usam índices consecutivos de 01 a 15', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   const cards = [...html.matchAll(/<button[^>]*data-(?:game|collection|sintonia|repasse|logic|broto|cerco|versus)="([^"]+)"[^>]*>\s*<span>(\d+)<\/span>/g)];
   assert.deepEqual(cards.map(m => m[1]), ACTIVE_GAME_IDS);

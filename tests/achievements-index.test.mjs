@@ -112,14 +112,14 @@ function completedLogicStorage(versionOffset = 0) {
   };
 }
 
-test("ler saves dos seis catálogos conserva apenas as cinco campanhas ativas e suas dez missões", () => {
+test("ler saves dos seis catálogos conserva apenas as três campanhas ativas e suas seis missões", () => {
   const result = readAchievements(completedLogicStorage());
-  assert.equal(result.total, 400);
-  assert(!result.games.some(game=>game.id==="divisa"));
+  assert.equal(result.total, 240);
+  assert(!result.games.some(game => ["divisa", "pulso", "mirante"].includes(game.id)));
   const missions = result.missions.filter((mission) =>
     Object.hasOwn(LOGIC_MISSION_INDEX, mission.id),
   );
-  assert.equal(missions.length, 10);
+  assert.equal(missions.length, 6);
   assert.ok(missions.every((mission) => mission.unlocked));
   assert.deepEqual(result.warnings, []);
 });

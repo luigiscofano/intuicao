@@ -1,5 +1,7 @@
 # ELO
 
+> **Jogo legado.** Este manual registra uma edição anterior. O jogo saiu do [catálogo oficial](../README.md) e não abre no site atual.
+
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 
 Um puzzle de lógica em que pontos de regiões diferentes formam um circuito fechado.

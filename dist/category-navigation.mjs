@@ -1,6 +1,6 @@
 import { GAME_INFO } from "./game-info-content.mjs";
 import { readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, LIBRARY_PREFERENCES_KEY } from './library-preferences.mjs';
-import { retiredGameFromLocation, retiredGameCategory } from "./retired-games.mjs";
+import { isRetiredGame, retiredGameFromLocation, retiredGameCategory } from "./retired-games.mjs";
 import { VERSUS_GAME_IDS } from "./versus/metadata.mjs";
 import { readAchievements } from "./achievements.mjs";
 
@@ -8,15 +8,11 @@ import { readAchievements } from "./achievements.mjs";
 export const CATEGORY_GAMES = Object.freeze({
   intuicao: ["light", "cut"],
   logica: [
-    "elo",
-    "prumo",
     "pacto",
     "sintonia",
     "repasse",
-    "pulso",
     "foz",
     "refugio",
-    "mirante",
     "renovo",
   ],
   versus: ["desvio", "broto", "cerco", ...VERSUS_GAME_IDS],
@@ -302,7 +298,8 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       const url = new URL(location.href);
       url.searchParams.delete("game");
       url.searchParams.set("category", route.category);
-      url.pathname = url.pathname.replace(/(?:divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
+      const alias = url.pathname.match(/\/([^/]+)\/?$/)?.[1]?.toLowerCase();
+      if (isRetiredGame(alias)) url.pathname = url.pathname.replace(/[^/]+\/?$/, "");
       url.hash = "";
       history.replaceState(null, "", url);
     }

@@ -1,3 +1,4 @@
+import { isRetiredGame } from "./retired-games.mjs";
 import { createGameAppearance } from "./game-appearance.mjs";
 import { boardCornerMarkup } from './logica/board-signature.mjs';
 import { levelCompletionState } from "./level-completion-state.mjs";
@@ -2878,7 +2879,10 @@ export function initCollection({ hideOriginal }) {
   });
   document
     .querySelectorAll("[data-collection]")
-    .forEach((b) => (b.onclick = () => activate(b.dataset.collection)));
+    .forEach((b) => {
+      // Os motores legados são testáveis, mas não recebem atalhos no site.
+      if (!isRetiredGame(b.dataset.collection)) b.onclick = () => activate(b.dataset.collection);
+    });
   return { hide, activate };
 }
 

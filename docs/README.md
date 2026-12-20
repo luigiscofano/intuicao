@@ -23,7 +23,7 @@ Este índice separa guias de entrada de registros de implementação. Os documen
 <details>
 <summary>Expandir Catálogo atual e registros históricos</summary>
 
-O catálogo público atual possui **19 jogos: 12 de níveis e 7 Versus**. Consulte o [README principal](../README.md) e os [manuais por jogo](jogos/README.md) para a apresentação atual. As duas seções seguintes registram expansões anteriores: seus nomes e números descrevem aquelas entregas, não o catálogo disponível hoje. Jogos removidos continuam recuperáveis pelo versionamento.
+O catálogo público atual possui **15 jogos: 8 de níveis e 7 Versus**. Consulte o [README principal](../README.md) e os [manuais por jogo](jogos/README.md) para a apresentação atual. As duas seções seguintes registram expansões anteriores: seus nomes e números descrevem aquelas entregas, não o catálogo disponível hoje. Elo, Prumo, Pulso e Mirante foram arquivados; veja [Jogos legados](jogos/README.md#jogos-legados). Os registros de versões anteriores continuam no Git.
 
 
 </details>

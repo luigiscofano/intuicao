@@ -22,12 +22,12 @@ test('acabamento da home não ativa a galeria nem os avisos de Conquistas', () =
   assert.doesNotMatch(read('index.html'), /id="achievements-open"|achievements-panel\.css|notifications\.css/);
   assert.doesNotMatch(css, /hero-fauna|\.intro\s*\{|\.hero-fauna-cell/);
 });
-test('catálogo permanece com os 19 jogos atuais', () => {
+test('catálogo permanece com os 15 jogos oficiais', () => {
   const catalog = read('index.html').match(/<nav class="games"[\s\S]*?<\/nav>/)[0];
   const ids = [...catalog.matchAll(/data-(?:game|collection|sintonia|repasse|broto|cerco|logic|versus)="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 19);
-  assert.equal(new Set(ids).size, 19);
-  for (const retired of ['divisa','orbita','lastro','vazante','enlace','dobra']) assert(!ids.includes(retired));
+  assert.equal(ids.length, 15);
+  assert.equal(new Set(ids).size, 15);
+  for (const retired of ['divisa','orbita','lastro','vazante','enlace','dobra','elo','prumo','pulso','mirante']) assert(!ids.includes(retired));
 });
 test('cabeçalho preserva Informações sobre o jogo sem legendas duplicadas', () => {
   assert.match(css, /\.lab-heading h2/);

@@ -9,12 +9,11 @@ const catalog = html.match(/<nav class="games"[\s\S]*?<\/nav>/)?.[0];
 const gameAttributes = /data-(?:game|collection|sintonia|repasse|orbita|broto|cerco|logic|versus)="([^"]+)"/g;
 const gameIds = [...catalog.matchAll(gameAttributes)].map(match => match[1]);
 
-test('catálogo mantém exatamente os 19 jogos ativos, sem Divisa e Órbita', () => {
-  assert.equal(gameIds.length, 19);
-  assert.equal(new Set(gameIds).size, 19);
-  assert(!gameIds.includes('divisa'));
-  assert(!gameIds.includes('orbita'));
-  for (const id of ['pulso', 'refugio', 'renovo', 'mirante', 'foz', 'cerco', 'broto']) assert(gameIds.includes(id));
+test('catálogo mantém exatamente os 15 jogos ativos, sem campanhas arquivadas', () => {
+  assert.equal(gameIds.length, 15);
+  assert.equal(new Set(gameIds).size, 15);
+  for (const id of ['divisa', 'orbita', 'elo', 'prumo', 'pulso', 'mirante']) assert(!gameIds.includes(id));
+  for (const id of ['refugio', 'renovo', 'foz', 'cerco', 'broto']) assert(gameIds.includes(id));
 });
 
 test('home usa um único Todos e agrupa favoritos e recentes em Minha mesa', () => {
@@ -31,7 +30,7 @@ test('home usa um único Todos e agrupa favoritos e recentes em Minha mesa', () 
 
 test('skin centralizada usa apenas botões reais sem copiar tabuleiros nem valores do estado', () => {
   const preferences = read('preferences-dialog.mjs');
-  assert.match(preferences, /querySelectorAll\('button\[data-pulso-skin\], button\[data-refugio-skin\]'\)/);
+  assert.match(preferences, /querySelectorAll\('button\[data-refugio-skin\]'\)/);
   assert.match(preferences, /original\.click\(\)/);
   assert.doesNotMatch(preferences, /cloneNode|solutionState|applyAction|writeProgress|intuicao\.logica\.v1/);
 });
@@ -39,7 +38,7 @@ test('skin centralizada usa apenas botões reais sem copiar tabuleiros nem valor
 test('preferências removem referências retiradas sem alterar o objeto recebido', () => {
   const input = { favorites: ['divisa', 'pulso'], recent: ['orbita', 'refugio', 'pulso'] };
   const before = structuredClone(input);
-  assert.deepEqual(normalizeLibraryPreferences(input, gameIds), { favorites: ['pulso'], recent: ['refugio', 'pulso'] });
+  assert.deepEqual(normalizeLibraryPreferences(input, gameIds), { favorites: [], recent: ['refugio'] });
   assert.deepEqual(input, before);
 });
 

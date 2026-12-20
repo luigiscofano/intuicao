@@ -1,4 +1,4 @@
-# Catálogo atual · 19 jogos
+# Catálogo atual · 15 jogos
 
 - **Repasse:** no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
 
@@ -10,23 +10,21 @@ Numeração pública contínua, seguindo a ordem das categorias. Os IDs internos
 
 01. Reflexos
 02. Corte certo
-03. ELO
-04. PRUMO
-05. PACTO
-06. SINTONIA
-07. REPASSE
-08. PULSO
-09. FOZ
-10. REFÚGIO
-11. MIRANTE
-12. RENOVO
-13. DESVIO
-14. BROTO
-15. CERCO
-16. MOSAICO
-17. QUINHÃO
-18. ESTALO
-19. ACORDE
+03. PACTO
+04. SINTONIA
+05. REPASSE
+06. FOZ
+07. REFÚGIO
+08. RENOVO
+09. DESVIO
+10. BROTO
+11. CERCO
+12. MOSAICO
+13. QUINHÃO
+14. ESTALO
+15. ACORDE
+
+**Jogos legados:** Elo, Prumo, Pulso e Mirante foram retirados do site; veja [manuais e capturas](../README.md#jogos-legados).
 
 As contagens de revisões anteriores abaixo são históricas, não o catálogo ativo.
 
@@ -94,7 +92,7 @@ Na primeira fase da campanha de ELO, o guia junto ao tabuleiro indica quantas re
 <details>
 <summary>Expandir Catálogo e histórico</summary>
 
-O catálogo ativo tem 19 jogos: 12 campanhas e sete Versus. Módulos e documentos com nomes de versões antigas continuam necessários para rastreabilidade e, em alguns casos, compatibilidade de saves. Não selecionar o catálogo somente por seu nome ou maior número de versão; acompanhe os imports da rota.
+O catálogo ativo tem 15 jogos: 8 campanhas e sete Versus. Módulos e documentos com nomes de versões antigas continuam necessários para rastreabilidade e, em alguns casos, compatibilidade de saves. Não selecionar o catálogo somente por seu nome ou maior número de versão; acompanhe os imports da rota.
 
 Este README substitui a antiga mistura de notas de entrega. O conteúdo anterior permanece no histórico Git: `git show 2354a3c:dist/README.md`. O [README principal](../README.md) apresenta o estado consolidado, sem tratar contagens históricas como atuais.
 

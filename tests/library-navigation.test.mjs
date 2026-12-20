@@ -1,5 +1,5 @@
 import { LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames } from "../dist/library-preferences.mjs";
-import { retiredGameFromLocation, retiredGameCategory } from "../dist/retired-games.mjs";
+import { isRetiredGame, retiredGameFromLocation, retiredGameCategory } from "../dist/retired-games.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,8 +13,6 @@ const source = readFileSync(
 const ORIGINAL_IDS = [
   "light",
   "cut",
-  "elo",
-  "prumo",
   "pacto",
   "sintonia",
   "repasse",
@@ -22,7 +20,7 @@ const ORIGINAL_IDS = [
   "broto",
   "cerco",
 ];
-const LOGIC_IDS = ["pulso", "foz", "refugio", "mirante", "renovo"];
+const LOGIC_IDS = ["foz", "refugio", "renovo"];
 const VERSUS_IDS = [
   "mosaico",
   "quinhao",
@@ -50,6 +48,7 @@ function originalNavigation(markup) {
     /<button\b[^>]*\bdata-(?:logic|versus)="[^"]+"[^>]*>[\s\S]*?<\/button>/g;
   return body
     .replace(added, "")
+    .replace(/<button\b[^>]*data-collection="(?:elo|prumo)"[^>]*>[\s\S]*?<\/button>/g, "")
     .replace(/<button\b[^>]*data-orbita="orbita"[^>]*>[\s\S]*?<\/button>/g, "")
     .replace(/\s+/g, " ")
     .replace(/<([\w/-]+)\s+>/g, "<$1>")
@@ -128,7 +127,7 @@ function harness(url = "https://example.test/") {
   const context = {
     URL,
     URLSearchParams,
-    LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, retiredGameFromLocation, retiredGameCategory,
+    LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, isRetiredGame, retiredGameFromLocation, retiredGameCategory,
     VERSUS_GAME_IDS: VERSUS_IDS,
     location: new URL(url),
     history: {
@@ -188,7 +187,7 @@ function harness(url = "https://example.test/") {
     },
   };
 }
-test("a biblioteca mostra 19 jogos e preserva integralmente os 10 cartões originais", () => {
+test("a biblioteca mostra 15 jogos e preserva os cartões originais ainda ativos", () => {
   // A referência versionada não depende do histórico de publicação do site.
   const prior = readFileSync(
     new URL("tests/fixtures/library-github-baseline.html", root),
@@ -215,9 +214,9 @@ test("a biblioteca mostra 19 jogos e preserva integralmente os 10 cartões origi
     versusCards.map((match) => match[1]).sort(),
     [...VERSUS_IDS].sort(),
   );
-  assert.equal((originalNavigation(html).match(/<button\b/g) || []).length, 10);
+  assert.equal((originalNavigation(html).match(/<button\b/g) || []).length, 8);
   const h = harness();
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
   assert.equal(h.title.textContent, "Todos os jogos");
   assert.equal(h.cards.filter((x) => x.clicked).length, 0);
 });
@@ -225,9 +224,9 @@ test("filters and all-games return preserve cards and info visibility", () => {
   const h = harness();
   for (const [i, n] of [
     [1, 2],
-    [2, 10],
+    [2, 6],
     [3, 7],
-    [0, 19],
+    [0, 15],
   ]) {
     h.click(h.categories, h.filters[i]);
     assert.equal(h.cards.filter((x) => !x.hidden).length, n);
@@ -239,36 +238,36 @@ test("links de conquistas abrem a biblioteca sem painel e preservam a rota de jo
   const h = harness("https://example.test/?screen=achievements");
   assert.equal(h.context.location.search, "");
   assert.equal(h.nav.hidden, false);
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
   assert.equal(h.introClasses.has("library-intro-collapsed"), false);
   assert.doesNotMatch(html, /id="achievements(?:-open)?"/);
 
-  h.context.location = new URL("https://example.test/?screen=achievements&game=elo");
+  h.context.location = new URL("https://example.test/?screen=achievements&game=pacto");
   h.context.window.popstate();
-  assert.equal(h.context.location.search, "?game=elo");
-  assert.equal(h.cards.find((card) => cardId(card) === "elo").clicked, 1);
+  assert.equal(h.context.location.search, "?game=pacto");
+  assert.equal(h.cards.find((card) => cardId(card) === "pacto").clicked, 1);
 });
 test("os cartões mostram progresso de campanha, sem resumo de missões", () => {
   const h = harness();
-  const campaign = h.cards.find((card) => cardId(card) === "elo");
+  const campaign = h.cards.find((card) => cardId(card) === "pacto");
   const duel = h.cards.find((card) => cardId(card) === "cerco");
   assert.equal(campaign.progress.textContent, "Campanha · 3 / 80 concluídos");
   assert.equal(duel.progress.hidden, true);
   assert.equal(duel.progress.textContent, "");
 });
-test("as rotas diretas dos 19 jogos acionam exatamente o handler correspondente", () => {
+test("as rotas diretas dos 15 jogos acionam exatamente o handler correspondente", () => {
   for (const game of ALL_IDS) {
     const h = harness(`https://example.test/?game=${game}`);
     assert.equal(h.cards.find((x) => cardId(x) === game).clicked, 1);
     assert.equal(h.cards.filter((x) => x.clicked).length, 1);
-    assert.equal(h.cards.filter((x) => !x.hidden).length, 19);
+    assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
   }
 });
 test("filtered game links, old removed-game routes, invalid filters and reload remain safe", () => {
-  const h = harness("https://example.test/?game=elo&category=logica");
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 10);
+  const h = harness("https://example.test/?game=pacto&category=logica");
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 6);
   h.back.onclick();
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 10);
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 6);
   assert.equal(h.context.location.search, "?category=logica");
   assert.equal(
     harness("https://example.test/?game=trama").cards.filter((x) => !x.hidden)
@@ -279,7 +278,7 @@ test("filtered game links, old removed-game routes, invalid filters and reload r
     harness("https://example.test/?category=invalid").cards.filter(
       (x) => !x.hidden,
     ).length,
-    19,
+    15,
   );
 });
 
@@ -297,8 +296,8 @@ test("os cinco data-logic participam do filtro, progresso, clique e retorno à b
     assert.equal(h.context.location.searchParams.get("category"), "logica");
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
-    assert.equal(h.cards.filter((item) => !item.hidden).length, 10);
-    assert.equal(h.infos.filter((item) => !item.hidden).length, 10);
+    assert.equal(h.cards.filter((item) => !item.hidden).length, 6);
+    assert.equal(h.infos.filter((item) => !item.hidden).length, 6);
     assert.equal(h.context.location.search, "?category=logica");
     const direct = harness(
       `https://example.test/?game=${game}&category=logica`,
@@ -307,7 +306,7 @@ test("os cinco data-logic participam do filtro, progresso, clique e retorno à b
       direct.cards.find((item) => item.dataset.logic === game).clicked,
       1,
     );
-    assert.equal(direct.cards.filter((item) => !item.hidden).length, 10);
+    assert.equal(direct.cards.filter((item) => !item.hidden).length, 6);
   }
 });
 
@@ -349,10 +348,10 @@ test("os quatro versus compartilhados participam do filtro e conservam a rota ao
 // O total deve acompanhar a categoria, sem expor contagem no jogo ou nas conquistas.
 test("contador acompanha categoria e desaparece fora da biblioteca", () => {
   const h = harness();
-  assert.equal(h.count.textContent, "19 jogos");
+  assert.equal(h.count.textContent, "15 jogos");
   h.click(h.categories, h.filters[2]);
-  assert.equal(h.count.textContent, "10 jogos");
-  h.click(h.nav, h.cards.find(card => cardId(card) === "elo"));
+  assert.equal(h.count.textContent, "6 jogos");
+  h.click(h.nav, h.cards.find(card => cardId(card) === "pacto"));
   assert.equal(h.count.hidden, true);
 });
 
@@ -417,5 +416,5 @@ test("Minha mesa usa o filtro validado na URL e os demais atalhos saem da mesa",
   h.click(h.categories, { dataset: { mesa: "" } });
   assert.equal(h.context.location.search, "?mesa=recent");
   assert.equal(h.title.textContent, "Minha mesa · Recentes");
-  assert.equal(harness("https://example.test/?mesa=desconhecido").count.textContent, "19 jogos");
+  assert.equal(harness("https://example.test/?mesa=desconhecido").count.textContent, "15 jogos");
 });

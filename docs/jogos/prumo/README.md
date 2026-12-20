@@ -1,5 +1,7 @@
 # PRUMO
 
+> **Jogo legado.** Este manual registra uma edição anterior. O jogo saiu do [catálogo oficial](../README.md) e não abre no site atual.
+
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 
 Um puzzle de equilíbrio em que você desenha peças ao redor de seus apoios.

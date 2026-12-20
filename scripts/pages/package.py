@@ -36,7 +36,9 @@ def package(output):
         raise ValueError("index.html ausente")
     # Sites atendia estes caminhos antigos com seu fallback de HTML.
     # No Pages, cada caminho leva ao roteador existente pela query equivalente.
-    for game in ("trama", "vertice", "divisa", "orbita", "lastro", "vazante", "enlace", "dobra"):
+    legacy_routes = ("trama", "vertice", "divisa", "orbita", "lastro", "vazante",
+                     "enlace", "dobra", "elo", "prumo", "pulso", "mirante")
+    for game in legacy_routes:
         directory = output / game
         directory.mkdir(exist_ok=True)
         entry = directory / "index.html"
@@ -46,7 +48,7 @@ def package(output):
         entry.write_text(f'<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
                          f'<title>Intuição</title><meta http-equiv="refresh" content="0;url={url}">'
                          f'<a href="{url}">Voltar à biblioteca do Intuição</a></html>\n', encoding="utf-8")
-    print(f"{count} arquivos públicos conferidos por SHA-256 e 8 entradas de compatibilidade.")
+    print(f"{count} arquivos públicos conferidos por SHA-256 e {len(legacy_routes)} entradas de compatibilidade.")
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)

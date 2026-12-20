@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { root, store, $, timers, Element } from "./direct-ui-harness.mjs";
 import { createAnswerProgress } from "../dist/answer-progress.mjs";
 import { cutLevels } from "../dist/levels.mjs";
+import { initCollection } from "../dist/collection-ui.mjs";
 import { GEOMETRY_LEVELS } from "../dist/geometry-levels.mjs";
 root.innerHTML = fs.readFileSync(
   new URL("../dist/index.html", import.meta.url),
@@ -93,8 +94,15 @@ $("level-next").click();
 assert.equal($("scene").attrs["aria-busy"], "false");
 assert.equal(timers.size, 0);
 const saved = () => JSON.parse(store.get("intuicao.collection.v1"));
+const legacyCollection = initCollection({ hideOriginal() {} });
 for (const game of ["elo", "prumo", "pacto"]) {
-  root.querySelector(`[data-collection="${game}"]`).click();
+  const card = root.querySelector(`[data-collection="${game}"]`);
+  if (game === "pacto") card.click();
+  else {
+    // Testa os controles históricos sem exigir que estes jogos apareçam no site.
+    assert.equal(card, null);
+    legacyCollection.activate(game);
+  }
   $("collection").querySelector('[data-new-level="0"]').click();
   assert.equal($("c-level-prev").parentElement.attrs.class, "board-navigation");
   assert.equal(

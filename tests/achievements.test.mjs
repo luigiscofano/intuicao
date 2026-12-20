@@ -8,12 +8,10 @@ import {
 import { CONTENT_REVISION } from "../dist/sintonia/campaign.mjs";
 import { CAMPAIGN_VERSION, CAMPAIGN as ORBITA_CAMPAIGN } from "../dist/orbita/campaign.mjs";
 import { CAMPAIGN as DIVISA_CAMPAIGN } from "../dist/logica/games/divisa/campaign.mjs";
-const LOGIC_IDS = [ "pulso", "foz", "refugio", "mirante", "renovo"];
+const LOGIC_IDS = [ "foz", "refugio", "renovo"];
 const ORIGINAL_CAMPAIGNS = [
   "light",
   "cut",
-  "elo",
-  "prumo",
   "pacto",
   "sintonia",
   "repasse",
@@ -39,9 +37,7 @@ function completeAll() {
     "intuicao.collection.v1": {
       version: 1,
       sessions: {},
-      completed: ["elo", "prumo", "pacto"].flatMap((id) =>
-        game(id).levels.map((l) => l.id),
-      ),
+      completed: game("pacto").levels.map((l) => l.id),
     },
   };
   for (const id of ["light", "cut"])
@@ -86,11 +82,11 @@ function completeAll() {
   };
   return data;
 }
-test("navegador vazio tem 12 campanhas e 960 níveis, sem progresso inventado", () => {
+test("navegador vazio tem 8 campanhas e 640 níveis, sem progresso inventado", () => {
   const result = readAchievements(storage());
-  assert.equal(result.available, 960);
+  assert.equal(result.available, 640);
   assert.equal(result.total, 0);
-  assert.equal(result.games.length, 12);
+  assert.equal(result.games.length, 8);
   assert.deepEqual(
     result.games.map((item) => item.id).sort(),
     [...ORIGINAL_CAMPAIGNS, ...LOGIC_IDS].sort(),
@@ -102,26 +98,26 @@ test("all current saved campaign identities count once, including assisted compl
   const store = storage(completeAll()),
     before = [...store.map];
   const result = readAchievements(store);
-  assert.equal(result.total, 960);
-  assert.equal(result.hard, 420);
-  assert.equal(result.explored, 12);
+  assert.equal(result.total, 640);
+  assert.equal(result.hard, 280);
+  assert.equal(result.explored, 8);
   assert(result.achievements.every((a) => a.unlocked));
   assert.deepEqual(readAchievements(store), result);
   assert.deepEqual([...store.map], before);
 });
 
-test("os saves anteriores continuam comprovando exatamente as sete campanhas originais ativas", () => {
+test("os saves anteriores continuam comprovando exatamente as cinco campanhas originais ativas", () => {
   const data = completeAll();
   delete data["intuicao.logica.v1"];
   const result = readAchievements(storage(data));
-  assert.equal(result.total, 560);
-  assert.equal(result.hard, 245);
-  assert.equal(result.finishedCampaigns, 7);
+  assert.equal(result.total, 400);
+  assert.equal(result.hard, 175);
+  assert.equal(result.finishedCampaigns, 5);
   for (const id of LOGIC_IDS)
     assert.equal(result.games.find((item) => item.id === id).completed, 0);
 });
 
-test("as cinco campanhas lógicas ativas contam apenas a identidade e a versão atuais dentro do jogo correto", () => {
+test("as três campanhas lógicas ativas contam apenas a identidade e a versão atuais dentro do jogo correto", () => {
   const savedGames = Object.fromEntries(
     LOGIC_IDS.map((id, index) => {
       const [first, second, third, fourth] = game(id).levels;
@@ -146,9 +142,9 @@ test("as cinco campanhas lógicas ativas contam apenas a identidade e a versão 
   });
   const before = [...store.map],
     result = readAchievements(store);
-  assert.equal(result.total, 5);
+  assert.equal(result.total, 3);
   assert.equal(result.hard, 0);
-  assert.equal(result.explored, 5);
+  assert.equal(result.explored, 3);
   for (const id of LOGIC_IDS)
     assert.equal(result.games.find((item) => item.id === id).completed, 1);
   assert.deepEqual([...store.map], before);
@@ -269,7 +265,7 @@ test("UI includes labelled progress, honest criteria, empty state and every camp
   const host = { innerHTML: "" };
   renderAchievements(host, storage());
   assert.match(host.innerHTML, /id="achievements-title" tabindex="-1"/);
-  assert.equal((host.innerHTML.match(/<progress /g) || []).length, 51);
+  assert.equal((host.innerHTML.match(/<progress /g) || [] ).length, 42);
   const campaignSection = host.innerHTML.match(
     /<details class="achievement-campaigns">([\s\S]*?)<\/details>/,
   )[1];
@@ -280,8 +276,8 @@ test("UI includes labelled progress, honest criteria, empty state and every camp
     campaignLinks.sort(),
     [...ORIGINAL_CAMPAIGNS, ...LOGIC_IDS].sort(),
   );
-  assert.match(host.innerHTML, /nível das 12 campanhas atuais/);
-  assert.match(host.innerHTML, /0<span> \/ 960<\/span>/);
+  assert.match(host.innerHTML, /nível das 8 campanhas atuais/);
+  assert.match(host.innerHTML, /0<span> \/ 640<\/span>/);
   assert.match(host.innerHTML, /Conclusões assistidas também contam/);
   assert.match(host.innerHTML, /Modo Sem Parar/);
   assert.match(host.innerHTML, /A descobrir/);
@@ -291,12 +287,12 @@ test("UI includes labelled progress, honest criteria, empty state and every camp
 
 test("varied milestones use current completion evidence only", () => {
   const all = readAchievements(storage(completeAll()));
-  assert.equal(all.finishedCampaigns, 12);
+  assert.equal(all.finishedCampaigns, 8);
   assert.equal(all.exploredTiers, 6);
   assert.equal(all.achievements.length, 10);
   assert.equal(new Set(all.achievements.map((a) => a.icon)).size, 10);
-  assert.equal(all.missions.length, 51);
-  assert.equal(all.missions.filter((mission) => mission.unlocked).length, 24);
+  assert.equal(all.missions.length, 42);
+  assert.equal(all.missions.filter((mission) => mission.unlocked).length, 16);
   const one = readAchievements(
     storage({
       "intuicao.campaign.light.progress.v1": {
