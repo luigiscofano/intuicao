@@ -242,7 +242,7 @@ function fixture(game = "light") {
   };
 }
 
-test("as 19 apresentações cobrem o catálogo e têm numeração única", () => {
+test("as 15 apresentações oficiais têm numeração única", () => {
   assert.equal(Object.keys(GAME_PRESENTATION).length, 19);
   assert.deepEqual(
     Object.keys(GAME_PRESENTATION).sort(),
@@ -253,8 +253,8 @@ test("as 19 apresentações cobrem o catálogo e têm numeração única", () =>
     Object.keys(GAME_GUIDANCE).filter(id => !["divisa", "orbita", "lastro", "vazante", "enlace", "dobra"].includes(id)).sort(),
   );
   assert.equal(
-    new Set(Object.values(GAME_PRESENTATION).map((value) => value.number)).size,
-    19,
+    new Set(Object.values(GAME_PRESENTATION).map((value) => value.number).filter(Boolean)).size,
+    15,
   );
   for (const [index, id] of LOGIC_IDS.entries()) {
     assert.equal(GAME_PRESENTATION[id].number, gameDisplayNumber(id));
@@ -565,11 +565,11 @@ test('renderização versus não puxa os controles de volta para região inert',
 
 
 // Todos os controles ativos atravessam o mesmo shell, inclusive os motores legados.
-test('histórico dos 19 jogos mantém nomes, dicas, estado e handlers sem rótulo visível', () => {
+test('histórico dos 15 jogos oficiais mantém nomes, dicas, estado e handlers sem rótulo visível', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   const catalog = html.match(/<nav class="games"[\s\S]*?<\/nav>/)[0];
   const ids = [...catalog.matchAll(/data-(?:game|collection|sintonia|repasse|broto|cerco|logic|versus)="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 19);
+  assert.equal(ids.length, 15);
   for (const game of ids) {
     const f = fixture(game);
     f.controls.undo.setAttribute('title', 'Desfazer (Ctrl+Z)');

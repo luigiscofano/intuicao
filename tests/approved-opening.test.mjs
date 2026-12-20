@@ -78,7 +78,7 @@ test("as três categorias permanecem contadas pelo catálogo vigente", () => {
     Object.values(h.headings).map((h) => h.children[0].textContent),
     Object.values(CATEGORY_GAMES).map(games => `${games.length} jogos`),
   );
-  assert.equal(Object.values(CATEGORY_GAMES).flat().length, 19);
+  assert.equal(Object.values(CATEGORY_GAMES).flat().length, 15);
 });
 test("controles compartilham a linha e se montam antes da casca dos jogos", () => {
   assert.match(

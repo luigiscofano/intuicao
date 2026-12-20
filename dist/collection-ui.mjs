@@ -366,8 +366,8 @@ export function initCollection({ hideOriginal }) {
     persist();
   }
   function activate(g) {
-    if (!Object.hasOwn(META, g) || isRetiredGame(g)) return false;
     cancelEndlessAdvance();
+    if (!Object.hasOwn(META, g)) return false;
     paint = false;
     paintUsed.clear();
     persist();
@@ -2879,7 +2879,10 @@ export function initCollection({ hideOriginal }) {
   });
   document
     .querySelectorAll("[data-collection]")
-    .forEach((b) => (b.onclick = () => activate(b.dataset.collection)));
+    .forEach((b) => {
+      // Os motores legados são testáveis, mas não recebem atalhos no site.
+      if (!isRetiredGame(b.dataset.collection)) b.onclick = () => activate(b.dataset.collection);
+    });
   return { hide, activate };
 }
 
