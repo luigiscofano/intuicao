@@ -21,17 +21,22 @@ def test_selection(page, root):
             screen.locator('.v5-rule-header').click()
             assert screen.locator('.v5-rule-content').is_visible()
             screen.locator('.v5-rule-header').click()
+            screen.locator('.v8-difficulty-disclosure summary').click()
             screen.locator('.v5-expand-all').click()
             page.wait_for_function("Array.from(document.querySelectorAll('.level-screen:not([hidden]) .v5-level-grid button')).filter(n => n.getClientRects().length).length===80")
             screen.locator('.v5-filter-button').nth(1).click()
             assert 0<sum(tiles.nth(i).is_visible() for i in range(80))<80
+            screen.locator('.v8-phase-direct summary').click()
             screen.locator('.v5-direct-form input').fill('2')
             screen.locator('.v5-direct-button').click()
             assert not screen.is_visible(),game
         else:
             screen.locator('.v5-duel-guide').wait_for()
             assert screen.locator('.v5-duel-setup').count()>=1
-            screen.locator('.v5-setup-shortcut').click()
+            if screen.locator('.v5-setup-shortcut').is_visible():
+                screen.locator('.v5-setup-shortcut').click()
+            else:
+                assert screen.locator('.v5-start-duel:visible').count()>=1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),game
         print('Seleção V5:',game,flush=True)
 

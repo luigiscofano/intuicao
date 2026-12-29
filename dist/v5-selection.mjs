@@ -74,6 +74,16 @@ function createNavigator(doc) {
   navigator.innerHTML='<div class="v5-navigator-row"><strong>Escolha a dificuldade</strong><button type="button" class="v5-expand-all"></button></div><div class="v5-difficulty-filters" role="group" aria-label="Filtrar níveis por dificuldade"></div><p class="v5-filter-caption" role="status"></p>';
   return navigator;
 }
+// Recolhe apenas atalhos opcionais; seus controles e mensagens continuam no documento.
+function compactSelectionOptions(doc, parent, key, label, nodes) {
+  let details=parent.querySelector(':scope > .'+key);
+  if(!details){
+    details=element(doc,'details',key);
+    details.append(element(doc,'summary','',label));
+    parent.insertBefore(details,nodes[0]);
+  }
+  for(const node of nodes)if(node&&node.parentElement!==details)details.append(node);
+}
 function enhanceRuleDisclosure(root) {
   const block=root.querySelector(':scope > [data-selection-section="rules"]');
   if(!block)return;
@@ -129,6 +139,7 @@ export function enhanceCampaign(root) {
   cta.classList.toggle('v5-duplicate-cta',Boolean(reuseFirst));
   if(originalFirst)originalFirst.classList.toggle('v5-native-next',Boolean(reuseFirst));
   const form=overview.querySelector('form'), input=form.querySelector('input');
+  compactSelectionOptions(doc,overview,'v8-phase-direct','Ir à fase pelo número',[form]);
   input.max=Math.max(...tiles.map(phaseNumber));
   input.min=Math.min(...tiles.map(phaseNumber));
   input.placeholder=input.min+"–"+input.max;
@@ -146,6 +157,7 @@ export function enhanceCampaign(root) {
     levelSection.insertBefore(navigator,levelSection.querySelector('.selection-section-title')?.nextSibling||levelSection.firstChild);
   }
   const filters=navigator.querySelector('.v5-difficulty-filters');
+  compactSelectionOptions(doc,navigator,'v8-difficulty-disclosure','Filtrar dificuldades',[navigator.querySelector('.v5-navigator-row'),filters,navigator.querySelector('.v5-filter-caption')]);
   if(filters.dataset.signature!==signature){
     filters.replaceChildren();
     const options=[['all','Todas'],...entries.map(item=>[item.key,item.name])];
@@ -197,6 +209,9 @@ export function enhanceDuel(root) {
     const anchor=root.querySelector(':scope > [data-selection-section="rules"],:scope > #ce-customize');
     root.insertBefore(guide,anchor);
   }
+  // Quando o formulário já está à vista, o atalho repetido deixa de competir com Jogar.
+  const usableForm=controls.tagName!=='DETAILS' && start && !start.closest('[hidden]') && !controls.closest('[hidden]');
+  guide.querySelector('button').hidden=Boolean(usableForm);
   guide.querySelector('button').onclick=()=>{
     if(controls.tagName==='DETAILS')controls.open=true;
     controls.scrollIntoView({block:'start',behavior:'auto'});

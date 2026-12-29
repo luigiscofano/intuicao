@@ -150,10 +150,14 @@ export function initGameInfo(doc = document) {
     for (const h of doc.querySelectorAll(
       "#selection-title,#game-title,#collection-title,#c-title,#s-selection-title,#s-title,#r-selection-title,#r-title,#o-selection-title,#o-title,#b-selection-title,#b-title,#ce-selection-title,#ce-title,#lg-selection-title,#lg-title,#tr-selection-title,#tr-title",
     )) {
-      let b = h.querySelector(".game-info-trigger");
+      // A mesa já identifica o jogo no cabeçalho; conserva o mesmo ícone informativo ali.
+      const target = h.closest(".approved-game-section")?.querySelector(".approved-heading-actions") || h;
+      let b = target.querySelector(".game-info-trigger");
       if (b?.dataset.infoGame === game) continue;
       b?.remove();
-      h.append(makeTrigger(game));
+      b = h.querySelector(".game-info-trigger");
+      if (b?.dataset.infoGame === game) target.append(b);
+      else { b?.remove(); target.append(makeTrigger(game)); }
     }
   };
   syncTitles();
