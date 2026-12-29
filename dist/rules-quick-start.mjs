@@ -64,17 +64,17 @@ export const QUICK_START = {
     'Use cada peça uma vez. As linhas não podem cruzar, se sobrepor nem atravessar outras peças.'
   ], 'A semente chega pela esquerda do botão; a folha se liga por baixo.', ['Semente ligada ao botão', 'Ligue o botão à folha', 'Um trio com uma curva']),
   desvio: guide('Deixe o adversário sem uma casa disponível para jogar.', [
-    'Escolha uma casa disponível e confirme. Ela não poderá ser usada de novo.',
+    'Toque numa casa disponível para ver a prévia; toque nela de novo para jogar. Ela não poderá ser usada de novo.',
     '↔ manda o rival para a mesma linha; ↕ manda para a mesma coluna.',
     'Na sua vez, escolha dentro do destino indicado. Casas usadas não bloqueiam a passagem.'
   ], 'Escolher ↔ no centro deixa ao rival apenas as outras casas da mesma linha.', ['Escolha uma seta ↔', 'A casa é consumida', 'O rival joga nessa linha']),
   broto: guide('Faça seus brotos florescerem para ganhar pontos.', [
-    'Plante em uma casa vazia. A semente estimula o primeiro broto em cada direção.',
+    'Toque duas vezes numa casa vazia para plantar. A semente estimula o primeiro broto em cada direção.',
     'Um broto floresce quando recebe estímulos horizontal e vertical. O dono ganha um ponto e a flor sai.',
     'Cada pessoa planta oito sementes por rodada. Após duas rodadas, vence quem somar mais flores.'
   ], 'O broto já tem estímulo horizontal. Plantar abaixo dá o vertical e faz nascer uma flor.', ['O broto já tem ↔', 'Plante abaixo: ↕', 'Floresce: +1 ao dono']),
   cerco: guide('Deixe todas as peças do rival sem saída.', [
-    'Escolha uma peça sua e mova uma casa para cima, baixo, esquerda ou direita.',
+    'Escolha sua peça; toque duas vezes em um destino vizinho livre, para cima, baixo ou lados.',
     'O destino precisa estar vazio. A casa de onde você saiu vira uma barreira.',
     'Quem começar a vez sem conseguir mover nenhuma peça perde. Não há saltos nem capturas.'
   ], 'Verde anda uma casa para baixo. A origem fecha; nenhuma peça é capturada.', ['Escolha a peça verde', 'Mova uma casa', 'A origem vira barreira']),
@@ -84,18 +84,18 @@ export const QUICK_START = {
     'As redes crescem pelas próprias cores. Quem ligar as margens vence, até com uma jogada do rival.'
   ], 'Uma presilha coloca dois fios juntos: um verde na horizontal e um âmbar na vertical.', ['Escolha um pino', 'Coloque os dois fios', 'As redes crescem']),
   mosaico: guide('Complete junções de azulejos para ganhar selos.', [
-    'Escolha a orientação de um azulejo e coloque-o em uma casa vazia.',
+    'Escolha a orientação de um azulejo. Toque numa casa vazia e toque de novo para colocá-lo.',
     'Quando quatro peças se encontram, conte os cantos voltados para o centro.',
     'Três ou quatro cantos da mesma cor dão um selo a ela. Ao preencher tudo, vence quem tem mais selos.'
   ], 'A última peça completa a junção: três cantos verdes e um âmbar dão um selo ao Verde.', ['Falta o quarto azulejo', 'Complete a junção', 'Três cantos verdes: +1']),
   quinhao: guide('Reúna combinações de frutos para fazer mais pontos.', [
-    'Ofereça três cestos vizinhos no anel. Considere só os cestos que ainda estão ali.',
-    'O rival escolhe um; você recebe os outros dois. Depois, troquem os papéis.',
+    'Toque duas vezes no primeiro de três cestos vizinhos no anel para oferecer. Considere apenas os cestos restantes.',
+    'O rival toca duas vezes num dos cestos; você recebe os outros dois. Depois, troquem os papéis.',
     'No fim, três tipos diferentes valem 5 pontos. Nas sobras, cada par de tipos diferentes vale 2; isolados não pontuam.'
   ], 'Verde oferece duas castanhas e uma pitanga. Âmbar escolhe a pitanga; Verde fica com as castanhas.', ['Verde oferece três cestos', 'Âmbar escolhe a pitanga', 'Verde recebe os outros dois']),
   estalo: guide('Abra todas as suas vagens antes do rival.', [
     'Escolha uma vagem fechada sua. Você pode girar a seta 90° ou deixá-la como está.',
-    'Abra a vagem: o pulso segue as setas, abrindo as próximas em cadeia.',
+    'Toque novamente na vagem para abrir: o pulso segue as setas, abrindo as próximas em cadeia.',
     'Cada vagem dá ponto ao próprio dono. A cadeia para na borda, num recorte vazio ou numa casa já aberta.'
   ], 'No mapa Clássico, o pulso segue seis vagens e para ao reencontrar uma casa aberta: quatro pontos verdes e dois âmbar.', ['Escolha a primeira vagem', 'O pulso segue as setas', 'Cada dono recebe seus pontos']),
   dobra: guide('Controle a maior área no mapa final.', [
@@ -105,7 +105,7 @@ export const QUICK_START = {
   ], 'Dobrar a borda de cima soma a primeira linha à segunda, sem perder área nem selos.', ['Coloque um selo', 'Dobre a borda de cima', 'As duas linhas se somam']),
   acorde: guide('Reúna pares de três símbolos diferentes.', [
     'Verde recolhe na linha indicada; Âmbar recolhe na coluna indicada.',
-    'Escolha um sino. A casa dele define a coluna ou linha da próxima pessoa.',
+    'Toque duas vezes num sino para recolher. Sua casa define a coluna ou linha da próxima pessoa.',
     'Dois sinos iguais formam um par. Complete pares de três tipos diferentes para vencer.'
   ], 'Verde recolhe o sino de B2. Agora Âmbar escolhe um sino da coluna B.', ['Verde joga na linha 2', 'Recolha o sino de B2', 'Âmbar joga na coluna B'])
 };

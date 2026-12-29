@@ -159,3 +159,7 @@ O recorte de apresentação verifica a reutilização do botão Voltar, a missã
 ## Controles compactos
 
 A validação de seleção em `scripts/pages/v5_browser.py` abre os novos disclosures antes de escolher fases ou filtros; `scripts/pages/controls_browser.py` verifica os controles reais, foco, dicas, reinício e o histórico em telas pequenas e amplas. Os testes de mesa conservam a matriz de 60 aberturas e a verificação de vitória e empate.
+
+### Duelo por interação direta
+
+`node --test tests/versus/repeat-choice.test.mjs tests/desvio-options-ui.test.mjs` verifica prévia, repetição, regras, replay e histórico. `scripts/pages/direct_duels_browser.py` testa os sete duelos no navegador em 390 e 1280 px: toca/teclado, cancelar e desfazer sem jogar, decisões de orientação/direção, empate/revanche, passe, computador e PWA offline.

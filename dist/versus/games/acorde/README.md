@@ -93,3 +93,5 @@ Na revanche, as pessoas trocam de cor/eixo; não existe regra de troca na abertu
 ## Leitura do tabuleiro
 
 Durante a prévia de recolha, o eixo do próximo jogador aparece com uma borda pontilhada e um rótulo. As escolhas permitidas continuam sendo as do turno atual até a confirmação; uma coleta que encerra a partida não antecipa outro turno.
+
+A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.

@@ -123,7 +123,7 @@ const META = {
     name: "DESVIO",
     tag: "Sua escolha muda o caminho do outro.",
     rules:
-      "Escolha uma casa disponível e confirme. ↔ manda o adversário para a mesma linha; ↕ para a mesma coluna. A casa usada fica marcada e não pode ser escolhida novamente. A primeira escolha é livre. Quem ficar sem jogada legal perde. Não é preciso atravessar as casas: espaços consumidos não bloqueiam o destino.",
+      "Toque uma casa disponível para prever e toque nela de novo para jogar. ↔ manda o adversário para a mesma linha; ↕ para a mesma coluna. A casa usada fica marcada e não pode ser escolhida novamente. A primeira escolha é livre. Quem ficar sem jogada legal perde. Não é preciso atravessar as casas: espaços consumidos não bloqueiam o destino.",
   },
 };
 const ICONS = ["●", "▲", "■", "◆"],
@@ -984,7 +984,7 @@ export function initCollection({ hideOriginal }) {
         renderStatus();
         return;
       }
-      if (duelPreview === i || data.desvioOneClick) {
+      if (duelPreview === i) {
         duelPreview = i;
         confirm();
         return;
@@ -1044,10 +1044,11 @@ export function initCollection({ hideOriginal }) {
       expectedPlayer: current().player,
       expectedTurn: current().turn,
     });
-    return `${coord(i, level)} entrega ${level.arrows[i] === "H" ? "a linha " + (Math.floor(i / level.cols) + 1) : "a coluna " + ((i % level.cols) + 1)} ao adversário: ${legalDesvioMoves(level, result).length} opções após consumir a casa. Clique novamente na mesma casa ou confirme.`;
+    return `${coord(i, level)} entrega ${level.arrows[i] === "H" ? "a linha " + (Math.floor(i / level.cols) + 1) : "a coluna " + ((i % level.cols) + 1)} ao adversário: ${legalDesvioMoves(level, result).length} opções após consumir a casa. Toque novamente na mesma casa para jogar. Toque fora ou pressione Escape para cancelar.`;
   }
   function cancelPreview() {
     if (game === "desvio") {
+      if (duelPreview >= 0) message = "Prévia cancelada. O turno não mudou.";
       hintText = "";
       hintPlan = null;
       hintTier = 0;
@@ -1382,7 +1383,7 @@ export function initCollection({ hideOriginal }) {
         if (
           reason !== "outside" ||
           (game === "desvio" &&
-            !event?.target?.closest?.("#c-confirm, #c-hint"))
+            !event?.target?.closest?.("#c-undo, #c-redo, #c-hint"))
         )
           cancelPreview();
       },
@@ -1460,32 +1461,14 @@ export function initCollection({ hideOriginal }) {
     renderToolbar();
     const bar = $("c-direct-controls");
     bar.className = "direct-controls";
-    bar.hidden = game !== "desvio";
-    bar.innerHTML = `${game === "desvio" ? `<button id="c-one-click" aria-pressed="${!!data.desvioOneClick}">Jogada em um clique: ${data.desvioOneClick ? "sim" : "não"}</button>` : ""}`;
+    bar.hidden = true;
+    bar.innerHTML = "";
     viewport = createBoardViewport({ board: $("c-board") });
     if ($("c-moments"))
       $("c-moments").onclick = () => {
         showMoments = !showMoments;
         $("c-moments").setAttribute("aria-pressed", String(showMoments));
         renderStatus();
-      };
-    if ($("c-one-click"))
-      $("c-one-click").onclick = () => {
-        if (
-          !data.desvioOneClick &&
-          !globalThis.confirm?.(
-            "Ativar jogada imediata com apenas um clique? Não haverá uma segunda confirmação.",
-          )
-        )
-          return;
-        data.desvioOneClick = !data.desvioOneClick;
-        persist();
-        $("c-one-click").textContent =
-          "Jogada em um clique: " + (data.desvioOneClick ? "sim" : "não");
-        $("c-one-click").setAttribute(
-          "aria-pressed",
-          String(data.desvioOneClick),
-        );
       };
     $("c-hint-apply").onclick = () => {
       if (hintTier !== 3 || !hintPlan?.action) return;
@@ -1587,7 +1570,7 @@ export function initCollection({ hideOriginal }) {
             : null;
     motion?.clear();
     const stageTools = `<div class="stage-tools"><button id="c-undo" type="button" aria-label="Desfazer" title="Desfazer">↶</button><button id="c-redo" type="button" aria-label="Refazer" title="Refazer">↷</button><button id="c-reset" class="action-reset">↺ Reiniciar</button><details id="c-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="c-rules" aria-controls="c-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details><button id="c-advanced-toggle" aria-expanded="${advanced}">${advanced ? "Ocultar" : "Mostrar"} opções avançadas</button></div>`;
-    host.innerHTML = `<div class="collection-lab ${game === "elo" ? "elo-lab" : game === "desvio" ? "desvio-lab" : ""}"><button id="c-back" class="quiet">← ${game === "desvio" ? "Escolher mapa" : "Seleção de níveis"}</button><div class="lab-heading"><div><div class="level-stepper"><p class="eyebrow">${endless ? `Modo Sem Parar · DESAFIO ${endless.number} · ${endless.solved} CONCLUÍDOS` : daily ? "DESAFIO DO DIA" : game === "desvio" ? "DUELO LOCAL" : custom ? (level.tutorial ? "TUTORIAL DO PDF" : "EDITOR · FASE PERSONALIZADA") : "DESAFIOS"}${endless ? "" : ` · ${esc(level.id)}`}</p></div><h2 id="c-title" tabindex="-1">${META[game].name} ·</h2></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="c-mode-challenge" type="button" aria-pressed="${!endless}">${game === "desvio" ? "Mapas" : "Desafios"}</button><button id="c-mode-endless" type="button" ${game === "desvio" ? "hidden" : ""} aria-pressed="${!!endless}">Modo Sem Parar</button></div></div>${endless ? endlessControls() : ""}<div class="collection-workspace ${rulesOpen ? "rules-open" : ""} ${advanced ? "" : "closed"}"><div id="c-surface" class="collection-surface experiment">${game === "elo" ? '<div class="elo-tools-row">' : ""}<div id="c-tools" class="collection-toolbar">${toolbar()}</div>${game === "elo" ? stageTools + "</div>" : ""}${game === "elo" ? `${level.rows >= 10 || level.cols >= 10 ? '<p class="elo-viewport-help">O tabuleiro se ajusta à tela. As setas do teclado percorrem as casas; aproximar e deslocar continuam opcionais.</p>' : ""}` : ""}<div id="c-direct-controls"></div><div class="stage-top collection-stage-top"><div class="level-stepper">${!endless && !custom && game !== "desvio" ? `<span id="c-stage-label" data-campaign-level-name="${esc(campaignLevelName(game, level))}">DESAFIO ${String(index + 1).padStart(2, "0")} / ${catalogue[game].length}</span>` : ""}</div>${game === "elo" ? "" : stageTools}</div>${game === "desvio" ? '<div id="c-duel-players" class="desvio-player-strip" aria-label="Jogadores do duelo"></div>' : ""}<div class="board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-prev" class="level-arrow" aria-controls="c-board" aria-label="Nível anterior" title="Nível anterior">←</button>' : ""}<div id="c-board-surface" class="collection-board-wrap experiment ${game === "elo" ? `elo-board-surface ${Object.keys(level.constraints?.rowCounts ?? {}).length || Object.keys(level.constraints?.colCounts ?? {}).length || level.constraints?.cuts?.length ? "elo-has-gutter" : ""}` : ""}">${game === "elo" ? `<div class="board-options"><button id="c-mark-blocked" class="quiet" aria-pressed="${markBlocked}" aria-controls="c-board">Marcar células bloqueadas</button></div>` : ""}${game !== "desvio" ? boardCornerMarkup() : ""}<div id="c-board" class="collection-board" role="group" aria-label="Tabuleiro ${META[game].name}"></div><div id="c-brush-cursor" class="brush-cursor" aria-hidden="true" hidden></div><div id="c-motion" class="result-motion" aria-hidden="true"></div></div>${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-next" class="level-arrow" aria-controls="c-board" aria-label="Próximo nível" title="Próximo nível">→</button>' : ""}</div><div class="board-check-controls pacto-check-controls"><button id="c-confirm" class="primary confirm">${game === "desvio" ? "Confirmar jogada" : "Confirmar resposta"}</button>${game !== "desvio" ? `<button id="c-check" aria-describedby="c-check-help">Checar</button>${game === "prumo" ? `<button id="c-moments" type="button" aria-pressed="${showMoments}"><svg class="moments-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M8 20h8M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></svg><span>Momentos exatos</span></button>` : ""}<span id="c-check-help" class="collection-small" hidden></span><p id="c-check-status" class="pacto-check-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>` : ""}</div><div class="level-actions"><div class="collection-toolbar">${game === "desvio" ? '<button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-rematch">Revanche · inverter início</button><button id="c-analysis">Analisar posição / prévia</button><button id="c-review">Revisar decisões</button>' : '<button id="c-answer" hidden aria-describedby="c-answer-help">Ver gabarito</button><button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-next">Próximo nível →</button>'}</div>${level.tutorial ? `<button id="c-guided">Explicar passo do tutorial · ${tutorialStep + 1}/3</button>` : ""}${game !== "desvio" ? '<p id="c-answer-help" class="collection-small" hidden>O gabarito monta uma solução padrão e preserva as pistas fixas. Depois, confirme para conferir. A resolução será identificada como assistida.</p>' : ""}<button id="c-hint-apply" hidden>Aplicar esta dedução</button><p id="c-hint-text" class="hint" role="status"></p></div><div id="c-local-palette" class="local-palette" hidden></div><div class="collection-feedback">${isSymbol() || game === "elo" ? '<p id="c-live-errors" class="live-errors" role="status" aria-live="polite" aria-atomic="true" hidden></p>' : ""}<p id="c-status" role="status" aria-live="polite"></p><div id="c-details"></div></div>${game === "desvio" ? '<div id="c-versus-result"></div><div id="c-replay" class="collection-replay"></div>' : ""}</div><aside id="c-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? "" : "hidden"}>${rulesPreviewMarkup(game)}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3 id="c-rules-context-title">${esc(rulesContext().title)}</h3><p id="c-rules-context-text" class="rules-context">${esc(rulesContext().text)}</p><div class="rules-body"><p>${META[game].rules}</p>${game === "elo" ? eloLegendMarkup(level, eloDisplayColors(level), eloExplanationsShown) + eloRulesMarkup(level) : ""}<div class="collection-notes">${notes()}${game === "elo" ? `<p><strong>${!custom ? `Etapa ${level.stage ?? Math.min(5, Math.floor(index / 15)) + 1} · ${esc(level.stageName ?? ELO_STAGES[Math.min(5, Math.floor(index / 15))]?.[0] ?? "")}` : "Mecânicas desta fase"}:</strong> ${esc(eloMechanicNames(level))}</p>` : level.lesson ? `<p><strong>Foco deste nível:</strong> ${esc(level.lesson)}</p>` : ""}${level.difficulty ? `<p>Dificuldade ${game === "elo" || game === "prumo" || game === "pacto" ? "editorial" : "técnica"}: ${esc(String(level.difficulty).replace(/\bendlesss?\b/gi, "Modo Sem Parar"))}. Você pode escolher qualquer nível.</p>` : ""}</div><details class="rules-more"><summary>Estratégias e acessibilidade</summary><div>${strategy()}<p>Tab percorre controles. No tabuleiro, as setas movem o foco; Enter ou espaço aplica a ferramenta selecionada. Pistas fixas têm um pequeno ponto e não podem ser apagadas. Erros explícitos em PACTO recebem hachuras vermelhas após 2 segundos, surgindo suavemente enquanto você edita; casas ainda incompletas não são erros. Vitória, derrota e contagem de tentativas só acontecem ao confirmar. Marcações a lápis não são respostas.</p></div></details></div></details></aside><aside id="c-advanced" class="controls" ${advanced ? "" : "hidden"}>${advancedTools()}</aside></div></div>`;
+    host.innerHTML = `<div class="collection-lab ${game === "elo" ? "elo-lab" : game === "desvio" ? "desvio-lab" : ""}"><button id="c-back" class="quiet">← ${game === "desvio" ? "Escolher mapa" : "Seleção de níveis"}</button><div class="lab-heading"><div><div class="level-stepper"><p class="eyebrow">${endless ? `Modo Sem Parar · DESAFIO ${endless.number} · ${endless.solved} CONCLUÍDOS` : daily ? "DESAFIO DO DIA" : game === "desvio" ? "DUELO LOCAL" : custom ? (level.tutorial ? "TUTORIAL DO PDF" : "EDITOR · FASE PERSONALIZADA") : "DESAFIOS"}${endless ? "" : ` · ${esc(level.id)}`}</p></div><h2 id="c-title" tabindex="-1">${META[game].name} ·</h2></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="c-mode-challenge" type="button" aria-pressed="${!endless}">${game === "desvio" ? "Mapas" : "Desafios"}</button><button id="c-mode-endless" type="button" ${game === "desvio" ? "hidden" : ""} aria-pressed="${!!endless}">Modo Sem Parar</button></div></div>${endless ? endlessControls() : ""}<div class="collection-workspace ${rulesOpen ? "rules-open" : ""} ${advanced ? "" : "closed"}"><div id="c-surface" class="collection-surface experiment">${game === "elo" ? '<div class="elo-tools-row">' : ""}<div id="c-tools" class="collection-toolbar">${toolbar()}</div>${game === "elo" ? stageTools + "</div>" : ""}${game === "elo" ? `${level.rows >= 10 || level.cols >= 10 ? '<p class="elo-viewport-help">O tabuleiro se ajusta à tela. As setas do teclado percorrem as casas; aproximar e deslocar continuam opcionais.</p>' : ""}` : ""}<div id="c-direct-controls"></div><div class="stage-top collection-stage-top"><div class="level-stepper">${!endless && !custom && game !== "desvio" ? `<span id="c-stage-label" data-campaign-level-name="${esc(campaignLevelName(game, level))}">DESAFIO ${String(index + 1).padStart(2, "0")} / ${catalogue[game].length}</span>` : ""}</div>${game === "elo" ? "" : stageTools}</div>${game === "desvio" ? '<div id="c-duel-players" class="desvio-player-strip" aria-label="Jogadores do duelo"></div>' : ""}<div class="board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-prev" class="level-arrow" aria-controls="c-board" aria-label="Nível anterior" title="Nível anterior">←</button>' : ""}<div id="c-board-surface" class="collection-board-wrap experiment ${game === "elo" ? `elo-board-surface ${Object.keys(level.constraints?.rowCounts ?? {}).length || Object.keys(level.constraints?.colCounts ?? {}).length || level.constraints?.cuts?.length ? "elo-has-gutter" : ""}` : ""}">${game === "elo" ? `<div class="board-options"><button id="c-mark-blocked" class="quiet" aria-pressed="${markBlocked}" aria-controls="c-board">Marcar células bloqueadas</button></div>` : ""}${game !== "desvio" ? boardCornerMarkup() : ""}<div id="c-board" class="collection-board" role="group" aria-label="Tabuleiro ${META[game].name}"></div><div id="c-brush-cursor" class="brush-cursor" aria-hidden="true" hidden></div><div id="c-motion" class="result-motion" aria-hidden="true"></div></div>${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-next" class="level-arrow" aria-controls="c-board" aria-label="Próximo nível" title="Próximo nível">→</button>' : ""}</div><div class="board-check-controls pacto-check-controls" ${game === "desvio" ? "hidden" : ""}>${game !== "desvio" ? '<button id="c-confirm" class="primary confirm">Confirmar resposta</button>' : ""}${game !== "desvio" ? `<button id="c-check" aria-describedby="c-check-help">Checar</button>${game === "prumo" ? `<button id="c-moments" type="button" aria-pressed="${showMoments}"><svg class="moments-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M8 20h8M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></svg><span>Momentos exatos</span></button>` : ""}<span id="c-check-help" class="collection-small" hidden></span><p id="c-check-status" class="pacto-check-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>` : ""}</div><div class="level-actions"><div class="collection-toolbar">${game === "desvio" ? '<button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-rematch">Revanche · inverter início</button><button id="c-analysis">Analisar posição / prévia</button><button id="c-review">Revisar decisões</button>' : '<button id="c-answer" hidden aria-describedby="c-answer-help">Ver gabarito</button><button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-next">Próximo nível →</button>'}</div>${level.tutorial ? `<button id="c-guided">Explicar passo do tutorial · ${tutorialStep + 1}/3</button>` : ""}${game !== "desvio" ? '<p id="c-answer-help" class="collection-small" hidden>O gabarito monta uma solução padrão e preserva as pistas fixas. Depois, confirme para conferir. A resolução será identificada como assistida.</p>' : ""}<button id="c-hint-apply" hidden>Aplicar esta dedução</button><p id="c-hint-text" class="hint" role="status"></p></div><div id="c-local-palette" class="local-palette" hidden></div><div class="collection-feedback">${isSymbol() || game === "elo" ? '<p id="c-live-errors" class="live-errors" role="status" aria-live="polite" aria-atomic="true" hidden></p>' : ""}<p id="c-status" role="status" aria-live="polite"></p><div id="c-details"></div></div>${game === "desvio" ? '<div id="c-versus-result"></div><div id="c-replay" class="collection-replay"></div>' : ""}</div><aside id="c-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? "" : "hidden"}>${rulesPreviewMarkup(game)}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3 id="c-rules-context-title">${esc(rulesContext().title)}</h3><p id="c-rules-context-text" class="rules-context">${esc(rulesContext().text)}</p><div class="rules-body"><p>${META[game].rules}</p>${game === "elo" ? eloLegendMarkup(level, eloDisplayColors(level), eloExplanationsShown) + eloRulesMarkup(level) : ""}<div class="collection-notes">${notes()}${game === "elo" ? `<p><strong>${!custom ? `Etapa ${level.stage ?? Math.min(5, Math.floor(index / 15)) + 1} · ${esc(level.stageName ?? ELO_STAGES[Math.min(5, Math.floor(index / 15))]?.[0] ?? "")}` : "Mecânicas desta fase"}:</strong> ${esc(eloMechanicNames(level))}</p>` : level.lesson ? `<p><strong>Foco deste nível:</strong> ${esc(level.lesson)}</p>` : ""}${level.difficulty ? `<p>Dificuldade ${game === "elo" || game === "prumo" || game === "pacto" ? "editorial" : "técnica"}: ${esc(String(level.difficulty).replace(/\bendlesss?\b/gi, "Modo Sem Parar"))}. Você pode escolher qualquer nível.</p>` : ""}</div><details class="rules-more"><summary>Estratégias e acessibilidade</summary><div>${strategy()}<p>Tab percorre controles. No tabuleiro, as setas movem o foco; Enter ou espaço aplica a ferramenta selecionada. Pistas fixas têm um pequeno ponto e não podem ser apagadas. Erros explícitos em PACTO recebem hachuras vermelhas após 2 segundos, surgindo suavemente enquanto você edita; casas ainda incompletas não são erros. Vitória, derrota e contagem de tentativas só acontecem ao confirmar. Marcações a lápis não são respostas.</p></div></details></div></details></aside><aside id="c-advanced" class="controls" ${advanced ? "" : "hidden"}>${advancedTools()}</aside></div></div>`;
     mountPactoAppearance(host.querySelector(".lab-heading > div"));
     bindEndlessControls();
     const eloExplanationToggle = $("c-elo-explanations-toggle");
@@ -1659,7 +1642,7 @@ export function initCollection({ hideOriginal }) {
         renderBoard();
         renderStatus();
       };
-    $("c-confirm").onclick = confirm;
+    if ($("c-confirm")) $("c-confirm").onclick = confirm;
     if ($("c-check"))
       $("c-check").onclick = () => {
         if (!restartConfirmation.isOpen)
@@ -2141,14 +2124,8 @@ export function initCollection({ hideOriginal }) {
     $("c-hint-text").textContent = hintText;
     if ($("c-hint")) $("c-hint").textContent = "✦ Dicas";
     const canUndo = game !== "desvio" || duelMode !== "competitive";
-    $("c-undo").disabled = !canUndo || !history.past.length;
-    $("c-redo").disabled = !canUndo || !history.future.length;
-    $("c-confirm").disabled =
-      game === "desvio" &&
-      (duelPreview < 0 ||
-        current().winner !== null ||
-        replayAt !== null ||
-        (duelMode === "bot" && current().player === 1));
+    $("c-undo").disabled = !canUndo || (!history.past.length && !(game === "desvio" && duelPreview >= 0));
+    $("c-redo").disabled = !canUndo || (!history.future.length && !(game === "desvio" && duelPreview >= 0));
     $("c-details").innerHTML = evaluated?.moments
       ? `<p>Momentos após confirmar (unidades duplicadas): ${evaluated.moments.map((m) => `${String.fromCharCode(65 + m.support)}: horizontal ${m.x}, vertical ${m.y}`).join(" · ")}</p>`
       : "";
@@ -2308,7 +2285,7 @@ export function initCollection({ hideOriginal }) {
     if (endlessTimer !== null || restartConfirmation.isOpen) return;
     cancelGesture();
     if (game === "desvio") {
-      if ($("c-confirm").disabled) return;
+      if (duelPreview < 0 || current().winner !== null || replayAt !== null || (duelMode === "bot" && current().player === 1)) return;
       const cell = duelPreview;
       duelPreview = -1;
       try {
@@ -2503,6 +2480,7 @@ export function initCollection({ hideOriginal }) {
   function historyAction(redo) {
     cancelGesture();
     if (game === "desvio" && duelMode === "competitive") return;
+    if (game === "desvio" && duelPreview >= 0) { cancelPreview(); message = "Prévia cancelada. O turno não mudou."; renderStatus(); return; }
     if (
       game === "desvio" &&
       duelMode === "local" &&
@@ -2854,7 +2832,7 @@ export function initCollection({ hideOriginal }) {
       level &&
       duelPreview >= 0 &&
       !e.target.closest?.("#c-board") &&
-      !e.target.closest?.("#c-confirm, #c-hint")
+      !e.target.closest?.("#c-undo, #c-redo, #c-hint")
     )
       cancelPreview();
   });

@@ -61,3 +61,5 @@ Preserve a separação entre regra, animação e armazenamento. Não mova um mó
 ## Leitura do tabuleiro
 
 A última barreira recebe um × e um contorno tracejado, diferentes da barra das demais casas fechadas. Com movimento reduzido, a barreira e o turno seguinte aparecem sem a transição da peça.
+
+A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.

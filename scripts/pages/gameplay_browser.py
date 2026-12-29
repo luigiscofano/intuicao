@@ -106,8 +106,10 @@ def run(browser, root, output):
         page.locator('#nv-start').click()
         for turn in range(25):
             page.locator('.mosaico-orientation:enabled').nth(turn%4).click()
-            page.locator('.mosaico-cell:enabled').first.click()
-            page.locator('#nv-confirm').click()
+            cell = page.locator('.mosaico-cell:enabled').first
+            action = cell.get_attribute('data-action')
+            cell.click()
+            page.locator(".mosaico-cell[data-action='" + action + "']").click()
         page.locator('.versus-victory').wait_for()
         assert 'Empate' in page.locator('.vv-winner').inner_text()
         page.screenshot(path=output/'390-mosaico-empate.png', animations='disabled')

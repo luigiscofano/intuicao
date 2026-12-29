@@ -88,8 +88,7 @@ Os recortes vazios interrompem a cadeia: o pulso não salta sobre eles. A vitór
 ### Confirmação direta
 O primeiro clique ou toque na vagem prepara a direção atual. Repetir na mesma
 vagem confirma; as setas laterais continuam permitindo girar antes. Após escolher
-um giro, clicar na vagem confirma esse giro. O botão Confirmar permanece disponível,
-assim como Enter/espaço; segurar a tecla não dispara jogadas repetidas.
+um giro, clicar na vagem confirma esse giro. Enter/espaço ativa a mesma escolha; segurar a tecla não dispara jogadas repetidas.
 
 
 ### Expansão do catálogo
@@ -107,3 +106,5 @@ continuam guardando o ID do mapa e rejeitando IDs desconhecidos.
 ## Leitura do tabuleiro
 
 O traçado pontilhado identifica a prévia do disparo; depois de confirmar, o traçado da última cadeia é contínuo. Os números indicam a ordem nas casas, também informada em seus rótulos.
+
+A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.

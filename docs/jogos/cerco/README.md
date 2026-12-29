@@ -229,3 +229,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 ## Leitura do tabuleiro
 
 A última barreira recebe um × e um contorno tracejado, diferentes da barra das demais casas fechadas. Com movimento reduzido, a barreira e o turno seguinte aparecem sem a transição da peça.
+
+## Interação direta
+
+Toque numa peça própria e num destino livre para prever a barreira; toque de novo nesse destino para mover. Toque na peça selecionada ou fora do tabuleiro para cancelar. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.

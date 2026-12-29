@@ -110,3 +110,5 @@ Verificação adicional: `node --test tests/maps-expansion-quinhao-desvio.test.m
 ## Leitura do tabuleiro
 
 Os três cestos da oferta recebem marcas numeradas de 1 a 3, inclusive quando a sequência cruza o início do anel. Os rótulos dos cestos também informam a posição na oferta.
+
+A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.

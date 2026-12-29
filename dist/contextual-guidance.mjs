@@ -19,11 +19,11 @@ export const GAME_GUIDANCE = Object.freeze({
   orbita:
     "Escolha o anel e o sentido do giro. Observe como cada movimento aproxima as peças dos alvos.",
   desvio:
-    "Observe o turno e prepare sua jogada. Confirme depois de conferir a posição escolhida.",
+    "Toque numa casa disponível para prever o próximo destino; repita o toque para jogar.",
   broto:
-    "Selecione uma casa vazia para preparar o plantio. Confira a prévia e use Confirmar jogada.",
+    "Toque uma casa vazia para prever o plantio; toque de novo nela para plantar.",
   cerco:
-    "Selecione uma peça e uma casa vizinha livre. Confira o destino antes de confirmar a jogada.",
+    "Selecione sua peça e toque duas vezes no destino vizinho livre. A primeira escolha mostra a barreira futura.",
 });
 
 export function guidanceForGame(game) {

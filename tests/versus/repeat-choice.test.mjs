@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {loadVersusGame,VERSUS_GAME_IDS} from '../../dist/versus/metadata.mjs';
-import {repeatsPendingChoice,canRepeatChoice} from '../../dist/versus/repeat-choice.mjs';
+import {repeatsPendingChoice,canRepeatChoice,directDuel,directPreviewAction} from '../../dist/versus/repeat-choice.mjs';
 import {createSession,currentState,applySessionMove,travelHistory,serializeSession,restoreSession} from '../../dist/versus/session.mjs';
 import {chooseMove} from '../../dist/versus/search.mjs';
 function actionsFor(id,m) {
@@ -64,14 +64,22 @@ test('QUINHÃO mantém cestos e posições até confirmar',async()=>{
   const ring=h=>[...h.matchAll(/<button[^>]*class="quinhao-basket[^>]*>/g)].map(x=>x[0]);
   assert.deepEqual(ring(view.renderBoard(state,{pendingMove:m,previewState:engine.applyMove(state,m)})),ring(view.renderBoard(state,{})));
 });
-test('teclado, Escape, repetição automática e botão adjacente',()=>{
+test('teclado, Escape, repetição automática e ausência de botões nos duelos ativos',()=>{
   const ui=readFileSync(new URL('../../dist/versus/ui.mjs',import.meta.url),'utf8');
   assert.match(ui,/event\.repeat && \["Enter", " "\]\.includes\(event\.key\)/);
   assert.match(ui,/event\.key === "Escape"/);assert.match(ui,/previewAction = null/);
   assert.doesNotMatch(ui,/addEventListener\("dblclick"/);
-  assert.ok(ui.indexOf('id="nv-board"')<ui.indexOf('id="nv-confirm"'));
-  assert.ok(ui.indexOf('id="nv-confirm"')<ui.indexOf('id="nv-preview"'));
-  for(const [file,re] of [['broto/ui.mjs',/if \(selected === cell\)/],['cerco/ui.mjs',/if \(destination === cell\)/],['collection-ui.mjs',/duelPreview === i \|\| data\.desvioOneClick/]]) {
+  assert.match(ui,/directDuel\(game.id\) \? "" : '<button[^>]+id="nv-confirm"/);
+  assert.ok(['mosaico','quinhao','estalo','acorde'].every(directDuel));
+  for(const [file,re] of [['broto/ui.mjs',/if \(selected === cell\)/],['cerco/ui.mjs',/if \(destination === cell\)/],['collection-ui.mjs',/if \(duelPreview === i\)/]]) {
     assert.match(readFileSync(new URL(`../../dist/${file}`,import.meta.url),'utf8'),re);
   }
+});
+
+test('orientação ou dica preparada confirma somente o mesmo alvo e a mesma decisão',()=>{
+ const m={type:'place',cell:3,orientation:2};
+ assert(repeatsPendingChoice('mosaico',{type:'orientation',orientation:2},{type:'cell',cell:3},m,m));
+ assert(!repeatsPendingChoice('mosaico',{type:'orientation',orientation:2},{type:'cell',cell:4},m,{...m,cell:4}));
+ assert.deepEqual(directPreviewAction('quinhao',{type:'offer',start:3}),{type:'basket',basket:3});
+ assert.deepEqual(directPreviewAction('acorde',{type:'pass'}),{type:'pass'});
 });

@@ -55,3 +55,5 @@ Os testes cobrem a sequência ilustrada de A1/B1/A2/B2, uma colocação que reso
 ## Leitura do tabuleiro
 
 O selo que pontuou na última jogada mantém um contorno destacado quando a prévia é fechada. Uma junção concluída sem maioria não recebe esse contorno de pontuação.
+
+A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.

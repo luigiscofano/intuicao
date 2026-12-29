@@ -138,3 +138,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 ## Leitura do tabuleiro
 
 O selo que pontuou na última jogada mantém um contorno destacado quando a prévia é fechada. Uma junção concluída sem maioria não recebe esse contorno de pontuação.
+
+## Interação direta
+
+Escolha uma casa e uma orientação. A orientação pode ser ajustada antes de tocar novamente na casa para colocar. As quatro orientações permanecem por serem decisões estratégicas. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.

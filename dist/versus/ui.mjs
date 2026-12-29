@@ -15,7 +15,7 @@ import {
 } from "./session.mjs";
 import { createVersusStorage } from "./storage.mjs";
 import { createSearchService } from "./search-service.mjs";
-import { canRepeatChoice, repeatsPendingChoice, repeatChoiceHelp } from "./repeat-choice.mjs";
+import { canRepeatChoice, repeatsPendingChoice, repeatChoiceHelp, directDuel, directPreviewAction } from "./repeat-choice.mjs";
 import { createDuelConfirmation } from "./confirmation.mjs";
 import { escapeHTML as esc, playerMark } from "./shared/markup.mjs";
 import { PLAYER_ANIMALS, gamePlayerName, playerAvatar } from "./player-identities.mjs";
@@ -221,9 +221,8 @@ export function initVersusGames() {
             <p id="nv-turn-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
             <p class="nv-objective">${esc(game.objective)}</p>
             <div id="nv-board" class="nv-board" tabindex="-1" aria-label="Tabuleiro de ${esc(game.name)}"></div>
-            <div id="nv-move-controls" class="board-check-controls nv-move-controls" role="group" aria-label="Confirmar ou cancelar a jogada">
-              <button type="button" id="nv-confirm" class="primary" data-shell-action="confirm">Confirmar jogada</button>
-              <button type="button" id="nv-cancel" data-shell-action="cancel">Cancelar prévia</button>
+            <div id="nv-move-controls" class="board-check-controls nv-move-controls" aria-label="Como confirmar a jogada">
+              ${directDuel(game.id) ? "" : '<button type="button" id="nv-confirm" class="primary" data-shell-action="confirm">Confirmar jogada</button><button type="button" id="nv-cancel" data-shell-action="cancel">Cancelar prévia</button>'}
               <span id="nv-repeat-help" class="nv-repeat-help">Complete a jogada; repita a última escolha para confirmar.</span>
             </div>
             <p id="nv-preview" class="nv-preview" aria-live="polite" hidden></p>
@@ -368,25 +367,28 @@ export function initVersusGames() {
     // Quinhão e Acorde ocultam o rótulo visual no celular, não o anúncio.
     if (live.textContent !== announcement) live.textContent = announcement;
     find("rules-context-text").textContent = status;
-    find("feedback").textContent = message || status;
+    const directHelp = directDuel(game.id) && !pendingMove && !current.result && !computerTurn() && !thinking
+      ? " Toque numa opção para prever; toque novamente na mesma escolha para jogar."
+      : "";
+    find("feedback").textContent = (message || status) + directHelp;
     find("preview").hidden = !pendingMove;
     find("preview").textContent = pendingMove
-      ? `Prévia: ${game.view.describeMove(current, pendingMove, previewState)}`
+      ? `Prévia: ${game.view.describeMove(current, pendingMove, previewState)}${directDuel(game.id) ? " " + repeatChoiceHelp(game.id, previewAction) + " Toque fora para cancelar." : ""}`
       : "";
-    find("repeat-help").textContent = repeatChoiceHelp(game.id, previewAction);
-    find("repeat-help").hidden = Boolean(current.result || computerTurn() || thinking);
+    find("repeat-help").textContent = repeatChoiceHelp(game.id, previewAction) + (directDuel(game.id) && pendingMove ? " Toque fora do tabuleiro ou pressione Escape para cancelar." : "");
+    find("repeat-help").hidden = Boolean(directDuel(game.id) || current.result || computerTurn() || thinking);
     const competitive = playConfig.mode === "competitive";
-    find("confirm").disabled =
+    if (find("confirm")) find("confirm").disabled =
       !pendingMove ||
       thinking ||
       Boolean(current.result) ||
       Boolean(computerTurn());
-    find("cancel").disabled = !selection && !pendingMove;
+    if (find("cancel")) find("cancel").disabled = !selection && !pendingMove;
     find("undo").hidden = competitive;
     find("redo").hidden = competitive;
-    find("undo").disabled = session.cursor === 0;
+    find("undo").disabled = session.cursor === 0 && !(directDuel(game.id) && (selection || pendingMove));
     find("redo").disabled =
-      session.cursor >= session.actions.length || thinking;
+      (session.cursor >= session.actions.length && !(directDuel(game.id) && (selection || pendingMove))) || thinking;
     find("restart").disabled = competitive && !current.result;
     find("hint").disabled = thinking || Boolean(current.result);
     find("rematch").hidden = !current.result;
@@ -481,6 +483,7 @@ export function initVersusGames() {
 
   function travel(direction) {
     if (!session || playConfig.mode === "competitive") return;
+    if (directDuel(game.id) && (selection || pendingMove) && !thinking) { clearPreview(); message = "Prévia cancelada. O turno não mudou."; renderPosition(); return; }
     const perform = () => {
       stopWork();
       session = travelHistory(session, direction, playConfig.mode === "bot");
@@ -533,6 +536,7 @@ export function initVersusGames() {
       else {
         selection = game.view.selectionForMove?.(state(), answer.move) ?? null;
         pendingMove = answer.move;
+        if (directDuel(game.id)) previewAction = directPreviewAction(game.id, answer.move);
         previewState = game.engine.applyMove(state(), answer.move);
         message = `Uma possibilidade: ${game.view.describeMove(state(), answer.move, previewState)} Confira a prévia; você decide se quer jogar.`;
         renderPosition();
@@ -567,7 +571,7 @@ export function initVersusGames() {
       return commit(pendingMove);
     if (action === "cancel") {
       clearPreview();
-      message = "";
+      message = directDuel(game.id) ? "Prévia cancelada. O turno não mudou." : "";
       return renderPosition();
     }
     if (action === "undo") return travel(-1);
@@ -604,6 +608,15 @@ export function initVersusGames() {
         renderPosition();
       }
     }
+  });
+
+  // Tocar fora das escolhas cancela apenas a prévia, sem passar a vez.
+  host.addEventListener("pointerdown", event => {
+    if (screen !== "play" || !directDuel(game.id) || thinking || confirmation.isOpen ||
+        !(selection || pendingMove) || event.target.closest("#nv-board,[data-shell-action],dialog")) return;
+    clearPreview();
+    message = "Prévia cancelada. O turno não mudou.";
+    renderPosition();
   });
 
   host.addEventListener("change", (event) => {
