@@ -1,4 +1,6 @@
 import { installMainSwipe } from "./main-page-swipe.mjs";
+import { installScrollBounce } from "./scroll-bounce.mjs";
+installScrollBounce();
 // A navegação reaproveita os controles e as rotas atuais, mantendo os mesmos saves.
 const dock=document.createElement('nav');
 dock.className='app-dock';dock.setAttribute('aria-label','Navegação do aplicativo');

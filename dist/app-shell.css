@@ -99,3 +99,7 @@ html body > header > .brand > .brand-image{
  opacity:1;
  image-rendering:auto;
 }
+
+/* No limite inferior, o retorno elástico controlado não duplica a tensão do navegador.
+   No restante da página, a rolagem segue nativa. */
+html[data-scroll-end]{overscroll-behavior-y:none}
