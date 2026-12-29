@@ -125,3 +125,7 @@ Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com
 As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do título. No celular, o botão original de iniciar um duelo aparece antes das opções de preparação; a configuração atual é preservada.
 
 As casas externas de Pacto, Desvio, Sintonia e Mosaico acompanham o contorno da moldura; a arte ilustrada evita cobrir os traços de borda, sem deslocar eixos, peças ou selos.
+
+O cabeçalho de cada partida usa uma única faixa de identificação: voltar, título, fase/posição, níveis e informações. A missão aparece logo abaixo, sem alterar os controles, os dados, o tabuleiro ou a ação principal.
+
+A entrada dos jogos usa cabeçalho compacto, título e missão únicos, pictograma linear clássico fixo à esquerda, campanha com progresso e próxima fase em evidência, modos compactos e Como jogar com livro. Nos duelos, o início original continua antes das opções no celular. Não há novas fases, controles duplicados, mudança de dados ou substituição de arte do catálogo.
