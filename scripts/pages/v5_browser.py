@@ -37,18 +37,20 @@ def test_selection(page, root):
 
 def test_profile(page, root, output):
     page.goto(root,wait_until='networkidle')
-    page.locator('[data-app-tab=mesa]').click()
-    page.locator('[data-p-profile-short]').click()
-    page.locator('#v5-atelier[open]').wait_for()
+    page.locator('[data-app-tab=profile]').click()
+    page.locator('[data-p-edit]').click()
+    page.locator('#v5-atelier:visible').wait_for()
+    assert page.locator('dialog[open]').count()==0
     page.locator('#v5-atelier input[name=name]').fill('Exploradora')
     page.locator('#v5-atelier select[name=title]').select_option('Inventor')
     page.locator('#v5-atelier label:has(input[name=color][value=lago])').click()
     page.locator('#v5-atelier label:has(input[name=mascot])').nth(2).click()
     page.locator('#v5-atelier [type=submit]').click()
+    page.locator('#v8-profile-home:visible').wait_for()
     page.reload(wait_until='networkidle')
     profile=page.evaluate("JSON.parse(localStorage.getItem('intuicao.profile.local.v1'))")
     assert profile=={'name':'Exploradora','mascot':'bemtevi','color':'lago','title':'Inventor'},profile
-    page.locator('[data-p-profile-short]').click()
+    page.locator('[data-p-edit]').click()
     page.locator('#v5-atelier details summary').click()
     with page.expect_download() as dl:page.locator('[data-p-export]').click()
     exported=json.loads(dl.value.path().read_text())
@@ -57,6 +59,8 @@ def test_profile(page, root, output):
     page.wait_for_function("document.querySelector('[data-p-status]').textContent.includes('Perfil carregado')")
     page.screenshot(path=output/'perfil.png')
     page.locator('#v5-atelier header button').click()
+    page.locator('#v8-profile-home:visible').wait_for()
+    page.locator('[data-app-tab=mesa]').click()
     page.locator('[data-p-share-short]').click()
     link=page.locator('[data-p-url]').input_value()
     assert 'game=light' in link and 'Exploradora' not in link

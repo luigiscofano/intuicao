@@ -36,6 +36,9 @@ def run(browser,base,out):
             # Todos os destinos são páginas, não diálogos.
             page.locator('[data-app-tab=mesa]').click();active(page,'mesa')
             assert page.locator('#personal-v5').is_visible()
+            assert page.locator('#personal-v5 [data-p-edit]').count()==0
+            page.locator('[data-app-tab=profile]').click();active(page,'profile')
+            assert page.locator('#v8-profile-home').is_visible() and page.locator('#v5-atelier').is_hidden()
             page.locator('[data-app-tab=offline]').click();active(page,'offline')
             assert page.locator('#app-install-page').is_visible() and page.locator('dialog[open]').count()==0
             page.screenshot(path=out/f'aplicativo-{width}.png')
@@ -57,11 +60,13 @@ def run(browser,base,out):
                 # O título é curto; use também a faixa de texto introdutória.
                 x,y=center(page,'.preferences-intro')
                 swipe(page,cdp,x,y,105);active(page,'offline')
-                x,y=center(page,'#app-install-text');swipe(page,cdp,x,y,105);active(page,'mesa')
+                x,y=center(page,'#app-install-text');swipe(page,cdp,x,y,105);active(page,'profile')
+                x,y=center(page,'#v8-profile-home .v8-profile-intro');swipe(page,cdp,x,y,105);active(page,'mesa')
                 x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,105);active(page,'jogos')
                 # O próprio cartão deve aceitar o gesto sem abrir acidentalmente o jogo.
                 x,y=center(page,'[data-v5-family] ');swipe(page,cdp,x+35,y,-100);active(page,'mesa')
-                x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,-105);active(page,'offline')
+                x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,-105);active(page,'profile')
+                x,y=center(page,'#v8-profile-home .v8-profile-intro');swipe(page,cdp,x,y,-105);active(page,'offline')
                 x,y=center(page,'#app-install-text');swipe(page,cdp,x,y,-105);active(page,'config')
                 # Gesto vertical, curto, cancelado, sobre controle ou borda não muda página.
                 x,y=center(page,'.preferences-intro')

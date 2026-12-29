@@ -6,6 +6,7 @@ const icon = path => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>
 const buttons=[
  ['jogos','Jogos',icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')],
  ['mesa','Minha mesa',icon('<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>')],
+ ['profile','Perfil',icon('<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/>')],
  ['offline','Aplicativo',icon('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 6v9m-4-4 4 4 4-4"/>')],
  ['config','Ajustes',icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>')]
 ];
@@ -38,6 +39,7 @@ const tabOrder=buttons.map(([id])=>id);
 function currentTab(){
  if(library.hidden||new URL(location.href).searchParams.has('game')) return null;
  const params=new URL(location.href).searchParams;
+ if(params.get('screen')==='profile')return 'profile';
  if(params.get('screen')==='settings')return 'config';
  if(params.get('screen')==='app')return 'offline';
  return ['favorites','recent'].includes(params.get('mesa'))?'mesa':'jogos';
@@ -58,17 +60,19 @@ function navigateTab(tab,{focus=true}={}){
  if(!tabOrder.includes(tab)||currentTab()===tab)return;
  if(tab==='jogos') document.querySelector('[data-category=""]')?.click();
  if(tab==='mesa') document.querySelector('[data-mesa]')?.click();
- if(tab==='config'||tab==='offline'){
+ if(tab==='config'||tab==='offline'||tab==='profile'){
   if(library.hidden)return;
   const url=new URL(location.href);
-  for(const key of ['game','category','mesa','dia','fase','screen'])url.searchParams.delete(key);
-  url.searchParams.set('screen',tab==='config'?'settings':'app');
-  history.pushState(null,'',url);
+  const mesaFilter=url.searchParams.get('mesa');
+  for(const key of ['game','category','mesa','dia','fase','screen','edit'])url.searchParams.delete(key);
+  url.searchParams.set('screen',tab==='config'?'settings':tab==='profile'?'profile':'app');
+  history.pushState({intuicaoMesaFilter:['favorites','recent'].includes(mesaFilter)?mesaFilter:history.state?.intuicaoMesaFilter},'',url);
  }
  refreshNav();
+ window.dispatchEvent(new Event('intuicao:profile-route'));
  window.scrollTo({top:0,behavior:'instant'});
  if(focus){
-  const heading=tab==='config'?document.getElementById('preferences-title'):tab==='offline'?document.getElementById('app-install-title'):document.getElementById('category-title');
+  const heading=tab==='config'?document.getElementById('preferences-title'):tab==='offline'?document.getElementById('app-install-title'):tab==='profile'?document.getElementById('v8-profile-title'):document.getElementById('category-title');
   heading?.setAttribute('tabindex','-1'); heading?.focus({preventScroll:true});
  }
 }
@@ -77,7 +81,7 @@ installPage.querySelector('#app-install-close').addEventListener('click',()=>nav
 window.addEventListener('intuicao:navigate-main',event=>navigateTab(event.detail));
 new MutationObserver(refreshNav).observe(document.getElementById('categories'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
 new MutationObserver(refreshNav).observe(library,{attributes:true,attributeFilter:['hidden']});
-window.addEventListener('popstate',refreshNav);refreshNav();
+window.addEventListener('popstate',refreshNav);window.addEventListener('intuicao:profile-route',refreshNav);refreshNav();
 installMainSwipe(main,{currentTab,navigateTab:tab=>navigateTab(tab,{focus:false}),tabOrder});
 // Uma instalação nova abre o cais do catálogo; rotas de jogo e restauração de histórico continuam intactas.
 const initialRoute=new URL(location.href).searchParams;

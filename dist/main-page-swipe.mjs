@@ -16,7 +16,7 @@ export function installMainSwipe(main,{currentTab,navigateTab,tabOrder},win=glob
       completedCard=null;
     } else if(completedCard && win.performance.now()>=completedCard.until)completedCard=null;
   },true);
-  const canSwipe=()=>currentTab()&&!win.document.querySelector('dialog[open]')&&(win.visualViewport?.scale??1)<=1.01;
+  const canSwipe=()=>tabOrder.includes(currentTab())&&!win.document.querySelector('dialog[open]')&&(win.visualViewport?.scale??1)<=1.01;
   const horizScroll=node=>{
     for(let el=node;el&&el!==main;el=el.parentElement){
       const overflow=win.getComputedStyle(el).overflowX;

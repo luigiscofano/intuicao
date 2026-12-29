@@ -5,7 +5,7 @@
   body.app-mode:not(.approved-game-view) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   body.app-mode:not(.approved-game-view) .app-dock {
     position: fixed;z-index: 100; bottom:0;inset-inline:0;
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
     padding: 8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
     background:#f6f4ef;border-top:1px solid #cfc8b8;box-shadow:0 -3px 18px #243d3320;gap:4px;
   }
@@ -27,9 +27,10 @@
 /* A navegação principal aparece também no site; ajustes e instalação são páginas. */
 .app-dock[hidden],.app-top-page[hidden],.preferences-content [hidden]{display:none!important}
 body[data-main-page="config"] #main > :not(#preferences-page):not(dialog),
-body[data-main-page="offline"] #main > :not(#app-install-page):not(dialog){display:none!important}
+body[data-main-page="offline"] #main > :not(#app-install-page):not(dialog),
+body[data-main-page="profile"] #main > :not(#v5-atelier):not(#v8-profile-home):not(dialog){display:none!important}
 body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
  border:1px solid #d8cfb9;border-radius:15px;background:#fffdf5;
  margin:8px auto;padding:6px;max-width:min(1100px,calc(100% - 28px));
 }
@@ -54,7 +55,7 @@ body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
 .app-install-card button{margin:8px 8px 0 0}
 html[data-interface-size="large"] .app-top-page :is(button,select,summary){min-height:48px;font-size:1rem}
 /* Só superfícies sem rolagem horizontal reservam o pan horizontal para navegação. */
-body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.category-heading h2,#personal-v5 h2,.preferences-intro,.preferences-heading h2,#app-install-title,#app-install-text){touch-action:pan-y pinch-zoom}
+body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.category-heading h2,#personal-v5 h2,.preferences-intro,.preferences-heading h2,#app-install-title,#app-install-text,#v8-profile-title,#v8-profile-home .v8-profile-intro,#v5-atelier-title,.v8-profile-header p){touch-action:pan-y pinch-zoom}
 @media(max-width:760px),(display-mode:standalone){
  body[data-main-page]:not([data-main-page="game"]){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
@@ -67,3 +68,10 @@ body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.categ
    montado para o roteador, mas não aparece duplicado junto dos filtros. */
 body[data-main-page="jogos"] #main #categories > button[data-mesa],
 body[data-main-page="mesa"] #main #categories > button[data-mesa]{display:none!important}
+
+/* Cinco destinos com ícones e rótulos separados, inclusive em 320 px e em modo instalado. */
+@media(max-width:760px),(display-mode:standalone){
+ body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){gap:3px;padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+ .app-dock button{min-width:0;min-height:58px;font-size:clamp(10px,2.9vw,12px);line-height:1.1;gap:5px;padding:4px 1px}
+ .app-dock button span{white-space:nowrap}
+}
