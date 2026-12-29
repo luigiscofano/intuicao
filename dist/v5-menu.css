@@ -18,12 +18,15 @@ body:has(#main>.games:not([hidden])) #main>.library-heading-row{margin:13px 0 9p
 body:has(#main>.games:not([hidden])) #main>.library-heading-row .category-heading{gap:8px;flex:0 1 auto}
 body:has(#main>.games:not([hidden])) #category-title{font:800 clamp(21px,2.7vw,27px)/1.14 var(--font-ui)!important;letter-spacing:-.01em}
 body:has(#main>.games:not([hidden])) #library-visible-count{font-size:13px;font-weight:650;color:#586754;white-space:nowrap}
-body:has(#main>.games:not([hidden])) #library-controls{gap:5px;padding:0!important;margin:0!important}
-body:has(#main>.games:not([hidden])) #categories{gap:6px!important;justify-content:flex-start!important}
-body:has(#main>.games:not([hidden])) #categories>button{min-height:44px!important;border-radius:11px!important;padding:7px 11px!important;line-height:1.15!important;font-weight:700!important;font-size:14px!important;background:#fffdf5;border-color:#d8cfb9;box-shadow:none!important}
-body:has(#main>.games:not([hidden])) #categories>button[aria-pressed=true]{background:#254633!important;color:#fffdf5!important;border-color:#254633!important}
-body:has(#main>.games:not([hidden])) #categories>button:not([aria-pressed=true]):hover{background:#ece8d8}
-body:has(#main>.games:not([hidden])) #categories>button::before{width:12px!important;height:12px!important;min-width:12px!important}
+/* O catálogo é completo; apenas a Mesa mantém favoritos e recentes.
+   Os gatilhos de rota internos não aparecem nem ocupam espaço. */
+#main #library-controls[hidden]{display:none!important}
+#main>.library-heading-row>#catalog-mascots-open{
+ margin-left:auto;min-height:44px;padding:4px 0;border:0;background:transparent;
+ color:#39654c;font-weight:700;font-size:13px;text-decoration:underline;
+ text-underline-offset:3px;box-shadow:none;
+}
+body:not([data-main-page="jogos"]) #main>.library-heading-row>#catalog-mascots-open{display:none!important}
 body:has(#main>.games:not([hidden])) #library-filters{margin-block:4px!important;gap:7px!important}
 body:has(#main>.games:not([hidden])) #library-filters:has(>#mesa-opcoes[hidden]):has(>#favorites-edit[hidden]){display:none!important}
 #main>.games:not([hidden]),#main>.games.library-filtered:not([hidden]){position:relative;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:auto;gap:12px!important;--card-star-above-center:82px;align-items:start;padding-top:1px!important;margin-top:0!important}
@@ -49,11 +52,8 @@ body:has(#main>.games:not([hidden])) #library-filters:has(>#mesa-opcoes[hidden])
 #main>.games:not([hidden])>button.has-game-nav-icon:not([hidden]){height:186px!important;min-height:186px!important;max-height:186px!important;min-width:0!important;padding:12px 12px 11px!important;gap:3px!important;border-radius:16px!important;border-color:#d8cfb9!important;background:#fffdf5!important;box-shadow:0 3px 0 #e2d8c2!important;justify-content:flex-start!important;line-height:1.12!important;font-size:19px!important;overflow:hidden!important}
 #main>.games:not([hidden])>button.has-game-nav-icon>.game-nav-icon{width:66px!important;height:66px!important;margin-bottom:0!important;flex:none!important;box-shadow:none!important;border-radius:14px!important}
 #main>.games:not([hidden])>button.has-game-nav-icon small{max-width:100%!important;line-height:1.2!important;font-size:12px!important;margin:0!important}
-#main>.games:not([hidden])>button.has-game-nav-icon .v5-card-category{display:block!important;font-size:10px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase;color:#39654c!important;white-space:nowrap;overflow:visible!important}
-#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family=logica] .v5-card-category{color:#244b63!important}
-#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family=versus] .v5-card-category{color:#846019!important}
 #main>.games:not([hidden])>button.has-game-nav-icon>.v5-card-name{font-size:19px;font-weight:800;line-height:1.12;white-space:normal}
-#main>.games:not([hidden])>button.has-game-nav-icon small:not(.game-card-progress,.v5-card-category){display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:29px}
+#main>.games:not([hidden])>button.has-game-nav-icon small:not(.game-card-progress){display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;max-height:29px}
 #main>.games:not([hidden])>button.has-game-nav-icon .game-card-progress:not([hidden]){margin-top:auto!important;display:block!important;font-weight:750!important;white-space:normal!important}
 #main>.games:not([hidden])>button.has-game-nav-icon[aria-pressed=true]:not(:focus-visible){outline:none!important;border-color:#d8cfb9!important}
 #main>.games:not([hidden])>button.has-game-nav-icon:focus-visible{outline:3px solid #b88d32!important;outline-offset:1px!important}
@@ -79,18 +79,15 @@ body:has(#main>.games:not([hidden])) #library-filters:has(>#mesa-opcoes[hidden])
  #main>#library-feature .library-feature-copy:has(#light-daily-link[hidden]) a:first-of-type{grid-column:1/-1!important}
  #main>#library-feature .library-feature-board{position:absolute;top:17px;right:12px;width:67px!important;max-width:67px!important}
  body:has(#main>.games:not([hidden])) #main>.library-heading-row{margin-top:10px!important;gap:6px}
- body:has(#main>.games:not([hidden])) #main>.library-heading-row .category-heading{flex:1 0 100%}
- body:has(#main>.games:not([hidden])) #library-controls{width:100%}
- body:has(#main>.games:not([hidden])) #categories>button{padding:7px 9px!important;font-size:13px!important;gap:4px!important}
+ body:has(#main>.games:not([hidden])) #main>.library-heading-row .category-heading{flex:1 1 auto;gap:6px;min-width:0}
  #main>.games:not([hidden]),#main>.games.library-filtered:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;--card-star-above-center:76px}
  #main>.games:not([hidden])>button.has-game-nav-icon:not([hidden]){height:180px!important;min-height:180px!important;max-height:180px!important;padding:10px!important;font-size:18px!important}
  #main>.games:not([hidden])>button.has-game-nav-icon>.game-nav-icon{width:64px!important;height:64px!important}
  #main>.games:not([hidden])>button.game-info-trigger.game-info-nav:not([hidden]){display:none!important}
 }
-@media(max-width:350px){body:has(#main>.games:not([hidden])) #categories>button{font-size:12px!important;padding-inline:8px!important}#main>.games:not([hidden])>button.has-game-nav-icon:not([hidden]){font-size:17px!important}#main>.games:not([hidden])>button.has-game-nav-icon>.v5-card-name{font-size:16px}}
+@media(max-width:350px){#main>.games:not([hidden])>button.has-game-nav-icon:not([hidden]){font-size:17px!important}#main>.games:not([hidden])>button.has-game-nav-icon>.v5-card-name{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#main>.games:not([hidden])>button{transition:none!important}}
 #main>.games:not([hidden])>button.has-game-nav-icon>.v5-duel-note{margin-top:auto!important;font-weight:750;color:#846019!important}
-body:has(#main>.games:not([hidden])) #categories>#catalog-mascots-open {font-size:13px!important;color:#39654c!important;background:#edf1e4!important}
 
 /* Um detalhe de família identifica o tipo sem competir com a arte individual.
    Conserva os cartões de tamanho uniforme e a posição dos controles. */
@@ -108,7 +105,7 @@ body:has(#main>.games:not([hidden])) #categories>#catalog-mascots-open {font-siz
   border-color:var(--family-border)!important;
   border-top:3px solid var(--family-accent)!important;
 }
-#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family] :is(.v5-card-category,.v5-duel-note,.game-card-progress){
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family] :is(.v5-duel-note,.game-card-progress){
   color:var(--family-ink)!important;
 }
 #main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family][aria-pressed=true]:not(:focus-visible){

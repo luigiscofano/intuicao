@@ -111,7 +111,7 @@ function harness(url = "https://example.test/") {
               return attribute && Object.hasOwn(card.dataset, attribute);
             }),
           );
-  const filters = ["", "intuicao", "logica", "versus"].map((x) =>
+  const filters = [""].map((x) =>
       el({ category: x }),
     ),
     categories = el();
@@ -220,19 +220,17 @@ test("a biblioteca mostra 15 jogos e preserva os cartões originais ainda ativos
   assert.equal(h.title.textContent, "Todos os jogos");
   assert.equal(h.cards.filter((x) => x.clicked).length, 0);
 });
-test("filters and all-games return preserve cards and info visibility", () => {
-  const h = harness();
-  for (const [i, n] of [
-    [1, 2],
-    [2, 6],
-    [3, 7],
-    [0, 15],
-  ]) {
-    h.click(h.categories, h.filters[i]);
-    assert.equal(h.cards.filter((x) => !x.hidden).length, n);
-    assert.equal(h.infos.filter((x) => !x.hidden).length, n);
+test("links de categorias antigos abrem os quinze jogos, sem filtros visíveis", () => {
+  for (const category of ["intuicao", "logica", "versus", "invalid"]) {
+    const h = harness("https://example.test/?category=" + category);
+    assert.equal(h.cards.filter(x=>!x.hidden).length,15);
+    assert.equal(h.infos.filter(x=>!x.hidden).length,15);
+    assert.equal(h.heads.filter(x=>!x.hidden).length,3);
+    assert.equal(h.context.location.search,"");
+    assert.equal(h.title.textContent,"Todos os jogos");
   }
-  assert.equal(h.hidden, 5);
+  assert.doesNotMatch(html,/data-category="(?:intuicao|logica|versus)"/);
+  assert.match(html,/<div id="library-controls" hidden>/);
 });
 test("links de conquistas abrem a biblioteca sem painel e preservam a rota de jogo", () => {
   const h = harness("https://example.test/?screen=achievements");
@@ -263,42 +261,36 @@ test("as rotas diretas dos 15 jogos acionam exatamente o handler correspondente"
     assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
   }
 });
-test("filtered game links, old removed-game routes, invalid filters and reload remain safe", () => {
-  const h = harness("https://example.test/?game=pacto&category=logica");
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 6);
+test("links antigos de jogo filtrado, jogos retirados e recarga levam ao catálogo completo", () => {
+  const h=harness("https://example.test/?game=pacto&category=logica");
+  assert.equal(h.context.location.search,"?game=pacto");
+  assert.equal(h.cards.find(x=>cardId(x)==="pacto").clicked,1);
   h.back.onclick();
-  assert.equal(h.cards.filter((x) => !x.hidden).length, 6);
-  assert.equal(h.context.location.search, "?category=logica");
-  assert.equal(
-    harness("https://example.test/?game=trama").cards.filter((x) => !x.hidden)
-      .length,
-    7,
-  );
-  assert.equal(
-    harness("https://example.test/?category=invalid").cards.filter(
-      (x) => !x.hidden,
-    ).length,
-    15,
-  );
+  assert.equal(h.context.location.search,"");
+  assert.equal(h.cards.filter(x=>!x.hidden).length,15);
+  for(const url of ["?game=trama","?game=elo&category=logica","?category=invalid"]){
+    const old=harness("https://example.test/"+url);
+    assert.equal(old.context.location.search,"");
+    assert.equal(old.cards.filter(x=>!x.hidden).length,15);
+    assert.equal(old.cards.filter(x=>x.clicked).length,0);
+  }
 });
-
-test("os cinco data-logic participam do filtro, progresso, clique e retorno à biblioteca", () => {
+test("os jogos de lógica conservam progresso, clique e retorno ao catálogo completo", () => {
   for (const game of LOGIC_IDS) {
     const h = harness();
     const card = h.cards.find((item) => item.dataset.logic === game);
     assert.ok(card);
     assert.equal(card.dataset.game, undefined);
     assert.equal(card.progress.textContent, "Campanha · 3 / 80 concluídos");
-    h.click(h.categories, h.filters[2]);
     assert.equal(card.hidden, false);
     h.click(h.nav, card);
     assert.equal(h.context.location.searchParams.get("game"), game);
-    assert.equal(h.context.location.searchParams.get("category"), "logica");
+    assert.equal(h.context.location.searchParams.get("category"), null);
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
-    assert.equal(h.cards.filter((item) => !item.hidden).length, 6);
-    assert.equal(h.infos.filter((item) => !item.hidden).length, 6);
-    assert.equal(h.context.location.search, "?category=logica");
+    assert.equal(h.cards.filter((item) => !item.hidden).length, 15);
+    assert.equal(h.infos.filter((item) => !item.hidden).length, 15);
+    assert.equal(h.context.location.search, "");
     const direct = harness(
       `https://example.test/?game=${game}&category=logica`,
     );
@@ -306,7 +298,7 @@ test("os cinco data-logic participam do filtro, progresso, clique e retorno à b
       direct.cards.find((item) => item.dataset.logic === game).clicked,
       1,
     );
-    assert.equal(direct.cards.filter((item) => !item.hidden).length, 6);
+    assert.equal(direct.cards.filter((item) => !item.hidden).length, 15);
   }
 });
 
@@ -322,18 +314,17 @@ test("game navigation collapses library and return restores it", () => {
   assert.equal(h.context.location.search, "");
 });
 
-test("os quatro versus compartilhados participam do filtro e conservam a rota ao voltar", () => {
+test("os quatro versus compartilhados conservam entrada e retorno ao catálogo", () => {
   for (const game of VERSUS_IDS) {
     const h = harness();
     const card = h.cards.find((item) => item.dataset.versus === game);
-    h.click(h.categories, h.filters[3]);
     assert.equal(card.hidden, false);
     h.click(h.nav, card);
     assert.equal(h.context.location.searchParams.get("game"), game);
-    assert.equal(h.context.location.searchParams.get("category"), "versus");
+    assert.equal(h.context.location.searchParams.get("category"), null);
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
-    assert.equal(h.cards.filter((item) => !item.hidden).length, 7);
+    assert.equal(h.cards.filter((item) => !item.hidden).length, 15);
     const direct = harness(
       `https://example.test/?game=${game}&category=versus`,
     );
@@ -341,16 +332,15 @@ test("os quatro versus compartilhados participam do filtro e conservam a rota ao
       direct.cards.find((item) => item.dataset.versus === game).clicked,
       1,
     );
-    assert.equal(direct.cards.filter((item) => !item.hidden).length, 7);
+    assert.equal(direct.cards.filter((item) => !item.hidden).length, 15);
   }
 });
 
 // O total deve acompanhar a categoria, sem expor contagem no jogo ou nas conquistas.
-test("contador acompanha categoria e desaparece fora da biblioteca", () => {
+test("contador indica catálogo completo e desaparece durante o jogo", () => {
   const h = harness();
   assert.equal(h.count.textContent, "15 jogos");
-  h.click(h.categories, h.filters[2]);
-  assert.equal(h.count.textContent, "6 jogos");
+  assert.equal(h.count.textContent, "15 jogos");
   h.click(h.nav, h.cards.find(card => cardId(card) === "pacto"));
   assert.equal(h.count.hidden, true);
 });
@@ -366,7 +356,7 @@ test("seletor compacto preserva controles sem ícones anunciados em duplicidade"
   }
 });
 
-test("retorno global só aparece em jogo específico, nunca em categoria filtrada", () => {
+test("retorno global só aparece em jogo específico", () => {
   const h = harness();
   assert.equal(h.back.hidden, true);
   for (const filter of h.filters) {
@@ -394,15 +384,14 @@ test("introdução recolhe ao jogar e retorna ao sair", () => {
   assert.equal(h.introClasses.has("library-intro-collapsed"), false);
 });
 
-test("voltar restaura categoria, cartão e rolagem sem redefinir a mesa", () => {
+test("voltar restaura cartão e rolagem no catálogo completo sem redefinir a mesa", () => {
   const h = harness();
-  h.click(h.categories, h.filters[2]);
   h.context.window.scrollY = 260;
   const card = h.cards.find((item) => cardId(item) === "renovo");
   h.click(h.nav, card);
   h.context.window.scrollY = 0;
   h.back.onclick();
-  assert.equal(h.context.location.search, "?category=logica");
+  assert.equal(h.context.location.search, "");
   assert.equal(h.context.window.scrollY, 260);
   assert.equal(card.focused, true);
 });
@@ -410,9 +399,9 @@ test("voltar restaura categoria, cartão e rolagem sem redefinir a mesa", () => 
 test("Minha mesa usa o filtro validado na URL e os demais atalhos saem da mesa", () => {
   const h = harness("https://example.test/?mesa=recent");
   assert.equal(h.title.textContent, "Minha mesa · Recentes");
-  h.click(h.categories, h.filters[3]);
-  assert.equal(h.title.textContent, "Duelos");
-  assert.equal(h.context.location.search, "?category=versus");
+  h.click(h.categories, h.filters[0]);
+  assert.equal(h.title.textContent, "Todos os jogos");
+  assert.equal(h.context.location.search, "");
   h.click(h.categories, { dataset: { mesa: "" } });
   assert.equal(h.context.location.search, "?mesa=recent");
   assert.equal(h.title.textContent, "Minha mesa · Recentes");

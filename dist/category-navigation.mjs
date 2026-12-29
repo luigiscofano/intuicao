@@ -1,6 +1,6 @@
 import { GAME_INFO } from "./game-info-content.mjs";
 import { readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, LIBRARY_PREFERENCES_KEY } from './library-preferences.mjs';
-import { isRetiredGame, retiredGameFromLocation, retiredGameCategory } from "./retired-games.mjs";
+import { isRetiredGame, retiredGameFromLocation } from "./retired-games.mjs";
 import { VERSUS_GAME_IDS } from "./versus/metadata.mjs";
 import { readAchievements } from "./achievements.mjs";
 
@@ -20,11 +20,6 @@ export const CATEGORY_GAMES = Object.freeze({
 
 const CARD_SELECTOR =
   "[data-game],[data-collection],[data-sintonia],[data-repasse],[data-orbita],[data-broto],[data-cerco],[data-logic],[data-versus]";
-const CATEGORY_NAMES = {
-  intuicao: "Visuais e espaciais",
-  logica: "Lógica",
-  versus: "Duelos",
-};
 const cardGame = (card) =>
   card.dataset.game ||
   card.dataset.collection ||
@@ -65,7 +60,6 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   const cardName = card => [...card.childNodes].filter(node => node.nodeType === 3)
     .map(node => node.textContent.trim()).filter(Boolean).join(' ') || cardGame(card);
   const filterTitles = { all: 'Todos os jogos', favorites: 'Minha mesa · Favoritos', recent: 'Minha mesa · Recentes' };
-  let currentCategory = null;
 
   const favoriteButtons = new Map();
   if (document.createElement) for (const card of cards) {
@@ -79,7 +73,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       const favorites = preferences.favorites;
       preferences = saveLibraryPreferences(storage, { ...preferences, favorites: favorites.includes(id)
         ? favorites.filter(game => game !== id) : [...favorites, id] }, allowedGames);
-      showView(currentCategory, { focus: false });
+      showView({ focus: false });
       // Na mesa de favoritos, desfavoritar também remove o cartão do filtro.
       (star.hidden ? editFavorites : star)?.focus({ preventScroll: true });
     });
@@ -97,7 +91,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       checkbox.addEventListener('change', () => {
         preferences = saveLibraryPreferences(storage, { ...preferences, favorites: checkbox.checked
           ? [...preferences.favorites, game] : preferences.favorites.filter(id => id !== game) }, allowedGames);
-        showView(currentCategory, { focus: false });
+        showView({ focus: false });
       });
       label.append(checkbox, document.createTextNode(cardName(card))); favoriteList.append(label);
     }
@@ -106,7 +100,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     const button = event.target.closest('[data-library-filter]');
     if (!button) return;
     mesaFilter = button.dataset.libraryFilter;
-    returnToLibrary(null, mesaFilter, { focus: false });
+    returnToLibrary(mesaFilter, { focus: false });
   });
   editFavorites?.addEventListener('click', () => {
     refreshFavorites(); favoritesDialog?.showModal();
@@ -119,25 +113,22 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     const game = parameters.get("game");
 
     const retiredGame = retiredGameFromLocation(location);
-    if (retiredGame) return { category: retiredGameCategory(retiredGame), retired: true };
+    if (retiredGame) return { retired: true };
     const retiredRoute =
       ["trama", "vertice"].includes(game) ||
       /\/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i.test(location.pathname) ||
       (!game &&
         /^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(location.hash));
-    if (retiredRoute) return { category: "versus" };
+    if (retiredRoute) return { retired: true };
     return {
       filter: ["favorites", "recent"].includes(parameters.get("mesa")) ? parameters.get("mesa") : "all",
       day: game === "light" ? parameters.get("dia") : null,
       phase: game === "light" ? parameters.get("fase") : null,
       game: cards.some((card) => cardGame(card) === game) ? game : null,
-      category: CATEGORY_GAMES[parameters.get("category")]
-        ? parameters.get("category")
-        : null,
     };
   }
 
-  function recordRoute(category, game = null, position = null) {
+  function recordRoute(game = null, position = null) {
     const url = new URL(location.href);
     url.pathname = url.pathname.replace(/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
     if (/^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(url.hash))
@@ -145,7 +136,6 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     for (const key of ["game", "category", "screen", "fase", "dia", "mesa", "edit"])
       url.searchParams.delete(key);
     if (game) url.searchParams.set("game", game);
-    if (category) url.searchParams.set("category", category);
     if (libraryFilter !== "all") url.searchParams.set("mesa", libraryFilter);
     // A última escolha da Mesa acompanha somente o histórico de navegação, não o Perfil.
     const state = { intuicaoMesaFilter: mesaFilter, ...(position ? { intuicaoLibraryPosition: position } : {}) };
@@ -167,20 +157,16 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     }
   }
 
-  function showView(
-    category,
-    { focus = true, game = null } = {},
-  ) {
-    currentCategory = category;
+  function showView({ focus = true, game = null } = {}) {
     const playing = Boolean(game);
     const feature = document.getElementById("library-feature");
     if (feature) {
-      feature.hidden = playing || Boolean(category) || libraryFilter !== "all";
+      feature.hidden = playing || libraryFilter !== "all";
       if (!feature.hidden) refreshLightFeature?.(feature);
     }
     categories.hidden = playing;
     navigation.hidden = playing;
-    // O retorno global só é necessário dentro de um jogo; os filtros já oferecem “Todos”.
+    // O retorno global só é necessário dentro de um jogo; Jogos abre a biblioteca inteira.
     back.hidden = !playing;
     title.hidden = playing;
     const backupPanel = document.getElementById("progress-backup-panel");
@@ -189,13 +175,12 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     if (mesaOptions) mesaOptions.hidden = playing || libraryFilter === "all";
     if (editFavorites) editFavorites.hidden = playing || libraryFilter === "all";
     mesa?.setAttribute("aria-pressed", String(libraryFilter !== "all"));
-    title.textContent = [libraryFilter !== 'all' ? filterTitles[libraryFilter] : null, CATEGORY_NAMES[category]].filter(Boolean).join(' · ') || filterTitles.all;
+    title.textContent = filterTitles[libraryFilter];
     document
       .querySelector("#main > .intro")
       ?.classList?.toggle("library-intro-collapsed", playing);
 
-    const visibleIds = filterLibraryGames(allowedGames, libraryFilter, preferences)
-      .filter(id => !category || CATEGORY_GAMES[category]?.includes(id));
+    const visibleIds = filterLibraryGames(allowedGames, libraryFilter, preferences);
     if (visibleCount) {
       visibleCount.hidden = playing;
       visibleCount.textContent = `${visibleIds.length} ${visibleIds.length === 1 ? 'jogo' : 'jogos'}`;
@@ -228,19 +213,13 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
       empty.textContent = libraryFilter === 'favorites' ? 'Sua mesa ainda não tem favoritos. Use Editar favoritos para escolher.'
         : 'Nenhum jogo recente por aqui. Abra um jogo para encontrá-lo na sua mesa.'; }
     navigation.querySelectorAll('.game-section-title').forEach(heading => {
-      heading.hidden = Boolean(category) || libraryFilter !== 'all';
+      heading.hidden = libraryFilter !== 'all';
     });
     navigation.querySelectorAll('[data-info-game]').forEach(button => {
       button.hidden = !visibleIds.includes(button.dataset.infoGame);
     });
     filters?.querySelectorAll('[data-library-filter]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.libraryFilter === libraryFilter));
-    });
-    categories.querySelectorAll("[data-category]").forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(libraryFilter === "all" && (button.dataset.category || null) === category),
-      );
     });
     if (!playing) refreshCardProgress();
     if (focus && !playing) title?.focus({ preventScroll: true });
@@ -256,21 +235,21 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     });
   }
 
-  function returnToLibrary(category, filter = "all", { focus = true, position = null } = {}) {
+  function returnToLibrary(filter = "all", { focus = true, position = null } = {}) {
     hideGames();
     libraryFilter = filter;
-    recordRoute(category, null, position);
-    showView(category, { focus });
+    recordRoute(null, position);
+    showView({ focus });
     restoreLibraryPosition(position);
   }
 
   categories.addEventListener("click", (event) => {
     if (event.target.closest("[data-mesa]"))
-      return returnToLibrary(null, mesaFilter, { focus: false });
+      return returnToLibrary(mesaFilter, { focus: false });
     const button = event.target.closest("[data-category]");
-    if (button) returnToLibrary(button.dataset.category || null, "all", { focus: false });
+    if (button) returnToLibrary("all", { focus: false });
   });
-  back.onclick = () => returnToLibrary(currentCategory, libraryFilter, { position: returnPosition });
+  back.onclick = () => returnToLibrary(libraryFilter, { position: returnPosition });
   navigation.addEventListener("click", (event) => {
     const card = event.target.closest(CARD_SELECTOR);
     if (!card || restoring || navigation.hidden) return;
@@ -282,34 +261,36 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     const card = event.target.closest(CARD_SELECTOR);
     if (!card) return;
     const game = cardGame(card);
-    if (!restoring) recordRoute(currentCategory, game, returnPosition);
+    if (!restoring) recordRoute(game, returnPosition);
     preferences = saveLibraryPreferences(storage, recordRecentGame(preferences, game, allowedGames), allowedGames);
-    showView(currentCategory, { focus: false, game });
+    showView({ focus: false, game });
   });
 
   function restoreRoute() {
     // Links antigos continuam abrindo a biblioteca ou o jogo, sem reabrir a galeria.
     const legacyUrl = new URL(location.href);
-    if (legacyUrl.searchParams.get("screen") === "achievements") {
-      legacyUrl.searchParams.delete("screen");
+    if (legacyUrl.searchParams.get("screen") === "achievements" || legacyUrl.searchParams.has("category")) {
+      if (legacyUrl.searchParams.get("screen") === "achievements") legacyUrl.searchParams.delete("screen");
+      // Links de categorias anteriores agora abrem todos os jogos, sem criar nova entrada.
+      legacyUrl.searchParams.delete("category");
       history.replaceState(history.state, "", legacyUrl);
     }
     const route = routeFromLocation();
     if (route.retired) {
       const url = new URL(location.href);
       url.searchParams.delete("game");
-      url.searchParams.set("category", route.category);
+      url.searchParams.delete("category");
       const alias = url.pathname.match(/\/([^/]+)\/?$/)?.[1]?.toLowerCase();
       if (isRetiredGame(alias)) url.pathname = url.pathname.replace(/[^/]+\/?$/, "");
       url.hash = "";
-      history.replaceState(null, "", url);
+      history.replaceState(history.state, "", url);
     }
     hideGames();
     libraryFilter = route.retired ? "all" : route.filter ?? "all";
     if (libraryFilter !== "all") mesaFilter = libraryFilter;
     else if (["favorites", "recent"].includes(history.state?.intuicaoMesaFilter)) mesaFilter = history.state.intuicaoMesaFilter;
     returnPosition = history.state?.intuicaoLibraryPosition ?? null;
-    showView(libraryFilter === "all" ? route.category || null : null, {
+    showView({
       focus: false,
       game: route.game,
     });
@@ -331,7 +312,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   window.addEventListener("storage", event => {
     if (event.key === LIBRARY_PREFERENCES_KEY) {
       preferences = readLibraryPreferences(storage, allowedGames);
-      if (!navigation.hidden) showView(currentCategory, { focus: false });
+      if (!navigation.hidden) showView({ focus: false });
     }
     if (!navigation.hidden) refreshCardProgress();
   });

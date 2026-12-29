@@ -80,10 +80,10 @@ test("as três categorias permanecem contadas pelo catálogo vigente", () => {
   );
   assert.equal(Object.values(CATEGORY_GAMES).flat().length, 15);
 });
-test("controles compartilham a linha e se montam antes da casca dos jogos", () => {
+test("gatilhos de rota ficam ocultos, com categorias apenas como títulos", () => {
   assert.match(
     html,
-    /<div id="library-controls">\s*<nav\s+id="categories"/,
+    /<div id="library-controls" hidden>\s*<nav\s+id="categories"/,
   );
   assert.match(html, /<div class="library-heading-row">\s*<div class="category-heading">/);
   assert.ok(
