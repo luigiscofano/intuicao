@@ -65,17 +65,14 @@ def check(page, root, app, output, name):
     assert not page.locator('.v8-hint-slot:visible').count()
     page.goto(root+'?game=light'+('&app=1' if app else ''),wait_until='domcontentloaded')
     screen=page.locator('.level-screen:visible').first
-    direct=screen.locator('.v8-phase-direct')
-    direct.wait_for()
-    assert not direct.evaluate('n=>n.open')
-    assert screen.locator('.v5-direct-form input').is_hidden()
-    filt=screen.locator('.v8-difficulty-disclosure')
-    assert not filt.evaluate('n=>n.open')
+    screen.locator('.v5-band-heading').first.wait_for()
+    assert screen.locator('.v8-phase-direct,.v8-difficulty-disclosure,.v5-direct-form,.v5-difficulty-filters').count()==0
     page.screenshot(path=output/f'{name}-selecao.png',full_page=True)
-    direct.locator('summary').focus()
-    direct.locator('summary').press('Space')
-    screen.locator('.v5-direct-form input').fill('2')
-    screen.locator('.v5-direct-button').click()
+    toggle=screen.locator('.v5-group-toggle').last
+    toggle.focus()
+    toggle.press('Space')
+    assert toggle.get_attribute('aria-expanded')=='true'
+    screen.locator('.v5-level-grid:visible .level-tile').last.click()
     page.locator('.approved-play-surface:visible').wait_for()
     assert not screen.is_visible()
 

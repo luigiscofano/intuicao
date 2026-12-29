@@ -28,5 +28,5 @@ test('repetição e estados permanecem intactos', () => {
 test('somente marcadores, mesma geometria PNG e integração comum às campanhas', () => {
   const css=readFileSync('dist/selection-presentation.css','utf8');
   assert.match(css,/mask: url\("platform-assets\/tiles\/blue-br.png"\)/);
-  assert.match(readFileSync('dist/selection-presentation.mjs','utf8'),/if\(campaign\)presentDifficultyPalette\(root\)/);
+  assert.match(readFileSync('dist/selection-presentation.mjs','utf8'),/if\(campaign\)\{presentDifficultyPalette\(root\);presentCompletionStates\(root\);\}/);
 });

@@ -8,27 +8,64 @@ from playwright.sync_api import sync_playwright
 CAMPAIGNS=['light','cut','pacto','sintonia','repasse','foz','refugio','renovo']
 DUELS=['desvio','broto','cerco','mosaico','quinhao','estalo','acorde']
 
-def test_selection(page, root):
+def check_difficulty_bands(screen):
+    bands=screen.locator('.v5-level-band')
+    for button in screen.locator('.v5-group-toggle[aria-expanded=true]').all():
+        button.click()
+    assert bands.count()==6
+    records=bands.evaluate_all("""
+      nodes=>nodes.map(n=>{
+        const rect=n.getBoundingClientRect(), heading=n.querySelector('.v5-band-heading'),
+              hr=heading.getBoundingClientRect();
+        const box=selector=>{
+          const b=heading.querySelector(selector).getBoundingClientRect();
+          return [Math.round(b.left-rect.left),Math.round(b.top-rect.top),Math.round(b.width),Math.round(b.height)]
+        };
+        return {name:heading.querySelector('.v5-band-name').textContent,
+          range:heading.querySelector('.v5-band-range').textContent,
+          tier:heading.dataset.difficultyTier,
+          card:[rect.width,rect.height],heading:[hr.width,hr.height],
+          title:box('.v5-band-name'),interval:box('.v5-band-range'),button:box('.v5-group-toggle')};
+      })""")
+    assert [r['name'] for r in records]==['Básico','Aprendiz','Intermediário','Avançado','Mestre','Modo Sábio'],records
+    assert [r['range'] for r in records]==['Fases 1–15','Fases 16–30','Fases 31–45','Fases 46–60','Fases 61–75','Fases 76–80'],records
+    assert [r['tier'] for r in records]==[str(i) for i in range(6)],records
+    for r in records:
+        assert all(r[key]==records[0][key] for key in ['card','heading','interval','button']),records
+        assert r['title'][0]==records[0]['title'][0] and r['button'][3]>=44,records
+    # Expandir não desloca o cabeçalho dentro da moldura; somente a grade cresce.
+    header=screen.locator('.v5-band-heading').nth(2)
+    before=header.bounding_box()
+    header.locator('button').click()
+    assert header.bounding_box()['height']==before['height']
+    assert bands.nth(2).bounding_box()['height']>records[2]['card'][1]
+    header.locator('button').click()
+
+def test_selection(page, root, app=False, output=None):
     for game in CAMPAIGNS+DUELS:
-        page.goto(root+'?game='+game, wait_until='networkidle')
+        page.goto(root+'?game='+game+('&app=1' if app else ''), wait_until='networkidle')
         screen=page.locator('.level-screen:visible').first
         if game in CAMPAIGNS:
             screen.locator('.v5-campaign-overview').wait_for()
             tiles=screen.locator('.level-tile,.logic-level')
             assert tiles.count()==80, (game,tiles.count())
-            assert screen.locator('.v5-group-toggle').count()>=1
+            check_difficulty_bands(screen)
+            if output and game=='light':
+                band=screen.locator('.v5-level-band').first
+                band.evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+                page.screenshot(path=output/'faixas.png')
             assert screen.locator('.v5-next-phase').inner_text().startswith('Jogar fase 1')
             screen.locator('.v5-rule-header').click()
             assert screen.locator('.v5-rule-content').is_visible()
             screen.locator('.v5-rule-header').click()
-            screen.locator('.v8-difficulty-disclosure summary').click()
+            assert screen.locator('.v8-phase-direct,.v8-difficulty-disclosure,.v5-direct-form,.v5-difficulty-filters').count()==0
             screen.locator('.v5-expand-all').click()
             page.wait_for_function("Array.from(document.querySelectorAll('.level-screen:not([hidden]) .v5-level-grid button')).filter(n => n.getClientRects().length).length===80")
-            screen.locator('.v5-filter-button').nth(1).click()
-            assert 0<sum(tiles.nth(i).is_visible() for i in range(80))<80
-            screen.locator('.v8-phase-direct summary').click()
-            screen.locator('.v5-direct-form input').fill('2')
-            screen.locator('.v5-direct-button').click()
+            screen.locator('.v5-expand-all').click()
+            assert screen.locator('.v5-level-grid:visible').count()==0
+            screen.locator('.v5-group-toggle').last.click()
+            assert screen.locator('.v5-level-grid:visible').count()==1
+            tiles.last.click()
             assert not screen.is_visible(),game
         else:
             screen.locator('.v5-duel-guide').wait_for()
@@ -84,14 +121,20 @@ if __name__=='__main__':
     root=sys.argv[1];out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/usr/bin/google-chrome'))
-        for w,h in [(390,844),(1366,768)]:
-            with browser.new_context(viewport={'width':w,'height':h},has_touch=w<500,is_mobile=w<500,service_workers='block',accept_downloads=True) as context:
+        for w,h,app in [(320,568,False),(390,844,False),(1366,768,False),(390,844,True)]:
+            with browser.new_context(viewport={'width':w,'height':h},has_touch=w<500,is_mobile=w<500,service_workers='allow' if app else 'block',accept_downloads=True) as context:
                 page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-                test_selection(page,root)
-                separate=browser.new_context(viewport={'width':w,'height':h},has_touch=w<500,is_mobile=w<500,service_workers='block',accept_downloads=True)
-                target=out/str(w);target.mkdir(exist_ok=True)
-                try:test_profile(separate.new_page(),root,target)
-                finally:separate.close()
+                tag=f'{w}-{"app" if app else "web"}'
+                target=out/tag;target.mkdir(exist_ok=True)
+                if app:
+                    page.goto(root+'?app=1',wait_until='domcontentloaded')
+                    page.wait_for_function('navigator.serviceWorker.controller!==null',timeout=120000)
+                    context.set_offline(True)
+                test_selection(page,root,app,target)
+                if not app and w in (390,1366):
+                    separate=browser.new_context(viewport={'width':w,'height':h},has_touch=w<500,is_mobile=w<500,service_workers='block',accept_downloads=True)
+                    try:test_profile(separate.new_page(),root,target)
+                    finally:separate.close()
                 assert not errors,errors
-                print('V5 campanhas, duelos e perfil OK:',w,flush=True)
+                print('V5 campanhas, duelos e perfil OK:',tag,'(sem rede)' if app else '',flush=True)
         browser.close()
