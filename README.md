@@ -624,6 +624,8 @@ As ferramentas em [tools](tools/README.md) e os relatórios certificados guardam
 
 Os testes de motores verificam regras; testes de histórico/backup verificam preservação; testes de DOM/CSS verificam contratos da interface. Capturas e testes estruturais não são equivalentes a uma auditoria completa de acessibilidade ou a jogar todas as fases.
 
+**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). As propostas de perfil, Ateliê e amigos online continuam fora desta entrega até implementação real.
+
 O GitHub Pages serve os arquivos públicos de `dist/` em `/intuicao/`. Depois do merge em `main`, o [workflow de publicação](.github/workflows/pages.yml) testa o commit integrado, publica o artefato validado e confere a URL pública.
 
 ### Bots e análise

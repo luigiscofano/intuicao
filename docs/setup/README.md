@@ -102,3 +102,19 @@ A cópia local não se atualiza automaticamente quando o site muda. Compare comm
 
 </details>
 
+
+## Aplicativo instalável (PWA)
+
+A versão web continua abrindo no navegador. No dispositivo, abra a origem HTTPS autorizada. No iPhone, Safari → Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo (quando disponível). A tela instalada pode ser simulada com `?app=1`. Em Ajustes, abra Instalação e modo offline e aguarde a confirmação de que os jogos estão disponíveis sem internet. No primeiro acesso, é necessário baixar os recursos estáticos; o navegador pode removê-los por falta de espaço.
+
+O progresso fica no armazenamento local da origem: não é automaticamente sincronizado entre um site de testes, outra origem ou outro aparelho. Exporte o backup pelo recurso existente antes de migrar. O cache não acessa saves ou dados pessoais. Não há contas, amigos online, Ateliê ou compras nesta entrega. Empacotamento nativo, assinatura, testes físicos e publicação nas lojas são etapas futuras, não executadas aqui.
+
+Ao alterar qualquer arquivo público de `dist/`, regenere o inventário offline e confira os testes:
+
+```bash
+python3 scripts/pages/cache_manifest.py
+python3 scripts/pages/cache_manifest.py --check
+node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs
+```
+
+O workflow Pages valida a PWA no mesmo subcaminho de produção.

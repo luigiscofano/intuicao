@@ -56,6 +56,9 @@ export function initGameNavIcons(doc = document) {
     mark.innerHTML = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${GAME_NAV_ICONS[key]}</svg>`;
     card.prepend(mark);
     card.classList.add("has-game-nav-icon");
+    // A apresentação não altera o nome usado pelo catálogo.
+    const label = [...card.childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
+    if (label) label.textContent = label.textContent.trim().toLowerCase().replace(/^./, letter => letter.toUpperCase());
   }
 }
 if (typeof document !== "undefined") {

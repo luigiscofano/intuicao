@@ -602,16 +602,17 @@ test('histórico dos 15 jogos oficiais mantém nomes, dicas, estado e handlers s
 });
 
 for (const game of ['light', 'cut', 'elo', 'prumo', 'pacto', 'sintonia', 'repasse', 'pulso', 'foz', 'refugio', 'mirante', 'renovo']) {
-  test(`${game}: nome editorial acompanha a fase e não substitui sua posição`, () => {
+  test(`${game}: nome do jogo e fase editorial aparecem sem perder sua posição`, () => {
     const f = fixture(game);
     f.controls['stage-label'].dataset = { campaignLevelName: 'Primeiro encontro' };
     f.controls['stage-label'].textContent = 'DESAFIO 01 / 80';
     const cleanup = initApprovedGameShell(f.doc, f.win);
-    assert.equal(f.section.querySelector('.approved-game-title').textContent, 'Primeiro encontro');
-    assert.equal(f.section.querySelector('.approved-game-position').textContent, 'DESAFIO 01 / 80');
+    assert.equal(f.section.querySelector('.approved-game-title').textContent, GAME_PRESENTATION[game].name);
+    assert.equal(f.section.querySelector('.approved-game-position').textContent, 'Primeiro encontro · DESAFIO 01 / 80');
     f.controls['stage-label'].dataset.campaignLevelName = 'Um novo caminho';
     f.update();
-    assert.equal(f.section.querySelector('.approved-game-title').textContent, 'Um novo caminho');
+    assert.equal(f.section.querySelector('.approved-game-title').textContent, GAME_PRESENTATION[game].name);
+    assert.equal(f.section.querySelector('.approved-game-position').textContent, 'Um novo caminho · DESAFIO 01 / 80');
     cleanup();
   });
 }

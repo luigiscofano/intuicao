@@ -54,3 +54,7 @@ As 11 imagens ilustrativas dos jogos permanecem no README. O repositório foi to
 
 </details>
 
+
+## Exportações para o aplicativo web
+
+Os quatro PNGs de instalação reutilizam a composição do favicon já aprovado, sem introduzir novas artes dos jogos. Os caminhos e hashes individuais constam do inventário; a origem e os direitos reservados permanecem os mesmos. A exportação maskable adiciona apenas fundo e área de segurança.
