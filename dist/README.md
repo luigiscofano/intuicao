@@ -63,7 +63,7 @@ O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** 
 
 Na composição V2, o tabuleiro vem primeiro, com as ações e regras rápidas abaixo. O nome do jogo identifica a tela e o nome editorial permanece junto ao número da fase. As regras completas e as variantes clássicas continuam disponíveis. Os desenhos dos tabuleiros e os motores não foram substituídos.
 
-Cada cartão mantém seu pictograma original no mesmo espaço visual, uma descrição curta e, quando aplicável, o progresso da campanha. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+Cada cartão apresenta seu emblema V4 aprovado no mesmo espaço visual (com o pictograma anterior de reserva), uma descrição curta e, quando aplicável, o progresso da campanha. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 | Arquivo ou pasta | Papel |
 | --- | --- |

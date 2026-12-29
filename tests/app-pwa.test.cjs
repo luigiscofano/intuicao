@@ -68,3 +68,33 @@ test('todos os quinze jogos têm três regras rápidas sem trocar os motores',as
  assert(!read('design-v2.css').includes('preview-art'));
  assert(!read('app-shell.mjs').includes('proposta.html'));
 });
+
+test('quinze emblemas V4 são exatamente os arquivos aprovados e entram no cache offline',()=>{
+ const {createHash}=require('node:crypto');
+ const expected={
+  "acorde.svg": "fbf87f984eb98bc09899c278f16bb124ff08bfc1addfdd375612221b48f9df64",
+  "broto.svg": "fc9fd00d06440055d1db144e59e945b0e2380e36b6047e47d4fb4c26e3c6011c",
+  "cerco.svg": "95234c67ae25664b6dd3140b7f2c0642922e6c3918ab21063b19b39c950757f4",
+  "cut.svg": "45506f7820d2a437db639ec42b06eec2f2c74b79f81ee26093dbd4847e592abb",
+  "desvio.svg": "9f59e4efb90bca1ae5f55d58ecd93e7f7889178d9d4d961473d55b90a1db4564",
+  "estalo.svg": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
+  "foz.svg": "163601ff81ece5c1de3407edc99194cbe8148a44e6a0288c16e873fe78b076be",
+  "light.svg": "99979ea1e6d25b13448f25ec1a7f75eb1b9aca93b0332188a1c7d93121228d40",
+  "mosaico.svg": "18df0df8283bf202c314ac077d65ff350af92aaa031dadfc4ccbf562017224be",
+  "pacto.svg": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
+  "quinhao.svg": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
+  "refugio.svg": "7f106a2f2baa1ca626eb7af620a4161abfbbf17d0be9f0372f8c32b9c04a240d",
+  "renovo.svg": "3361dcc74730ba21dd32ea8b570d09afb28845296af9f2c4c4587393bd39e379",
+  "repasse.svg": "bc8c5f6971d4bc8e3f180fcf148a9cd0e354d4f65664438d1ee429fe1aea03b6",
+  "sintonia.svg": "3c25c6adcd1e61c38297d3c70094caf884c74cd2588fc61630f137c0af0b552a"
+};
+ const artRoot='platform-assets/game-emblems-v4/';
+ const files=fs.readdirSync(path.join(root,artRoot)).filter(file=>file.endsWith('.svg')).sort();
+ assert.deepEqual(files,Object.keys(expected).sort());
+ const css=read('design-v2.css');
+ for(const file of files){
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,artRoot,file))).digest('hex'),expected[file],file);
+  assert(css.includes(artRoot+file),file);
+  assert(read('app-cache-list.js').includes(artRoot+file),file);
+ }
+});
