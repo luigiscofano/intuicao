@@ -1,4 +1,5 @@
 import { isRetiredGame } from "./retired-games.mjs";
+import { ACTIVE_GAME_IDS } from "./game-catalog.mjs";
 import { LOGIC_CAMPAIGNS } from "./logica/catalog-summary.mjs";
 import { normalizeLogicData, LOGIC_STORAGE_KEY } from "./logica/storage.mjs";
 // Projeta somente campanhas ativas; catálogos e saves arquivados ficam fora do carregamento.
@@ -154,17 +155,7 @@ const definitions = [
     "total",
   ],
 ];
-export function readAchievements(storage) {
-  const warnings = [];
-  if (arguments.length === 0) {
-    try {
-      storage = globalThis.localStorage;
-    } catch {
-      warnings.push(
-        "Não foi possível acessar o armazenamento deste navegador.",
-      );
-    }
-  }
+function readCampaignCompletion(storage, withAssistance, warnings) {
   function read(key) {
     try {
       const raw = storage?.getItem(key);
@@ -176,6 +167,8 @@ export function readAchievements(storage) {
       return null;
     }
   }
+  // Reutilizamos as mesmas identidades e normalizadores nas duas consultas.
+  const assistance = {};
   const collection = read("intuicao.collection.v1");
   const collected = new Set(
     collection?.version === 1 && Array.isArray(collection.completed)
@@ -206,6 +199,7 @@ export function readAchievements(storage) {
         );
       const normalized = normalize(data);
       completed[game] = new Set(Object.keys(normalized.campaign.completed));
+      if (withAssistance) assistance[game] = normalized.campaign.completed;
     } catch {
       completed[game] = new Set();
       warnings.push(
@@ -213,7 +207,8 @@ export function readAchievements(storage) {
       );
     }
   }
-  const logic = normalizeLogicData(read(LOGIC_STORAGE_KEY));
+  const rawLogic = read(LOGIC_STORAGE_KEY);
+  const logic = normalizeLogicData(rawLogic);
   for (const game of LOGIC_CAMPAIGNS) {
     const records = logic.games[game.id]?.completed ?? {};
     completed[game.id] = new Set(
@@ -221,7 +216,59 @@ export function readAchievements(storage) {
         .filter((level) => records[level.id]?.version === level.version)
         .map((level) => level.id),
     );
+    // O normalizador pode preencher booleanos ausentes. Preserve a diferença entre
+    // um falso explícito no histórico e a ausência de registro anterior.
+    if (withAssistance) assistance[game.id] = rawLogic?.games?.[game.id]?.completed;
   }
+  const answers = withAssistance ? read("intuicao.answers.v1") : null;
+  return { completed, assistance, answers };
+}
+
+function browserStorage(warnings) {
+  try { return globalThis.localStorage; }
+  catch {
+    warnings.push("Não foi possível acessar o armazenamento deste navegador.");
+    return undefined;
+  }
+}
+
+/** Apenas uma projeção da campanha atual. Conclusão antiga sem detalhe não prova ausência de dicas. */
+export function readCampaignProgress(storage) {
+  const warnings = [];
+  if (arguments.length === 0) storage = browserStorage(warnings);
+  const { completed, assistance, answers } = readCampaignCompletion(storage, true, warnings);
+  const games = ACTIVE_GAME_IDS.map(id => ACHIEVEMENT_GAMES.find(game => game.id === id)).filter(Boolean).map(game => {
+    const bands = tiers.map(name => ({ name, states: [] }));
+    for (const [index, level] of game.levels.entries()) {
+      const id = String(level.id);
+      const band = bands.find(item => item.name === game.tier(level, index)) ?? bands[Math.min(5, Math.floor(index / 15))];
+      const done = completed[game.id].has(id);
+      let state = "available";
+      if (done) {
+        const saved = assistance[game.id]?.[id]?.assisted;
+        // Reflexos, Corte certo e Pacto registram o uso do gabarito ou da aplicação de
+        // uma dica em separado, mas não garantem histórico de toda dica consultada.
+        if (["light", "cut", "pacto"].includes(game.id)) {
+          state = answers?.[game.id + ":" + id]?.assisted === true ? "assisted" : "recorded";
+        } else {
+          state = saved === true ? "assisted" : saved === false ? "independent" : "recorded";
+        }
+      }
+      band.states.push(state);
+    }
+    const counts = states => Object.fromEntries(["available", "assisted", "independent", "recorded"].map(state => [state, states.filter(item => item === state).length]));
+    const summaries = bands.map(band => ({ ...band, total: band.states.length, completed: band.states.filter(state => state !== "available").length, ...counts(band.states) }));
+    const states = bands.flatMap(band => band.states);
+    return { id: game.id, name: game.name, total: states.length, completed: states.filter(state => state !== "available").length, bands: summaries, ...counts(states) };
+  });
+  const sum = key => games.reduce((total, game) => total + game[key], 0);
+  return { games, completed: sum("completed"), total: sum("total"), independent: sum("independent"), assisted: sum("assisted"), recorded: sum("recorded"), finished: games.filter(game => game.total > 0 && game.completed === game.total).length, explored: games.filter(game => game.completed > 0).length, warnings: [...new Set(warnings)] };
+}
+
+export function readAchievements(storage) {
+  const warnings = [];
+  if (arguments.length === 0) storage = browserStorage(warnings);
+  const { completed } = readCampaignCompletion(storage, false, warnings);
   let total = 0,
     hard = 0,
     explored = 0,

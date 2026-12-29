@@ -39,7 +39,7 @@ def run(browser,base,out):
             assert page.locator('#personal-v5 [data-p-edit]').count()==0
             page.locator('[data-app-tab=profile]').click();active(page,'profile')
             assert page.locator('#v8-profile-home').is_visible() and page.locator('#v5-atelier').is_hidden()
-            assert page.locator('.app-dock button').count()==4
+            assert page.locator('.app-dock button').count()==5
             assert page.locator('[data-app-tab=offline],#app-install-page').count()==0
             page.screenshot(path=out/f'perfil-{width}-{app}.png')
             page.locator('[data-app-tab=config]').click();active(page,'config')
@@ -65,11 +65,13 @@ def run(browser,base,out):
                 # O título é curto; use também a faixa de texto introdutória.
                 x,y=center(page,'.preferences-intro')
                 swipe(page,cdp,x,y,105);active(page,'profile')
-                x,y=center(page,'#v8-profile-home .v8-profile-intro');swipe(page,cdp,x,y,105);active(page,'mesa')
+                x,y=center(page,'#v8-profile-home .v8-profile-intro');swipe(page,cdp,x,y,105);active(page,'progress')
+                x,y=center(page,'#progress-page .journey-intro');swipe(page,cdp,x,y,105);active(page,'mesa')
                 x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,105);active(page,'jogos')
                 # O próprio cartão deve aceitar o gesto sem abrir acidentalmente o jogo.
                 x,y=center(page,'[data-v5-family] ');swipe(page,cdp,x+35,y,-100);active(page,'mesa')
-                x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,-105);active(page,'profile')
+                x,y=center(page,'#personal-v5 .v5-share-card h2');swipe(page,cdp,x,y,-105);active(page,'progress')
+                x,y=center(page,'#progress-page .journey-intro');swipe(page,cdp,x,y,-105);active(page,'profile')
                 x,y=center(page,'#v8-profile-home .v8-profile-intro');swipe(page,cdp,x,y,-105);active(page,'config')
                 # Gesto vertical, curto, cancelado, sobre controle ou borda não muda página.
                 x,y=center(page,'.preferences-intro')

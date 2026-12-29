@@ -34,9 +34,9 @@ def saved(page):return page.evaluate('(key)=>JSON.parse(localStorage.getItem(key
 
 def dock_layout(page):
     dock=page.locator('.app-dock')
-    assert dock.locator('button').count()==4
+    assert dock.locator('button').count()==5
     assert dock.locator('button[aria-current=page]').count()==1
-    assert dock.locator('button span').all_inner_texts()==['Jogos','Minha mesa','Perfil','Ajustes']
+    assert dock.locator('button span').all_inner_texts()==['Jogos','Minha mesa','Progresso','Perfil','Ajustes']
     rects=dock.locator('button').evaluate_all("nodes=>nodes.map(x=>({x:x.offsetLeft,width:x.offsetWidth,label:x.querySelector('span').scrollWidth}))")
     assert all(r['label']<=r['width'] and r['width']>=44 for r in rects),rects
     assert all(a['x']+a['width']<=b['x'] for a,b in zip(rects,rects[1:])),rects

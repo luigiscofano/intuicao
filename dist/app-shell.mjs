@@ -1,5 +1,6 @@
 import { installMainSwipe } from "./main-page-swipe.mjs";
 import { installScrollBounce } from "./scroll-bounce.mjs";
+import { createProgressPage } from "./progress-page.mjs";
 installScrollBounce();
 // A navegação reaproveita os controles e as rotas atuais, mantendo os mesmos saves.
 const dock=document.createElement('nav');
@@ -8,6 +9,7 @@ const icon = path => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>
 const buttons=[
  ['jogos','Jogos',icon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')],
  ['mesa','Minha mesa',icon('<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>')],
+ ['progress','Progresso',icon('<rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/>')],
  ['profile','Perfil',icon('<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/>')],
  ['config','Ajustes',icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>')]
 ];
@@ -50,11 +52,13 @@ installAction.addEventListener('click',async()=>{
 });
 const library=document.querySelector('#main > .games');
 const main=document.getElementById('main');
+const progressPage=createProgressPage(main);
 const tabOrder=buttons.map(([id])=>id);
 function currentTab(){
  if(library.hidden||new URL(location.href).searchParams.has('game')) return null;
  const params=new URL(location.href).searchParams;
  if(params.get('screen')==='profile')return 'profile';
+ if(params.get('screen')==='progress')return 'progress';
  if(params.get('screen')==='settings')return 'config';
 
  return ['favorites','recent'].includes(params.get('mesa'))?'mesa':'jogos';
@@ -69,6 +73,7 @@ function refreshNav(){
  const tab=currentTab();
  document.body.dataset.mainPage=tab||'game';
  if(preferences)preferences.hidden=tab!=='config';
+ progressPage.setActive(tab==='progress');
  for(const button of dock.querySelectorAll('[data-app-tab]')){
   const active=tab===button.dataset.appTab;
   button.setAttribute('aria-pressed',String(active));
@@ -80,19 +85,19 @@ function navigateTab(tab,{focus=true}={}){
  if(!tabOrder.includes(tab)||currentTab()===tab)return;
  if(tab==='jogos') document.querySelector('[data-category=""]')?.click();
  if(tab==='mesa') document.querySelector('[data-mesa]')?.click();
- if(tab==='config'||tab==='profile'){
+ if(tab==='config'||tab==='profile'||tab==='progress'){
   if(library.hidden)return;
   const url=new URL(location.href);
   const mesaFilter=url.searchParams.get('mesa');
   for(const key of ['game','category','mesa','dia','fase','screen','edit'])url.searchParams.delete(key);
-  url.searchParams.set('screen',tab==='config'?'settings':'profile');
+  url.searchParams.set('screen',tab==='config'?'settings':tab);
   history.pushState({intuicaoMesaFilter:['favorites','recent'].includes(mesaFilter)?mesaFilter:history.state?.intuicaoMesaFilter},'',url);
  }
  refreshNav();
  window.dispatchEvent(new Event('intuicao:profile-route'));
  window.scrollTo({top:0,behavior:'instant'});
  if(focus){
-  const heading=tab==='config'?document.getElementById('preferences-title'):tab==='profile'?document.getElementById('v8-profile-title'):document.getElementById('category-title');
+  const heading=tab==='config'?document.getElementById('preferences-title'):tab==='profile'?document.getElementById('v8-profile-title'):tab==='progress'?document.getElementById('progress-page-title'):document.getElementById('category-title');
   heading?.setAttribute('tabindex','-1'); heading?.focus({preventScroll:true});
  }
 }
@@ -104,6 +109,11 @@ window.addEventListener('popstate',refreshNav);window.addEventListener('intuicao
 installMainSwipe(main,{currentTab,navigateTab:tab=>navigateTab(tab,{focus:false}),tabOrder});
 // Uma instalação nova abre o cais do catálogo; rotas de jogo e restauração de histórico continuam intactas.
 const initialRoute=new URL(location.href).searchParams;
+// A página direta não deve herdar a âncora vertical do catálogo recém-ocultado.
+if(initialRoute.get('screen')==='progress'&&!initialRoute.has('game')&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+ const showTop=()=>{if(currentTab()==='progress')window.scrollTo({top:0,behavior:'instant'});};
+ showTop();requestAnimationFrame(showTop);
+}
 if(initialRoute.get('app')==='1'&&!initialRoute.has('game')&&!initialRoute.has('category')&&!initialRoute.has('mesa')&&!initialRoute.has('screen')&&!history.state?.intuicaoLibraryPosition){
  const top=()=>requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
  if(document.readyState==='complete') top(); else window.addEventListener('load',top,{once:true});

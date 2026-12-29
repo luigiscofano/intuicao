@@ -10,7 +10,9 @@ A composição responsiva da partida V7 é implementada em `dist/v7-play.css`, `
 
 A organização compacta usa `dist/v8-play-actions.mjs` e `dist/v8-play.css`, que movem os próprios nós sem tocar em eventos, estados ou motores. `dist/v5-selection.mjs` recolhe os atalhos opcionais em elementos nativos details/summary.
 
-Perfil (`dist/v5-personal.mjs`) é um dos quatro destinos principais e usa a rota `screen=profile`; o Ateliê usa `screen=profile&edit=1`. O catálogo Jogos mantém as três famílias como títulos e normaliza as antigas rotas com categoria; Minha mesa mantém seu filtro próprio no histórico de navegação. O shell permite deslizar entre os quatro destinos em áreas livres; controles e fases ficam protegidos. Ajustes concentra a disponibilidade offline e normaliza os links antigos de instalação sem nova entrada no histórico. A edição usa rascunho local e grava somente `intuicao.profile.local.v1` ao salvar; não toca nas sessões, fases ou backup dos jogos.
+Perfil (`dist/v5-personal.mjs`) é um dos cinco destinos principais e usa a rota `screen=profile`; o Ateliê usa `screen=profile&edit=1`. O catálogo Jogos mantém as três famílias como títulos e normaliza as antigas rotas com categoria; Minha mesa mantém seu filtro próprio no histórico de navegação. O shell permite deslizar entre os cinco destinos em áreas livres; controles e fases ficam protegidos. Ajustes concentra a disponibilidade offline e normaliza os links antigos de instalação sem nova entrada no histórico. A edição usa rascunho local e grava somente `intuicao.profile.local.v1` ao salvar; não toca nas sessões, fases ou backup dos jogos.
+
+A rota screen=progress é uma página separada. achievements.mjs compartilha a leitura somente de registros oficiais entre o catálogo e progress-page.mjs, sem usar conquistas, criar novos saves ou supor auxílio ausente.
 
 | Camada | Entradas | Responsabilidade |
 |---|---|---|
