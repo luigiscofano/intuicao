@@ -100,6 +100,6 @@ html body > header > .brand > .brand-image{
  image-rendering:auto;
 }
 
-/* No limite inferior, o retorno elástico controlado não duplica a tensão do navegador.
+/* Nos dois extremos, a mola controlada evita o retorno nativo duplicado.
    No restante da página, a rolagem segue nativa. */
-html[data-scroll-end]{overscroll-behavior-y:none}
+html:is([data-scroll-start],[data-scroll-end]){overscroll-behavior-y:none}
