@@ -79,3 +79,9 @@
  #sintonia .s-boards[data-count="4"]{--s-cell-max:40px}
  #sintonia .s-animal-board{max-width:340px}
 }
+
+/* Apenas a superfície das casas externas acompanha a moldura; sprites e portais ficam livres. */
+#sintonia .s-map>.s-tile.board-corner-tl{border-top-left-radius:7px!important}
+#sintonia .s-map>.s-tile.board-corner-tr{border-top-right-radius:7px!important}
+#sintonia .s-map>.s-tile.board-corner-bl{border-bottom-left-radius:7px!important}
+#sintonia .s-map>.s-tile.board-corner-br{border-bottom-right-radius:7px!important}

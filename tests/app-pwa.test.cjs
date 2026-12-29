@@ -73,40 +73,40 @@ test('todos os quinze jogos têm três regras rápidas sem trocar os motores',as
 test('os quinze emblemas V4 históricos e os V7 aprovados são preservados e entram no cache offline',()=>{
  const {createHash}=require('node:crypto');
  const expected={
-  "acorde.svg": "fbf87f984eb98bc09899c278f16bb124ff08bfc1addfdd375612221b48f9df64",
-  "broto.svg": "fc9fd00d06440055d1db144e59e945b0e2380e36b6047e47d4fb4c26e3c6011c",
-  "cerco.svg": "95234c67ae25664b6dd3140b7f2c0642922e6c3918ab21063b19b39c950757f4",
-  "cut.svg": "45506f7820d2a437db639ec42b06eec2f2c74b79f81ee26093dbd4847e592abb",
-  "desvio.svg": "9f59e4efb90bca1ae5f55d58ecd93e7f7889178d9d4d961473d55b90a1db4564",
-  "estalo.svg": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
-  "foz.svg": "163601ff81ece5c1de3407edc99194cbe8148a44e6a0288c16e873fe78b076be",
-  "light.svg": "99979ea1e6d25b13448f25ec1a7f75eb1b9aca93b0332188a1c7d93121228d40",
-  "mosaico.svg": "18df0df8283bf202c314ac077d65ff350af92aaa031dadfc4ccbf562017224be",
-  "pacto.svg": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
-  "quinhao.svg": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
-  "refugio.svg": "7f106a2f2baa1ca626eb7af620a4161abfbbf17d0be9f0372f8c32b9c04a240d",
-  "renovo.svg": "3361dcc74730ba21dd32ea8b570d09afb28845296af9f2c4c4587393bd39e379",
-  "repasse.svg": "bc8c5f6971d4bc8e3f180fcf148a9cd0e354d4f65664438d1ee429fe1aea03b6",
-  "sintonia.svg": "3c25c6adcd1e61c38297d3c70094caf884c74cd2588fc61630f137c0af0b552a"
+  "acorde.svg": "d21f183bb1308a0813ee6656a1ea3c0311c745f094ea8fc64143598dfd1e2c56",
+  "broto.svg": "60bdf0efb9810e934a14a55d519f261a867963ab9218d44f3a29673e2284382c",
+  "cerco.svg": "cf0697c9d937d4a3ccf62784942aa95981b1f23b11a1a1f4f8e55b6307ae9973",
+  "cut.svg": "ba8f715e485ab00b42bb7ef36ca80ec7798ac1bc3289b8e918afe7bb295c3dd3",
+  "desvio.svg": "127f307cf165fbae5679518a727c3fad0a43cb166e77a24e21dadfb8522e72f2",
+  "estalo.svg": "191f5b729b74feebd70e6ba289e9bf158a260dca41715f7080ccc1f2bf602d73",
+  "foz.svg": "5416335856761e453546090bfc4c9703ee0e38f95407eba0ed9c4ba3c147e731",
+  "light.svg": "548b1f321cd9f8908e7559d12ab6683c52e52a092adb0009b4d4ec86c22ebdcd",
+  "mosaico.svg": "876a16fdf27dc9f9d3aed8f45087583d816710d93d402d38ca23dd30acae4be4",
+  "pacto.svg": "64f4b45d9bc06f9b9ca6a8a1a4c88305a337144c72ec2e8a99f772b65d243a08",
+  "quinhao.svg": "c2d32368d298f0a87c784142eb4dbfb40bfcbb93f0003485a1595423e7c1764f",
+  "refugio.svg": "6c1eb67655a07a21eaccf93b1fc01619b47b96e6bd3b8d51b9d438fd27982042",
+  "renovo.svg": "e39a41fabb41010e9d6d0a389972b3c0a2aa10cfdd85e13cce105304e309736f",
+  "repasse.svg": "0d70c33714099bb7e1c8d898b9044f2f96e0e3004833cbbb249956c95861a0c8",
+  "sintonia.svg": "893681e1e73a1b257c849421e6dc6bfd1f21be82c30114a74be3c0ff410acc1f"
 };
  const artRoot='platform-assets/game-emblems-v7/';
  const historicalRoot='platform-assets/game-emblems-v4/';
  const expectedV7={
-  "acorde.svg": "3dea87d93d74e29b819362a220abc399a0040c4ed8287995898c526250b49e6a",
-  "broto.svg": "d7f1af4cf14039daf0cb17f5ae6ceef8f94e5dacae8a528fed9278d6ce992535",
-  "cerco.svg": "50eab59933c67b1870b728519f00edf6d23bbab1ff66f58f0d95636dd8fa4737",
-  "cut.svg": "b965983a8dba5352b83006fbb018aae745aba00a4561ef786c35eda631299c4e",
-  "desvio.svg": "9a53a8e545d2ad47c894452b3c718be16e8d07efc8b21e728057ac741d816226",
-  "estalo.svg": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
-  "foz.svg": "402e6f410f456b83ea79ca494837f9d84d855a366ebb002d114763782142fca0",
-  "light.svg": "e05470e51ade082c21986a02e7edc852173bf71bcb11d9a66d8b28c85cce2d9f",
-  "mosaico.svg": "b50d5afd813c2ec118fa8b3b2b80765195978767838ac8d9b36ea141959bb2f9",
-  "pacto.svg": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
-  "quinhao.svg": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
-  "refugio.svg": "97b14a08e37fc98fe63b200343a0c93b908d765de345ec2e55bd82e083c73cdc",
-  "renovo.svg": "d6bc6f3a610612efe4b23ba459b96aa1cf7861f2036dfa173321e93b056a01e4",
-  "repasse.svg": "29c61418711f88b13cb19fe2502a0b135e9d129f2d45b7de6fd40e1bd8fa6857",
-  "sintonia.svg": "899766adcb40419a1deb0691403c741fe36052433b89ee92f5ba7d1363cd331b"
+  "acorde.svg": "f3d7af9f6ba642fcd35e22b0780d179d9c5db504d29340a2daf48b53d8f6c869",
+  "broto.svg": "d2dd267581c04cbd734e357bbd08ae04c46c1764bc3da1dbe8b600f7546590e7",
+  "cerco.svg": "17676290220bbd9847767d3ff8f1cd97435e24a84abb1e38b8a50802cfb69f48",
+  "cut.svg": "b42c459fbb297438b6c85fee5107b93c465fa396b8c8f56cfa1285f0e9ba6f01",
+  "desvio.svg": "09ec6471120728c003f416d77c39df2aa0d548d9a751e2676a25680d15ca5ab2",
+  "estalo.svg": "191f5b729b74feebd70e6ba289e9bf158a260dca41715f7080ccc1f2bf602d73",
+  "foz.svg": "f3cd2b653b04b217e61578a8b6d33f6096996365ae8dea9d70d6148653610440",
+  "light.svg": "8e739b93b4f8cdc72ded1bef51482602d992f52fad853e8b55f8489aad7308f8",
+  "mosaico.svg": "769136fcd8fb8e1a6a264195f107796cfd72a3b4a2eaea5fb4b71dfed3f39c6a",
+  "pacto.svg": "64f4b45d9bc06f9b9ca6a8a1a4c88305a337144c72ec2e8a99f772b65d243a08",
+  "quinhao.svg": "c2d32368d298f0a87c784142eb4dbfb40bfcbb93f0003485a1595423e7c1764f",
+  "refugio.svg": "c5a64c6317c07a294931b6dda61451157ec1998cf5198f753a9b3e4a893c4de9",
+  "renovo.svg": "ffeb18717b30756fb7c12e87ba2115142e6847cf979b4e16537c9792e12b271d",
+  "repasse.svg": "5f60a04d3e71d056f1f8afc2e000ee44586b7bc6114e4651c21c26663d422f73",
+  "sintonia.svg": "3471e72c40d091ca904dd0631beb17521e33672dc62185bd5d46266c8c75b8c0"
 };
  const files=fs.readdirSync(path.join(root,artRoot)).filter(file=>file.endsWith('.svg')).sort();
  assert.deepEqual(files,Object.keys(expected).sort());

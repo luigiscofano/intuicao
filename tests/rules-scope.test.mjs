@@ -24,17 +24,20 @@ test('25 cartões não alteram motores, saves, campanhas, arte ou demais superf�
   assert.equal(normalize(current).replace(/\n[ \t]*\n/g,'\n'),normalize(previous).replace(/\n[ \t]*\n/g,'\n'),file);
  }
 });
-test('os onze exemplos preservam texto e geometria, salvo o novo rótulo de Reflexos e a instrução do Corte certo',async()=>{
+test('os onze exemplos preservam texto e geometria, salvo o rótulo de Reflexos, a instrução e os dois preenchimentos do Corte certo',async()=>{
  const source=git(['show',base+':dist/rules-examples.mjs']);
  const prior=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const {RULE_EXAMPLES}=await import('../dist/rules-examples.mjs');
  assert.equal(Object.keys(prior.RULE_EXAMPLES).length,11);
  for(const [game,example] of Object.entries(prior.RULE_EXAMPLES)){
-  // Somente o rótulo de Reflexos e a instrução da alça do Corte certo foram atualizados.
+  // As únicas exceções são o rótulo de Reflexos, a alça do Corte certo e seus dois preenchimentos contidos na moldura.
   const expected=game==='light'
    ? {...example,steps:example.steps.map(step=>step.replace('Confirmar todos.','Disparar raios.'))}
    : game==='cut'
-    ? {...example,steps:example.steps.map(step=>step.replace('Ajuste a linha ou curva. No Desafio básico, mova na direção da seta; buracos e recortes vazios não entram na conta.','Arraste a alça na direção da seta para mover a linha ou curva. Buracos e recortes vazios não entram na conta.'))}
+    ? {...example,steps:example.steps.map(step=>step.replace('Ajuste a linha ou curva. No Desafio básico, mova na direção da seta; buracos e recortes vazios não entram na conta.','Arraste a alça na direção da seta para mover a linha ou curva. Buracos e recortes vazios não entram na conta.')),
+      svg:example.svg
+       .replace('<rect x="18" y="35" width="19" height="70" rx="4" fill="#8b78b4" stroke="#a8b79c"/>','<path d="M20 40Q20 37 23 37H37V103H23Q20 103 20 100Z" fill="#8b78b4"/>')
+       .replace('<rect x="145" y="35" width="38" height="70" rx="4" fill="#8b78b4" stroke="#a8b79c"/>','<path d="M147 40Q147 37 150 37H183V103H150Q147 103 147 100Z" fill="#8b78b4"/>')}
     : example;
   assert.deepEqual(RULE_EXAMPLES[game],expected,game);
  }

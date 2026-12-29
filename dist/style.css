@@ -2917,3 +2917,10 @@ button.action-hint:hover {
 #light-phase-share-status:empty {
   margin: 0;
 }
+
+/* As quinas das casas se ajustam à borda do tabuleiro, sem clipar os eixos. */
+#c-board:is(.board-pacto,.board-desvio){--board-inner-radius:11px;border-radius:12px!important}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-tl{border-top-left-radius:var(--board-inner-radius)!important}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-tr{border-top-right-radius:var(--board-inner-radius)!important}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-bl{border-bottom-left-radius:var(--board-inner-radius)!important}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-br{border-bottom-right-radius:var(--board-inner-radius)!important}

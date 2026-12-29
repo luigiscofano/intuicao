@@ -43,7 +43,7 @@ const diagrams = {
     disk(30,45,12,C.amber)+shape(30,45,0,C.paper,4)+arrow(48,45,102,45,C.amber)+disk(116,45,11,C.paper,C.amber)+shape(116,45,0,C.amber,4)+tick(),
   ],
   cut: [
-    box(21,21,102,43,C.paper,C.ink)+box(21,21,51,43,C.violet,C.ink)+line(72,15,72,70,C.ink,2.2)+label(72,77,'50%',15)+tick(),
+    box(21,21,102,43,C.paper,C.ink)+`<path d="M22.5 26Q22.5 22.5 26 22.5H72V62.5H26Q22.5 62.5 22.5 59Z" fill="${C.violet}"/>`+line(72,15,72,70,C.ink,2.2)+label(72,77,'50%',15)+tick(),
     box(22,19,100,54,C.violet,C.ink)+box(61,34,28,25,C.paper,C.ink)+line(61,34,89,59,C.red,2)+line(89,34,61,59,C.red,2),
     line(25,47,118,47,C.line,5)+line(60,47,84,47,C.green,6)+line(60,39,60,56,C.ink,1.5)+line(84,39,84,56,C.ink,1.5)+label(60,67,'47',11)+label(84,67,'53',11)+label(72,25,'50%',15)+tick(),
   ],
@@ -93,8 +93,8 @@ const diagrams = {
     [8,46,84].map(trapped).join('')+label(132,48,'0',14),
   ],
   mosaico: [
-    box(15,25,40,40,C.paper,C.ink)+`<path d="M15 25h40v40z" fill="${C.green}"/><path d="M15 25v40h40z" fill="${C.amber}"/>`+arrow(65,45,91,45)+box(99,25,40,40,C.paper,C.ink)+`<path d="M99 25h40l-40 40z" fill="${C.amber}"/><path d="M139 25v40h-40z" fill="${C.green}"/>`,
-    grid(2,2,43,16,29)+`<path d="M43 16L72 45H43zM72 16L101 45H72zM43 45H72L43 74z" fill="${C.green}"/><path d="M72 45H101L72 74z" fill="${C.amber}"/>`+disk(72,45,6,C.green,C.ink)+label(119,44,'+1',13),
+    box(15,25,40,40,C.paper,C.ink)+`<path d="M17 27h36v36z" fill="${C.green}"/><path d="M17 27v36h36z" fill="${C.amber}"/>`+arrow(65,45,91,45)+box(99,25,40,40,C.paper,C.ink)+`<path d="M101 27h36l-36 36z" fill="${C.amber}"/><path d="M137 27v36h-36z" fill="${C.green}"/>`,
+    grid(2,2,43,16,29)+`<path d="M45 18L70 43H45zM74 18L99 43H74zM45 47H70L45 72z" fill="${C.green}"/><path d="M74 47H99L74 72z" fill="${C.amber}"/>`+disk(72,45,6,C.green,C.ink)+label(119,44,'+1',13),
     grid(5,5,19,9,15,Object.fromEntries(Array.from({length:25},(_,i)=>[i,i%3?C.pale:'#fae6b8'])))+team(109,30,0,8)+label(127,30,'8')+team(109,61,1,8)+label(127,61,'5')+tick(110,14),
   ],
   quinhao: [
