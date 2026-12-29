@@ -1,3 +1,4 @@
+import { presentDailyCalendar } from './daily-calendar.mjs';
 import { presentCompletionStates } from "./level-completion-state.mjs";
 import { presentDifficultyPalette } from './difficulty-palette.mjs';
 // Apresentação comum: reutiliza controles e estados visuais, sem ler ou gravar saves.
@@ -24,7 +25,7 @@ function modeCard(root,area,kind,control,game){
  const description=kind==='daily'?'Um desafio da campanha escolhido para hoje.':'Continue explorando no seu ritmo.';
  const p=card.querySelector('.selection-section-description');if(p.textContent!==description)p.textContent=description;
  const text=kind==='daily'?'Jogar desafio diário':'Jogar sem parar';if(control.textContent!==text)control.textContent=text;
- control.classList.add('selection-mode-button');move(control,card);
+ control.classList.add('selection-mode-button');if(!control.parentElement?.classList.contains('daily-archive-actions'))move(control,card);
 }
 // Cada jogo já filtra registros antigos ao desenhar seu catálogo oficial.
 // O contador reutiliza essas mesmas marcações, sem supor um total fixo de fases.
@@ -88,6 +89,7 @@ export function presentSelection(root,game){
  const modes=section(root,'modes','');modes.hidden=!daily&&!endless;
  if(daily)modeCard(root,modes,'daily',daily,game);if(endless)modeCard(root,modes,'endless',endless,game);
  if(daily&&endless){const first=modes.querySelector('[data-selection-mode="daily"]');if(modes.firstElementChild!==first)modes.prepend(first);}
+ presentDailyCalendar(root,game,modes);
  const catalogue=[...root.querySelectorAll(CATALOG)];let levels=root.querySelector(':scope > [data-selection-section="levels"]');
  if(catalogue.length){levels=section(root,'levels','Níveis');const extras=root.querySelector('.logic-mode-actions');if(extras&&extras.children.length)move(extras,levels);for(const item of catalogue)move(item,levels);
   const resumeId=extras?.querySelector('[data-level-id]')?.dataset.levelId;

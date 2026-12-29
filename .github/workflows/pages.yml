@@ -29,7 +29,7 @@ jobs:
         run: |
           node scripts/check-assets.mjs
           python3 scripts/pages/cache_manifest.py --check
-          node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/v7-gameplay.test.mjs
+          node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs tests/daily-archive.test.mjs tests/original-daily.test.mjs tests/campaign-progress-page.test.mjs tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/v7-gameplay.test.mjs
           node scripts/build-achievement-index.mjs --check
           node --test tests/{broto-engine,cerco-engine,cerco-bot,sintonia-engine,repasse-engine,progress-backup,endless-existing-procedural,game-aiij,retired-games,game-catalog-indices,achievements,library-navigation}.test.mjs tests/versus/*.test.mjs tests/logica/*.test.mjs
       - name: Preparar somente os arquivos públicos

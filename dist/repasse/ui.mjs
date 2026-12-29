@@ -1,3 +1,4 @@
+import { saveDailyCampaign, dailyCampaignSession, resolveCampaignDaily, requestedDailyDay, validDay, dateLabel, recordDailyCompletion } from '../daily-archive.mjs';
 import { createGameAppearance } from "../game-appearance.mjs";
 import { prefersReducedUIMotion } from "../ui-motion.mjs";
 import { boardCornerMarkup } from '../logica/board-signature.mjs';
@@ -26,7 +27,7 @@ import { hintFromSolution } from './analysis.mjs';
 import { createRepasseService } from './service.mjs';
 import { createRestartConfirmation } from '../restart-confirmation.mjs';
 import { createResultMotion } from '../result-motion.mjs';
-import { dailyIndex, recordEvent } from '../collection-state.mjs';
+import { recordEvent } from '../collection-state.mjs';
 
 export const REPASSE_STORAGE_KEY = 'intuicao.repasse.v1';
 const CONFIGURATIONS = ['original', 'single', 'corner', 'four'];
@@ -209,6 +210,7 @@ export function normalizeRepasseData(value) {
         ? value.lastView.mode
         : 'campaign',
       daily: value.lastView.daily === true,
+      dailyDay: validDay(value.lastView.dailyDay) ? value.lastView.dailyDay : null,
     };
   return data;
 }
@@ -389,7 +391,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     mode = 'campaign',
     index = 0,
     screen = 'selection',
-    daily = false;
+    daily = false, dailyDay = null;
   let rulesOpen = true,
     advanced = data.prefs.advanced,
     activePiece = null,
@@ -448,7 +450,10 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
   function save() {
     if (level && session) {
       const saved = serializeRepasseSession(level, session);
-      if (mode === 'campaign') {
+      if (mode==='campaign' && daily && dailyDay) {
+        saveDailyCampaign('repasse',dailyDay,level.id,saved,isWon(level,current()));
+        return;
+      } else if (mode === 'campaign') {
         data.campaign.lastId = level.id;
         data.campaign.sessions[level.id] = saved;
       } else if (mode === 'endless' && data.endless?.current?.level?.id === level.id)
@@ -546,7 +551,8 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     }
     const last = CAMPAIGN.findIndex((item) => item.id === data.campaign.lastId);
     if (last >= 0) {
-      startCampaign(last, view.daily);
+      const pinned=view.dailyDay && resolveCampaignDaily("repasse",view.dailyDay,CAMPAIGN);
+      startCampaign(last, view.daily, pinned?.index===last ? view.dailyDay : null);
       return true;
     }
     selection();
@@ -637,11 +643,11 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     host
       .querySelectorAll('[data-r-level]')
       .forEach((button) => (button.onclick = () => startCampaign(Number(button.dataset.rLevel))));
-    $('r-daily').onclick = () =>
-      startCampaign(
-        dailyIndex('repasse', new Date().toLocaleDateString('sv-SE'), CAMPAIGN.length),
-        true,
-      );
+    $('r-daily').onclick = event => {
+      const day = requestedDailyDay('repasse',event);
+      const challenge=day && resolveCampaignDaily('repasse',day,CAMPAIGN,{pin:true});
+      if (challenge) startCampaign(challenge.index,true,day);
+    };
     $('r-endless-entry').onclick = () =>
       data.endless?.current?.level
         ? resumeEndless()
@@ -652,13 +658,14 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     $('r-selection-title').focus({ preventScroll: true });
   }
   // Localiza a fase da campanha e inicia sua sessão.
-  function startCampaign(next, dailyChallenge = false) {
+  function startCampaign(next, dailyChallenge = false, selectedDay = null) {
     if (!CAMPAIGN[next]) return;
     save();
     cancelGeneration();
     index = next;
     daily = dailyChallenge;
-    start(CAMPAIGN[next], { mode: 'campaign', saved: data.campaign.sessions[CAMPAIGN[next].id] });
+    dailyDay = dailyChallenge && validDay(selectedDay) ? selectedDay : null;
+    start(CAMPAIGN[next], { mode: 'campaign', saved: dailyDay ? dailyCampaignSession('repasse',dailyDay,CAMPAIGN[next].id) : data.campaign.sessions[CAMPAIGN[next].id] });
   }
   // Prepara a fase selecionada e sua apresentação.
   function start(next, { mode: nextMode = 'campaign', saved = null, fresh = false } = {}) {
@@ -674,7 +681,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     const configurations = pieceConfigurations(level),
       unknown = configurations.filter((key) => !data.learnedConfigurations.includes(key));
     data.learnedConfigurations = [...new Set([...data.learnedConfigurations, ...configurations])];
-    data.lastView = { active: true, screen, mode, daily: mode === 'campaign' && daily };
+    if(!daily || !dailyDay)data.lastView = { active: true, screen, mode, daily:false, dailyDay:null };
     message = session.restoreIssue || '';
     render(unknown);
     log('level-start', { resumed: session.restored });
@@ -878,6 +885,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
   }
   // Registra a conclusão da fase e atualiza o progresso.
   function recordWin() {
+    if (mode === 'campaign' && daily && dailyDay) {if(isWon(level,current()))recordDailyCompletion('repasse',dailyDay,level.id);return;}
     if (recordRepasseCompletion(data, level, session, mode))
       log('win', { assisted: session.assisted });
     save();
@@ -924,7 +932,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     motion?.clear();
     session = next.session;
     if (assisted) session.assisted = true;
-    recordMissionUnlocks(observeRepasseMissionCommand(missionAttempt, { before, after: current(), pieceId, human: !assisted && !silent }));
+    if (!daily) recordMissionUnlocks(observeRepasseMissionCommand(missionAttempt, { before, after: current(), pieceId, human: !assisted && !silent }));
     const piece = next.transition.removed;
     message =
       'Retirada a peça da ' +
@@ -1195,7 +1203,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       if (delta > 0) nextEndless();
       return;
     }
-    if (mode === 'campaign' && index + delta >= 0 && index + delta < CAMPAIGN.length)
+    if (!daily && mode === 'campaign' && index + delta >= 0 && index + delta < CAMPAIGN.length)
       startCampaign(index + delta);
   }
 
@@ -1259,7 +1267,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       '"><div class="collection-surface experiment r-surface"><div class="stage-top">' +
       (mode === 'campaign'
         ? '<div class="level-stepper"><span id="r-stage-label" data-campaign-level-name="'+esc(campaignLevelName('repasse', level))+'">' +
-          (daily ? 'DESAFIO DO DIA' : 'DESAFIO') +
+          (daily ? 'DESAFIO DO DIA'+(dailyDay ? ' · '+dateLabel(dailyDay) : '') : 'DESAFIO') +
           ' ' +
           shortNumber(index + 1) +
           ' / ' +
@@ -1742,8 +1750,8 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
       answerPlan?.context === stateKey(current()) && answerPlan.solution.length
     );
     if ($('r-level-prev')) $('r-level-prev').disabled = index === 0;
-    if ($('r-level-next')) $('r-level-next').disabled = index === CAMPAIGN.length - 1;
-    const canAdvance = mode === 'endless' || (mode === 'campaign' && result.won && index < CAMPAIGN.length - 1);
+    if ($('r-level-next')) $('r-level-next').disabled = daily || index === CAMPAIGN.length - 1;
+    const canAdvance = mode === 'endless' || (!daily && mode === 'campaign' && result.won && index < CAMPAIGN.length - 1);
     $('r-next').hidden = !canAdvance;
     $('r-next').disabled = !canAdvance || generationBusy;
     if (mode === 'endless')

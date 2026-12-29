@@ -3,6 +3,7 @@ import { FAUNA_INFO } from './fauna-info-content.mjs';
 import { faunaCropMarkup } from './fauna-info.mjs';
 import { lightLevels } from './levels.mjs';
 import { dailyChallenge } from './daily-challenge.mjs';
+import { resolveCampaignDaily, civilDay } from './daily-archive.mjs';
 import { lightPhaseShareUrl } from './light-phase-route.mjs';
 export const PROFILE_KEY = 'intuicao.profile.local.v1';
 export const PROFILE_COLORS = Object.freeze({mata:'#39654c',lago:'#244b63',ouro:'#a57a24',terra:'#96543b'});
@@ -16,7 +17,7 @@ export function readProfile(storage){try{return normalizeProfile(JSON.parse(stor
 export function exportProfile(profile){return JSON.stringify({format:'intuicao-profile',version:1,profile:normalizeProfile(profile)},null,2);}
 export function parseProfile(raw){const x=JSON.parse(raw);if(x?.format!=='intuicao-profile'||x.version!==1||!x.profile||typeof x.profile!=='object'||Array.isArray(x.profile))throw new Error('Formato de perfil inválido.');return normalizeProfile(x.profile);}
 export function dailyPublicLink(date=new Date()){
- const d=dailyChallenge('light',date,lightLevels.length);return lightPhaseShareUrl('https://luigiscofano.github.io/intuicao/',lightLevels[d.index].id,d.day);
+ const d=resolveCampaignDaily('light',civilDay('light',date),lightLevels) ?? dailyChallenge('light',date,lightLevels.length);return lightPhaseShareUrl('https://luigiscofano.github.io/intuicao/',lightLevels[d.index].id,d.day);
 }
 /** Perfil é uma página independente; a edição tem endereço e histórico próprios. */
 export function profilePageUrl(href, edit = false) {
@@ -99,7 +100,7 @@ function mount(){
   if(!nextEdit&&editOpen){editOpen=false;editGeneration++;returning=false;draft={...profile};if(nextProfile){renderSaved();window.scrollTo({top:0,behavior:'instant'});profileHome.querySelector('[data-p-edit]')?.focus({preventScroll:true});}}
   if(nextProfile&&!profileOpen&&!nextEdit){renderSaved();window.scrollTo({top:0,behavior:'instant'});}
   profileOpen=nextProfile;
-  if(isMesa){const link=root.querySelector('[data-p-daily]');const d=dailyChallenge('light',new Date(),lightLevels.length);link.href=lightPhaseShareUrl(location.href,lightLevels[d.index].id,d.day);}
+  if(isMesa){const link=root.querySelector('[data-p-daily]');const date=new Date();const d=resolveCampaignDaily('light',civilDay('light',date),lightLevels) ?? dailyChallenge('light',date,lightLevels.length);link.href=lightPhaseShareUrl(location.href,lightLevels[d.index].id,d.day);}
  }
  if(isProfilePage(location.href)&&new URL(location.href).searchParams.has('mesa'))history.replaceState(history.state,'',profilePageUrl(location.href,new URL(location.href).searchParams.get('edit')==='1'));
  renderSaved();refresh();

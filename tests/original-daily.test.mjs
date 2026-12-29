@@ -51,7 +51,8 @@ for (const [game, levels] of [['light', lightLevels], ['cut', cutLevels]]) {
   assert.equal(Number($('level').value), today.index);
   assert.match($('stage-label').textContent, /^Desafio diário · /);
   assert.equal($('original-endless').hidden, true);
-  assert.equal($('level-prev').hidden, false);
+  assert.equal($('level-prev').hidden, true);
+  assert.equal($('level-next').hidden, true);
   const handle = game === 'light'
     ? `[data-item="${levels[today.index].objects.findIndex(object => object.type === 'mirror')}"]`
     : '[data-item="basic-cut"]';
@@ -59,16 +60,18 @@ for (const [game, levels] of [['light', lightLevels], ['cut', cutLevels]]) {
   $('scene').dispatch('keydown', { target: $('drawing').querySelector(handle), key: 'ArrowRight' });
   assert.notEqual($('drawing').innerHTML, original);
   $('back-selection').click();
-  const saved = JSON.parse(store.get(key))[`${game}:${levels[today.index].id}`];
+  const normalBefore=store.get(key);
+  const saved=JSON.parse(store.get('intuicao.daily-archive.v1')).games[game][today.day].session;
   assert.ok(saved?.state);
   $('selection-daily').click();
   $('back-selection').click();
-  assert.deepEqual(JSON.parse(store.get(key))[`${game}:${levels[today.index].id}`], saved);
+  assert.equal(store.get(key),normalBefore);
+  assert.deepEqual(JSON.parse(store.get('intuicao.daily-archive.v1')).games[game][today.day].session,saved);
   $('selection-daily').click();
   const delta = today.index === levels.length - 1 ? -1 : 1;
   $(delta === 1 ? 'level-next' : 'level-prev').click();
-  assert.equal(Number($('level').value), today.index + delta);
-  assert.doesNotMatch($('stage-label').textContent, /Desafio diário/);
+  assert.equal(Number($('level').value), today.index);
+  assert.match($('stage-label').textContent, /Desafio diário/);
   $('back-selection').click();
   $('level-grid').querySelector(`[data-level="${today.index}"]`).click();
   assert.doesNotMatch($('stage-label').textContent, /Desafio diário/);

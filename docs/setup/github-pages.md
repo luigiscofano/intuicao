@@ -9,7 +9,7 @@ O endereço oficial é [luigiscofano.github.io/intuicao/](https://luigiscofano.g
 3. Confira os registros que serão adicionados ou substituídos. Clique em **Baixar cópia de recuperação**, guarde esse segundo arquivo e marque a confirmação. Clique em **Restaurar e recarregar**.
 4. Confira o progresso de uma campanha conhecida na biblioteca e retome uma partida salva. Os registros históricos de missões continuam no backup, mesmo sem uma tela própria. Para desfazer a restauração, importe a cópia de recuperação no mesmo painel.
 
-O navegador separa o armazenamento dos dois endereços. O backup existente leva as 17 chaves reconhecidas pela versão de referência, quando presentes. A restauração substitui cada registro indicado. Registros ausentes em um backup normal ficam como estavam. Favoritos e recentes, movimento reduzido, tamanho da interface e aparências de Pulso e Refúgio usam preferências fora dessa lista. Reajuste essas preferências no novo endereço.
+O navegador separa o armazenamento dos dois endereços. O backup existente leva as 18 chaves reconhecidas pela versão de referência, quando presentes. A restauração substitui cada registro indicado. Registros ausentes em um backup normal ficam como estavam. Favoritos e recentes, movimento reduzido, tamanho da interface e aparências de Pulso e Refúgio usam preferências fora dessa lista. Reajuste essas preferências no novo endereço.
 
 ## Publicar uma revisão
 

@@ -66,3 +66,6 @@ body[data-main-page="progress"]{overflow-anchor:none}
 .journey-note p{margin-top:4px}
 @media(max-width:700px){.journey-page{margin-top:9px}.journey-overview{padding:17px 16px}.journey-overview-main{gap:14px}.journey-ring{width:84px;height:84px}.journey-ring::before{inset:7px}.journey-ring>span{font-size:24px}.journey-page [data-journey-games]{grid-template-columns:minmax(0,1fr)}.journey-legend{display:grid;grid-template-columns:1fr;gap:6px;font-size:12px;margin-top:15px}.journey-detail-note{margin-bottom:15px!important}.journey-game-toggle{padding:11px 12px;min-height:76px}}
 @media(max-width:360px){.journey-overview{padding:15px 13px}.journey-ring{width:70px;height:70px}.journey-ring>span{font-size:21px}.journey-number{font-size:37px}.journey-number span{font-size:.49em}.journey-game-toggle{grid-template-columns:42px minmax(0,1fr) auto;gap:9px}.journey-game-icon{width:42px;height:42px}.journey-game-info>strong{font-size:15px}.journey-tiles{gap:2px}}
+
+.journey-daily{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px;padding:14px 16px;border-radius:15px;border:1px solid #d8c89a;background:#f7eed3;color:#405741}
+.journey-daily p{margin:4px 0 0;font-size:12px;color:#64705e}.journey-daily b{font-size:26px;text-align:right;line-height:1}.journey-daily small{display:block;margin-top:4px;font-weight:600;font-size:11px}

@@ -1,3 +1,4 @@
+import { availableDailyDay, duelDailyMap, dailyDuelSession, saveDailyDuel, dateLabel } from '../daily-archive.mjs';
 import { prefersReducedUIMotion } from "../ui-motion.mjs";
 import { renderMapSelection, bindMapSelection, terrainMapPreview } from "../versus/map-selection.mjs";
 import { createCercoMissionRound, invalidateCercoMissionRound, observeCercoMission } from "../achievements/approved-collection.mjs";
@@ -107,7 +108,7 @@ export function initCerco() {
     tutorialStep = 0,
     selectedMap = "classic",
     playConfig = null,
-    preparationApproved = false;
+    preparationApproved = false, dailyRun = null;
   try {
     const raw = JSON.parse(localStorage.getItem(CERCO_STORAGE_KEY) || "null");
     if (raw) {
@@ -132,6 +133,12 @@ export function initCerco() {
   // Persiste os dados da partida no armazenamento do navegador.
   function persist() {
     if (!state || invalidSave) return;
+    if (dailyRun) {
+      const record={version:1,config:playConfig||config,state:JSON.parse(serializeCerco(state)),matchId,lastView:{active,screen}};
+      storageWarning=!saveDailyDuel("cerco",dailyRun.day,dailyRun.mapId,record,state.over);
+      if($("ce-save-warning"))$("ce-save-warning").hidden=!storageWarning;
+      return;
+    }
     try {
       writeProgress(
         localStorage,
@@ -171,7 +178,30 @@ export function initCerco() {
     return `cerco-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   }
   // Monta a preparação da partida e as opções de seleção.
+  function leaveDaily(){
+    if(!dailyRun)return;
+    persist();
+    ({state,config,playConfig,matchId,selectedMap,invalidSave,missionRound}=dailyRun.normal);
+    dailyRun=null;
+  }
+  host.addEventListener("intuicao:daily-duel",event=>{
+    const day=event.detail?.day;
+    if(event.detail?.game!=="cerco" || !active || screen!=="selection" || !availableDailyDay("cerco",day))return;
+    leaveDaily();
+    const map=duelDailyMap("cerco",day,CERCO_MAPS);
+    if(!map)return;
+    dailyRun={day,mapId:map.id,normal:{state,config,playConfig,matchId,selectedMap,invalidSave,missionRound}};
+    selectedMap=map.id; config=defaultConfig();invalidSave=false;
+    const saved=dailyDuelSession("cerco",day,map.id);
+    try {state=saved ? restoreCerco(saved.state) : null;}catch{state=null;}
+    if(!state || getCercoMap(state).id!==map.id)state=createCerco(0,map.id);
+    if(saved && state && validConfig(saved.config) && saved.config.mode==="local") config=structuredClone(saved.config);
+    missionRound=createCercoMissionRound();
+    matchId=typeof saved?.matchId==="string" && saved.matchId ? saved.matchId : newId();
+    enterPlay();
+  });
   function renderSelection({ customizing = false } = {}) {
+    leaveDaily();
     middle?.destroy();
     middle = null;
     host.innerHTML = `<div class="level-screen ce-selection"><h2 id="ce-selection-title" tabindex="-1">CERCO ·</h2><p>Faça a última jogada: quem ficar sem movimentos na sua vez perde.</p>${state && !state.over && !invalidSave ? '<section class="ce-resume-card" aria-labelledby="ce-resume-question"><p id="ce-resume-question">Deseja retomar a partida interrompida?</p><button id="ce-resume" type="button">Retomar partida interrompida</button></section>' : ""}<section class="ce-quick-start" aria-labelledby="ce-quick-title"><h3 id="ce-quick-title">Partida rápida · Clássico 5 × 5</h3><p>O Verde começa. No modo solo, o bot é intermediário.</p><div class="ce-quick-actions"><button id="ce-quick-bot" type="button" class="primary">Contra o bot</button><button id="ce-quick-local" type="button">Duas pessoas neste dispositivo</button></div></section><details id="ce-customize" class="ce-customize" ${customizing ? "open" : ""}><summary id="ce-customize-toggle">Personalizar partida</summary>${renderMapSelection({ id: 'cerco', maps: CERCO_MAPS, selectedId: selectedMap, preview: terrainMapPreview, note: '● Jogador 1 · ◆ Jogador 2. Pedras são paredes fixas; recortes ficam fora do tabuleiro.' })}<div class="ce-setup-teams">${teamNames.map((name, p) => `<section class="ce-setup-team ce-team-${p}"><strong>${marks[p]} ${name}</strong><div id="ce-mascot-preview-${p}" class="ce-setup-piece">${piece(p, config)}</div><label>Mascote<select id="ce-mascot-${p}" aria-label="Mascote do ${name}">${FAUNA_ART.map((a) => `<option value="${a.id}" ${config.mascots[p] === a.id ? "selected" : ""}>${esc(FAUNA_INFO[a.id]?.name || a.id)}</option>`).join("")}</select></label></section>`).join("")}</div><div class="collection-toolbar ce-setup-controls"><label>Modo <select id="ce-mode"><option value="local" ${config.mode === "local" ? "selected" : ""}>Dois jogadores locais</option><option value="competitive" ${config.mode === "competitive" ? "selected" : ""}>Duelo local competitivo</option><option value="bot" ${config.mode === "bot" ? "selected" : ""}>Contra o bot</option><option value="training" ${config.mode === "training" ? "selected" : ""}>Treino com análise</option></select></label><label id="ce-difficulty-label" ${config.mode === "bot" ? "" : "hidden"}>Bot <select id="ce-difficulty"><option value="beginner" ${config.difficulty === "beginner" ? "selected" : ""}>Explorador</option><option value="intermediate" ${config.difficulty === "intermediate" ? "selected" : ""}>Intermediário</option><option value="strong" ${config.difficulty === "strong" ? "selected" : ""}>Avançado · busca limitada</option></select></label><button id="ce-start" class="primary">Iniciar partida</button></div><p class="collection-small">Mascotes são apenas visuais e podem ser iguais. Começa o Time Verde. Contra o bot, você controla o Verde.</p></details>${rulesPreviewMarkup("cerco")}${invalidSave ? '<p role="status">O registro de CERCO é inválido ou incompatível. Ele foi preservado; iniciar uma nova partida o substituirá. Outros jogos não foram alterados.</p>' : ""}</div>`;
@@ -255,7 +285,7 @@ export function initCerco() {
     resultLayout.beforeReplace();
     middle?.destroy();
     middle = null;
-    host.innerHTML = `<div class="collection-lab ce-lab"><button id="ce-new" class="quiet" ${config.mode === "competitive" && !state.over ? "disabled" : ""}>← Nova partida</button><div class="lab-heading"><div><h2 id="ce-title" tabindex="-1">CERCO ·</h2><p class="ce-objective">Faça a última jogada. <span class="ce-active-map">${esc(getCercoMap(state).name)} · ${getCercoMap(state).rows} × ${getCercoMap(state).cols}</span></p></div></div><div class="collection-workspace ce-workspace"><div class="collection-surface experiment ce-surface"><div class="stage-tools">${config.mode !== "competitive" ? '<button id="ce-undo" aria-label="Desfazer" title="Desfazer">↶</button><button id="ce-redo" aria-label="Refazer" title="Refazer">↷</button><button id="ce-reset" class="action-reset">↺ Reiniciar</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="ce-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="ce-rules" aria-controls="ce-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="ce-teams" class="ce-teams"></div><p id="ce-turn" class="ce-turn" aria-live="polite" aria-atomic="true"></p><div class="ce-duel-layout" data-ce-size="${getCercoMap(state).rows}" style="--ce-board-max:${374 + (getCercoMap(state).rows - 5) * 62}px"><div class="ce-play-column"><div id="ce-board-wrap" class="collection-board-wrap experiment ce-board-wrap"><div id="ce-board" class="collection-board ce-board" role="group" aria-label="Tabuleiro CERCO, ${esc(getCercoMap(state).name)}, ${getCercoMap(state).rows} linhas e ${getCercoMap(state).cols} colunas" style="--ce-cols:${getCercoMap(state).cols}"></div></div><div class="ce-board-extras"><p id="ce-status" class="ce-status" role="status" aria-live="polite" aria-atomic="true"></p>${config.mode === "training" ? '<div class="ce-help"><button id="ce-hint" class="action-hint">✦ Explicar posição</button><p id="ce-hint-text" class="hint" role="status"></p></div>' : ""}</div></div><div id="ce-result"></div></div><p id="ce-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. A partida pode continuar nesta página.</p></div>${rulesMarkup()}</div></div>`;
+    host.innerHTML = `<div class="collection-lab ce-lab"><button id="ce-new" class="quiet" ${config.mode === "competitive" && !state.over ? "disabled" : ""}>← Nova partida</button><div class="lab-heading"><div><h2 id="ce-title" tabindex="-1">CERCO ·</h2><p class="ce-objective">Faça a última jogada. <span class="ce-active-map">${esc(getCercoMap(state).name)} · ${getCercoMap(state).rows} × ${getCercoMap(state).cols}</span></p>${dailyRun ? `<p id="ce-stage-label" data-campaign-level-name="Partida local">Diário · ${dateLabel(dailyRun.day)}</p>` : ""}</div></div><div class="collection-workspace ce-workspace"><div class="collection-surface experiment ce-surface"><div class="stage-tools">${config.mode !== "competitive" ? '<button id="ce-undo" aria-label="Desfazer" title="Desfazer">↶</button><button id="ce-redo" aria-label="Refazer" title="Refazer">↷</button><button id="ce-reset" class="action-reset">↺ Reiniciar</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="ce-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="ce-rules" aria-controls="ce-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="ce-teams" class="ce-teams"></div><p id="ce-turn" class="ce-turn" aria-live="polite" aria-atomic="true"></p><div class="ce-duel-layout" data-ce-size="${getCercoMap(state).rows}" style="--ce-board-max:${374 + (getCercoMap(state).rows - 5) * 62}px"><div class="ce-play-column"><div id="ce-board-wrap" class="collection-board-wrap experiment ce-board-wrap"><div id="ce-board" class="collection-board ce-board" role="group" aria-label="Tabuleiro CERCO, ${esc(getCercoMap(state).name)}, ${getCercoMap(state).rows} linhas e ${getCercoMap(state).cols} colunas" style="--ce-cols:${getCercoMap(state).cols}"></div></div><div class="ce-board-extras"><p id="ce-status" class="ce-status" role="status" aria-live="polite" aria-atomic="true"></p>${config.mode === "training" ? '<div class="ce-help"><button id="ce-hint" class="action-hint">✦ Explicar posição</button><p id="ce-hint-text" class="hint" role="status"></p></div>' : ""}</div></div><div id="ce-result"></div></div><p id="ce-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. A partida pode continuar nesta página.</p></div>${rulesMarkup()}</div></div>`;
     $("ce-new").onclick = newPreparation;
     if ($("ce-undo")) $("ce-undo").onclick = () => travel(false);
     if ($("ce-redo")) $("ce-redo").onclick = () => travel(true);
@@ -412,7 +442,7 @@ export function initCerco() {
       return;
     }
     const lost = config.mode === "bot" && state.winner === 1;
-    const nextMatch = rematchCerco(state);
+    const nextMatch = dailyRun ? createCerco(0,dailyRun.mapId) : rematchCerco(state);
     const nextStarter = nextMatch.starter;
     const nextPlayer = config.mode === "bot"
       ? nextStarter === 0 ? "Você começa pelo Time Verde." : "O bot começa pelo Time Amarelo."
@@ -864,6 +894,7 @@ export function initCerco() {
       active = false;
       host.hidden = true;
       persist();
+      leaveDaily();
     },
     restoreOnLoad() {
       return false;

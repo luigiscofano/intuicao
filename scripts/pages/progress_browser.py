@@ -28,6 +28,7 @@ for(const game of ACHIEVEMENT_GAMES) {
 }
 archive["intuicao.answers.v1"]=answers;
 archive["intuicao.logica.v1"]=logic;
+archive["intuicao.daily-archive.v1"]={version:1,games:{light:{"2026-11-29":{challengeId:"fixture",completedAt:"2026-12-29T12:00:00Z"}},broto:{"2026-12-29":{challengeId:"fixture",completedAt:"2026-12-29T12:00:00Z"}}}};
 console.log(JSON.stringify(archive));
 '''],cwd=ROOT,text=True))
 
@@ -38,6 +39,8 @@ def validate(page):
     assert page.locator("#main>#preferences-page").is_hidden()
     assert progress.locator(".journey-number").inner_text()=="119 / 640", (progress.locator(".journey-number").inner_text(),progress.locator(".journey-game-info").all_inner_texts())
     assert progress.locator(".journey-game").count()==8
+    assert " ".join(progress.locator(".journey-daily b").inner_text().split())=="2 concluídos"
+    assert "2 de 15 jogos" in progress.locator(".journey-daily p").inner_text()
     assert progress.locator(".journey-ring").inner_text()=="18%"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1") and page.evaluate("innerWidth")<=page.viewport_size["width"]+1
     assert page.locator(".app-dock button").count()==5
@@ -100,6 +103,7 @@ def run(browser,base,out):
         page=context.new_page();page.goto(base+"?screen=progress",wait_until="domcontentloaded");active(page,"progress")
         page.wait_for_function('scrollY<=2')
         assert page.locator(".journey-number").inner_text()=="0 / 640"
+        assert " ".join(page.locator(".journey-daily b").inner_text().split())=="0 concluídos"
         page.screenshot(path=out/"progress-empty.png")
         print("PASS vazio",flush=True)
 

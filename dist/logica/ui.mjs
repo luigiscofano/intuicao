@@ -1,3 +1,4 @@
+import { saveDailyCampaign, dailyCampaignSession, requestedDailyDay, firstDailyDay, resolveCampaignDaily, dateLabel, recordDailyCompletion } from '../daily-archive.mjs';
 import { levelCompletionState } from "../level-completion-state.mjs";
 import { campaignLevelName } from "../campaign-level-names.mjs";
 import { rulesPreviewMarkup } from '../rules-preview.mjs';
@@ -43,6 +44,7 @@ export function initLogicGames() {
   let outcome = 'idle';
   let motion = null;
   let mode = 'campaign';
+  let dailyDay = null;
   let endless = null;
   const advancement = createEndlessAdvance();
   const generator = createLogicGenerator();
@@ -63,6 +65,7 @@ export function initLogicGames() {
     if (!metadata || !adapter) return;
     if (level && session) {
       if (mode === 'endless') saveEndless(storage.data, metadata.id, { ...endless, session });
+      else if(dailyDay){saveDailyCampaign(metadata.id,dailyDay,level.id,session,outcome==='win');return;}
       else saveSession(storage.data, metadata.id, level, session);
     }
     storage.data.lastView = { game: metadata.id, levelId: level?.id ?? null, screen, active, mode };
@@ -89,6 +92,7 @@ export function initLogicGames() {
     motion = null;
     screen = 'selection';
     mode = 'campaign';
+    dailyDay = null;
     endless = null;
     level = null;
     session = null;
@@ -103,7 +107,7 @@ export function initLogicGames() {
     find('selection-title')?.focus({ preventScroll: true });
   }
 
-  function start(item, nextRun = null) {
+  function start(item, nextRun = null, selectedDailyDay = null) {
     if (!item || !active) return;
     renovoTrace.cancel();
     advancement.cancel();
@@ -112,16 +116,17 @@ export function initLogicGames() {
     restart.dismiss();
     motion?.clear();
     mode = nextRun ? 'endless' : 'campaign';
+    dailyDay = !nextRun ? selectedDailyDay : null;
     endless = nextRun;
     level = item;
     fozTabIndex = null;
-    session = nextRun ? nextRun.session : restoreSession(adapter, level, progress().sessions[level.id]);
+    session = nextRun ? nextRun.session : restoreSession(adapter, level, dailyDay ? dailyCampaignSession(metadata.id,dailyDay,level.id) : progress().sessions[level.id]);
     selectedTool = adapter.toolsForLevel(level)[0]?.id ?? 'cycle';
     screen = 'play';
     message = '';
     outcome = 'idle';
     const position = adapter.CAMPAIGN.indexOf(level);
-    host.innerHTML = `<section class="collection-lab logic-lab" aria-label="${metadata.name}"><div class="lab-heading" hidden><div><h2 id="lg-title" class="logic-level-name" tabindex="-1">${esc(mode === 'endless' ? level.name : campaignLevelName(metadata.id, level))}</h2><p id="lg-stage-label" data-campaign-level-name="${mode === 'endless' ? '' : esc(campaignLevelName(metadata.id, level))}">${mode === 'endless' ? `Sem parar · desafio ${endless.step + 1}` : `Fase ${level.number} de 80`} · ${DIFFICULTIES[level.difficulty]}</p></div></div><div class="collection-workspace"><div class="collection-surface logic-surface"><div class="stage-tools"><button type="button" id="lg-levels" data-logic-levels>Níveis</button></div>${mode === 'endless' ? endlessControls() : ''}<div id="lg-tools" class="logic-tools" role="group" aria-label="Escolher marcação"></div><div class="board-navigation logic-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis"><button type="button" id="lg-prev" class="level-arrow logic-level-arrow" data-logic-prev aria-label="Nível anterior" title="Nível anterior" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === 0 ? 'disabled' : ''}>←</button><div id="lg-board" class="logic-board" tabindex="-1" aria-label="Tabuleiro de ${metadata.name}"></div><button type="button" id="lg-next" class="level-arrow logic-level-arrow" data-logic-next aria-label="Próximo nível" title="Próximo nível" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === adapter.CAMPAIGN.length - 1 ? 'disabled' : ''}>→</button></div><div id="lg-result-motion" class="result-motion" aria-hidden="true"></div><p id="lg-feedback" class="logic-feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="lg-storage-warning" class="logic-storage-warning" role="status" hidden></p><div class="board-check-controls"><button type="button" id="lg-confirm" class="primary" data-logic-check>Checar</button><button type="button" id="lg-undo" data-logic-undo>Desfazer</button><button type="button" id="lg-redo" data-logic-redo>Refazer</button><button type="button" id="lg-restart" data-logic-restart>Reiniciar</button><button type="button" id="lg-answer" data-logic-answer hidden>Ver gabarito</button><button type="button" id="lg-victory-next" class="primary victory-next-native" data-logic-next hidden disabled>Próximo nível →</button></div><div class="logic-context-source" hidden><h3 id="lg-rules-context-title">Uma descoberta por vez.</h3><p id="lg-rules-context-text">${esc(adapter.GAME.instructions)}</p></div></div></div>${rulesMarkup()}</section>`;
+    host.innerHTML = `<section class="collection-lab logic-lab" aria-label="${metadata.name}"><div class="lab-heading" hidden><div><h2 id="lg-title" class="logic-level-name" tabindex="-1">${esc(mode === 'endless' ? level.name : campaignLevelName(metadata.id, level))}</h2><p id="lg-stage-label" data-campaign-level-name="${mode === 'endless' ? '' : esc(campaignLevelName(metadata.id, level))}">${mode === 'endless' ? `Sem parar · desafio ${endless.step + 1}` : (dailyDay ? 'Diário '+dateLabel(dailyDay)+' · ' : '')+`Fase ${level.number} de 80`} · ${DIFFICULTIES[level.difficulty]}</p></div></div><div class="collection-workspace"><div class="collection-surface logic-surface"><div class="stage-tools"><button type="button" id="lg-levels" data-logic-levels>Níveis</button></div>${mode === 'endless' ? endlessControls() : ''}<div id="lg-tools" class="logic-tools" role="group" aria-label="Escolher marcação"></div><div class="board-navigation logic-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis"><button type="button" id="lg-prev" class="level-arrow logic-level-arrow" data-logic-prev aria-label="Nível anterior" title="Nível anterior" aria-controls="lg-board" ${mode === 'endless' || dailyDay ? 'hidden disabled' : position === 0 ? 'disabled' : ''}>←</button><div id="lg-board" class="logic-board" tabindex="-1" aria-label="Tabuleiro de ${metadata.name}"></div><button type="button" id="lg-next" class="level-arrow logic-level-arrow" data-logic-next aria-label="Próximo nível" title="Próximo nível" aria-controls="lg-board" ${mode === 'endless' || dailyDay ? 'hidden disabled' : position === adapter.CAMPAIGN.length - 1 ? 'disabled' : ''}>→</button></div><div id="lg-result-motion" class="result-motion" aria-hidden="true"></div><p id="lg-feedback" class="logic-feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="lg-storage-warning" class="logic-storage-warning" role="status" hidden></p><div class="board-check-controls"><button type="button" id="lg-confirm" class="primary" data-logic-check>Checar</button><button type="button" id="lg-undo" data-logic-undo>Desfazer</button><button type="button" id="lg-redo" data-logic-redo>Refazer</button><button type="button" id="lg-restart" data-logic-restart>Reiniciar</button><button type="button" id="lg-answer" data-logic-answer hidden>Ver gabarito</button><button type="button" id="lg-victory-next" class="primary victory-next-native" data-logic-next hidden disabled>Próximo nível →</button></div><div class="logic-context-source" hidden><h3 id="lg-rules-context-title">Uma descoberta por vez.</h3><p id="lg-rules-context-text">${esc(adapter.GAME.instructions)}</p></div></div></div>${rulesMarkup()}</section>`;
     motion = createResultMotion(find('result-motion'), host.querySelector('.logic-surface'), globalThis, { onRetry: restartNow });
     renderTools();
     renderBoard();
@@ -225,7 +230,7 @@ export function initLogicGames() {
     feedback.dataset.outcome = outcome;
     const victoryNext = find('victory-next');
     if (victoryNext) {
-      const allow = mode !== 'endless' && outcome === 'win' && adapter.CAMPAIGN.indexOf(level) >= 0
+      const allow = !dailyDay && mode !== 'endless' && outcome === 'win' && adapter.CAMPAIGN.indexOf(level) >= 0
         && adapter.CAMPAIGN.indexOf(level) < adapter.CAMPAIGN.length - 1;
       victoryNext.hidden = !allow;
       victoryNext.disabled = !allow;
@@ -240,7 +245,10 @@ export function initLogicGames() {
     const wasWon = outcome === 'win';
     outcome = 'win';
     if (mode === 'endless') endless = markEndlessCompleted(adapter, { ...endless, session });
-    if (mode !== 'endless') recordCompletion(storage.data, metadata.id, level, session, result);
+    if (mode !== 'endless') {
+      if (dailyDay && result.valid) recordDailyCompletion(metadata.id,dailyDay,level.id);
+      else recordCompletion(storage.data, metadata.id, level, session, result);
+    }
     message = `Fase concluída${session.assisted ? ' com ajuda' : ''}! ${result.message || 'Todas as regras foram atendidas.'}`;
     save();
     renderStatus();
@@ -357,7 +365,7 @@ export function initLogicGames() {
   }
 
   function navigate(delta) {
-    if (mode === 'endless') return;
+    if (mode === 'endless' || dailyDay) return;
     const index = adapter.CAMPAIGN.indexOf(level) + delta;
     if (index >= 0 && index < adapter.CAMPAIGN.length) start(adapter.CAMPAIGN[index]);
   }
@@ -436,7 +444,12 @@ export function initLogicGames() {
     else if (target.hasAttribute('data-logic-endless')) requestEndless();
     else if (target.hasAttribute('data-logic-endless-new')) requestEndless({ newChallenge: true });
     else if (target.hasAttribute('data-logic-endless-apply')) requestEndless({ applyDifficulty: true });
-    else if (target.hasAttribute('data-logic-daily')) start(adapter.CAMPAIGN[dailyLevelIndex(metadata.id, new Date(), adapter.CAMPAIGN.length)]);
+    else if (target.hasAttribute('data-logic-daily')) {
+      const day=requestedDailyDay(metadata.id,target);
+      const challenge=day && resolveCampaignDaily(metadata.id,day,adapter.CAMPAIGN,{pin:true});
+      if (challenge) start(adapter.CAMPAIGN[challenge.index],null,day);
+      else if (!firstDailyDay(metadata.id)) start(adapter.CAMPAIGN[dailyLevelIndex(metadata.id,new Date(),adapter.CAMPAIGN.length)]);
+    }
     else if (target.hasAttribute('data-logic-random')) { const remaining = adapter.CAMPAIGN.filter(item => !isCompleted(item)); const pool = remaining.length ? remaining : adapter.CAMPAIGN; start(pool[Math.floor(Math.random() * pool.length)]); }
     else if (target.dataset.logicTool) {
       if (Object.hasOwn(directInstructions, metadata.id)) return;

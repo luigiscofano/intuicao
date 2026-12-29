@@ -182,4 +182,6 @@ As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do t
 
 **Entradas dos jogos:** `CHROME_BIN=/caminho/chromium python scripts/pages/entry_controls_browser.py http://127.0.0.1:8765/intuicao/ /tmp/entradas` valida o pictograma clássico, título e missão únicos, Como jogar, CTA real das campanhas, início dos duelos móveis e foco após alterações de tamanho.
 
+- Calendário diário: `node --test tests/daily-archive.test.mjs tests/original-daily.test.mjs tests/progress-backup.test.mjs` e `python scripts/pages/daily_calendar_browser.py dist EVIDENCIAS` (15 jogos, três tamanhos e PWA offline). `python scripts/pages/daily_completion_browser.py dist EVIDENCIAS` verifica conclusões reais, retomada/replay, independência da campanha e duelos comuns.
+
 **Smoke publicado e cache:** `scripts/pages/browser.py` mantém o service worker nas duas matrizes principais e na medição de primeira partida. Os cenários descartáveis de regras, acessibilidade e outras ações usam armazenamento isolado sem reinstalar o cache completo. A matriz principal móvel verifica explicitamente a instalação e abre uma partida de Corte certo offline no mesmo contexto. O teste dedicado `app_browser.py` continua obrigatório. Os mesmos asserts de funcionalidade permanecem; falhas no exemplo de Cerco também registram o diagnóstico de rede e DOM.
