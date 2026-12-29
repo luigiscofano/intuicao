@@ -153,3 +153,10 @@ body.board-first #main .viewport-game .approved-workspace.approved-workspace{mar
   background:var(--game-emblem,none) center/contain no-repeat;
   pointer-events:none;
 }
+
+/* No desktop, reserve a faixa do atalho de informações para não encobrir descrições longas. */
+@media (min-width:761px) {
+  #main>.games>button.has-game-nav-icon small:not(.game-card-progress) {
+    max-width:calc(100% - 44px)!important;
+  }
+}

@@ -14,12 +14,14 @@ def check_emblems(cards, width):
         const label=[...card.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
         const range=document.createRange();range.selectNodeContents(label);
         const text=range.getBoundingClientRect();
-        const overlaps=other=>rect.left<other.right&&rect.right>other.left&&rect.top<other.bottom&&rect.bottom>other.top;
+        const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
         const controls=[card.nextElementSibling,card.nextElementSibling?.nextElementSibling]
             .filter(el=>el?.classList.contains('game-info-nav')&&el.getClientRects().length);
         return {url, valid:response?.ok && (await response.text()).startsWith('<svg'),
                 width:rect.width,height:rect.height,
-                overlaps:overlaps(text)||controls.some(el=>overlaps(el.getBoundingClientRect()))};
+                overlaps:overlaps(rect,text)||controls.some(el=>overlaps(rect,el.getBoundingClientRect())||
+                    overlaps(text,el.getBoundingClientRect())||
+                    overlaps(card.querySelector('small:not(.game-card-progress)').getBoundingClientRect(),el.getBoundingClientRect()))};
     }))""")
     assert len({icon["url"] for icon in emblems}) == 15
     assert all(icon["valid"] and "/game-emblems-v4/" in icon["url"] for icon in emblems), emblems
