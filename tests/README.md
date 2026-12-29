@@ -175,3 +175,5 @@ A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis car
 As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do título. No celular, o botão original de iniciar um duelo aparece antes das opções de preparação; a configuração atual é preservada.
 
 `node --test tests/board-frame-corners.test.mjs` confere os quatro cantos e os 30 emblemas. `scripts/pages/board_corner_browser.py` valida molduras e diagramas nas partidas reais em 320/390/1366 e PWA.
+
+**Microinterações do aplicativo:** `CHROME_BIN=/caminho/chromium python scripts/pages/micro_motion_browser.py http://127.0.0.1:8765/intuicao/` verifica a resposta com o dedo pressionado, cancelamento ao arrastar, troca imediata de página, faixas expansíveis, redução do movimento manual e do aparelho e execução offline. Prepare o pacote Pages e sirva seu diretório pai antes de executar.
