@@ -129,3 +129,8 @@ Aprovados pelo titular em 29/12/2026, os quinze SVGs de `game-emblems-v4/` são 
 ## Fauna sem fundo V5
 
 As máscaras SVG `fauna-masks-v5/front.svg` e `side.svg` retiram somente a área de fundo branco dos recortes decorativos da fauna na abertura, perfil, Ateliê e fichas dos animais. Os arquivos originais e sprites utilizados nos tabuleiros foram mantidos. Olhos e detalhes brancos internos permanecem preservados. Ajuste aprovado pelo titular em 29/12/2026.
+
+
+### Emblemas refinados e cartões por categoria
+
+Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com os fundos e a linguagem V4 preservados. Pacto, Quinhão e Estalo têm bytes idênticos aos originais; Renovo representa uma semente germinando, com duas metades douradas e uma folha creme. O diretório V4 permanece como referência. O catálogo identifica Visual (verde), Lógica (azul) e Duelo (âmbar) por detalhes suaves no cartão e rótulos escritos.

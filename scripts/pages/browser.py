@@ -1243,11 +1243,12 @@ def check_site(browser, base, out, label):
                 else:
                     settings.focus()
                     page.keyboard.press("Enter")
-                preferences = page.locator("#preferences-dialog")
+                preferences = page.locator("#preferences-page")
                 preferences.wait_for()
                 assert "conquistas" not in preferences.inner_text().lower()
                 assert preferences.locator("[data-skin-options]").count() == 0
-                page.locator("[data-preferences-close]").click()
+                assert page.locator("#preferences-dialog[open]").count() == 0
+                page.locator("[data-app-tab=jogos]").click()
             if label == "pages":
                 # Nenhum atalho antigo deve reabrir uma campanha no catálogo oficial.
                 for retired in ("elo", "prumo", "pulso", "mirante"):

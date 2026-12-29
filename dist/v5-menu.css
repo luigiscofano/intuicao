@@ -73,3 +73,33 @@ body:has(#main>.games:not([hidden])) #library-filters:has(>#mesa-opcoes[hidden])
 @media(prefers-reduced-motion:reduce){#main>.games:not([hidden])>button{transition:none!important}}
 #main>.games:not([hidden])>button.has-game-nav-icon>.v5-duel-note{margin-top:auto!important;font-weight:750;color:#846019!important}
 body:has(#main>.games:not([hidden])) #categories>#catalog-mascots-open {font-size:13px!important;color:#39654c!important;background:#edf1e4!important}
+
+/* Um detalhe de família identifica o tipo sem competir com a arte individual.
+   Conserva os cartões de tamanho uniforme e a posição dos controles. */
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family=intuicao]{
+  --family-accent:#5c866b;--family-tint:#f0f5e9;--family-border:#c7d6be;--family-ink:#2c6548;
+}
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family=logica]{
+  --family-accent:#6389a2;--family-tint:#edf3f6;--family-border:#c6d3dc;--family-ink:#244b63;
+}
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family=versus]{
+  --family-accent:#c7a04e;--family-tint:#faf3df;--family-border:#e3d2ab;--family-ink:#79591c;
+}
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family]:not([hidden]){
+  background:linear-gradient(180deg,var(--family-tint),#fffdf5 48%)!important;
+  border-color:var(--family-border)!important;
+  border-top:3px solid var(--family-accent)!important;
+}
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family] :is(.v5-card-category,.v5-duel-note,.game-card-progress){
+  color:var(--family-ink)!important;
+}
+#main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family][aria-pressed=true]:not(:focus-visible){
+  border-color:var(--family-border)!important;
+  border-top-color:var(--family-accent)!important;
+}
+@media(hover:hover){
+  #main>.games:not([hidden])>button.has-game-nav-icon[data-v5-family]:hover{
+    border-color:var(--family-accent)!important;
+    background:linear-gradient(180deg,var(--family-tint),#fffefa 48%)!important;
+  }
+}

@@ -23,3 +23,47 @@
 .app-install-dialog button[hidden] { display:none; }
 
 .app-install-entry { min-height:44px; margin-top:12px; padding:10px 16px; border-radius:12px; font-weight:700; }
+
+/* A navegação principal aparece também no site; ajustes e instalação são páginas. */
+.app-dock[hidden],.app-top-page[hidden],.preferences-content [hidden]{display:none!important}
+body[data-main-page="config"] #main > :not(#preferences-page):not(dialog),
+body[data-main-page="offline"] #main > :not(#app-install-page):not(dialog){display:none!important}
+body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+ border:1px solid #d8cfb9;border-radius:15px;background:#fffdf5;
+ margin:8px auto;padding:6px;max-width:min(1100px,calc(100% - 28px));
+}
+.app-dock button{font:700 14px/1.2 var(--font-ui,inherit);display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:11px;background:transparent;color:#254633;cursor:pointer}
+.app-dock button{transition:none!important}
+.app-dock button:not([aria-current]){background:transparent!important}
+.app-dock button[aria-current="page"]{background:#dce8d3!important;color:#254633}
+.app-dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.app-dock button:focus-visible,.app-top-page button:focus-visible{outline:3px solid #ae812e;outline-offset:2px}
+.app-top-page{max-width:760px;margin:16px auto 36px;color:#30412f}
+.app-top-page h2{font:800 clamp(25px,3.5vw,32px)/1.16 var(--font-ui,inherit);margin:0 0 10px;color:#254633}
+.app-top-page section,.app-install-card{border:1px solid #d8cfb9;border-radius:16px;background:#fffdf5;padding:18px;margin:12px 0;box-shadow:0 3px 0 #e2d8c2}
+.app-top-page h3{font-size:19px;margin:0 0 12px;color:#244b63}
+.app-top-page p{line-height:1.55;margin:8px 0}
+.app-top-page :is(.motion-preferences,.sound-preferences) label{display:flex;gap:12px;align-items:center;min-height:44px}
+.app-top-page input[type=checkbox]{accent-color:#39654c;width:20px;height:20px;margin:0}
+.app-top-page .motion-preferences{border:0;padding:0;background:none}
+.app-top-page #progress-backup-panel{margin:0;padding:0;border:0;box-shadow:none}
+.app-top-page .progress-backup{margin:0}
+.app-top-page button{min-height:44px}
+.app-install-card img{width:84px;height:84px;display:block;border-radius:16px;margin-bottom:14px}
+.app-install-card button{margin:8px 8px 0 0}
+html[data-interface-size="large"] .app-top-page :is(button,select,summary){min-height:48px;font-size:1rem}
+/* Só superfícies sem rolagem horizontal reservam o pan horizontal para navegação. */
+body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.category-heading h2,#personal-v5 h2,.preferences-intro,.preferences-heading h2,#app-install-title,#app-install-text){touch-action:pan-y pinch-zoom}
+@media(max-width:760px),(display-mode:standalone){
+ body[data-main-page]:not([data-main-page="game"]){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
+  position:fixed;z-index:100;bottom:0;inset-inline:0;max-width:none;margin:0;border:0;border-top:1px solid #d8cfb9;border-radius:0;
+  padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-shadow:0 -3px 18px #243d3320;
+ }
+ .app-dock button{flex-direction:column;min-height:58px;font-size:12px;gap:4px;padding:4px 1px}
+}
+/* A navegação principal já contém Minha mesa. O controle histórico continua
+   montado para o roteador, mas não aparece duplicado junto dos filtros. */
+body[data-main-page="jogos"] #main #categories > button[data-mesa],
+body[data-main-page="mesa"] #main #categories > button[data-mesa]{display:none!important}

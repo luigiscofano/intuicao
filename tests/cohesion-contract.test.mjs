@@ -59,6 +59,8 @@ test('preferências removem referências retiradas sem alterar o objeto recebido
 test('configurações têm título acessível, fechamento e retorno de foco', () => {
   const preferences = read('preferences-dialog.mjs');
   assert.match(preferences, /aria-labelledby', 'preferences-title'/);
+  assert.match(preferences, /doc.createElement\('section'\)/);
+  assert.match(preferences, /intuicao:navigate-main/);
   assert.match(preferences, /aria-label="Fechar configurações"/);
   assert.match(preferences, /dialog\.showModal\(\)/);
   assert.match(preferences, /dialog\.addEventListener\('close',[\s\S]*trigger\.focus/);

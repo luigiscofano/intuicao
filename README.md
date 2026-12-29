@@ -626,7 +626,7 @@ As ferramentas em [tools](tools/README.md) e os relatórios certificados guardam
 
 Os testes de motores verificam regras; testes de histórico/backup verificam preservação; testes de DOM/CSS verificam contratos da interface. Capturas e testes estruturais não são equivalentes a uma auditoria completa de acessibilidade ou a jogar todas as fases.
 
-**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. O ícone instalado tem fundo branco opaco e a marca original centralizada, sem recortes artificiais; a máscara é aplicada pelo sistema. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). Em Minha mesa, o perfil local e o Ateliê permitem escolher apelido, mascote, título e cor, com exportação/importação separada do progresso. O desafio compartilhável usa um link real, mas não há contas, amigos online, sincronização ou compras.
+**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. O ícone instalado tem fundo branco opaco e a marca original centralizada, sem recortes artificiais; a máscara é aplicada pelo sistema. No site e na versão instalada, a navegação principal abre Jogos, Minha mesa, Aplicativo e Ajustes em páginas reais. No celular, deslize horizontalmente em uma área não interativa para avançar ou voltar entre páginas; os botões continuam disponíveis. O gesto não é aplicado a fases, diálogos, controles, bordas de navegação do sistema nem rolagens horizontais/verticais. Durante uma partida, a engrenagem abre os mesmos ajustes em um painel contextual, sem abandonar a fase. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). Em Minha mesa, o perfil local e o Ateliê permitem escolher apelido, mascote, título e cor, com exportação/importação separada do progresso. O desafio compartilhável usa um link real, mas não há contas, amigos online, sincronização ou compras.
 
 O GitHub Pages serve os arquivos públicos de `dist/` em `/intuicao/`. Depois do merge em `main`, o [workflow de publicação](.github/workflows/pages.yml) testa o commit integrado, publica o artefato validado e confere a URL pública.
 
@@ -735,3 +735,8 @@ Código e documentação seguem a [licença MIT](LICENSE). Consulte separadament
 
 
 </details>
+
+
+### Emblemas refinados e cartões por categoria
+
+Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com os fundos e a linguagem V4 preservados. Pacto, Quinhão e Estalo têm bytes idênticos aos originais; Renovo representa uma semente germinando, com duas metades douradas e uma folha creme. O diretório V4 permanece como referência. O catálogo identifica Visual (verde), Lógica (azul) e Duelo (âmbar) por detalhes suaves no cartão e rótulos escritos.

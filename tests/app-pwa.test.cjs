@@ -70,7 +70,7 @@ test('todos os quinze jogos têm três regras rápidas sem trocar os motores',as
  assert(!read('app-shell.mjs').includes('proposta.html'));
 });
 
-test('quinze emblemas V4 são exatamente os arquivos aprovados e entram no cache offline',()=>{
+test('os quinze emblemas V4 históricos e os V7 aprovados são preservados e entram no cache offline',()=>{
  const {createHash}=require('node:crypto');
  const expected={
   "acorde.svg": "fbf87f984eb98bc09899c278f16bb124ff08bfc1addfdd375612221b48f9df64",
@@ -89,13 +89,37 @@ test('quinze emblemas V4 são exatamente os arquivos aprovados e entram no cache
   "repasse.svg": "bc8c5f6971d4bc8e3f180fcf148a9cd0e354d4f65664438d1ee429fe1aea03b6",
   "sintonia.svg": "3c25c6adcd1e61c38297d3c70094caf884c74cd2588fc61630f137c0af0b552a"
 };
- const artRoot='platform-assets/game-emblems-v4/';
+ const artRoot='platform-assets/game-emblems-v7/';
+ const historicalRoot='platform-assets/game-emblems-v4/';
+ const expectedV7={
+  "acorde.svg": "3dea87d93d74e29b819362a220abc399a0040c4ed8287995898c526250b49e6a",
+  "broto.svg": "d7f1af4cf14039daf0cb17f5ae6ceef8f94e5dacae8a528fed9278d6ce992535",
+  "cerco.svg": "50eab59933c67b1870b728519f00edf6d23bbab1ff66f58f0d95636dd8fa4737",
+  "cut.svg": "b965983a8dba5352b83006fbb018aae745aba00a4561ef786c35eda631299c4e",
+  "desvio.svg": "9a53a8e545d2ad47c894452b3c718be16e8d07efc8b21e728057ac741d816226",
+  "estalo.svg": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
+  "foz.svg": "402e6f410f456b83ea79ca494837f9d84d855a366ebb002d114763782142fca0",
+  "light.svg": "e05470e51ade082c21986a02e7edc852173bf71bcb11d9a66d8b28c85cce2d9f",
+  "mosaico.svg": "b50d5afd813c2ec118fa8b3b2b80765195978767838ac8d9b36ea141959bb2f9",
+  "pacto.svg": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
+  "quinhao.svg": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
+  "refugio.svg": "97b14a08e37fc98fe63b200343a0c93b908d765de345ec2e55bd82e083c73cdc",
+  "renovo.svg": "d6bc6f3a610612efe4b23ba459b96aa1cf7861f2036dfa173321e93b056a01e4",
+  "repasse.svg": "29c61418711f88b13cb19fe2502a0b135e9d129f2d45b7de6fd40e1bd8fa6857",
+  "sintonia.svg": "899766adcb40419a1deb0691403c741fe36052433b89ee92f5ba7d1363cd331b"
+};
  const files=fs.readdirSync(path.join(root,artRoot)).filter(file=>file.endsWith('.svg')).sort();
  assert.deepEqual(files,Object.keys(expected).sort());
  const css=read('design-v2.css');
  for(const file of files){
-  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,artRoot,file))).digest('hex'),expected[file],file);
+  const oldHash=createHash('sha256').update(fs.readFileSync(path.join(root,historicalRoot,file))).digest('hex');
+  const newHash=createHash('sha256').update(fs.readFileSync(path.join(root,artRoot,file))).digest('hex');
+  assert.equal(oldHash,expected[file],file);
+  assert.equal(newHash,expectedV7[file],file);
+  if(['pacto.svg','quinhao.svg','estalo.svg'].includes(file))assert.equal(newHash,oldHash,file);
+  else assert.notEqual(newHash,oldHash,file);
   assert(css.includes(artRoot+file),file);
   assert(read('app-cache-list.js').includes(artRoot+file),file);
  }
+
 });

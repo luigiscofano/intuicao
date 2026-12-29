@@ -37,7 +37,7 @@ def test_selection(page, root):
 
 def test_profile(page, root, output):
     page.goto(root,wait_until='networkidle')
-    page.locator('[data-mesa]').click()
+    page.locator('[data-app-tab=mesa]').click()
     page.locator('[data-p-profile-short]').click()
     page.locator('#v5-atelier[open]').wait_for()
     page.locator('#v5-atelier input[name=name]').fill('Exploradora')

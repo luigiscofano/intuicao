@@ -129,21 +129,21 @@ body.board-first #main .viewport-game .approved-workspace.approved-workspace{mar
  .app-dock button[aria-pressed=true] {background:#dce8d3;color:#254633;}
 }
 
-#main>.games>button[data-game="light"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/light.svg"); }
-#main>.games>button[data-game="cut"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/cut.svg"); }
-#main>.games>button[data-collection="pacto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/pacto.svg"); }
-#main>.games>button[data-sintonia="sintonia"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/sintonia.svg"); }
-#main>.games>button[data-repasse="repasse"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/repasse.svg"); }
-#main>.games>button[data-logic="foz"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/foz.svg"); }
-#main>.games>button[data-logic="refugio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/refugio.svg"); }
-#main>.games>button[data-logic="renovo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/renovo.svg"); }
-#main>.games>button[data-collection="desvio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/desvio.svg"); }
-#main>.games>button[data-broto="broto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/broto.svg"); }
-#main>.games>button[data-cerco="cerco"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/cerco.svg"); }
-#main>.games>button[data-versus="mosaico"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/mosaico.svg"); }
-#main>.games>button[data-versus="quinhao"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/quinhao.svg"); }
-#main>.games>button[data-versus="estalo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/estalo.svg"); }
-#main>.games>button[data-versus="acorde"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/acorde.svg"); }
+#main>.games>button[data-game="light"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/light.svg"); }
+#main>.games>button[data-game="cut"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/cut.svg"); }
+#main>.games>button[data-collection="pacto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/pacto.svg"); }
+#main>.games>button[data-sintonia="sintonia"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/sintonia.svg"); }
+#main>.games>button[data-repasse="repasse"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/repasse.svg"); }
+#main>.games>button[data-logic="foz"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/foz.svg"); }
+#main>.games>button[data-logic="refugio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/refugio.svg"); }
+#main>.games>button[data-logic="renovo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/renovo.svg"); }
+#main>.games>button[data-collection="desvio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/desvio.svg"); }
+#main>.games>button[data-broto="broto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/broto.svg"); }
+#main>.games>button[data-cerco="cerco"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/cerco.svg"); }
+#main>.games>button[data-versus="mosaico"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/mosaico.svg"); }
+#main>.games>button[data-versus="quinhao"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/quinhao.svg"); }
+#main>.games>button[data-versus="estalo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/estalo.svg"); }
+#main>.games>button[data-versus="acorde"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v7/acorde.svg"); }
 #main>.games>button.has-game-nav-icon>.game-nav-icon {
   position:relative!important; inset:auto!important; background:transparent; border:0; margin-bottom:5px;
   box-shadow:0 3px 0 #26463322;
