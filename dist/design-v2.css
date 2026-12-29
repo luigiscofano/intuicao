@@ -119,7 +119,7 @@ body.board-first #main .viewport-game .approved-workspace.approved-workspace{mar
 #main>.games>button.game-info-trigger.game-info-nav:not([hidden]) {display:flex;align-items:center;justify-content:center;}
 @media(max-width:760px) {
   #main>.games>button.has-game-nav-icon>.game-nav-icon {width:64px!important;height:64px!important;}
-  #main>.games>button.game-info-trigger.game-info-nav {display:none;}
+  #main>.games>button.game-info-trigger.game-info-nav:not([hidden]) {display:none;}
   #library-feature {min-height:190px;}
   .library-heading-row {margin-top:26px!important;}
 }
