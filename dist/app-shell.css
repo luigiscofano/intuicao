@@ -63,3 +63,7 @@ body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.categ
  }
  .app-dock button{flex-direction:column;min-height:58px;font-size:12px;gap:4px;padding:4px 1px}
 }
+/* A navegação principal já contém Minha mesa. O controle histórico continua
+   montado para o roteador, mas não aparece duplicado junto dos filtros. */
+body[data-main-page="jogos"] #main #categories > button[data-mesa],
+body[data-main-page="mesa"] #main #categories > button[data-mesa]{display:none!important}

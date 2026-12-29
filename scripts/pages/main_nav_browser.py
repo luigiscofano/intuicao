@@ -32,6 +32,7 @@ def run(browser,base,out):
             page.goto(base+('?app=1' if width==390 else ''),wait_until='networkidle')
             active(page,'jogos')
             assert page.locator('.app-dock').is_visible()
+            assert page.get_by_role("button",name="Minha mesa",exact=True).count()==1
             # Todos os destinos são páginas, não diálogos.
             page.locator('[data-app-tab=mesa]').click();active(page,'mesa')
             assert page.locator('#personal-v5').is_visible()
