@@ -28,13 +28,17 @@ def verify_start(page,start,mode,g):
  if target.count(): assert btn.bounding_box()['y']<target.bounding_box()['y'],g
  return btn
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  for key,w,h,app in [('desktop',1366,900,False),('mobile',390,844,False),('app',390,844,True),('320',320,568,False)]:
   for g in IDS:
    ctx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w<500,has_touch=w<500,reduced_motion='reduce',service_workers='block',locale='pt-BR')
    page=ctx.new_page();page.set_default_timeout(10000)
    try:
     page.goto(BASE+'?game='+g+('&app=1' if app else ''),wait_until='domcontentloaded');verify_icon(page,g,w,key)
+    if g not in DUELS:
+     cta=page.locator('.v5-campaign-overview :is(.v5-next-phase,#light-first-phase):visible')
+     assert cta.count()==1,(g,key,'CTA')
+     cta.click();page.locator('.approved-play-surface:visible').first.wait_for()
     if w<500 and g in DUELS:
      start,board,mode=DUELS[g]
      if g=='cerco':
