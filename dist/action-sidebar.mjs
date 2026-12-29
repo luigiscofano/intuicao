@@ -51,9 +51,9 @@ export function arrangeActionSidebar({ doc, section, panel, control, game, versu
   move(restart, restartSlot);
   identify(control('cancel'), 'cancel', 'Cancelar prévia');
 
-  // O reinício sempre antecede a ajuda, inclusive nos modos que não o permitem.
-  move(restartSlot, actions);
-  if (restartSlot.nextSibling !== helpSlot) actions.insertBefore(restartSlot, helpSlot);
+  // Os controles terminam antes do botão independente de Como jogar.
+  if (restartSlot.nextSibling !== secondary) actions.insertBefore(restartSlot, secondary);
+  if (helpSlot.nextSibling) actions.append(helpSlot);
 
   const nativeRules = game === 'light' || game === 'cut'
     ? doc.getElementById('original-rules-panel') : control('rules-panel');

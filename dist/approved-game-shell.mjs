@@ -6,6 +6,7 @@ import { VERSUS_GAMES } from "./versus/metadata.mjs";
 import { LOGIC_GAMES } from "./logica/metadata.mjs";
 import { GAME_GUIDANCE } from "./contextual-guidance.mjs";
 import { GAME_INFO } from "./game-info-content.mjs";
+import { quickRuleDiagram } from "./quick-rule-diagrams.mjs";
 
 // A composição visual reutiliza os nós dos controles: não duplica ações nem saves.
 export const GAME_PRESENTATION = Object.freeze({
@@ -155,6 +156,7 @@ export function initApprovedGameShell(doc = document, win = window) {
 
   // Não recolher novamente uma ajuda que o jogador decidiu abrir.
   const incorporatedGuidance = new WeakSet();
+  const expandedIllustratedHelp = new WeakSet();
   let queued = false;
   const observer = new win.MutationObserver(() => {
     if (queued) return;
@@ -375,19 +377,44 @@ export function initApprovedGameShell(doc = document, win = window) {
         move(guidance, secondary);
       }
       arrangeActionSidebar({ doc, section, panel, control, game, versus });
-      // Regras resumidas sempre depois dos controles; explicações completas continuam no disclosure.
-      let quick = panel.querySelector(".quick-rules-v2");
+      // A ajuda completa usa o desenho animado e todos os detalhes existentes.
+      // Uma nova partida abre a lista completa apenas uma vez; escolhas manuais
+      // posteriores não são desfeitas pelo observador de alterações do tabuleiro.
+      for (const detail of section.querySelectorAll(".rp-details")) {
+        if (!expandedIllustratedHelp.has(detail)) {
+          detail.open = true;
+          expandedIllustratedHelp.add(detail);
+        }
+      }
+      // O bloco rápido vem depois do Como jogar, inclusive quando a ajuda está
+      // recolhida. Não movemos o sidebar nativo: seus eventos usam o workspace.
+      let quick = section.querySelector(".quick-rules-v2");
       if (!quick) {
         quick = element(doc, "details", "quick-rules-v2");
         quick.open = true;
         quick.append(element(doc, "summary", "", "Regras rápidas"), element(doc, "ol", ""));
-        panel.append(quick);
+        const standaloneHelp = section.querySelector(".logic-rules, .nv-rules");
+        const nativeHelp = workspace.querySelector(".rules-sidebar");
+        if (standaloneHelp?.parentElement === section)
+          section.insertBefore(quick, standaloneHelp.nextSibling);
+        else
+          workspace.insertBefore(quick, nativeHelp?.nextSibling || null);
       }
       const rules = QUICK_RULES[game] || GAME_INFO[game]?.rules || [];
       const list = quick.querySelector("ol");
       if (list.getAttribute("data-game") !== game) {
         list.textContent = "";
-        for (const rule of rules) list.append(element(doc, "li", "", rule));
+        for (const [index, rule] of rules.entries()) {
+          const item = element(doc, "li", "quick-rule-item");
+          const art = quickRuleDiagram(game, index);
+          if (art) {
+            const picture = element(doc, "span", "quick-rule-art");
+            picture.innerHTML = art;
+            item.append(picture);
+          }
+          item.append(element(doc, "span", "quick-rule-copy", rule));
+          list.append(item);
+        }
         list.setAttribute("data-game", game);
       }
 

@@ -104,6 +104,8 @@ Este README substitui a antiga mistura de notas de entrega. O conteúdo anterior
 
 ## Evolução V5
 
+As partidas mantêm o tabuleiro em primeiro lugar, seguido dos controles, **Como jogar** (exemplo ilustrado e regras completas) e **Regras rápidas** (três explicações, cada uma com um desenho esquemático próprio). Os 45 desenhos são estáticos, vetoriais e independentes do estado da partida; a ajuda completa preserva os exemplos animados e as pistas específicas.
+
 A biblioteca contínua conserva todos os jogos, filtros e favoritos. Cada uma das oito campanhas oferece barra de progresso real, próxima fase disponível, acesso direto por número e filtros/expansão das faixas de dificuldade originais. Os sete duelos mantêm suas configurações e retomada nativas. Regras completas e pistas continuam disponíveis.
 
 Minha mesa inclui perfil e Ateliê locais, com apelido, título, cor e mascote livres. O arquivo do perfil é separado do backup de progresso; importação não sincroniza dispositivos e requer salvar a personalização. Não existem cadastro, amigos online ou compras. O link do desafio diário aponta para uma fase real do Reflexos e não leva dados pessoais ou tentativas.
