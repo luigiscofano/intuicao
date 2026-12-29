@@ -53,6 +53,7 @@ jobs:
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/app_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/app"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/v5_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/v5"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/main_nav_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/navegacao"
+          "$RUNNER_TEMP/qa/bin/python" scripts/pages/profile_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/perfil"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/gameplay_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/partidas-v7"
       - name: Guardar evidências fora do site
         if: always()

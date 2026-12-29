@@ -150,3 +150,8 @@ A revisão de 11/11/2026 acrescenta `original-daily.test.mjs`, `selection-presen
 ## Mesa de partida V7
 
 O recorte de apresentação verifica a reutilização do botão Voltar, a missão curta, o resumo ilustrado recolhível e a composição sem sobreposição entre a mesa e as ações. Execute `node --test tests/approved-game-shell.test.mjs tests/game-viewport.test.mjs tests/quick-rule-diagrams.test.mjs tests/app-pwa.test.cjs tests/v7-gameplay.test.mjs`. `scripts/pages/gameplay_browser.py` verifica os 15 jogos em 320, 390 e 1366 pixels pelo ponto de entrada real, mais vitória de Reflexos, ajuda/reinício e resultado de duelo. A largura de uma fase de grade densa não implica tamanho de 44 px para cada célula; o zoom do navegador permanece disponível.
+
+
+## Página de perfil
+
+`node --test tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/app-pwa.test.cjs` confere a rota e o contrato de perfil local. `scripts/pages/profile_browser.py` verifica pelo catálogo a criação/edição, cancelamento, histórico, independência e filtro da Mesa, cinco destinos do dock, deslize entre páginas, cache offline e persistência. Não é uma sessão em aparelho físico.

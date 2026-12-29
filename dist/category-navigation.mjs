@@ -52,7 +52,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
   try { storage = window.localStorage; } catch { /* Navegação privada. */ }
   let preferences = readLibraryPreferences(storage, allowedGames);
   let libraryFilter = "all";
-  let mesaFilter = "favorites";
+  let mesaFilter = ["favorites", "recent"].includes(history.state?.intuicaoMesaFilter) ? history.state.intuicaoMesaFilter : "favorites";
   let returnPosition = null;
   const mesa = categories.querySelector("[data-mesa]");
   const mesaOptions = document.getElementById("mesa-opcoes");
@@ -142,12 +142,13 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     url.pathname = url.pathname.replace(/(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)\/?$/i, "");
     if (/^#(?:game=)?(?:trama|vertice|divisa|orbita|lastro|vazante|enlace)(?:$|[/?&])/i.test(url.hash))
       url.hash = "";
-    for (const key of ["game", "category", "screen", "fase", "dia", "mesa"])
+    for (const key of ["game", "category", "screen", "fase", "dia", "mesa", "edit"])
       url.searchParams.delete(key);
     if (game) url.searchParams.set("game", game);
     if (category) url.searchParams.set("category", category);
     if (libraryFilter !== "all") url.searchParams.set("mesa", libraryFilter);
-    const state = position ? { intuicaoLibraryPosition: position } : null;
+    // A última escolha da Mesa acompanha somente o histórico de navegação, não o Perfil.
+    const state = { intuicaoMesaFilter: mesaFilter, ...(position ? { intuicaoLibraryPosition: position } : {}) };
     if (url.href !== location.href) history.pushState(state, "", url);
   }
 
@@ -306,6 +307,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     hideGames();
     libraryFilter = route.retired ? "all" : route.filter ?? "all";
     if (libraryFilter !== "all") mesaFilter = libraryFilter;
+    else if (["favorites", "recent"].includes(history.state?.intuicaoMesaFilter)) mesaFilter = history.state.intuicaoMesaFilter;
     returnPosition = history.state?.intuicaoLibraryPosition ?? null;
     showView(libraryFilter === "all" ? route.category || null : null, {
       focus: false,

@@ -1,4 +1,4 @@
-#personal-v5 {margin:12px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#personal-v5 {margin:12px 0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #personal-v5[hidden]{display:none!important}
 .v5-profile-card,.v5-share-card{box-sizing:border-box;min-width:0;border:1px solid #d8cfb9;border-radius:18px;background:#fffdf5;padding:18px;box-shadow:0 4px 0 #ddd3bd;color:#254633}
 .v5-profile-card{display:flex;align-items:center;gap:16px;border-left:6px solid var(--profile-color,#39654c)}
@@ -66,3 +66,60 @@
 }
 :is(.v5-mascot,#mascots-dialog,#fauna-dialog) .fauna-sheet-crop:has(img:is([src$="fauna-green-original.png"],[src$="fauna-side-original.png"])),
 .hero-fauna .hero-fauna-crop:has(img[src$="fauna-green-original.png"]){mix-blend-mode:normal!important}
+/* Ateliê V8: edição da página independente Perfil. Compartilhamento continua diálogo. */
+#v5-atelier.v8-profile-page{width:100%;max-width:1040px;max-height:none;overflow:visible;overscroll-behavior:auto;margin:12px auto 30px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;box-sizing:border-box}
+#v5-atelier[hidden]{display:none!important}
+.v8-profile-page .v8-profile-header{display:grid;grid-template-columns:1fr;gap:10px;background:#315b46;border:1px solid #315b46;color:#fffdf5;padding:20px 22px;border-radius:18px;margin:0 0 16px;box-shadow:0 3px 0 #264938;align-items:start}
+#v5-atelier .v8-profile-header>button{justify-self:start;background:transparent;border:1px solid #95ac92;color:#fffdf5;font-size:15px;line-height:1.2;padding:8px 12px;gap:7px;min-height:44px;border-radius:10px;flex:none}
+.v8-profile-header>button span{font-size:22px;line-height:1}
+#v5-atelier .v8-profile-header h2{color:#fffdf5;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:3px 0 6px;letter-spacing:-.02em}
+#v5-atelier .v8-profile-header .v5-eyebrow{color:#e9d99d;font-size:12px;letter-spacing:.07em}
+#v5-atelier .v8-profile-header p:not(.v5-eyebrow){color:#f4f1e2;margin:7px 0 0;font-size:15px;line-height:1.4}
+.v8-profile-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.v8-profile-sidebar{min-width:0;border:1px solid #d8cfb9;background:#fffdf5;border-radius:16px;padding:16px;box-shadow:0 3px 0 #e2d8c2}
+#v5-atelier .v8-profile-sidebar .v5-profile-preview{margin:10px 0;padding:13px;gap:12px;border-radius:14px;background:#f7f2e4}
+#v5-atelier .v8-profile-sidebar .v5-profile-preview .v5-mascot{width:92px;height:92px;flex:0 0 92px;padding:6px}
+#v5-atelier .v8-profile-note{font-size:14px;color:#5d6959;margin:14px 0 0;line-height:1.45}
+.v8-profile-page form{min-width:0;display:grid;gap:12px}
+#v5-atelier .v8-profile-panel{min-width:0;border:1px solid #d8cfb9;border-radius:16px;background:#fffdf5;padding:16px;margin:0;box-shadow:0 3px 0 #e2d8c2}
+#v5-atelier .v8-profile-panel h3,#v5-atelier .v8-profile-panel legend{font-size:19px;color:#244b63;font-weight:800;margin:0 0 8px;line-height:1.2}
+#v5-atelier .v8-profile-panel p{font-size:14px;color:#5e6a59;margin:6px 0 12px}
+#v5-atelier .v8-profile-panel fieldset{margin:0;padding:0;border:0;min-width:0;width:100%}
+#v5-atelier .v8-profile-panel .v5-field{margin:10px 0}
+#v5-atelier .v5-mascot-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#v5-atelier .v5-mascot-grid label{min-height:100px;border-radius:12px}
+.v8-profile-actions{display:grid;grid-template-columns:2fr 1fr;gap:9px}
+#v5-atelier .v8-profile-actions button{width:100%;min-height:48px;border-radius:12px}
+#v5-atelier .v8-profile-data{margin:16px 0 0;padding:10px 16px;border:1px solid #d8cfb9;background:#fffdf5;border-radius:14px}
+#v5-atelier .v8-profile-data summary{font-weight:800;color:#244b63;min-height:44px}
+#v5-atelier [data-p-status]:not(:empty),#v8-profile-home [data-p-home-status]:not(:empty){padding:10px;border-radius:10px;background:#e6ebd8;color:#315b46;font-weight:750}
+#v8-profile-home [data-p-home-status]:empty{display:none}
+@media(max-width:760px){
+ #v5-atelier.v8-profile-page{margin:8px auto 24px}
+ .v8-profile-page .v8-profile-header{padding:14px 16px;gap:8px;border-radius:15px;margin-bottom:12px}
+ .v8-profile-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .v8-profile-sidebar{padding:13px}
+ #v5-atelier .v8-profile-sidebar .v5-profile-preview{margin:6px 0;padding:10px}
+ #v5-atelier .v8-profile-sidebar .v5-profile-preview .v5-mascot{width:76px;height:76px;flex-basis:76px}
+ #v5-atelier .v8-profile-panel{padding:13px}
+ #v5-atelier .v5-mascot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #v5-atelier .v5-mascot-grid label{min-height:94px}
+ .v8-profile-actions{grid-template-columns:2fr 1fr}
+}
+@media(max-width:355px){#v5-atelier .v5-mascot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#v5-atelier .v5-colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Página principal de Perfil: identidade, visual salvo e acesso explícito ao Ateliê. */
+#v8-profile-home{max-width:1040px;margin:12px auto 30px}
+#v8-profile-home .v8-profile-home-header{display:block;min-height:0;background:#315b46;color:#fffdf5;padding:20px 22px;border-radius:18px;box-shadow:0 3px 0 #264938;margin-bottom:16px}
+#v8-profile-home .v8-profile-home-header h2{color:#fffdf5;margin:4px 0;font-size:clamp(27px,4vw,36px)}
+#v8-profile-home .v8-profile-home-header .v5-eyebrow{color:#e9d99d}
+#v8-profile-home .v8-profile-intro{font-size:15px;color:#f4f1e2;margin:3px 0}
+.v8-profile-home-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
+#v8-profile-home .v5-profile-card{margin:0;padding:18px;min-width:0}
+#v8-profile-home .v5-profile-copy{min-width:0;overflow-wrap:anywhere}
+#v8-profile-home .v5-profile-copy h2{font-size:clamp(21px,3.2vw,28px)}
+#v8-profile-home .v8-profile-privacy{margin:0;padding:18px}
+#v8-profile-home [data-p-home-status]:empty{display:none}
+@media(max-width:760px){.v8-profile-home-grid{grid-template-columns:1fr;gap:12px}#v8-profile-home .v8-profile-home-header{padding:16px;border-radius:15px;margin-bottom:12px}#v8-profile-home .v5-profile-card{padding:14px}#v8-profile-home .v5-profile-card .v5-mascot{width:76px;height:76px;flex-basis:76px}}
+
+#v8-profile-home [data-p-edit]{background:#39654c;border-color:#315b45;color:#fffdf5;font-weight:800;min-height:44px;margin-top:8px;box-shadow:0 2px 0 #274934}

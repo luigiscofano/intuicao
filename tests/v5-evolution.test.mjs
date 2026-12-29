@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {normalizeProfile,readProfile,exportProfile,parseProfile,PROFILE_KEY,dailyPublicLink} from '../dist/v5-personal.mjs';
+import {normalizeProfile,readProfile,exportProfile,parseProfile,PROFILE_KEY,dailyPublicLink,profilePageUrl,isProfilePage} from '../dist/v5-personal.mjs';
 import {v5ResultArtMarkup} from '../dist/v5-feedback.mjs';
 import {phaseNumber} from '../dist/v5-selection.mjs';
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
@@ -57,4 +57,22 @@ test('a atualização explícita revalida o inventário HTTP e preserva o armaze
  assert(read('v5-update.mjs').includes('INTUICAO_UPDATE_READY'));
  assert(read('v5-update.mjs').includes('!playing()'));
  assert(!/localStorage\.(clear|removeItem|setItem)/.test(read('v5-update.mjs')));
+});
+
+
+test('Perfil independente preserva modo app, edição e privacidade da URL',()=>{
+ const url=profilePageUrl('https://example.test/intuicao/?app=1&mesa=recent&game=light&fase=1&dia=2026-12-29');
+ assert.equal(url.searchParams.get('app'),'1');
+ assert.equal(url.searchParams.get('screen'),'profile');
+ for(const key of ['game','fase','dia','category','mesa','edit'])assert.equal(url.searchParams.has(key),false);
+ assert(isProfilePage(url.href));
+ assert(!isProfilePage('https://example.test/?game=light&screen=profile'));
+ assert.equal(profilePageUrl(url.href,true).searchParams.get('edit'),'1');
+ assert.equal(profilePageUrl(profilePageUrl(url.href,true).href).searchParams.has('edit'),false);
+ assert.match(read('v5-personal.mjs'),/createElement\('section'\);atelier\.id='v5-atelier'/);
+ assert.match(read('v5-personal.mjs'),/profileHome\.id='v8-profile-home'/);
+ assert.doesNotMatch(read('v5-personal.mjs'),/atelier\.showModal\(|data-p-profile-short/);
+ assert.match(read('app-shell.mjs'),/\['profile','Perfil',icon/);
+ assert.doesNotMatch(read('app-shell.mjs'),/tab==='profile'&&button.dataset.appTab==='mesa'/);
+ assert.match(read('main-page-swipe.mjs'),/tabOrder.includes\(currentTab\(\)\)/);
 });
