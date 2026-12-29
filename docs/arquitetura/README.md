@@ -8,6 +8,8 @@ O site é uma **aplicação estática modular**. HTML, CSS, JavaScript ES Module
 
 A composição responsiva da partida V7 é implementada em `dist/v7-play.css`, `dist/approved-game-shell.mjs` e `dist/game-viewport.mjs`. Reaproveita controles e eventos nativos, move o botão Voltar sem cloná-lo e restaura sua posição quando o jogador sai. `app.mjs` apenas identifica visualmente o resumo vazio de Reflexos; a vitória e o progresso continuam sendo decididos pelos módulos existentes.
 
+A organização compacta usa `dist/v8-play-actions.mjs` e `dist/v8-play.css`, que movem os próprios nós sem tocar em eventos, estados ou motores. `dist/v5-selection.mjs` recolhe os atalhos opcionais em elementos nativos details/summary.
+
 Perfil (`dist/v5-personal.mjs`) é um dos cinco destinos principais e usa a rota `screen=profile`; o Ateliê usa `screen=profile&edit=1`. Minha mesa mantém seu filtro próprio no histórico de navegação. O shell permite deslizar entre os cinco destinos em áreas livres; controles e fases ficam protegidos. A edição usa rascunho local e grava somente `intuicao.profile.local.v1` ao salvar; não toca nas sessões, fases ou backup dos jogos.
 
 | Camada | Entradas | Responsabilidade |

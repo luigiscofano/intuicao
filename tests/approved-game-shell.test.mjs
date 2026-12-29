@@ -316,7 +316,7 @@ for (const game of Object.keys(GAME_PRESENTATION)) {
     if (f.advanced)
       assert.equal(
         f.advanced.parentElement.className,
-        "approved-secondary-actions",
+        "v8-more-body",
       );
     else {
       assert.equal(f.main.querySelector("#lg-advanced-toggle"), null);
@@ -392,6 +392,7 @@ test("presentation module only reads visual preference, without progress writes,
     "./logica/metadata.mjs",
     "./contextual-guidance.mjs",
     "./game-info-content.mjs",
+    "./v8-play-actions.mjs",
     "./quick-rule-diagrams.mjs",
   ]);
 });
@@ -460,8 +461,8 @@ test('lateral A preserva confirmação automática e a ordem essencial', () => {
     assert.equal(f.controls.confirm.hidden, true);
     const actions = f.section.querySelector('.approved-real-actions');
     assert.deepEqual(actions.children.map(node => node.className), [
-      'approved-primary-action', 'approved-history-actions', 'approved-restart-action',
-      'approved-secondary-actions', 'sidebar-help',
+      'approved-primary-action', 'approved-history-actions', 'v8-hint-slot', 'approved-restart-action',
+      'approved-secondary-actions', 'v8-more', 'sidebar-help',
     ]);
     f.update();
     assert.equal(f.section.querySelectorAll('.sidebar-signature').length, 1);
@@ -506,10 +507,12 @@ test('Como jogar usa disclosure original sem substituir eventos e estados', () =
   f.surface.querySelector('.stage-tools').append(rulesPanel);
   initApprovedGameShell(f.doc, f.win);
   assert.equal(rulesPanel.parentElement.className, 'sidebar-help');
-  assert.equal(rulesPanel.open, true);
+  assert.equal(rulesPanel.open, false);
   assert.equal(rulesPanel.ontoggle, onToggle);
   assert.equal(summary.attrs['aria-label'], 'Como jogar');
+  rulesPanel.open = true; // A abertura voluntária não é desfeita na próxima atualização.
   f.update();
+  assert.equal(rulesPanel.open, true);
   assert.equal(f.section.querySelectorAll('#ce-rules-panel').length, 1);
 });
 
@@ -684,4 +687,25 @@ test("retorno ao catálogo usa o mesmo nó no cabeçalho, e restaura a origem ao
   assert.equal(f.section.querySelector(".quick-rules-v2").open, false);
   f.win.location.href = "https://example.test/"; f.events.popstate();
   assert.equal(back.parentElement, initialParent);
+});
+
+test('opções compactas preservam nós, gabarito e histórico sem expor resposta', () => {
+  for (const game of ['light','pacto','foz','sintonia','repasse','mosaico']) {
+    const f=fixture(game);
+    initApprovedGameShell(f.doc,f.win);
+    const more=f.section.querySelector('.v8-more');
+    assert.ok(more);
+    assert.equal(f.controls.redo.parentElement.className,'v8-more-body');
+    assert.equal(f.controls.undo.parentElement.className,'approved-history-actions');
+    assert.equal(f.controls.redo.hidden,true);
+    if(f.controls.answer) {
+      assert.equal(f.controls.answer.parentElement.className,'v8-more-body');
+      assert.equal(f.controls.answer.hidden,true);
+    }
+    f.update();
+    assert.equal(f.section.querySelectorAll('.v8-more').length,1);
+    assert.equal(f.controls.redo.parentElement.className,'v8-more-body');
+  }
+  const source=readFileSync(new URL('../dist/v8-play-actions.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(source,/localStorage|sessionStorage|fetch\(|engine\.mjs/);
 });

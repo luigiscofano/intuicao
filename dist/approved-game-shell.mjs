@@ -6,6 +6,7 @@ import { VERSUS_GAMES } from "./versus/metadata.mjs";
 import { LOGIC_GAMES } from "./logica/metadata.mjs";
 import { GAME_GUIDANCE } from "./contextual-guidance.mjs";
 import { GAME_INFO } from "./game-info-content.mjs";
+import { resetCompactOriginalRules, simplifyGameActions } from "./v8-play-actions.mjs";
 import { quickRuleDiagram } from "./quick-rule-diagrams.mjs";
 
 // A composição visual reutiliza os nós dos controles: não duplica ações nem saves.
@@ -229,7 +230,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       ) {
         navigationHome.insertBefore(navigation, navigationNext);
       }
-      if (!active) { restoreCatalogBack(); doc.body.classList.toggle("board-first", false); return; }
+      if (!active) { resetCompactOriginalRules(doc); restoreCatalogBack(); doc.body.classList.toggle("board-first", false); return; }
       updateGameArt(artwork, game);
       setText(number, gameDisplayNumber(game) ?? presentation.number);
       setText(category, `${presentation.category} · ${presentation.name}`);
@@ -239,7 +240,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       );
       const surface = [...surfaces].find((node) => !node.closest("[hidden]"));
       doc.body.classList.toggle("board-first", Boolean(surface));
-      if (!surface) { restoreCatalogBack(); return; } // A seleção mantém seus próprios modos, mapas e importação.
+      if (!surface) { resetCompactOriginalRules(doc); restoreCatalogBack(); return; } // A seleção mantém seus próprios modos, mapas e importação.
       const workspace = surface.parentElement;
       const section = workspace.closest(".collection-lab, .lab");
       if (!section) return;
@@ -364,8 +365,10 @@ export function initApprovedGameShell(doc = document, win = window) {
       // Versus precisa da confirmação ao lado do tabuleiro, inclusive no celular.
       if (!versus)
         move(control("confirm"), panel.querySelector(".approved-primary-action"));
-      for (const name of ["undo", "redo"])
-        move(control(name), panel.querySelector(".approved-history-actions"));
+      for (const name of ["undo", "redo"]) {
+        const button = control(name);
+        if (!button?.closest(".v8-more-body")) move(button, panel.querySelector(".approved-history-actions"));
+      }
       const secondary = panel.querySelector(".approved-secondary-actions");
       // Reiniciar tem dois nomes históricos; ambos preservam o mesmo elemento e handler.
       if (!versus) {
@@ -391,12 +394,8 @@ export function initApprovedGameShell(doc = document, win = window) {
         if (versus && group.querySelector(`#${prefix}-confirm`)) continue;
         move(group, secondary);
       }
-      move(
-        prefix === ""
-          ? doc.getElementById("toggle-controls")
-          : control("advanced-toggle"),
-        secondary,
-      );
+      const advancedToggle = prefix === "" ? doc.getElementById("toggle-controls") : control("advanced-toggle");
+      if (!advancedToggle?.closest(".v8-more-body")) move(advancedToggle, secondary);
       const stageTools = surface.querySelector(".stage-tools");
       move(stageTools, heading.querySelector(".approved-heading-actions"));
       // Ajuda já foi incorporada no painel; o disclosure continua disponível e recolhido.
@@ -465,6 +464,7 @@ export function initApprovedGameShell(doc = document, win = window) {
           move(levelsButton, heading.querySelector(".approved-heading-actions"));
         }
       }
+      simplifyGameActions({ doc, section, panel, control, game, versus });
     } finally {
       observe();
     }
