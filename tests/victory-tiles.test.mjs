@@ -21,12 +21,12 @@ for (const game of campaigns) test(`${game}: motivo próprio na vitória, falha 
   assert.match(html,/Parabéns!/);
   const still=resultMarkup(game,true,{animate:false});
   if(currentCampaigns.has(game)){
-    assert(html.includes(`src="./platform-assets/game-emblems-v4/${game}.svg"`));
+    assert(html.includes(`src="./platform-assets/game-emblems-v7/${game}.svg"`));
     assert.match(html,/v5-celebration-motion/);
     assert.match(html,/victory-tiles-animate/);
     assert.equal((html.match(/class="victory-tile victory-tile-/g)||[]).length,4);
     assert.match(still,/v5-celebration-static/);
-    assert(still.includes(`src="./platform-assets/game-emblems-v4/${game}.svg"`));
+    assert(still.includes(`src="./platform-assets/game-emblems-v7/${game}.svg"`));
     assert.doesNotMatch(html,/campaign-motion/);
   }else{
     assert.match(html,new RegExp(`campaign-motion-${game}`));
@@ -59,7 +59,7 @@ test('vitória da campanha não altera palco, não espera timer e não se repete
   assert.equal(r.timers.size,0);assert.equal(r.classes.size,0);
   r.motion.show('light',true);assert.equal(r.writes,1);
   r.motion.clear();r.motion.show('light',true);
-  assert.match(r.host.innerHTML,/game-emblems-v4\/light\.svg/);
+  assert.match(r.host.innerHTML,/game-emblems-v7\/light\.svg/);
   assert.match(r.host.innerHTML,/v5-celebration-static/);
   assert.doesNotMatch(r.host.innerHTML,/campaign-motion-animate|v5-celebration-motion|victory-tiles-animate/);
   assert.equal(r.timers.size,0);
@@ -98,7 +98,7 @@ test('doze motivos históricos continuam próprios e a V5 usa os oito emblemas l
  const motifs = campaigns.map(game => contextualVictoryMarkup(game));
  assert.equal(new Set(motifs.map(svg=>svg.replace(/campaign-motion-[a-z]+/g, 'campaign-motion'))).size, 12);
  for (const markup of motifs) assert.doesNotMatch(markup, /https?:|<image|<text/);
- const actual=[...currentCampaigns].map(game=>resultMarkup(game,true).match(/src="([^"]+game-emblems-v4[^"]+)"/)?.[1]);
+ const actual=[...currentCampaigns].map(game=>resultMarkup(game,true).match(/src="([^"]+game-emblems-v7[^"]+)"/)?.[1]);
  assert.equal(new Set(actual).size,8);
  for(const url of actual){assert(url&&!url.includes('http'));assert(read('dist/'+url.replace(/^\.\//,'' )).startsWith('<svg'));}
  const v5css=read('dist/v5-feedback.css');

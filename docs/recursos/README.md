@@ -66,3 +66,8 @@ Os quinze SVGs do catálogo foram aprovados expressamente em 29/12/2026 e preser
 ## Ajuste V5 da fauna
 
 As duas máscaras SVG autorizadas preservam os desenhos originais e removem somente o fundo dos recortes de apresentação. São recursos derivados, inventariados individualmente, sujeitos aos mesmos direitos reservados da fauna. Não substituem sprites dos jogos.
+
+
+### Emblemas refinados e cartões por categoria
+
+Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com os fundos e a linguagem V4 preservados. Pacto, Quinhão e Estalo têm bytes idênticos aos originais; Renovo tem formas botânicas contínuas. O diretório V4 permanece como referência. O catálogo identifica Visual (verde), Lógica (azul) e Duelo (âmbar) por detalhes suaves no cartão e rótulos escritos.

@@ -21,7 +21,7 @@ test('as campanhas usam emblemas V5 próprios e preservam os motivos históricos
     const markup = resultMarkup(game, true);
     assert.match(markup, /aria-hidden="true"/);
     if (currentCampaigns.has(game)) {
-      assert(markup.includes(`src="./platform-assets/game-emblems-v4/${game}.svg"`));
+      assert(markup.includes(`src="./platform-assets/game-emblems-v7/${game}.svg"`));
       assert.match(markup, /v5-celebration-motion/);
       assert.match(markup, /victory-tiles-animate/);
       assert.equal((markup.match(/class="victory-tile victory-tile-/g)||[]).length,4);

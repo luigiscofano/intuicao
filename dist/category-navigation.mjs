@@ -183,7 +183,7 @@ export function initCategoryNavigation({ hideGames, refreshLightFeature, restore
     back.hidden = !playing;
     title.hidden = playing;
     const backupPanel = document.getElementById("progress-backup-panel");
-    if (backupPanel && !backupPanel.closest('#preferences-dialog')) backupPanel.hidden = playing;
+    if (backupPanel && !backupPanel.closest('#preferences-dialog, #preferences-page')) backupPanel.hidden = playing;
     if (filters) filters.hidden = playing;
     if (mesaOptions) mesaOptions.hidden = playing || libraryFilter === "all";
     if (editFavorites) editFavorites.hidden = playing || libraryFilter === "all";

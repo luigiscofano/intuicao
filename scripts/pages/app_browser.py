@@ -24,7 +24,10 @@ def check_emblems(cards, width):
                     overlaps(card.querySelector('small:not(.game-card-progress,.v5-card-category)').getBoundingClientRect(),el.getBoundingClientRect()))};
     }))""")
     assert len({icon["url"] for icon in emblems}) == 15
-    assert all(icon["valid"] and "/game-emblems-v4/" in icon["url"] for icon in emblems), emblems
+    assert all(icon["valid"] and "/game-emblems-v7/" in icon["url"] for icon in emblems), emblems
+    families=cards.evaluate_all("nodes=>nodes.map(n=>({family:n.dataset.v5Family, color:getComputedStyle(n).borderTopColor, height:n.getBoundingClientRect().height}))")
+    assert len({v["family"] for v in families}) == 3 and len({v["color"] for v in families}) == 3
+    assert len({v["height"] for v in families}) == 1
     assert not any(icon["overlaps"] for icon in emblems), emblems
     assert all(icon["width"] == icon["height"] == (64 if width < 761 else 66) for icon in emblems), emblems
 
@@ -52,12 +55,14 @@ def run(browser, root, output):
                 assert page.locator("[data-app-tab=mesa]").get_attribute("aria-pressed") == "true"
                 page.locator("[data-app-tab=jogos]").click()
                 page.locator("[data-app-tab=offline]").click()
+                assert page.locator("#app-install-page").is_visible()
+                assert page.locator("dialog[open]").count() == 0
                 page.wait_for_function("navigator.serviceWorker.controller!==null", timeout=120000)
                 page.wait_for_function("document.querySelector('#app-offline-status').textContent.includes('preparados')")
                 page.screenshot(path=output / "instalacao-offline.png")
                 page.locator("#app-install-close").click()
             else:
-                assert page.locator(".app-dock").is_hidden()
+                assert page.locator(".app-dock").is_visible()
                 assert page.locator(".games [data-info-game=light]").is_visible()
             page.locator(".games [data-game=light]").click()
             page.locator("#light-first-phase").click()
@@ -80,7 +85,7 @@ def run(browser, root, output):
                 page.goto(root + "pulso/", wait_until="networkidle")
                 assert cards.count() == 15
             assert not errors, errors
-    print("PWA: 15 jogos e emblemas V4 conferidos; navegação real, cache offline, rotas e desktop/mobile conferidos.")
+    print("PWA: 15 jogos e emblemas V7 conferidos; navegação real, cache offline, rotas e desktop/mobile conferidos.")
 
 if __name__ == "__main__":
     output = Path(sys.argv[2])

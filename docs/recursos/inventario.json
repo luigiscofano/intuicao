@@ -208,6 +208,265 @@
   },
   "assets": [
     {
+      "path": "dist/app-icons/icon-180.png",
+      "sha256": "5cb654ed7e27f915dbb5c5b1abf967b12f77e7003296397d0acfaa2ba10eb05a",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-192.png",
+      "sha256": "8b870442ef5ab92bd474b886d998dc22a26c839b0d41bbfef80eddf4822e95b0",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-512.png",
+      "sha256": "340e4241ea34672d67c22cb507c46655a52ee517a7f931afa18f7bf8fdcb0557",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-maskable-512.png",
+      "sha256": "5e451381cb4c911d703ab29ce6fe578663017e81d01892b7a7f9596c416ff0a1",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/assets/desvio-aiij.svg",
+      "sha256": "f7dafedbad13a9388d00924f73b24dd5ac887851f4cabe2ec305b23d63dc6a44",
+      "group": "desvio-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/jogos/desvio/visual-oficina.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/assets/fonts/literata-latin-variable.woff2",
+      "sha256": "a8af49fe17d1a999af4633f6326ec02752a8bc7b5bb03749dc563a85882fad3b",
+      "group": "tipografia_c",
+      "status": "cleared",
+      "rightsHolder": "The Literata Project Authors",
+      "license": "SIL Open Font License 1.1",
+      "permissionEvidence": "docs/tipografia.md e licenças em dist/assets/fonts/"
+    },
+    {
+      "path": "dist/assets/fonts/source-sans-3-latin-variable.woff2",
+      "sha256": "2df462866ece7b67d05b1477ea807e3a85210863260a4ccdc392223552962a1a",
+      "group": "tipografia_c",
+      "status": "cleared",
+      "rightsHolder": "Adobe; subconjunto renomeado Intuicao Interface",
+      "license": "SIL Open Font License 1.1",
+      "permissionEvidence": "docs/tipografia.md e licenças em dist/assets/fonts/"
+    },
+    {
+      "path": "dist/assets/tabuleiros/acorde.png",
+      "sha256": "effbc4067b78fce07984a372f7a29b980e585bb77b51920c1eb769b16526a184",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/broto.png",
+      "sha256": "22cd0dfdc9779206977e42042fac5b8accb65b395121bcb1a0d1de56c0f62a71",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/cerco.png",
+      "sha256": "52f7b1a57214a88acd1b6f2983883695886b7a651346a7026f1ac8e147c4fb50",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/cut.png",
+      "sha256": "743fb0f34458589554e0bd48ed07d5f3bb15028b0146c64dce88c6c6f414f156",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/desvio.png",
+      "sha256": "4214c6af84336f6c090502338d79263f5f012a87e5d7d8d8289d6057d37740e3",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/elo.png",
+      "sha256": "861fe9ca10d16d4e98ff08e124ad693d1b43b11c198fc8e2f71c49b8e7e128b5",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/estalo.png",
+      "sha256": "01a491d6e233d15afdac522cfe3323c106ce90fb90aee932f6d979e4df2029de",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/foz.png",
+      "sha256": "8b9069f533532567c07f3f70bf4425e711d120eaf4d903a3e8a4b262450787c6",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/light.png",
+      "sha256": "ef2cd293f5e7b18b32b36690dd093496647f0c1dd1decccde9bbe3232014ddf7",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/mirante.png",
+      "sha256": "aef77a59bd4e55a4c50f6fb4797a303caadf8a25161dba06818b45698418f279",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/mosaico.png",
+      "sha256": "caad4d6ec7666e7d0bfe0391203e349eaf77adf0cc53a963e2450adae819cc44",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/pacto.png",
+      "sha256": "ae401fa051ec438c2fc03740515508fd7f8b6e49d8b92a23c8b6a25acabba4b1",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/prumo.png",
+      "sha256": "b887b7f26b1345d304b48982d9c333c05b3ae39aa2116a8e6ce596158fe5b2d9",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/pulso.png",
+      "sha256": "ab05d328968d0df8ff4adad0f3648521317d6920f461dfb809c33456178c03d2",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/quinhao.png",
+      "sha256": "8cafce788c3e371357f228894dd8d06f027cab9d921ba9bc0df6e16fe3138411",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/refugio.png",
+      "sha256": "f05217f94744cfad4dcbfb9f48cd0f9e65be28f6940c049c037ccc624d887ffd",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/renovo.png",
+      "sha256": "3fd51ac6b507fbdf66a3e50b957241aa92bae8749ce1b1c451734223da857ced",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/repasse.png",
+      "sha256": "c7d46fad18f869b2dbbb7cc1e19ac53f01f8ed1e980d7320591d4b4c66455ef2",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/assets/tabuleiros/sintonia.png",
+      "sha256": "25b809847c0df63c19736ee9157bcaaec9119b08baae3a9859dbc08d3d604614",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/docs/quinhao-frutos.svg",
+      "sha256": "dac7cbff367d3328c6df081d3885a1a327958fdb4814ef35b564d6b6dfae7d65",
+      "group": "quinhao-frutos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/versus/games/quinhao/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/acorde-aiij-aprovada.svg",
+      "sha256": "60771078beaef592e688d7c2d2d2563c81c0d0cbe9426849b90b97a22a6e5917",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
       "path": "dist/platform-assets/active-flower.svg",
       "sha256": "6f68f0aba69d63be53952963ba3074e182d9d45d085c3eae354bce208fc0baf7",
       "group": "identidade",
@@ -216,6 +475,36 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/recursos/declaracao-autoria.md",
       "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "dist/platform-assets/broto-aiij-aprovada.svg",
+      "sha256": "83e9259e6c3a8a0614b2e2fec961ce83b7fede70151180b4f9776c9268f83685",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/cerco-aiij-aprovada.svg",
+      "sha256": "cad0963ecd62a3cf25433aef27bba860ae0ec03d5e4043fcc8d300a8e6d7d3a3",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/conquistas-selo-botanico.svg",
+      "sha256": "a28e3ef5b1d803ddfe9675506f2b25a58e644aa276466c141d7735a90e93dbb5",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/qa/selo-conquistas-2026-11-13.md",
+      "reviewBasis": "owner-approved-original-vector-design"
     },
     {
       "path": "dist/platform-assets/content-frame-curve-left.svg",
@@ -278,6 +567,36 @@
       "reviewBasis": "owner-declaration"
     },
     {
+      "path": "dist/platform-assets/cut-aiij-aprovada.svg",
+      "sha256": "332969a072d85b6f2e1de8eedeac90a34b5f5b4573782415108554c4d7f75ef6",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/elo-aiij-aprovada.svg",
+      "sha256": "fa2108ce5d7d48fa29b48637bbbb82d7a3424a4a5807cb0d91bf9a8c9b10a414",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/estalo-aiij-aprovada.svg",
+      "sha256": "5796d5ae6cdf5bf1f3d51a77c384340eec1509578d2abb70f51814c8b021ac52",
+      "group": "aiij-estalo-aprovada-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-estalo-rosacea.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
       "path": "dist/platform-assets/fauna-green-original.png",
       "sha256": "b3616f1c1d48d13083194c2a6e09155ea59b1261b4f2c05ec603cc54d4e2c7cb",
       "group": "fauna",
@@ -286,6 +605,26 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/recursos/declaracao-autoria.md",
       "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/front.svg",
+      "sha256": "b4a7ea30a80ecc93c052ad4224925fee588de31fc7eb8c074a8b3af71af6cb20",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/side.svg",
+      "sha256": "9e509e907cee603b55f35eefdaabb8cc089bd7b5ea81f108899187838845fdef",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
     },
     {
       "path": "dist/platform-assets/fauna-side-original.png",
@@ -378,6 +717,326 @@
       "reviewBasis": "owner-declaration"
     },
     {
+      "path": "dist/platform-assets/foz-aiij-mosaico.png",
+      "sha256": "2c91dd8942dbb459a36f4a2b9fa40d2894c661efc8045da8434d4e2875cff86a",
+      "group": "foz-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "MIT (arte vetorial original em código, nos termos do projeto)",
+      "permissionEvidence": "docs/qa/foz-visual-aprovado-2026-11-12.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/foz-aiij-mosaico.svg",
+      "sha256": "e4382eeaa2354356abc3b781b0471333faafad53d6b407f069f34a88cbd4c279",
+      "group": "foz-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "MIT (arte vetorial original em código, nos termos do projeto)",
+      "permissionEvidence": "docs/qa/foz-visual-aprovado-2026-11-12.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/acorde.svg",
+      "sha256": "fbf87f984eb98bc09899c278f16bb124ff08bfc1addfdd375612221b48f9df64",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/broto.svg",
+      "sha256": "fc9fd00d06440055d1db144e59e945b0e2380e36b6047e47d4fb4c26e3c6011c",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/cerco.svg",
+      "sha256": "95234c67ae25664b6dd3140b7f2c0642922e6c3918ab21063b19b39c950757f4",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/cut.svg",
+      "sha256": "45506f7820d2a437db639ec42b06eec2f2c74b79f81ee26093dbd4847e592abb",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/desvio.svg",
+      "sha256": "9f59e4efb90bca1ae5f55d58ecd93e7f7889178d9d4d961473d55b90a1db4564",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/estalo.svg",
+      "sha256": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/foz.svg",
+      "sha256": "163601ff81ece5c1de3407edc99194cbe8148a44e6a0288c16e873fe78b076be",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/light.svg",
+      "sha256": "99979ea1e6d25b13448f25ec1a7f75eb1b9aca93b0332188a1c7d93121228d40",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/mosaico.svg",
+      "sha256": "18df0df8283bf202c314ac077d65ff350af92aaa031dadfc4ccbf562017224be",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/pacto.svg",
+      "sha256": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/quinhao.svg",
+      "sha256": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/refugio.svg",
+      "sha256": "7f106a2f2baa1ca626eb7af620a4161abfbbf17d0be9f0372f8c32b9c04a240d",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/renovo.svg",
+      "sha256": "3361dcc74730ba21dd32ea8b570d09afb28845296af9f2c4c4587393bd39e379",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/repasse.svg",
+      "sha256": "bc8c5f6971d4bc8e3f180fcf148a9cd0e354d4f65664438d1ee429fe1aea03b6",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v4/sintonia.svg",
+      "sha256": "3c25c6adcd1e61c38297d3c70094caf884c74cd2588fc61630f137c0af0b552a",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/acorde.svg",
+      "sha256": "3dea87d93d74e29b819362a220abc399a0040c4ed8287995898c526250b49e6a",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/broto.svg",
+      "sha256": "d7f1af4cf14039daf0cb17f5ae6ceef8f94e5dacae8a528fed9278d6ce992535",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/cerco.svg",
+      "sha256": "50eab59933c67b1870b728519f00edf6d23bbab1ff66f58f0d95636dd8fa4737",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/cut.svg",
+      "sha256": "b965983a8dba5352b83006fbb018aae745aba00a4561ef786c35eda631299c4e",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/desvio.svg",
+      "sha256": "9a53a8e545d2ad47c894452b3c718be16e8d07efc8b21e728057ac741d816226",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/estalo.svg",
+      "sha256": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/foz.svg",
+      "sha256": "402e6f410f456b83ea79ca494837f9d84d855a366ebb002d114763782142fca0",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/light.svg",
+      "sha256": "e05470e51ade082c21986a02e7edc852173bf71bcb11d9a66d8b28c85cce2d9f",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/mosaico.svg",
+      "sha256": "b50d5afd813c2ec118fa8b3b2b80765195978767838ac8d9b36ea141959bb2f9",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/pacto.svg",
+      "sha256": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/quinhao.svg",
+      "sha256": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/refugio.svg",
+      "sha256": "97b14a08e37fc98fe63b200343a0c93b908d765de345ec2e55bd82e083c73cdc",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/renovo.svg",
+      "sha256": "49b1cdecbd19a14e3ce820911813407bcb187d9289262509b6397cdbed7843cb",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/repasse.svg",
+      "sha256": "29c61418711f88b13cb19fe2502a0b135e9d129f2d45b7de6fd40e1bd8fa6857",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
+      "path": "dist/platform-assets/game-emblems-v7/sintonia.svg",
+      "sha256": "899766adcb40419a1deb0691403c741fe36052433b89ee92f5ba7d1363cd331b",
+      "group": "identidade",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Aprovação expressa de Luigi em 29/12/2026 da revisão dos 15 emblemas, incluindo refinamento de Renovo; Pacto, Quinhão e Estalo permanecem idênticos aos V4."
+    },
+    {
       "path": "dist/platform-assets/header-tree-frame.svg",
       "sha256": "2905f656215c19c7c95ddae3357e02886aed8f8262e922ff23f0cecf19aaeaa9",
       "group": "identidade",
@@ -406,6 +1065,36 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/recursos/declaracao-autoria.md",
       "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "dist/platform-assets/intuicao-app-icon-32.png",
+      "sha256": "6c5cad9cbe2b04a774fd5d0a998d49484995e4ae754c7f85d86c30b6bc0a492b",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/intuicao-app-icon.svg",
+      "sha256": "3482dd083c29471eb723610a8a747f0e5cad2f05db707cf237c3137a5dbdff61",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/intuicao-logo-azulejos.png",
+      "sha256": "cc0276810a73b1339bb53e9b881aab8f0dfc4e576c02b6b1aac08530f89c4161",
+      "group": "logo-site-azulejos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/logo-site/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     },
     {
       "path": "dist/platform-assets/intuicao-logo-original.png",
@@ -558,6 +1247,56 @@
       "reviewBasis": "owner-declaration"
     },
     {
+      "path": "dist/platform-assets/light-aiij-aprovada.svg",
+      "sha256": "6fa58f891a6972ad72c79bd83297d3a6d04d931b97c340993bdbb1b9da9dcc38",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/mirante-aiij-a.png",
+      "sha256": "4fccbebc14edaaac7ccd35186d2eac17e7f604c48400daa70ba3482a54b02ccb",
+      "group": "mirante-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/mirante-renovacao-2026-11-12.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/mirante-aiij-a.svg",
+      "sha256": "9ea6372be15be43a5b191c6e0df475456a229c10b2b1c4b5e970a55092d39447",
+      "group": "mirante-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/mirante-renovacao-2026-11-12.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/mosaico-aiij-aprovada.svg",
+      "sha256": "b2fa6f7636a81d57335ee01c4f1ec5496a3422164e4c1f341bcb7729da6619e0",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/pacto-aiij-aprovada.svg",
+      "sha256": "68a78e95ac66cea2ef03fd36b70ed0311660fc8f8ef6b6d438d3b8c4c2fe9b2d",
+      "group": "aiij-tres-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
       "path": "dist/platform-assets/paper-marks.svg",
       "sha256": "4fca27f70866cc7bb85bf5325f8d0f5271fdd21982eda9055b40bb3fb527e534",
       "group": "identidade",
@@ -568,6 +1307,26 @@
       "reviewBasis": "owner-declaration"
     },
     {
+      "path": "dist/platform-assets/prumo-aiij-aprovada.svg",
+      "sha256": "58ac7896f9d5e4fb12b98d186e2a858370b21251ed0e4f5fdc8aac4a89dd3a19",
+      "group": "aiij-tres-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/pulso-aiij-azulejo.svg",
+      "sha256": "b5af61c6053598c7d48a7855b32cbaa43973d4cf474226e83bf6a3b15b1ad388",
+      "group": "pulso-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/pulso-identidade.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
       "path": "dist/platform-assets/quiet-garden.svg",
       "sha256": "6af3f9a28fcdb81112855a325d2c00ab0362f20b7d9a15028f3e4265f2e6926e",
       "group": "identidade",
@@ -576,6 +1335,66 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/recursos/declaracao-autoria.md",
       "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "dist/platform-assets/quinhao-aiij-aprovada.svg",
+      "sha256": "77808d50e733bfbdc62395c794a1b1765bf585180e2dbbe0135ed384af25612a",
+      "group": "aiij-tres-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/refugio-aiij-folhas.svg",
+      "sha256": "8fdf1f571d2da7e4b12bebeeaea9b3bef9ce98a162b1833eac47123510e2f272",
+      "group": "refugio-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/logica/games/refugio/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/renovo-aiij-c1.png",
+      "sha256": "01cec34f888ef2f33608ba871266a4b20d542770f29dc630faf960fb96b98d54",
+      "group": "renovo-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/qa/renovo-tracado-aprovado-2026-11-12.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/renovo-aiij-c1.svg",
+      "sha256": "090add284b06ca39c7ab504a599559aba1779f6ba9e38e787a31fee49e637b60",
+      "group": "renovo-aiij",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/qa/renovo-tracado-aprovado-2026-11-12.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/repasse-aiij-aprovada.svg",
+      "sha256": "b737613cb322be82f5ef05b2e97ee4a5765d42ca6539d4911f51b5b10fe806b9",
+      "group": "aiij-aprovadas-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
+    },
+    {
+      "path": "dist/platform-assets/sintonia-aiij-aprovada.svg",
+      "sha256": "20e85ebe574c8660a3b251f936599d9f75ddfe2d75b7ef5befe4a505cb959c25",
+      "group": "aiij-sintonia-aprovada-20261116",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/aiij-sintonia-conceitual.md",
+      "reviewBasis": "owner-approved-original-vector-composition"
     },
     {
       "path": "dist/platform-assets/soft-crown-left.svg",
@@ -596,6 +1415,106 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "docs/recursos/declaracao-autoria.md",
       "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "dist/platform-assets/tiles/blue-br.png",
+      "sha256": "a4f9507a742ab46125d0e7a44961c19a657a3e5630cdab967b1ecd6004a2331d",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/blue-tl.png",
+      "sha256": "09176be237dadff8d7f520409b72da3c20e701b2087c60b7dd6dde83db9216e5",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/game-gold-br.png",
+      "sha256": "2440d190d6bbe03af05c312feb8c493895eb3cbc4a58f4fc3f3528b4b8350c40",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/game-gold-tl.png",
+      "sha256": "21c31e435da849b8d7ea18e35a464ca5a65657d433116d306d9d32980ba66182",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/game-green-tl.png",
+      "sha256": "df682a0bb0ef2872f9bc2bcf9b7bc614c7bf7abafffef18e539d80e12aebc075",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/gold-bl.png",
+      "sha256": "210ceb10734819dd6681aee5c3612e0cee7cf299cec62a4701bfc0a4c157c574",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/gold-br.png",
+      "sha256": "fd4ac9b049d3ae4c2de2dada77b1c224746aa6b10afac89a496cad731a9fe704",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/gold-tl.png",
+      "sha256": "346d21fe27379fb397475fd9f2f298c43649a0741db0bce576767aa67222c42a",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/green-br.png",
+      "sha256": "c13945e61bf50af3ec57ff696458b286c65459d9dcf68b1548a9bb1f8c88fc40",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/platform-assets/tiles/green-tl.png",
+      "sha256": "84fec7548770602720f8da0c88044a1bb5d625c2727bd71875a18a8708468144",
+      "group": "azulejos-geometricos",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
     },
     {
       "path": "dist/platform-assets/tree-canopy-diverse.svg",
@@ -1058,820 +1977,13 @@
       "reviewBasis": "owner-declaration"
     },
     {
-      "path": "docs/imagens/jogos/broto.jpg",
-      "sha256": "4a4dd972e97b0da048d913ebde867cd6ba0297dd689872268013739424f6e2a7",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/cerco.jpg",
-      "sha256": "cdbdce774079020f3d8625c7bcab5c474c8315347376a89bb0061a74f70161f8",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/corte.jpg",
-      "sha256": "aed20e82ab5029d42cc23f74cc9be2a7e28f1887d6663561c04266edb76f3d6a",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/desvio.jpg",
-      "sha256": "f2b18c717f5feb119ff716487583310c560cb6bf677e327f446769b913f9a20a",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/elo.jpg",
-      "sha256": "e72def4850962467016be12d55302cba012e5a768b4c51dfe25790ab2a443165",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/orbita.jpg",
-      "sha256": "c6ab9f96f1759da415fcd01da6cb79051053f5f6caee262f67a300a3e70176f2",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/pacto.jpg",
-      "sha256": "10768b87a2c5634d2df5ca31c427c879df14f8c4a08857469b67ab6ac9491f86",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/prumo.jpg",
-      "sha256": "595d8a07f5d78614f9702f78850427f864a470f76245509a8f156aeb5b87d338",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/reflexos.jpg",
-      "sha256": "20764cc46c1e050f62dbc0bbdbe4b86afb02cf34f5c4d295c27ad0b798432620",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/repasse.jpg",
-      "sha256": "529886e8f35258ab747836817e12deab71f2230faeedfb383de22080eb7c8fc4",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/jogos/sintonia.jpg",
-      "sha256": "f5d03edfc08af750941c7b7a485bb8c4f123878e4bf001974028ea41e77bcebb",
-      "group": "galeria",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/intuicao-botoes-lado-a-lado-1792946069816.jpg",
-      "sha256": "2726f2e25b1f8003e39d0ea05de0b2b1476c4e21ebcb260ad808cb4b3bfd5554",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/intuicao-cabecalho-unificado-1792953556927.jpg",
-      "sha256": "b6b85b5324e50f34d0f3acf9d78013fdd2397cc858f5f23c5bc1cf91019a52d3",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/intuicao-regras-abertas-1792953584595.jpg",
-      "sha256": "154b7dfbf7894368dbb899d59aca7d3d77efc5881733f59cc706681621201d89",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/intuicao-reinicio-instantaneo-1792950788305.jpg",
-      "sha256": "f1da90237cea3ab8b7c51d51260a2be1a88921dd68bef4ea796718e3154f93ed",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-desktop-2026-10-25.jpg",
-      "sha256": "2a899a34ba4cef5d3f8f68a8bd27184800cb8c710f3a6c55ef4de05370851d69",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-simbolos-2026-10-25.jpg",
-      "sha256": "e4d195f2300acb5af3fad884494dad5afa695d96dfc07d3e71ef067b6020dcf1",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-1.png",
-      "sha256": "5c038eeec8bfa445d75459bce58f1e223fc402e13323540db163eba8e9ec0f43",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-1.svg",
-      "sha256": "1162c43c4d6ac77e934d54909c01fb4789751b06a4e439b2fa43f9e3bf742810",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-2.png",
-      "sha256": "fbf3447a568c2bc9d4f4af58138d1e25319a52f1af0ba1000f0ba81a991af33b",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-2.svg",
-      "sha256": "2252759e8850f40dee52be2c7092dc48be7881323d4f8a51314615e2280f3e75",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-3.png",
-      "sha256": "3c10ef97572c8489dfd164b55d07ed4b6ce2f4dd8b74f7863d77b4bc6d3d3162",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-3.svg",
-      "sha256": "2806739bf8eade5967c39f89dc3449c5463b7a02631ef6dbd6e4580acaf0dfc2",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-4.png",
-      "sha256": "a03f1d07cb09a603c9a6c854c442ae32b27684a76a330ef9c4ac7d9d54cfd77d",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v2/contact-sheet-4.svg",
-      "sha256": "c5a9f8fe2b829cc7b407fd4931e0b28abf3c069af086e429c6532836852ecdd6",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-1.png",
-      "sha256": "5f5741b23e590ddc9e1f8c87ff739eb4087e0dcc2989d2e1a53a395ca3a377b7",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-1.svg",
-      "sha256": "063b6fd12326d653348839d7300019f0590a14050a398a66e55a575c5401b146",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-2.png",
-      "sha256": "8343bfe92672fbfe997ef0f250a3f7ea6f0e8c4df6a9d98f7a79ff635b8230a9",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-2.svg",
-      "sha256": "788264334544339c392678fee667e97269b63b74eac674d52700769322ed2bc5",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-3.png",
-      "sha256": "ceac0a255b660e220913763200256c855cd94191805b767da8d224f07945288e",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/orbita-v3/contact-sheet-3.svg",
-      "sha256": "95a9c2105cbc6800cb9e199a849fda1c95940c1e039573a018e8894eb7194399",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/prumo80-10x10-desktop.png",
-      "sha256": "df7207f2d27032f2d36f1901e8abc91a5803c970236a4c51cf0c2e7396cc528c",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/prumo80-10x10-win.png",
-      "sha256": "0a96cc999d9b2d0d167d458c2910347e8c473a40d938ade7b53134e1f7afa4b2",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-15.svg",
-      "sha256": "cabbfa84d850ac8b629dae352a0105e98895d689292170d07d239e0ad614f707",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-31.svg",
-      "sha256": "920eed195dc3e77ee29798828d6f5d335f81fa92bcdd03398a71bed9708e01e9",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-46.svg",
-      "sha256": "dc8d31faa6dd5e41fca0e77dbd2efdcfe2d97b4dd00cd6de02219495288815c7",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-53.svg",
-      "sha256": "8fc1ef07b84f94163fb4c2cb508f213c35b94ab6b9fe872e201c5f9387e813e9",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-64.svg",
-      "sha256": "3b3efb8f96b3f0968c99be5389eca397cdd583d3614c4f850afbf199e8ae9f93",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-72.svg",
-      "sha256": "c57d222d91710ec6a4133a2efa89cbafc8e7f1d4c594e2e803bd4c408565cf3f",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/reflexos-spacious/comparacao-78.svg",
-      "sha256": "26dbead756dd430d31c28d19db4af8a65e7f10c8b6084d4f62301933ac082cf4",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/repasse-desktop-1792949728100.jpg",
-      "sha256": "37188f0be2efb1111dff62efbbbdba409031c6f734cb7755f30e00a749842500",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/repasse-mobile-1792949692761.jpg",
-      "sha256": "7c12a82d0208a42bbf6087516d09ab5329da97b67299b67d60d2a96d709d4878",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/repasse-sem-inspecao-1792952020746.jpg",
-      "sha256": "1e839f0205605a8890ef6ce74aa02abda487c1221ac38dd14232bf4b37684536",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/repasse-sem-inspecao-1792952031800.jpg",
-      "sha256": "b898cb2ab47a71fe54c49ba5a874ce849c8b913095cdd2da3617fbdbd985d189",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/repasse-sem-textos-auxiliares-1792954802846.jpg",
-      "sha256": "81d02ebd3ea36c1fad07d90b7baa67c0e559f46e1616a17f66eef726fb42fd35",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/sintonia-interface-simplificada-1792954298756.jpg",
-      "sha256": "2aa875d4d56f14e14f6f0a8857f07916327b7a854691315ad89f65dc69aaf6be",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/sintonia-preview-1792944343794.jpg",
-      "sha256": "981ca3c03b0b5ed00c8b362af46755c5361248b47da9decd81da27b23e63fddf",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/sintonia-selecao-1792945221804.jpg",
-      "sha256": "82e3fad973534b5c9f0feddf766db2aec0b9c6803fd376aed17d4517d4488bd3",
-      "group": "documentacao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
-      "reviewBasis": "owner-declaration"
-    },
-    {
-      "path": "docs/imagens/logica/divisa.svg",
-      "sha256": "e5e774e49a9c04c4176dab5876481cfc716cad8c26ade8413430ac49588664be",
-      "group": "logica-programatica",
+      "path": "docs/identidade/app-futuro/intuicao-app-branco-1024.png",
+      "sha256": "45eea1261c08bbf4468c95e936136c192e0b598e18a9d5a30292585b67b827f8",
+      "group": "icone-app-futuro",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/logica/foz.svg",
-      "sha256": "a72185786edca561fa86d0391c578f1e151bf58d85ec31b96df9e423ce948124",
-      "group": "logica-programatica",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/logica/mirante.svg",
-      "sha256": "216ae2cb2248f48c8cfea13fc5882d6de4f5c095041caa070d0a97fbc118ac78",
-      "group": "logica-programatica",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/logica/pulso.svg",
-      "sha256": "a50452650d44d359f02563bd78f2d203610db9fcfce5d3caa1085a2fa9a1103c",
-      "group": "logica-programatica",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/logica/refugio.svg",
-      "sha256": "335b9aa30b6c42db7185b4503a69ef12db4f99e34e4bbae67ff87d0dafae3b96",
-      "group": "logica-programatica",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/logica/renovo.svg",
-      "sha256": "4530f3d80c7127913e782f135f90ad36877abf38038733b5e6ae160d9534acb3",
-      "group": "logica-programatica",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/logica/README.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "docs/imagens/versus/acorde.png",
-      "sha256": "8fc7b3a8e84151c97b5e145a76d1874db42f5ae9339d727205950da1a4f5a601",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/dobra.png",
-      "sha256": "bc8f3579430236a338246bb1b35ef2e053c838907f0339c9a67d5011ef900d99",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/enlace.png",
-      "sha256": "abed16b92ff26736ccc051773cdb92ddcb1b241071bab4b4aa8e7ac051e69a98",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/estalo.png",
-      "sha256": "4ca80c810ec01e52797e1bc2d8d6d9b6ee069a765ed5d8c0118303f9b3d0c71b",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/lastro.png",
-      "sha256": "991a8df7e2867b53dcbf7ef67fb4330e638e1fc867e6f2a790bf45734f93ccb5",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/mosaico.png",
-      "sha256": "2aa5c53faa220638604bc9cda1d6e85d2f7c26f42f9e763cb6ae35c640b64635",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/quinhao.png",
-      "sha256": "12e225f0957a1f0e4d3e0f38a2166bb1d4283cfd2e9ee1c0edc91d3cbbf1b0c6",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/vazante.png",
-      "sha256": "7ddba5e89d1d3b627c8d283bbda0ad41d163718fe72ad27a12c4622bbd4d601a",
-      "group": "versus-conceitos",
-      "status": "pending",
-      "reviewBasis": "concept-plates-requested-by-owner"
-    },
-    {
-      "path": "docs/imagens/versus/lastro-interface.png",
-      "sha256": "712834eec27c8d3c1941ed875c456d9f3583229345ffef243a13031f782cbfd8",
-      "group": "versus-interface",
-      "status": "pending",
-      "reviewBasis": "implementation-preview-capture"
-    },
-    {
-      "path": "docs/imagens/conquistas/galeria.png",
-      "sha256": "dea5b5465c43e668694544962367e73095c56cc354abf2e575e0b609c18816fd",
-      "group": "conquistas-emblemas",
-      "status": "pending",
-      "reviewBasis": "implementation-preview-capture"
-    },
-    {
-      "path": "docs/imagens/conquistas/emblemas.svg",
-      "sha256": "2d8c666442d67cacfe7be62df838fe2ce003841c834c91ec54fdab0d6d86a881",
-      "group": "conquistas-emblemas",
-      "status": "pending",
-      "reviewBasis": "original-vector-emblems"
-    },
-    {
-      "path": "dist/platform-assets/tiles/blue-br.png",
-      "sha256": "a4f9507a742ab46125d0e7a44961c19a657a3e5630cdab967b1ecd6004a2331d",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/blue-tl.png",
-      "sha256": "09176be237dadff8d7f520409b72da3c20e701b2087c60b7dd6dde83db9216e5",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/game-gold-br.png",
-      "sha256": "2440d190d6bbe03af05c312feb8c493895eb3cbc4a58f4fc3f3528b4b8350c40",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/game-gold-tl.png",
-      "sha256": "21c31e435da849b8d7ea18e35a464ca5a65657d433116d306d9d32980ba66182",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/game-green-tl.png",
-      "sha256": "df682a0bb0ef2872f9bc2bcf9b7bc614c7bf7abafffef18e539d80e12aebc075",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/gold-bl.png",
-      "sha256": "210ceb10734819dd6681aee5c3612e0cee7cf299cec62a4701bfc0a4c157c574",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/gold-br.png",
-      "sha256": "fd4ac9b049d3ae4c2de2dada77b1c224746aa6b10afac89a496cad731a9fe704",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/gold-tl.png",
-      "sha256": "346d21fe27379fb397475fd9f2f298c43649a0741db0bce576767aa67222c42a",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/green-br.png",
-      "sha256": "c13945e61bf50af3ec57ff696458b286c65459d9dcf68b1548a9bb1f8c88fc40",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/tiles/green-tl.png",
-      "sha256": "84fec7548770602720f8da0c88044a1bb5d625c2727bd71875a18a8708468144",
-      "group": "azulejos-geometricos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/transparent-tiles-2026-11-12.md",
-      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/foz-aiij-mosaico.png",
-      "sha256": "2c91dd8942dbb459a36f4a2b9fa40d2894c661efc8045da8434d4e2875cff86a",
-      "group": "foz-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT (arte vetorial original em código, nos termos do projeto)",
-      "permissionEvidence": "docs/qa/foz-visual-aprovado-2026-11-12.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/foz-aiij-mosaico.svg",
-      "sha256": "e4382eeaa2354356abc3b781b0471333faafad53d6b407f069f34a88cbd4c279",
-      "group": "foz-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT (arte vetorial original em código, nos termos do projeto)",
-      "permissionEvidence": "docs/qa/foz-visual-aprovado-2026-11-12.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/renovo-aiij-c1.png",
-      "sha256": "01cec34f888ef2f33608ba871266a4b20d542770f29dc630faf960fb96b98d54",
-      "group": "renovo-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/qa/renovo-tracado-aprovado-2026-11-12.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/renovo-aiij-c1.svg",
-      "sha256": "090add284b06ca39c7ab504a599559aba1779f6ba9e38e787a31fee49e637b60",
-      "group": "renovo-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/qa/renovo-tracado-aprovado-2026-11-12.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/mirante-aiij-a.png",
-      "sha256": "4fccbebc14edaaac7ccd35186d2eac17e7f604c48400daa70ba3482a54b02ccb",
-      "group": "mirante-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/mirante-renovacao-2026-11-12.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/mirante-aiij-a.svg",
-      "sha256": "9ea6372be15be43a5b191c6e0df475456a229c10b2b1c4b5e970a55092d39447",
-      "group": "mirante-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/mirante-renovacao-2026-11-12.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/refugio-aiij-folhas.svg",
-      "sha256": "8fdf1f571d2da7e4b12bebeeaea9b3bef9ce98a162b1833eac47123510e2f272",
-      "group": "refugio-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/logica/games/refugio/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/docs/quinhao-frutos.svg",
-      "sha256": "dac7cbff367d3328c6df081d3885a1a327958fdb4814ef35b564d6b6dfae7d65",
-      "group": "quinhao-frutos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/versus/games/quinhao/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/platform-assets/pulso-aiij-azulejo.svg",
-      "sha256": "b5af61c6053598c7d48a7855b32cbaa43973d4cf474226e83bf6a3b15b1ad388",
-      "group": "pulso-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/pulso-identidade.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
-      "path": "dist/assets/desvio-aiij.svg",
-      "sha256": "f7dafedbad13a9388d00924f73b24dd5ac887851f4cabe2ec305b23d63dc6a44",
-      "group": "desvio-aiij",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/jogos/desvio/visual-oficina.md",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
       "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     },
     {
@@ -1895,34 +2007,6 @@
       "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     },
     {
-      "path": "dist/assets/fonts/literata-latin-variable.woff2",
-      "sha256": "a8af49fe17d1a999af4633f6326ec02752a8bc7b5bb03749dc563a85882fad3b",
-      "group": "tipografia_c",
-      "status": "cleared",
-      "rightsHolder": "The Literata Project Authors",
-      "license": "SIL Open Font License 1.1",
-      "permissionEvidence": "docs/tipografia.md e licenças em dist/assets/fonts/"
-    },
-    {
-      "path": "dist/assets/fonts/source-sans-3-latin-variable.woff2",
-      "sha256": "2df462866ece7b67d05b1477ea807e3a85210863260a4ccdc392223552962a1a",
-      "group": "tipografia_c",
-      "status": "cleared",
-      "rightsHolder": "Adobe; subconjunto renomeado Intuicao Interface",
-      "license": "SIL Open Font License 1.1",
-      "permissionEvidence": "docs/tipografia.md e licenças em dist/assets/fonts/"
-    },
-    {
-      "path": "dist/platform-assets/intuicao-logo-azulejos.png",
-      "sha256": "cc0276810a73b1339bb53e9b881aab8f0dfc4e576c02b6b1aac08530f89c4161",
-      "group": "logo-site-azulejos",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/logo-site/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
-    },
-    {
       "path": "docs/identidade/logo-site/intuicao-logo-azulejos.svg",
       "sha256": "48e7ef7412c00536a31bb57ad002d649b9fc83381e6aea183d63d2acdfcdc52f",
       "group": "logo-site-azulejos",
@@ -1933,99 +2017,8 @@
       "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     },
     {
-      "path": "dist/platform-assets/conquistas-selo-botanico.svg",
-      "sha256": "a28e3ef5b1d803ddfe9675506f2b25a58e644aa276466c141d7735a90e93dbb5",
-      "group": "identidade",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/qa/selo-conquistas-2026-11-13.md",
-      "reviewBasis": "owner-approved-original-vector-design"
-    },
-    {
-      "path": "docs/imagens/identidade/paleta.svg",
-      "sha256": "532e13b4b16f10160a62d3fc8324e00270d45a0faa02312f3ff198e7907ee53b",
-      "group": "pranchas-documentais-2026",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (documentação do projeto)",
-      "license": "MIT, como documentação do repositório.",
-      "permissionEvidence": "LICENSE; docs/imagens/identidade/README.md"
-    },
-    {
-      "path": "docs/imagens/identidade/arquitetura.svg",
-      "sha256": "59411d8c1998a94c9fb0c8144fddc7d696786503af55c60731ba344127fc2699",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT, como documentação do repositório.",
-      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/broto-eixos.svg",
-      "sha256": "6bed81ec723ea3b8cc36caa135f046f73110e54ba90bfb938448fc3304d31812",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT, como documentação do repositório.",
-      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/pulso-intervalos.svg",
-      "sha256": "6acfd366944f3f0314d88f07e14c2265bdfb39a78c575747b4d8c4135ec6971f",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT, como documentação do repositório.",
-      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/quinhao-frutos.svg",
-      "sha256": "8e596642ce27407e5d509420ed154d0336d54ecdbc86b763f82fffab203dc12f",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/refugio-contato.svg",
-      "sha256": "407170439ee3cfa16b6fb8c1c9e24df05cf4328731baf94f81ee94c732627176",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "MIT, como documentação do repositório.",
-      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/renovo-trio.svg",
-      "sha256": "8c5a47a3026b2b54246afe9ea61249c9ca9546f65fdbced4692a0315936361c6",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/sintonia-atlas-original.png",
-      "sha256": "3eca630eae5054dbc39dab03a64af4b059821edf4412a8f1b0fda63f9d4a5651",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/manuais-visuais/sintonia-roster-original.png",
-      "sha256": "86d64f23b418243f573acfad6e14b06d750a1156c4adc901a3fb13b349f90f0e",
-      "group": "galeria-documental-atual",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
-      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
-    },
-    {
-      "path": "docs/imagens/galeria-atual/acorde.png",
-      "sha256": "dfdb4287ed1b62e29c9567df6aaf19ae98017dbc813ab9826b1ae946de735582",
+      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Frente_Branco_sobre_Verde.png",
+      "sha256": "a9328afa201520fbf18d209d9fa613cffe5dbe65c9da955610f53223b4b54fc3",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2033,8 +2026,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/broto.png",
-      "sha256": "56a5c79a26ae10b717b7354a8cdf25e14c13a42470aee8e7018236876cc416e6",
+      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Frente_Verde_sobre_Branco.png",
+      "sha256": "d9457b3ef68488719e42d4e8d50c28d58306e7c57295815ada9b0965fa8131bb",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2042,8 +2035,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/cerco.png",
-      "sha256": "d55986a82bb3dda3ec3784ddad34c8e6921f6af51463e28a5b32037cb32d0e01",
+      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Lado_Branco_sobre_Verde.png",
+      "sha256": "8efafacc5109b9c8f5914fe4ec60dd674a0feca5fc148656f5067a68b2c182ae",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2051,8 +2044,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/cut.png",
-      "sha256": "06d5c919deb279a3de3c60d02409412c47d6627079e53e291dee0cd0bfe0a223",
+      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Lado_Verde_sobre_Branco.png",
+      "sha256": "0a625c47740cc20d7a55c0368cca9fdd633261da08382e9a834aac63c3a07992",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2060,8 +2053,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/desvio.png",
-      "sha256": "e0809c1a19e253cf01f4de22193d6c8c23e573707b1ab83ace3ec7a6ec9eaeb6",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/acorde-aiij-aprovada.svg",
+      "sha256": "9a5b431bfef43ccaa642f1171fb5afed911cd511cffab8a9f9f18b097215adfe",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2069,8 +2062,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/elo.png",
-      "sha256": "8cf35cae2bcf37e419cbf461523861d50efca5f9c19220427b2189bdd864e51f",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/broto-aiij-aprovada.svg",
+      "sha256": "6900455ae8ad07978f50b552b6192d9fa3957b2c7f07f6c640dbce498c90176e",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2078,8 +2071,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/estalo.png",
-      "sha256": "bf4fbf58f7691d333d9076f9b4a7207a106e9bf784362e8d6ff6a6250e74eeff",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/cerco-aiij-aprovada.svg",
+      "sha256": "a33fc6216d4581f9c44f2b26a2cefa1cfb3c82ea4dc47fe261c29522654bb98e",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2087,8 +2080,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/foz.png",
-      "sha256": "fdafff6850af8e5014621580bd56904a4abcc112fc811dce542985414a7bed70",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/cut-aiij-aprovada.svg",
+      "sha256": "2a61e2d84d6dfdfbe3a482dd548cbcb1c035e4930295191613e223da8c1f142e",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2096,8 +2089,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/home.png",
-      "sha256": "d27748aa9a700c4bbe2e2c4d7c2827d8a16ec56efba2a1c1172f8d3fa3f08b09",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/elo-aiij-aprovada.svg",
+      "sha256": "278cf754883b0b360e48e41e8f1a7aabee08afd19d4768cab100a43a92d94e08",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2105,8 +2098,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/light.png",
-      "sha256": "947745d826dd2db9d3c1426abf9ceaaafde5595ddd6b2a8f76686dd4a802fa5f",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/estalo-aiij-aprovada.svg",
+      "sha256": "689617695f01fd542baa96de708f85d9d4c4fc8896b21d78013d968a3819a995",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2114,8 +2107,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/mirante.png",
-      "sha256": "c3f703aceb7b486f4c1ffc5c665e8c34345fd94e4dee316c56cc59d0781db901",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/light-aiij-aprovada.svg",
+      "sha256": "adeab7576be3181f6130ad21b1c8001dda7575ff5bd38f8ca4c1e23001c1387c",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2123,8 +2116,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/mosaico.png",
-      "sha256": "7ac77fedf5a03d87ae0ac4fbf669d511c74eb2bcc4d9f10b1f26b90f9ae853d6",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/mosaico-aiij-aprovada.svg",
+      "sha256": "9f109cdd0f5db8018f579c1cfcfba321c02e47175fc66cb4cfde6787ce104c03",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2132,8 +2125,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/pacto.png",
-      "sha256": "f659b923780f063c7b9486cbac390e8282b3a233b2b6f65934c369fb2f57fdfe",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/pacto-aiij-aprovada.svg",
+      "sha256": "ba123a34a5dc232091c2925e77baa7805bdbc72962074a209051617147469ba3",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2141,8 +2134,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/prumo.png",
-      "sha256": "2a98d3896103048deed06372488447a0668c64407c3996c19fa7acce4a97226f",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/prumo-aiij-aprovada.svg",
+      "sha256": "0b12840f5168978473f9491fdb603252b26c07a6a06035df615ade8280f9a9a4",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2150,8 +2143,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/pulso.png",
-      "sha256": "5a124ef3bd5adb02e1fb5098b5e30f9bc2de3e01d2412dc567ac5606b0b17086",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/quinhao-aiij-aprovada.svg",
+      "sha256": "9edec2df6c17c4a97ab77cfe72538065552cd83313426fb675974751e37965a7",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2159,8 +2152,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/quinhao.png",
-      "sha256": "36f0cb07d5e475ced240b992bddc685d25a5ed11cecb360fd9954eef0ed9c339",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/repasse-aiij-aprovada.svg",
+      "sha256": "61916e878eb31d87d8b1cd65f95a5b984fe381173003e1f06855d1016c4f8c23",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -2168,35 +2161,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/imagens/galeria-atual/refugio.png",
-      "sha256": "fee61b9d314a0403f93a9b1513e09be2fa221447948c0c6b9f55f580508366b0",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/imagens/galeria-atual/renovo.png",
-      "sha256": "61e758b78b8bc25873d5222e8da4dc22335df3b3c6fbecd32d956de95583172b",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/imagens/galeria-atual/repasse.png",
-      "sha256": "97b6f6da4a41b9f073d1adea4d0d071422c473d142f7ea8ed167b55712426414",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/imagens/galeria-atual/sintonia.png",
-      "sha256": "6a2891c15c6c14d9f3059b4921ae852d675cf9c159170e1fb8842108b4d162b3",
+      "path": "docs/identidade/manual/assets/aiij-aprovadas/sintonia-aiij-aprovada.svg",
+      "sha256": "ed751f300e8a9d1ae7fbe5d20fb30960cca35e4ae2540582ac730dc8d70d7001",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -3374,42 +3340,6 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Frente_Branco_sobre_Verde.png",
-      "sha256": "a9328afa201520fbf18d209d9fa613cffe5dbe65c9da955610f53223b4b54fc3",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Frente_Verde_sobre_Branco.png",
-      "sha256": "d9457b3ef68488719e42d4e8d50c28d58306e7c57295815ada9b0965fa8131bb",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Lado_Branco_sobre_Verde.png",
-      "sha256": "8efafacc5109b9c8f5914fe4ec60dd674a0feca5fc148656f5067a68b2c182ae",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "docs/identidade/manual/assets/Intuicao_Icones_Fauna_Lado_Verde_sobre_Branco.png",
-      "sha256": "0a625c47740cc20d7a55c0368cca9fdd633261da08382e9a834aac63c3a07992",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
       "path": "docs/identidade/manual/assets/jacare-front-Branco_sobre_Verde.png",
       "sha256": "bc3d82f2ae00f5af43934a3aded7049862fab5d408b5b5a20422bc1d07829be3",
       "group": "manual-e-capturas",
@@ -3851,118 +3781,22 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "dist/platform-assets/light-aiij-aprovada.svg",
-      "sha256": "6fa58f891a6972ad72c79bd83297d3a6d04d931b97c340993bdbb1b9da9dcc38",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
+      "path": "docs/imagens/conquistas/emblemas.svg",
+      "sha256": "2d8c666442d67cacfe7be62df838fe2ce003841c834c91ec54fdab0d6d86a881",
+      "group": "conquistas-emblemas",
+      "status": "pending",
+      "reviewBasis": "original-vector-emblems"
     },
     {
-      "path": "dist/platform-assets/cut-aiij-aprovada.svg",
-      "sha256": "332969a072d85b6f2e1de8eedeac90a34b5f5b4573782415108554c4d7f75ef6",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
+      "path": "docs/imagens/conquistas/galeria.png",
+      "sha256": "dea5b5465c43e668694544962367e73095c56cc354abf2e575e0b609c18816fd",
+      "group": "conquistas-emblemas",
+      "status": "pending",
+      "reviewBasis": "implementation-preview-capture"
     },
     {
-      "path": "dist/platform-assets/elo-aiij-aprovada.svg",
-      "sha256": "fa2108ce5d7d48fa29b48637bbbb82d7a3424a4a5807cb0d91bf9a8c9b10a414",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/repasse-aiij-aprovada.svg",
-      "sha256": "b737613cb322be82f5ef05b2e97ee4a5765d42ca6539d4911f51b5b10fe806b9",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/broto-aiij-aprovada.svg",
-      "sha256": "83e9259e6c3a8a0614b2e2fec961ce83b7fede70151180b4f9776c9268f83685",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/cerco-aiij-aprovada.svg",
-      "sha256": "cad0963ecd62a3cf25433aef27bba860ae0ec03d5e4043fcc8d300a8e6d7d3a3",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/mosaico-aiij-aprovada.svg",
-      "sha256": "b2fa6f7636a81d57335ee01c4f1ec5496a3422164e4c1f341bcb7729da6619e0",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/acorde-aiij-aprovada.svg",
-      "sha256": "60771078beaef592e688d7c2d2d2563c81c0d0cbe9426849b90b97a22a6e5917",
-      "group": "aiij-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-oito-aprovadas.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/prumo-aiij-aprovada.svg",
-      "sha256": "58ac7896f9d5e4fb12b98d186e2a858370b21251ed0e4f5fdc8aac4a89dd3a19",
-      "group": "aiij-tres-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/pacto-aiij-aprovada.svg",
-      "sha256": "68a78e95ac66cea2ef03fd36b70ed0311660fc8f8ef6b6d438d3b8c4c2fe9b2d",
-      "group": "aiij-tres-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "dist/platform-assets/quinhao-aiij-aprovada.svg",
-      "sha256": "77808d50e733bfbdc62395c794a1b1765bf585180e2dbbe0135ed384af25612a",
-      "group": "aiij-tres-aprovadas-20261116",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-prumo-pacto-quinhao.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
-    },
-    {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/acorde-aiij-aprovada.svg",
-      "sha256": "9a5b431bfef43ccaa642f1171fb5afed911cd511cffab8a9f9f18b097215adfe",
+      "path": "docs/imagens/galeria-atual/acorde.png",
+      "sha256": "dfdb4287ed1b62e29c9567df6aaf19ae98017dbc813ab9826b1ae946de735582",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -3970,8 +3804,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/broto-aiij-aprovada.svg",
-      "sha256": "6900455ae8ad07978f50b552b6192d9fa3957b2c7f07f6c640dbce498c90176e",
+      "path": "docs/imagens/galeria-atual/broto.png",
+      "sha256": "56a5c79a26ae10b717b7354a8cdf25e14c13a42470aee8e7018236876cc416e6",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -3979,8 +3813,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/cerco-aiij-aprovada.svg",
-      "sha256": "a33fc6216d4581f9c44f2b26a2cefa1cfb3c82ea4dc47fe261c29522654bb98e",
+      "path": "docs/imagens/galeria-atual/cerco.png",
+      "sha256": "d55986a82bb3dda3ec3784ddad34c8e6921f6af51463e28a5b32037cb32d0e01",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -3988,8 +3822,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/cut-aiij-aprovada.svg",
-      "sha256": "2a61e2d84d6dfdfbe3a482dd548cbcb1c035e4930295191613e223da8c1f142e",
+      "path": "docs/imagens/galeria-atual/cut.png",
+      "sha256": "06d5c919deb279a3de3c60d02409412c47d6627079e53e291dee0cd0bfe0a223",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -3997,8 +3831,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/elo-aiij-aprovada.svg",
-      "sha256": "278cf754883b0b360e48e41e8f1a7aabee08afd19d4768cab100a43a92d94e08",
+      "path": "docs/imagens/galeria-atual/desvio.png",
+      "sha256": "e0809c1a19e253cf01f4de22193d6c8c23e573707b1ab83ace3ec7a6ec9eaeb6",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4006,8 +3840,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/light-aiij-aprovada.svg",
-      "sha256": "adeab7576be3181f6130ad21b1c8001dda7575ff5bd38f8ca4c1e23001c1387c",
+      "path": "docs/imagens/galeria-atual/elo.png",
+      "sha256": "8cf35cae2bcf37e419cbf461523861d50efca5f9c19220427b2189bdd864e51f",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4015,8 +3849,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/mosaico-aiij-aprovada.svg",
-      "sha256": "9f109cdd0f5db8018f579c1cfcfba321c02e47175fc66cb4cfde6787ce104c03",
+      "path": "docs/imagens/galeria-atual/estalo.png",
+      "sha256": "bf4fbf58f7691d333d9076f9b4a7207a106e9bf784362e8d6ff6a6250e74eeff",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4024,8 +3858,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/pacto-aiij-aprovada.svg",
-      "sha256": "ba123a34a5dc232091c2925e77baa7805bdbc72962074a209051617147469ba3",
+      "path": "docs/imagens/galeria-atual/foz.png",
+      "sha256": "fdafff6850af8e5014621580bd56904a4abcc112fc811dce542985414a7bed70",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4033,8 +3867,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/prumo-aiij-aprovada.svg",
-      "sha256": "0b12840f5168978473f9491fdb603252b26c07a6a06035df615ade8280f9a9a4",
+      "path": "docs/imagens/galeria-atual/home.png",
+      "sha256": "d27748aa9a700c4bbe2e2c4d7c2827d8a16ec56efba2a1c1172f8d3fa3f08b09",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4042,8 +3876,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/quinhao-aiij-aprovada.svg",
-      "sha256": "9edec2df6c17c4a97ab77cfe72538065552cd83313426fb675974751e37965a7",
+      "path": "docs/imagens/galeria-atual/light.png",
+      "sha256": "947745d826dd2db9d3c1426abf9ceaaafde5595ddd6b2a8f76686dd4a802fa5f",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4051,8 +3885,8 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/repasse-aiij-aprovada.svg",
-      "sha256": "61916e878eb31d87d8b1cd65f95a5b984fe381173003e1f06855d1016c4f8c23",
+      "path": "docs/imagens/galeria-atual/mirante.png",
+      "sha256": "c3f703aceb7b486f4c1ffc5c665e8c34345fd94e4dee316c56cc59d0781db901",
       "group": "manual-e-capturas",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
@@ -4060,42 +3894,439 @@
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "dist/platform-assets/sintonia-aiij-aprovada.svg",
-      "sha256": "20e85ebe574c8660a3b251f936599d9f75ddfe2d75b7ef5befe4a505cb959c25",
-      "group": "aiij-sintonia-aprovada-20261116",
+      "path": "docs/imagens/galeria-atual/mosaico.png",
+      "sha256": "7ac77fedf5a03d87ae0ac4fbf669d511c74eb2bcc4d9f10b1f26b90f9ae853d6",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/pacto.png",
+      "sha256": "f659b923780f063c7b9486cbac390e8282b3a233b2b6f65934c369fb2f57fdfe",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/prumo.png",
+      "sha256": "2a98d3896103048deed06372488447a0668c64407c3996c19fa7acce4a97226f",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/pulso.png",
+      "sha256": "5a124ef3bd5adb02e1fb5098b5e30f9bc2de3e01d2412dc567ac5606b0b17086",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/quinhao.png",
+      "sha256": "36f0cb07d5e475ced240b992bddc685d25a5ed11cecb360fd9954eef0ed9c339",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/refugio.png",
+      "sha256": "fee61b9d314a0403f93a9b1513e09be2fa221447948c0c6b9f55f580508366b0",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/renovo.png",
+      "sha256": "61e758b78b8bc25873d5222e8da4dc22335df3b3c6fbecd32d956de95583172b",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/repasse.png",
+      "sha256": "97b6f6da4a41b9f073d1adea4d0d071422c473d142f7ea8ed167b55712426414",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/galeria-atual/sintonia.png",
+      "sha256": "6a2891c15c6c14d9f3059b4921ae852d675cf9c159170e1fb8842108b4d162b3",
+      "group": "manual-e-capturas",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
+      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/imagens/identidade/arquitetura.svg",
+      "sha256": "59411d8c1998a94c9fb0c8144fddc7d696786503af55c60731ba344127fc2699",
+      "group": "galeria-documental-atual",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo",
-      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-sintonia-conceitual.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
+      "license": "MIT, como documentação do repositório.",
+      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
     },
     {
-      "path": "dist/platform-assets/estalo-aiij-aprovada.svg",
-      "sha256": "5796d5ae6cdf5bf1f3d51a77c384340eec1509578d2abb70f51814c8b021ac52",
-      "group": "aiij-estalo-aprovada-20261116",
+      "path": "docs/imagens/identidade/paleta.svg",
+      "sha256": "532e13b4b16f10160a62d3fc8324e00270d45a0faa02312f3ff198e7907ee53b",
+      "group": "pranchas-documentais-2026",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (documentação do projeto)",
+      "license": "MIT, como documentação do repositório.",
+      "permissionEvidence": "LICENSE; docs/imagens/identidade/README.md"
+    },
+    {
+      "path": "docs/imagens/jogos/broto.jpg",
+      "sha256": "4a4dd972e97b0da048d913ebde867cd6ba0297dd689872268013739424f6e2a7",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/cerco.jpg",
+      "sha256": "cdbdce774079020f3d8625c7bcab5c474c8315347376a89bb0061a74f70161f8",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/corte.jpg",
+      "sha256": "aed20e82ab5029d42cc23f74cc9be2a7e28f1887d6663561c04266edb76f3d6a",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/desvio.jpg",
+      "sha256": "f2b18c717f5feb119ff716487583310c560cb6bf677e327f446769b913f9a20a",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/elo.jpg",
+      "sha256": "e72def4850962467016be12d55302cba012e5a768b4c51dfe25790ab2a443165",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/orbita.jpg",
+      "sha256": "c6ab9f96f1759da415fcd01da6cb79051053f5f6caee262f67a300a3e70176f2",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/pacto.jpg",
+      "sha256": "10768b87a2c5634d2df5ca31c427c879df14f8c4a08857469b67ab6ac9491f86",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/prumo.jpg",
+      "sha256": "595d8a07f5d78614f9702f78850427f864a470f76245509a8f156aeb5b87d338",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/reflexos.jpg",
+      "sha256": "20764cc46c1e050f62dbc0bbdbe4b86afb02cf34f5c4d295c27ad0b798432620",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/repasse.jpg",
+      "sha256": "529886e8f35258ab747836817e12deab71f2230faeedfb383de22080eb7c8fc4",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/jogos/sintonia.jpg",
+      "sha256": "f5d03edfc08af750941c7b7a485bb8c4f123878e4bf001974028ea41e77bcebb",
+      "group": "galeria",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/imagens/logica/divisa.svg",
+      "sha256": "e5e774e49a9c04c4176dab5876481cfc716cad8c26ade8413430ac49588664be",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/logica/foz.svg",
+      "sha256": "a72185786edca561fa86d0391c578f1e151bf58d85ec31b96df9e423ce948124",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/logica/mirante.svg",
+      "sha256": "216ae2cb2248f48c8cfea13fc5882d6de4f5c095041caa070d0a97fbc118ac78",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/logica/pulso.svg",
+      "sha256": "a50452650d44d359f02563bd78f2d203610db9fcfce5d3caa1085a2fa9a1103c",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/logica/refugio.svg",
+      "sha256": "335b9aa30b6c42db7185b4503a69ef12db4f99e34e4bbae67ff87d0dafae3b96",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/logica/renovo.svg",
+      "sha256": "4530f3d80c7127913e782f135f90ad36877abf38038733b5e6ae160d9534acb3",
+      "group": "logica-programatica",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/logica/README.md",
+      "reviewBasis": "generated-from-project-code; existing-visual-rights-policy"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/broto-eixos.svg",
+      "sha256": "6bed81ec723ea3b8cc36caa135f046f73110e54ba90bfb938448fc3304d31812",
+      "group": "galeria-documental-atual",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "MIT, como documentação do repositório.",
+      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/pulso-intervalos.svg",
+      "sha256": "6acfd366944f3f0314d88f07e14c2265bdfb39a78c575747b4d8c4135ec6971f",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "MIT, como documentação do repositório.",
+      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/quinhao-frutos.svg",
+      "sha256": "8e596642ce27407e5d509420ed154d0336d54ecdbc86b763f82fffab203dc12f",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/refugio-contato.svg",
+      "sha256": "407170439ee3cfa16b6fb8c1c9e24df05cf4328731baf94f81ee94c732627176",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "MIT, como documentação do repositório.",
+      "permissionEvidence": "LICENSE; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/renovo-trio.svg",
+      "sha256": "8c5a47a3026b2b54246afe9ea61249c9ca9546f65fdbced4692a0315936361c6",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/sintonia-atlas-original.png",
+      "sha256": "3eca630eae5054dbc39dab03a64af4b059821edf4412a8f1b0fda63f9d4a5651",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/manuais-visuais/sintonia-roster-original.png",
+      "sha256": "86d64f23b418243f573acfad6e14b06d750a1156c4adc901a3fb13b349f90f0e",
+      "group": "galeria-documental-atual",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo",
+      "license": "Arte autoral preservada; sem nova licença aberta para reutilização.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md; docs/imagens/manuais-visuais/README.md"
+    },
+    {
+      "path": "docs/imagens/versus/acorde.png",
+      "sha256": "8fc7b3a8e84151c97b5e145a76d1874db42f5ae9339d727205950da1a4f5a601",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/dobra.png",
+      "sha256": "bc8f3579430236a338246bb1b35ef2e053c838907f0339c9a67d5011ef900d99",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/enlace.png",
+      "sha256": "abed16b92ff26736ccc051773cdb92ddcb1b241071bab4b4aa8e7ac051e69a98",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/estalo.png",
+      "sha256": "4ca80c810ec01e52797e1bc2d8d6d9b6ee069a765ed5d8c0118303f9b3d0c71b",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/lastro-interface.png",
+      "sha256": "712834eec27c8d3c1941ed875c456d9f3583229345ffef243a13031f782cbfd8",
+      "group": "versus-interface",
+      "status": "pending",
+      "reviewBasis": "implementation-preview-capture"
+    },
+    {
+      "path": "docs/imagens/versus/lastro.png",
+      "sha256": "991a8df7e2867b53dcbf7ef67fb4330e638e1fc867e6f2a790bf45734f93ccb5",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/mosaico.png",
+      "sha256": "2aa5c53faa220638604bc9cda1d6e85d2f7c26f42f9e763cb6ae35c640b64635",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/quinhao.png",
+      "sha256": "12e225f0957a1f0e4d3e0f38a2166bb1d4283cfd2e9ee1c0edc91d3cbbf1b0c6",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/imagens/versus/vazante.png",
+      "sha256": "7ddba5e89d1d3b627c8d283bbda0ad41d163718fe72ad27a12c4622bbd4d601a",
+      "group": "versus-conceitos",
+      "status": "pending",
+      "reviewBasis": "concept-plates-requested-by-owner"
+    },
+    {
+      "path": "docs/intuicao-botoes-lado-a-lado-1792946069816.jpg",
+      "sha256": "2726f2e25b1f8003e39d0ea05de0b2b1476c4e21ebcb260ad808cb4b3bfd5554",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/aiij-estalo-rosacea.md",
-      "reviewBasis": "owner-approved-original-vector-composition"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/estalo-aiij-aprovada.svg",
-      "sha256": "689617695f01fd542baa96de708f85d9d4c4fc8896b21d78013d968a3819a995",
-      "group": "manual-e-capturas",
+      "path": "docs/intuicao-cabecalho-unificado-1792953556927.jpg",
+      "sha256": "b6b85b5324e50f34d0f3acf9d78013fdd2397cc858f5f23c5bc1cf91019a52d3",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "docs/identidade/manual/assets/aiij-aprovadas/sintonia-aiij-aprovada.svg",
-      "sha256": "ed751f300e8a9d1ae7fbe5d20fb30960cca35e4ae2540582ac730dc8d70d7001",
-      "group": "manual-e-capturas",
+      "path": "docs/intuicao-regras-abertas-1792953584595.jpg",
+      "sha256": "154b7dfbf7894368dbb899d59aca7d3d77efc5881733f59cc706681621201d89",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/intuicao-reinicio-instantaneo-1792950788305.jpg",
+      "sha256": "f1da90237cea3ab8b7c51d51260a2be1a88921dd68bef4ea796718e3154f93ed",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
       "path": "docs/manuais-visuais-impressao/diagramas/acorde.png",
@@ -4539,15 +4770,6 @@
       "permissionEvidence": "docs/manuais-visuais-impressao/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "docs/manuais-visuais-impressao/fontes/logo.png",
-      "sha256": "cc0276810a73b1339bb53e9b881aab8f0dfc4e576c02b6b1aac08530f89c4161",
-      "group": "manuais-impressao",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/manuais-visuais-impressao/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
       "path": "docs/manuais-visuais-impressao/fontes/Sans400.ttf",
       "sha256": "c72f7dcc252496491734bbbb9a63f8d982d6fd5ad0ca5f3693aa81789629d00c",
       "group": "manuais-impressao",
@@ -4572,6 +4794,15 @@
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
       "license": "SIL Open Font License 1.1; ver licenças em fontes/.",
+      "permissionEvidence": "docs/manuais-visuais-impressao/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "docs/manuais-visuais-impressao/fontes/logo.png",
+      "sha256": "cc0276810a73b1339bb53e9b881aab8f0dfc4e576c02b6b1aac08530f89c4161",
+      "group": "manuais-impressao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
+      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
       "permissionEvidence": "docs/manuais-visuais-impressao/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
@@ -4746,415 +4977,334 @@
       "permissionEvidence": "docs/manuais-visuais-impressao/README.md; docs/recursos/declaracao-autoria.md"
     },
     {
-      "path": "dist/platform-assets/intuicao-app-icon.svg",
-      "sha256": "3482dd083c29471eb723610a8a747f0e5cad2f05db707cf237c3137a5dbdff61",
-      "group": "icone-app-futuro",
+      "path": "docs/orbita-desktop-2026-10-25.jpg",
+      "sha256": "2a899a34ba4cef5d3f8f68a8bd27184800cb8c710f3a6c55ef4de05370851d69",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/intuicao-app-icon-32.png",
-      "sha256": "6c5cad9cbe2b04a774fd5d0a998d49484995e4ae754c7f85d86c30b6bc0a492b",
-      "group": "icone-app-futuro",
+      "path": "docs/orbita-simbolos-2026-10-25.jpg",
+      "sha256": "e4d195f2300acb5af3fad884494dad5afa695d96dfc07d3e71ef067b6020dcf1",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/assets/tabuleiros/acorde.png",
-      "sha256": "effbc4067b78fce07984a372f7a29b980e585bb77b51920c1eb769b16526a184",
-      "group": "manual-e-capturas",
+      "path": "docs/orbita-v2/contact-sheet-1.png",
+      "sha256": "5c038eeec8bfa445d75459bce58f1e223fc402e13323540db163eba8e9ec0f43",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/broto.png",
-      "sha256": "22cd0dfdc9779206977e42042fac5b8accb65b395121bcb1a0d1de56c0f62a71",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/cerco.png",
-      "sha256": "52f7b1a57214a88acd1b6f2983883695886b7a651346a7026f1ac8e147c4fb50",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/cut.png",
-      "sha256": "743fb0f34458589554e0bd48ed07d5f3bb15028b0146c64dce88c6c6f414f156",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/desvio.png",
-      "sha256": "4214c6af84336f6c090502338d79263f5f012a87e5d7d8d8289d6057d37740e3",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/elo.png",
-      "sha256": "861fe9ca10d16d4e98ff08e124ad693d1b43b11c198fc8e2f71c49b8e7e128b5",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/estalo.png",
-      "sha256": "01a491d6e233d15afdac522cfe3323c106ce90fb90aee932f6d979e4df2029de",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/foz.png",
-      "sha256": "8b9069f533532567c07f3f70bf4425e711d120eaf4d903a3e8a4b262450787c6",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/light.png",
-      "sha256": "ef2cd293f5e7b18b32b36690dd093496647f0c1dd1decccde9bbe3232014ddf7",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/mirante.png",
-      "sha256": "aef77a59bd4e55a4c50f6fb4797a303caadf8a25161dba06818b45698418f279",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/mosaico.png",
-      "sha256": "caad4d6ec7666e7d0bfe0391203e349eaf77adf0cc53a963e2450adae819cc44",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/pacto.png",
-      "sha256": "ae401fa051ec438c2fc03740515508fd7f8b6e49d8b92a23c8b6a25acabba4b1",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/prumo.png",
-      "sha256": "b887b7f26b1345d304b48982d9c333c05b3ae39aa2116a8e6ce596158fe5b2d9",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/pulso.png",
-      "sha256": "ab05d328968d0df8ff4adad0f3648521317d6920f461dfb809c33456178c03d2",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/quinhao.png",
-      "sha256": "8cafce788c3e371357f228894dd8d06f027cab9d921ba9bc0df6e16fe3138411",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/refugio.png",
-      "sha256": "f05217f94744cfad4dcbfb9f48cd0f9e65be28f6940c049c037ccc624d887ffd",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/renovo.png",
-      "sha256": "3fd51ac6b507fbdf66a3e50b957241aa92bae8749ce1b1c451734223da857ced",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/repasse.png",
-      "sha256": "c7d46fad18f869b2dbbb7cc1e19ac53f01f8ed1e980d7320591d4b4c66455ef2",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/assets/tabuleiros/sintonia.png",
-      "sha256": "25b809847c0df63c19736ee9157bcaaec9119b08baae3a9859dbc08d3d604614",
-      "group": "manual-e-capturas",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
-      "license": "Documentação do acervo; sem nova licença aberta para as artes.",
-      "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
-    },
-    {
-      "path": "dist/app-icons/icon-180.png",
-      "sha256": "5cb654ed7e27f915dbb5c5b1abf967b12f77e7003296397d0acfaa2ba10eb05a",
-      "group": "icone-app-futuro",
-      "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/app-icons/icon-192.png",
-      "sha256": "8b870442ef5ab92bd474b886d998dc22a26c839b0d41bbfef80eddf4822e95b0",
-      "group": "icone-app-futuro",
+      "path": "docs/orbita-v2/contact-sheet-1.svg",
+      "sha256": "1162c43c4d6ac77e934d54909c01fb4789751b06a4e439b2fa43f9e3bf742810",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/app-icons/icon-512.png",
-      "sha256": "340e4241ea34672d67c22cb507c46655a52ee517a7f931afa18f7bf8fdcb0557",
-      "group": "icone-app-futuro",
+      "path": "docs/orbita-v2/contact-sheet-2.png",
+      "sha256": "fbf3447a568c2bc9d4f4af58138d1e25319a52f1af0ba1000f0ba81a991af33b",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/app-icons/icon-maskable-512.png",
-      "sha256": "5e451381cb4c911d703ab29ce6fe578663017e81d01892b7a7f9596c416ff0a1",
-      "group": "icone-app-futuro",
+      "path": "docs/orbita-v2/contact-sheet-2.svg",
+      "sha256": "2252759e8850f40dee52be2c7092dc48be7881323d4f8a51314615e2280f3e75",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/acorde.svg",
-      "sha256": "fbf87f984eb98bc09899c278f16bb124ff08bfc1addfdd375612221b48f9df64",
-      "group": "identidade",
+      "path": "docs/orbita-v2/contact-sheet-3.png",
+      "sha256": "3c10ef97572c8489dfd164b55d07ed4b6ce2f4dd8b74f7863d77b4bc6d3d3162",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/broto.svg",
-      "sha256": "fc9fd00d06440055d1db144e59e945b0e2380e36b6047e47d4fb4c26e3c6011c",
-      "group": "identidade",
+      "path": "docs/orbita-v2/contact-sheet-3.svg",
+      "sha256": "2806739bf8eade5967c39f89dc3449c5463b7a02631ef6dbd6e4580acaf0dfc2",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/cerco.svg",
-      "sha256": "95234c67ae25664b6dd3140b7f2c0642922e6c3918ab21063b19b39c950757f4",
-      "group": "identidade",
+      "path": "docs/orbita-v2/contact-sheet-4.png",
+      "sha256": "a03f1d07cb09a603c9a6c854c442ae32b27684a76a330ef9c4ac7d9d54cfd77d",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/cut.svg",
-      "sha256": "45506f7820d2a437db639ec42b06eec2f2c74b79f81ee26093dbd4847e592abb",
-      "group": "identidade",
+      "path": "docs/orbita-v2/contact-sheet-4.svg",
+      "sha256": "c5a9f8fe2b829cc7b407fd4931e0b28abf3c069af086e429c6532836852ecdd6",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/desvio.svg",
-      "sha256": "9f59e4efb90bca1ae5f55d58ecd93e7f7889178d9d4d961473d55b90a1db4564",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-1.png",
+      "sha256": "5f5741b23e590ddc9e1f8c87ff739eb4087e0dcc2989d2e1a53a395ca3a377b7",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/estalo.svg",
-      "sha256": "e0d7ebcd1d56111d3e1b817eeea44a649e6605cbff865158564d088d075d0d73",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-1.svg",
+      "sha256": "063b6fd12326d653348839d7300019f0590a14050a398a66e55a575c5401b146",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/foz.svg",
-      "sha256": "163601ff81ece5c1de3407edc99194cbe8148a44e6a0288c16e873fe78b076be",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-2.png",
+      "sha256": "8343bfe92672fbfe997ef0f250a3f7ea6f0e8c4df6a9d98f7a79ff635b8230a9",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/light.svg",
-      "sha256": "99979ea1e6d25b13448f25ec1a7f75eb1b9aca93b0332188a1c7d93121228d40",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-2.svg",
+      "sha256": "788264334544339c392678fee667e97269b63b74eac674d52700769322ed2bc5",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/mosaico.svg",
-      "sha256": "18df0df8283bf202c314ac077d65ff350af92aaa031dadfc4ccbf562017224be",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-3.png",
+      "sha256": "ceac0a255b660e220913763200256c855cd94191805b767da8d224f07945288e",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/pacto.svg",
-      "sha256": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
-      "group": "identidade",
+      "path": "docs/orbita-v3/contact-sheet-3.svg",
+      "sha256": "95a9c2105cbc6800cb9e199a849fda1c95940c1e039573a018e8894eb7194399",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/quinhao.svg",
-      "sha256": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
-      "group": "identidade",
+      "path": "docs/prumo80-10x10-desktop.png",
+      "sha256": "df7207f2d27032f2d36f1901e8abc91a5803c970236a4c51cf0c2e7396cc528c",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/refugio.svg",
-      "sha256": "7f106a2f2baa1ca626eb7af620a4161abfbbf17d0be9f0372f8c32b9c04a240d",
-      "group": "identidade",
+      "path": "docs/prumo80-10x10-win.png",
+      "sha256": "0a96cc999d9b2d0d167d458c2910347e8c473a40d938ade7b53134e1f7afa4b2",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/renovo.svg",
-      "sha256": "3361dcc74730ba21dd32ea8b570d09afb28845296af9f2c4c4587393bd39e379",
-      "group": "identidade",
+      "path": "docs/reflexos-spacious/comparacao-15.svg",
+      "sha256": "cabbfa84d850ac8b629dae352a0105e98895d689292170d07d239e0ad614f707",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/repasse.svg",
-      "sha256": "bc8c5f6971d4bc8e3f180fcf148a9cd0e354d4f65664438d1ee429fe1aea03b6",
-      "group": "identidade",
+      "path": "docs/reflexos-spacious/comparacao-31.svg",
+      "sha256": "920eed195dc3e77ee29798828d6f5d335f81fa92bcdd03398a71bed9708e01e9",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/game-emblems-v4/sintonia.svg",
-      "sha256": "3c25c6adcd1e61c38297d3c70094caf884c74cd2588fc61630f137c0af0b552a",
-      "group": "identidade",
+      "path": "docs/reflexos-spacious/comparacao-46.svg",
+      "sha256": "dc8d31faa6dd5e41fca0e77dbd2efdcfe2d97b4dd00cd6de02219495288815c7",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/fauna-masks-v5/front.svg",
-      "sha256": "b4a7ea30a80ecc93c052ad4224925fee588de31fc7eb8c074a8b3af71af6cb20",
-      "group": "fauna",
+      "path": "docs/reflexos-spacious/comparacao-53.svg",
+      "sha256": "8fc1ef07b84f94163fb4c2cb508f213c35b94ab6b9fe872e201c5f9387e813e9",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "dist/platform-assets/fauna-masks-v5/side.svg",
-      "sha256": "9e509e907cee603b55f35eefdaabb8cc089bd7b5ea81f108899187838845fdef",
-      "group": "fauna",
+      "path": "docs/reflexos-spacious/comparacao-64.svg",
+      "sha256": "3b3efb8f96b3f0968c99be5389eca397cdd583d3614c4f850afbf199e8ae9f93",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     },
     {
-      "path": "docs/identidade/app-futuro/intuicao-app-branco-1024.png",
-      "sha256": "45eea1261c08bbf4468c95e936136c192e0b598e18a9d5a30292585b67b827f8",
-      "group": "icone-app-futuro",
+      "path": "docs/reflexos-spacious/comparacao-72.svg",
+      "sha256": "c57d222d91710ec6a4133a2efa89cbafc8e7f1d4c594e2e803bd4c408565cf3f",
+      "group": "documentacao",
       "status": "cleared",
-      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
-      "permissionEvidence": "docs/identidade/app-futuro/README.md",
-      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/reflexos-spacious/comparacao-78.svg",
+      "sha256": "26dbead756dd430d31c28d19db4af8a65e7f10c8b6084d4f62301933ac082cf4",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/repasse-desktop-1792949728100.jpg",
+      "sha256": "37188f0be2efb1111dff62efbbbdba409031c6f734cb7755f30e00a749842500",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/repasse-mobile-1792949692761.jpg",
+      "sha256": "7c12a82d0208a42bbf6087516d09ab5329da97b67299b67d60d2a96d709d4878",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/repasse-sem-inspecao-1792952020746.jpg",
+      "sha256": "1e839f0205605a8890ef6ce74aa02abda487c1221ac38dd14232bf4b37684536",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/repasse-sem-inspecao-1792952031800.jpg",
+      "sha256": "b898cb2ab47a71fe54c49ba5a874ce849c8b913095cdd2da3617fbdbd985d189",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/repasse-sem-textos-auxiliares-1792954802846.jpg",
+      "sha256": "81d02ebd3ea36c1fad07d90b7baa67c0e559f46e1616a17f66eef726fb42fd35",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/sintonia-interface-simplificada-1792954298756.jpg",
+      "sha256": "2aa875d4d56f14e14f6f0a8857f07916327b7a854691315ad89f65dc69aaf6be",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/sintonia-preview-1792944343794.jpg",
+      "sha256": "981ca3c03b0b5ed00c8b362af46755c5361248b47da9decd81da27b23e63fddf",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
+    },
+    {
+      "path": "docs/sintonia-selecao-1792945221804.jpg",
+      "sha256": "82e3fad973534b5c9f0feddf766db2aec0b9c6803fd376aed17d4517d4488bd3",
+      "group": "documentacao",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/recursos/declaracao-autoria.md",
+      "reviewBasis": "owner-declaration"
     }
   ],
   "rightsReview": {
