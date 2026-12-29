@@ -5,6 +5,9 @@ import { host, store, $, Element, timers } from "./direct-ui-harness.mjs";
 import { CAMPAIGN as sintonia } from "../dist/sintonia/campaign.mjs";
 import { CAMPAIGN as repasse } from "../dist/repasse/campaign.mjs";
 import { CAMPAIGN as orbita } from "../dist/orbita/campaign.mjs";
+import { MISSION_STORAGE_ID } from "../dist/achievements/mission-store.mjs";
+import { APPROVED_ATTEMPTS_STORAGE_ID } from "../dist/achievements/approved-store.mjs";
+import { DAILY_CAMPAIGNS, civilDay, dateLabel, dailyRecord, resolveCampaignDaily } from "../dist/daily-archive.mjs";
 import { initSintonia } from "../dist/sintonia/ui.mjs";
 import { initRepasse } from "../dist/repasse/ui.mjs";
 import { initOrbita } from "../dist/orbita/ui.mjs";
@@ -86,13 +89,35 @@ for (const [game, p, campaign, init] of [
   $(`${p}-level-prev`).click();
   assert.match(host.innerHTML, /79 \/ 80/);
   $(`${p}-back`).click();
+  const normalBeforeDaily = structuredClone(read().campaign);
+  const missionsBeforeDaily = [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)];
+  const day = civilDay(game);
   $(`${p}-daily`).click();
   assert.match(host.innerHTML, /DESAFIO DO DIA/);
-  ($(`${p}-level-next`).disabled
-    ? $(`${p}-level-prev`)
-    : $(`${p}-level-next`)
-  ).click();
-  assert.doesNotMatch(host.innerHTML, /DESAFIO DO DIA/);
+  if (DAILY_CAMPAIGNS.includes(game)) {
+    const daily = resolveCampaignDaily(game, day, campaign);
+    const record = structuredClone(dailyRecord(game, day));
+    assert.equal(record.challengeId, daily.challengeId);
+    assert.ok(record.session, "o diário preserva a própria tentativa");
+    assert.ok(!record.completedAt, "abrir o desafio não concede vitória");
+    assert.ok(host.innerHTML.includes(dateLabel(day)));
+    for (const name of ["prev", "next"]) {
+      const arrow = $(`${p}-level-${name}`);
+      assert.equal(arrow.hidden, true);
+      assert.equal(arrow.disabled, true);
+      arrow.onclick(); // chamada direta também não pode trocar a fase datada
+    }
+    assert.deepEqual(dailyRecord(game, day), record);
+    assert.deepEqual([store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)], missionsBeforeDaily);
+    assert.deepEqual(read().campaign, normalBeforeDaily);
+    assert.match(host.innerHTML, /DESAFIO DO DIA/);
+  } else {
+    ($(`${p}-level-next`).disabled
+      ? $(`${p}-level-prev`)
+      : $(`${p}-level-next`)
+    ).click();
+    assert.doesNotMatch(host.innerHTML, /DESAFIO DO DIA/);
+  }
   $(`${p}-back`).click();
   host.querySelector(`[data-${p}-level="0"]`).click();
   $(`${p}-mode-endless`).click();

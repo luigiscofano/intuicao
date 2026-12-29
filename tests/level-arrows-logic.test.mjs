@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { host, store, $, Element } from "./direct-ui-harness.mjs";
 import { initLogicGames, dailyLevelIndex } from "../dist/logica/ui.mjs";
 import { LOGIC_GAME_IDS, loadLogicGame } from "../dist/logica/metadata.mjs";
+import { MISSION_STORAGE_ID } from "../dist/achievements/mission-store.mjs";
+import { APPROVED_ATTEMPTS_STORAGE_ID } from "../dist/achievements/approved-store.mjs";
+import { DAILY_CAMPAIGNS, civilDay, dateLabel, dailyRecord, resolveCampaignDaily } from "../dist/daily-archive.mjs";
 import { LOGIC_STORAGE_KEY } from "../dist/logica/storage.mjs";
 Element.prototype.getAttribute = function (k) {
   return this.attrs[k] ?? null;
@@ -85,16 +88,36 @@ for (const game of LOGIC_GAME_IDS) {
   $("lg-prev").click();
   assert.equal(read().lastView.levelId, adapter.CAMPAIGN.at(-2).id);
   $("lg-levels").click();
+  // Os jogos públicos têm histórico por data. Os arquivados mantêm seu
+  // comportamento legado: não são oferecidos no catálogo público.
+  const normalBeforeDaily = structuredClone(read().games[game]);
+  const missionsBeforeDaily = [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)];
+  const day = civilDay(game);
   host.querySelector("[data-logic-daily]").click();
-  const daily = adapter.CAMPAIGN[dailyLevelIndex(game)];
-  assert.equal(read().lastView.levelId, daily.id);
-  const delta = daily.number === 80 ? -1 : 1;
-  $(`lg-${delta < 0 ? "prev" : "next"}`).click();
-  assert.equal(
-    read().lastView.levelId,
-    adapter.CAMPAIGN[daily.number - 1 + delta].id,
-  );
-  assert.equal(read().lastView.mode, "campaign");
+  if (DAILY_CAMPAIGNS.includes(game)) {
+    const daily = resolveCampaignDaily(game, day, adapter.CAMPAIGN);
+    const record = structuredClone(dailyRecord(game, day));
+    assert.equal(record.challengeId, daily.challengeId);
+    assert.ok(record.session, "a tentativa diária tem save próprio");
+    assert.ok(!record.completedAt, "abrir o diário não concede vitória");
+    assert.ok(host.innerHTML.includes(dateLabel(day)));
+    assert.deepEqual(read().games[game], normalBeforeDaily);
+    for (const id of ["lg-prev", "lg-next"]) {
+      assert.ok("hidden" in $(id).attrs && "disabled" in $(id).attrs);
+      $(id).click(); // tentativa de disparo mesmo fora da interface visível
+    }
+    assert.deepEqual(dailyRecord(game, day), record);
+    assert.deepEqual([store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)], missionsBeforeDaily);
+    assert.deepEqual(read().games[game], normalBeforeDaily);
+    assert.ok(host.innerHTML.includes(dateLabel(day)));
+  } else {
+    const daily = adapter.CAMPAIGN[dailyLevelIndex(game)];
+    assert.equal(read().lastView.levelId, daily.id);
+    const delta = daily.number === 80 ? -1 : 1;
+    $(`lg-${delta < 0 ? "prev" : "next"}`).click();
+    assert.equal(read().lastView.levelId, adapter.CAMPAIGN[daily.number - 1 + delta].id);
+    assert.equal(read().lastView.mode, "campaign");
+  }
   $("lg-levels").click();
   host.querySelector("[data-logic-endless]").click();
   await settle();

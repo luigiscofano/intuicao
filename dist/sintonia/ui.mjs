@@ -1674,8 +1674,15 @@ export function initSintonia({ hideOtherGames }) {
     $('s-answer-apply').hidden = !(
       answerPlan?.context === stateKey(current()) && answerPlan.solution.length
     );
-    if ($('s-level-prev')) $('s-level-prev').disabled = index === 0;
-    if ($('s-level-next')) $('s-level-next').disabled = daily || index === CAMPAIGN.length - 1;
+    // O desafio datado não navega pela campanha, inclusive sem a camada visual.
+    if ($('s-level-prev')) {
+      $('s-level-prev').hidden = daily;
+      $('s-level-prev').disabled = daily || index === 0;
+    }
+    if ($('s-level-next')) {
+      $('s-level-next').hidden = daily;
+      $('s-level-next').disabled = daily || index === CAMPAIGN.length - 1;
+    }
     const canAdvance = mode === 'endless' || (!daily && mode === 'campaign' && isWon(level, current()) && index < CAMPAIGN.length - 1);
     $('s-next').hidden = !canAdvance;
     $('s-next').disabled = !canAdvance || generationBusy;
