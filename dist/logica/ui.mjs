@@ -121,7 +121,7 @@ export function initLogicGames() {
     message = '';
     outcome = 'idle';
     const position = adapter.CAMPAIGN.indexOf(level);
-    host.innerHTML = `<section class="collection-lab logic-lab" aria-label="${metadata.name}"><div class="lab-heading" hidden><div><h2 id="lg-title" class="logic-level-name" tabindex="-1">${esc(mode === 'endless' ? level.name : campaignLevelName(metadata.id, level))}</h2><p id="lg-stage-label" data-campaign-level-name="${mode === 'endless' ? '' : esc(campaignLevelName(metadata.id, level))}">${mode === 'endless' ? `Sem parar · desafio ${endless.step + 1}` : `Fase ${level.number} de 80`} · ${DIFFICULTIES[level.difficulty]}</p></div></div><div class="collection-workspace"><div class="collection-surface logic-surface"><div class="stage-tools"><button type="button" id="lg-levels" data-logic-levels>Níveis</button></div>${mode === 'endless' ? endlessControls() : ''}<div id="lg-tools" class="logic-tools" role="group" aria-label="Escolher marcação"></div><div class="board-navigation logic-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis"><button type="button" id="lg-prev" class="level-arrow logic-level-arrow" data-logic-prev aria-label="Nível anterior" title="Nível anterior" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === 0 ? 'disabled' : ''}>←</button><div id="lg-board" class="logic-board" tabindex="-1" aria-label="Tabuleiro de ${metadata.name}"></div><button type="button" id="lg-next" class="level-arrow logic-level-arrow" data-logic-next aria-label="Próximo nível" title="Próximo nível" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === adapter.CAMPAIGN.length - 1 ? 'disabled' : ''}>→</button></div><div id="lg-result-motion" class="result-motion" aria-hidden="true"></div><p id="lg-feedback" class="logic-feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="lg-storage-warning" class="logic-storage-warning" role="status" hidden></p><div class="board-check-controls"><button type="button" id="lg-confirm" class="primary" data-logic-check>Checar</button><button type="button" id="lg-undo" data-logic-undo>Desfazer</button><button type="button" id="lg-redo" data-logic-redo>Refazer</button><button type="button" id="lg-restart" data-logic-restart>Reiniciar</button><button type="button" id="lg-answer" data-logic-answer hidden>Ver gabarito</button></div><div class="logic-context-source" hidden><h3 id="lg-rules-context-title">Uma descoberta por vez.</h3><p id="lg-rules-context-text">${esc(adapter.GAME.instructions)}</p></div></div></div>${rulesMarkup()}</section>`;
+    host.innerHTML = `<section class="collection-lab logic-lab" aria-label="${metadata.name}"><div class="lab-heading" hidden><div><h2 id="lg-title" class="logic-level-name" tabindex="-1">${esc(mode === 'endless' ? level.name : campaignLevelName(metadata.id, level))}</h2><p id="lg-stage-label" data-campaign-level-name="${mode === 'endless' ? '' : esc(campaignLevelName(metadata.id, level))}">${mode === 'endless' ? `Sem parar · desafio ${endless.step + 1}` : `Fase ${level.number} de 80`} · ${DIFFICULTIES[level.difficulty]}</p></div></div><div class="collection-workspace"><div class="collection-surface logic-surface"><div class="stage-tools"><button type="button" id="lg-levels" data-logic-levels>Níveis</button></div>${mode === 'endless' ? endlessControls() : ''}<div id="lg-tools" class="logic-tools" role="group" aria-label="Escolher marcação"></div><div class="board-navigation logic-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis"><button type="button" id="lg-prev" class="level-arrow logic-level-arrow" data-logic-prev aria-label="Nível anterior" title="Nível anterior" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === 0 ? 'disabled' : ''}>←</button><div id="lg-board" class="logic-board" tabindex="-1" aria-label="Tabuleiro de ${metadata.name}"></div><button type="button" id="lg-next" class="level-arrow logic-level-arrow" data-logic-next aria-label="Próximo nível" title="Próximo nível" aria-controls="lg-board" ${mode === 'endless' ? 'hidden disabled' : position === adapter.CAMPAIGN.length - 1 ? 'disabled' : ''}>→</button></div><div id="lg-result-motion" class="result-motion" aria-hidden="true"></div><p id="lg-feedback" class="logic-feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="lg-storage-warning" class="logic-storage-warning" role="status" hidden></p><div class="board-check-controls"><button type="button" id="lg-confirm" class="primary" data-logic-check>Checar</button><button type="button" id="lg-undo" data-logic-undo>Desfazer</button><button type="button" id="lg-redo" data-logic-redo>Refazer</button><button type="button" id="lg-restart" data-logic-restart>Reiniciar</button><button type="button" id="lg-answer" data-logic-answer hidden>Ver gabarito</button><button type="button" id="lg-victory-next" class="primary victory-next-native" data-logic-next hidden disabled>Próximo nível →</button></div><div class="logic-context-source" hidden><h3 id="lg-rules-context-title">Uma descoberta por vez.</h3><p id="lg-rules-context-text">${esc(adapter.GAME.instructions)}</p></div></div></div>${rulesMarkup()}</section>`;
     motion = createResultMotion(find('result-motion'), host.querySelector('.logic-surface'), globalThis, { onRetry: restartNow });
     renderTools();
     renderBoard();
@@ -223,6 +223,13 @@ export function initLogicGames() {
     const feedback = find('feedback');
     if (feedback.textContent !== message) feedback.textContent = message;
     feedback.dataset.outcome = outcome;
+    const victoryNext = find('victory-next');
+    if (victoryNext) {
+      const allow = mode !== 'endless' && outcome === 'win' && adapter.CAMPAIGN.indexOf(level) >= 0
+        && adapter.CAMPAIGN.indexOf(level) < adapter.CAMPAIGN.length - 1;
+      victoryNext.hidden = !allow;
+      victoryNext.disabled = !allow;
+    }
     if (mode === 'endless') renderGenerationStatus();
     const warning = find('storage-warning');
     warning.hidden = !storage.warning;
@@ -446,7 +453,10 @@ export function initLogicGames() {
     else if (target.hasAttribute('data-logic-restart')) requestRestart(target);
     else if (target.hasAttribute('data-logic-answer')) showAnswer();
     else if (target.hasAttribute('data-logic-prev')) navigate(-1);
-    else if (target.hasAttribute('data-logic-next')) navigate(1);
+    else if (target.hasAttribute('data-logic-next')) {
+      if (target.id === 'lg-victory-next' && (target.hidden || target.disabled)) return;
+      navigate(1);
+    }
     else if (target.hasAttribute('data-logic-levels')) showSelection();
   });
 

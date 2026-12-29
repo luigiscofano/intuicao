@@ -993,6 +993,10 @@ const fmt = (n, d = 1) =>
 const points = (p) => p.map((v) => `${v.x},${v.y}`).join(" ");
 const line = (a, b, attrs = "") =>
   `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${attrs}/>`;
+let cutTouchHandle = null,
+  cutNextTouch = false,
+  cutControlTap = null,
+  cutSyntheticClick = null;
 let cutMode = "basic",
   cutDrafts = { basic: null, advanced: null },
   cutDragOrigin = null;
@@ -1203,6 +1207,8 @@ function restartOriginalNow() {
 }
 // Prepara a fase selecionada e sua apresentação.
 function start(resumeCustom = false, fresh = false) {
+  cutTouchHandle = cutControlTap = null;
+  cutNextTouch = false;
   clearOriginalHistory();
   customImportRevision++;
   const resume =
@@ -1457,7 +1463,7 @@ function render() {
       " " + (currentLevel().wallPurpose ?? []).join(" ");
   if (game === "cut" && !free)
     $("mission").textContent +=
-      ` No modo básico, mova somente na direção indicada (${currentLevel().basicDirection}°). Os controles livres ficam na aba Controles da curva.`;
+      ` Mova a alça na direção indicada; use Tab e as setas para ajustar.`;
   if (game === "cut")
     $("mission").textContent +=
       ` Corte: ${state.family}. ${state.family === "Reta" ? "" : `Amplitude ${state.amplitude}${state.family === "Seno" ? `; frequência ${state.frequency}` : ""}.`}`;
@@ -1465,8 +1471,8 @@ function render() {
     $("mission").textContent +=
       ` ${state.holes.length} espaço(s) vazio(s): não pertencem à área. Divida apenas a parte preenchida.`;
   $("hint").hidden = false;
-  $("next").hidden = free || !!customLevel;
-  $("next").disabled = level === catalogue[game].length - 1;
+  $("next").hidden = true;
+  $("next").disabled = true;
   const texts = {
     light:
       "A cada trecho, o raio encontra a superfície mais próxima. Paredes são retângulos sólidos com espessura real e absorvem a luz; espelhos refletem segundo d′ = d − 2(d·n)n. O disco da mesma cor aceita o raio: raio geométrico de 22 unidades do palco. A primeira entrada no disco precisa estar antes da próxima superfície; uma parede vence o empate. Cada raio para em 12 reflexões ou 40 eventos, sem loop infinito. Portais mantêm a direção e pulam para o par; o salto não é um segmento físico. Cores diferentes não podem cruzar nem tocar trajetórias. Portais seletivos bloqueiam cores não permitidas. Os ângulos são medidos em coordenadas de tela, com y para baixo. A normal pontilhada é perpendicular ao espelho no ponto de impacto. As setas indicam a direção de propagação. As bordas são paredes. Evite sobrepor objetos: paredes têm prioridade em empates.",
@@ -1497,7 +1503,10 @@ function renderLevelNotes() {
   if (game === "cut") notes = cutControlGuide();
   $("original-rules-notes").innerHTML = game === "light" ? notes : "";
   $("level-notes").innerHTML = game === "cut" ? notes : "";
-  $("level-notes").hidden = game !== "cut" || !notes;
+  // O editor técnico continua como adaptador interno de limites/valores.
+  // O jogador usa somente as alças do tabuleiro; nenhuma aba ou campo ocupa espaço.
+  $("level-notes").hidden = true;
+  $("level-notes").inert = true;
 }
 function editor() {
   renderLevelNotes();
@@ -1676,12 +1685,11 @@ function status(label, value, message, success) {
         $("light-victory-detail").textContent = detail;
     }
   }
-  $("next").hidden = free || !!customLevel || lightCampaign;
-  $("next").disabled = phase !== "result" || !success;
-  $("next").textContent =
-    level === catalogue[game].length - 1
-      ? "Voltar ao início ↺"
-      : "Próximo desafio →";
+  const canAdvance = !free && !customLevel && !lightCampaign && !dailyEntry
+    && phase === "result" && success && hasNext;
+  $("next").hidden = !canAdvance;
+  $("next").disabled = !canAdvance;
+  $("next").textContent = "Próximo nível →";
 }
 function syncLightFirstPhaseGuide() {
   const guide = $("light-first-phase-guide");
@@ -1801,7 +1809,7 @@ function draw() {
     if (!free && cutMode === "basic") {
       const d = cutDirection(),
         h = { x: clamp(p.x, 48, 752), y: clamp(p.y, 48, 398) };
-      svg += `<g class="cut-direction" aria-hidden="true"><line x1="${h.x - d.x * 48}" y1="${h.y - d.y * 48}" x2="${h.x + d.x * 48}" y2="${h.y + d.y * 48}" stroke="#75618d" stroke-width="2" stroke-dasharray="3 5"/><path transform="translate(${h.x} ${h.y}) rotate(${currentLevel().basicDirection})" d="M-48 0 l8-5 m-8 5 l8 5 M48 0 l-8-5 m8 5 l-8 5" fill="none" stroke="#75618d" stroke-width="2"/></g>${cutHandle("basic-cut", h.x, h.y, "Mover no eixo", `Única direção liberada: ${currentLevel().basicDirection} graus. Arraste ou use as setas.`, "offset", currentLevel().basicDirection)}`;
+      svg += `<g class="cut-direction" aria-hidden="true"><line x1="${h.x - d.x * 48}" y1="${h.y - d.y * 48}" x2="${h.x + d.x * 48}" y2="${h.y + d.y * 48}" stroke="#75618d" stroke-width="2" stroke-dasharray="3 5"/><path transform="translate(${h.x} ${h.y}) rotate(${currentLevel().basicDirection})" d="M-48 0 l8-5 m-8 5 l8 5 M48 0 l-8-5 m8 5 l-8 5" fill="none" stroke="#75618d" stroke-width="2"/></g>${cutHandle("basic-cut", h.x, h.y, "Mover no eixo", `Única direção liberada: ${currentLevel().basicDirection} graus. Arraste ou use as setas; Shift com setas ajusta em décimos.`, "offset", currentLevel().basicDirection)}`;
     } else svg += advancedCutHandles(c, p);
     $("cut-goal-caption").innerHTML =
       `<span>Lado roxo · meta <strong>${state.target}%</strong></span>${!free && cutMode === "basic" ? ' <span class="cut-axis-note">Um único eixo</span>' : ""}`;
@@ -1820,7 +1828,29 @@ function draw() {
   saveCustom();
   updateOriginalHistoryButtons();
   syncLightFirstPhaseGuide();
-  drawing.innerHTML = svg;
+  // Durante um arraste por toque, mantenha o nó que recebeu touchstart
+  // conectado. Substituí-lo no meio da captura faria o navegador perder
+  // touchend e poderia suprimir o primeiro clique seguinte em Desfazer.
+  const held = game === "cut" && cutTouchHandle?.parentNode === drawing
+    ? cutTouchHandle
+    : null;
+  if (held) {
+    const fresh = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    fresh.innerHTML = svg;
+    const matching = fresh.querySelector(`[data-item="${held.dataset.item}"]`);
+    if (matching) {
+      held.setAttribute("transform", matching.getAttribute("transform"));
+      const tip = held.querySelector(".cut-grip-tip");
+      if (tip) tip.setAttribute("transform", matching.querySelector(".cut-grip-tip").getAttribute("transform"));
+      for (const child of [...drawing.children]) if (child !== held) child.remove();
+      let beforeHeld = true;
+      for (const child of [...fresh.children]) {
+        if (child === matching) beforeHeld = false;
+        else if (beforeHeld) drawing.insertBefore(child, held);
+        else drawing.append(child);
+      }
+    } else drawing.innerHTML = svg;
+  } else drawing.innerHTML = svg;
   if (focusedSource !== undefined)
     drawing
       .querySelector(`[data-light-source="${focusedSource}"]`)
@@ -1870,6 +1900,7 @@ scene.addEventListener("pointerdown", (e) => {
       angle: state.angle,
     };
   if (game === "cut" && id === "cut" && !allowed("offset")) return;
+  cutTouchHandle = game === "cut" && e.pointerType === "touch" ? el : null;
   beginOriginalGesture("scene", e.pointerId);
   drag = rotate ? "rotate" : id;
   scene.setPointerCapture(e.pointerId);
@@ -1936,10 +1967,55 @@ const endDrag = () => {
 };
 scene.addEventListener("pointerup", (e) => {
   if (drag === null || historyGesture?.owner !== e.pointerId) return;
+  if (game === "cut" && e.pointerType === "touch" &&
+      !sameHistoryState(historyGesture.before, historySnapshot()))
+    cutNextTouch = true;
   finishOriginalGesture(true);
   endDrag();
   draw();
 });
+scene.addEventListener("touchend", () => { cutTouchHandle = null; }, { passive: true });
+scene.addEventListener("touchcancel", () => { cutTouchHandle = null; }, { passive: true });
+// Após o arraste capturado, alguns navegadores não emitem click no primeiro
+// toque seguinte. Só nesse toque, encaminhe uma ativação nativa do botão ou
+// disclosure da partida, sem duplicar o click de compatibilidade nem aceitar
+// rolagem, cancelamento ou outro gesto. Teclado e mouse seguem o caminho normal.
+const cutControl = target => target.closest?.("button,summary");
+document.addEventListener("pointerdown", e => {
+  cutSyntheticClick = null;
+  cutControlTap = null;
+  if (!cutNextTouch) return;
+  cutNextTouch = false;
+  if (game !== "cut" || e.pointerType !== "touch" || e.button !== 0) return;
+  const node = cutControl(e.target);
+  if (!node || !node.closest(".lab:not([hidden])") || node.disabled) return;
+  cutControlTap = { node, id: e.pointerId, x: e.clientX, y: e.clientY, scroll: window.scrollY };
+}, true);
+document.addEventListener("pointermove", e => {
+  const tap = cutControlTap;
+  if (tap?.id === e.pointerId && Math.hypot(e.clientX-tap.x,e.clientY-tap.y) > 8)
+    cutControlTap = null;
+}, true);
+document.addEventListener("pointercancel", () => { cutControlTap = null; }, true);
+document.addEventListener("pointerup", e => {
+  const tap = cutControlTap;
+  cutControlTap = null;
+  if (!tap || tap.id !== e.pointerId || cutControl(e.target) !== tap.node ||
+      !tap.node.isConnected || tap.node.disabled ||
+      Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8 ||
+      Math.abs(window.scrollY-tap.scroll)>4) return;
+  cutSyntheticClick = { node:tap.node, time:performance.now() };
+  tap.node.click();
+}, true);
+document.addEventListener("click", e => {
+  const fired = cutSyntheticClick;
+  if (!fired || !e.isTrusted || e.detail === 0 || cutControl(e.target) !== fired.node ||
+      performance.now()-fired.time>500) return;
+  cutSyntheticClick = null;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
+
 const cancelSceneGesture = (e) => {
   if (
     historyGesture?.kind !== "scene" ||
@@ -1982,7 +2058,8 @@ scene.addEventListener("keydown", (e) => {
   const before = historySnapshot();
   invalidate();
   const id = el.dataset.item,
-    step = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 1;
+    step = (e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 1) *
+      (game === "cut" && e.shiftKey ? 0.1 : 1);
   if (game === "light") {
     if (id === "target" || state.objects[Number(id)].type === "wall") return;
     selected = Number(id);
@@ -2002,7 +2079,7 @@ scene.addEventListener("keydown", (e) => {
         state.centerX = clamp(state.centerX + step, -400, 1200);
       if (["ArrowUp", "ArrowDown"].includes(e.key) && allowed("y"))
         state.centerY = clamp(
-          state.centerY + (e.key === "ArrowUp" ? -1 : 1),
+          state.centerY + (e.key === "ArrowUp" ? -Math.abs(step) : Math.abs(step)),
           -400,
           860,
         );
@@ -2145,15 +2222,7 @@ $("light-victory-levels").onclick = () => {
   $("light-first-phase").focus();
 };
 $("next").onclick = () => {
-  if (
-    game === "cut" &&
-    !free &&
-    !customLevel &&
-    level === catalogue.cut.length - 1
-  ) {
-    showSelection();
-    return;
-  }
+  if ($("next").hidden || $("next").disabled) return;
   navigateLevel(1);
 };
 $("hint").onclick = showOriginalHint;

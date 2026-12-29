@@ -41,7 +41,9 @@ def check(page, root, app, output, name):
     open_game(page,root,'pacto',app)
     assert page.locator('#c-hint').is_visible()
     assert page.locator('#c-check').is_visible()
-    assert page.locator('#c-next').is_hidden() and page.locator('#c-level-next').is_visible()
+    # O avanço da campanha só fica disponível após uma vitória válida; não há setas laterais na mesa atual.
+    assert page.locator('#c-next').is_hidden() and page.locator('#c-next').is_disabled()
+    assert page.locator('.level-arrow:visible').count() == 0
     assert page.locator('#c-rules-sidebar').is_hidden()
     info=page.locator('.approved-game-heading .game-info-trigger:visible')
     info.click()

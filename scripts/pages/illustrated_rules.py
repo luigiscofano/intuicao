@@ -18,8 +18,9 @@ def check(browser,base,output):
                 quick=page.locator('.quick-rules-v2:visible')
                 quick.wait_for()
                 assert quick.count()==1,(game,'duplicação')
-                assert quick.locator('.quick-rule-item').count()==3,(game,'regras')
-                assert quick.locator('svg.quick-rule-diagram').count()==3,(game,'desenhos')
+                assert quick.locator('.quick-rule-item:visible').count()==3,(game,'regras')
+                assert quick.evaluate("q => q.tagName === 'SECTION' && !!q.getAttribute('aria-labelledby') && !q.querySelector('summary,button,[role=button],[tabindex]')")
+                assert quick.locator('svg.quick-rule-diagram:visible').count()==3,(game,'desenhos')
                 help=page.locator('[data-sidebar-action=help]:visible')
                 assert help.count()==1,(game,'ajuda visível')
                 # Toda a partida, ações e ajuda respeitam a ordem de leitura.

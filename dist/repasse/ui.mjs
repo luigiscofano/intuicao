@@ -1317,7 +1317,7 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     if ($('r-level-prev')) $('r-level-prev').onclick = () => navigate(-1);
     if ($('r-level-next')) $('r-level-next').onclick = () => navigate(1);
     $('r-confirm').onclick = confirm;
-    $('r-next').onclick = () => navigate(1);
+    $('r-next').onclick = () => { if (!$('r-next').hidden && !$('r-next').disabled) navigate(1); };
     $('r-hint').onclick = hint;
     $('r-answer').onclick = showAnswer;
     $('r-answer-apply').onclick = applyAnswer;
@@ -1743,7 +1743,9 @@ export function initRepasse({ hideOthers = () => {} } = {}) {
     );
     if ($('r-level-prev')) $('r-level-prev').disabled = index === 0;
     if ($('r-level-next')) $('r-level-next').disabled = index === CAMPAIGN.length - 1;
-    $('r-next').disabled = mode === 'campaign' ? index === CAMPAIGN.length - 1 : generationBusy;
+    const canAdvance = mode === 'endless' || (mode === 'campaign' && result.won && index < CAMPAIGN.length - 1);
+    $('r-next').hidden = !canAdvance;
+    $('r-next').disabled = !canAdvance || generationBusy;
     if (mode === 'endless')
       $('r-kicker').textContent =
         'Modo Sem Parar · DESAFIO ' +

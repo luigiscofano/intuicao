@@ -31,7 +31,7 @@ export const GAME_INFO = {
     rules: [
       "Confira a meta. Mova a linha ou ajuste a curva para mudar o tamanho da parte roxa.",
       "Conte só a parte preenchida da figura. Buracos e espaços vazios não entram na conta.",
-      "No Desafio básico, mova o corte na direção da seta. Use Controles da curva para os outros ajustes disponíveis, sem trocar o tipo de curva da fase.",
+      "Arraste a alça do corte na direção indicada. Com Tab e as setas, ajuste a posição; Shift com setas faz ajustes finos. Em desafios com alças livres, mova, gire ou deslize a curva diretamente.",
       "Confirme sua resposta. A margem aceita é de 3 pontos percentuais para mais ou para menos: uma meta de 50% aceita de 47% a 53%.",
     ],
     purpose:

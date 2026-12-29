@@ -149,7 +149,7 @@ A revisão de 11/11/2026 acrescenta `original-daily.test.mjs`, `selection-presen
 
 ## Mesa de partida V7
 
-O recorte de apresentação verifica a reutilização do botão Voltar, a missão curta, o resumo ilustrado recolhível e a composição sem sobreposição entre a mesa e as ações. Execute `node --test tests/approved-game-shell.test.mjs tests/game-viewport.test.mjs tests/quick-rule-diagrams.test.mjs tests/app-pwa.test.cjs tests/v7-gameplay.test.mjs`. `scripts/pages/gameplay_browser.py` verifica os 15 jogos em 320, 390 e 1366 pixels pelo ponto de entrada real, mais vitória de Reflexos, ajuda/reinício e resultado de duelo. A largura de uma fase de grade densa não implica tamanho de 44 px para cada célula; o zoom do navegador permanece disponível.
+O recorte de apresentação verifica a reutilização do botão Voltar, a missão curta, o resumo ilustrado sempre visível e a composição sem sobreposição entre a mesa e as ações. Execute `node --test tests/approved-game-shell.test.mjs tests/game-viewport.test.mjs tests/quick-rule-diagrams.test.mjs tests/app-pwa.test.cjs tests/v7-gameplay.test.mjs`. `scripts/pages/gameplay_browser.py` verifica os 15 jogos em 320, 390 e 1366 pixels pelo ponto de entrada real, mais vitória de Reflexos, ajuda/reinício e resultado de duelo. A largura de uma fase de grade densa não implica tamanho de 44 px para cada célula; o zoom do navegador permanece disponível.
 
 
 ## Página de perfil
@@ -166,7 +166,7 @@ A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis car
 
 ## Interações individuais diretas
 
-`scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção.
+`scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção. Corte certo usa apenas as alças do tabuleiro, com ensaios de teclado fino, arraste, reinício, curvas e vitória sem painel técnico.
 
 - Retorno elástico: `node --test tests/scroll-bounce.test.mjs` e `python scripts/pages/scroll_bounce_browser.py ENDERECO` verificam ambos os limites, gesto real, rolagem programática, barra fixa e movimento reduzido.
 

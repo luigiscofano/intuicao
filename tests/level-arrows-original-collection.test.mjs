@@ -113,6 +113,9 @@ for (const game of ["elo", "prumo", "pacto"]) {
   assert.equal(root.querySelectorAll("#c-level-prev").length, 1);
   assert.equal($("c-level-prev").disabled, true);
   assert.equal($("c-level-next").disabled, false);
+  // Na campanha, o avanço principal só aparece após a vitória.
+  assert.equal($("c-next").hidden, true);
+  assert.equal($("c-next").disabled, true);
   const key = saved().lastSessions[game],
     before = structuredClone(saved().sessions[key].history.present);
   if (game === "elo") {
@@ -151,6 +154,8 @@ for (const game of ["elo", "prumo", "pacto"]) {
   $("c-back").click();
   $("c-daily").click();
   const dailyKey = saved().lastSessions[game];
+  assert.equal($("c-next").hidden, true);
+  assert.equal($("c-next").disabled, true);
   ($("c-level-next").disabled ? $("c-level-prev") : $("c-level-next")).click();
   assert.notEqual(saved().lastSessions[game], dailyKey);
   $("c-mode-endless").click();
@@ -160,6 +165,14 @@ for (const game of ["elo", "prumo", "pacto"]) {
   assert.equal($("c-level-next"), undefined);
   assert.equal($("c-next").textContent, "Novo desafio →");
   assert.equal($("c-next").disabled, false);
+  assert.equal($("c-next").hidden, false);
+  // Sem Parar permite gerar outro desafio sem concluir a campanha.
+  const endlessBefore = saved().endless[game];
+  $("c-next").click();
+  const endlessAfter = saved().endless[game];
+  assert.notEqual(endlessAfter.seed, endlessBefore.seed);
+  assert.equal(endlessAfter.number, endlessBefore.number + 1);
+  assert.equal(endlessAfter.solved, endlessBefore.solved);
   assert.deepEqual(
     saved().sessions[key].history.present,
     draft,
