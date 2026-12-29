@@ -138,3 +138,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 ## Leitura do tabuleiro
 
 O traçado pontilhado identifica a prévia do disparo; depois de confirmar, o traçado da última cadeia é contínuo. Os números indicam a ordem nas casas, também informada em seus rótulos.
+
+## Interação direta
+
+Toque na vagem para preparar a direção, ajuste a seta se quiser, e toque de novo na mesma vagem para abrir. As três direções permanecem disponíveis por serem decisões estratégicas. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.

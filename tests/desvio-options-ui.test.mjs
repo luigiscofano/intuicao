@@ -79,7 +79,8 @@ test("DESVIO preserva opções válidas e a chave das partidas existentes", () =
   $("c-board").querySelector('[data-cell="0"]').dispatch("keydown", {
     key: "Enter",
   });
-  $("c-confirm").click();
+  assert.ok(!$("c-confirm"));
+  $("c-board").querySelector('[data-cell="0"]').dispatch("keydown", {key:"Enter"});
   const played = structuredClone(campaignSession("training").history.present);
   assert.equal(played.turn, 1);
   $("c-back").click();

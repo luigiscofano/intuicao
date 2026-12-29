@@ -38,6 +38,6 @@ export function buildDesvioContextHint(
         ? `${selected ? 'A casa selecionada pode ser examinada' : 'A posição atual pode ser examinada'} pelo botão Analisar posição / prévia, exclusivo do treino. As dicas não confirmam ou aplicam jogadas.`
         : mode === 'bot' && state.player === 1
           ? 'É a vez do bot. Aguarde sua jogada; depois a dica será recalculada para o seu novo destino.'
-          : `${selected ? 'Sua seleção ainda não foi aplicada.' : 'Selecione uma casa antes de confirmar.'} Use Confirmar jogada para consumir a casa. Recomendações de melhor jogada são exclusivas do modo de treino.`;
+          : `${selected ? 'Sua seleção ainda não foi aplicada.' : 'Selecione uma casa antes de confirmar.'} Toque novamente na casa escolhida para consumi-la. Recomendações de melhor jogada são exclusivas do modo de treino.`;
   return { cells: [], focusText, explanation, nextStep };
 }

@@ -34,20 +34,20 @@ const summaries = {
     "Três ocorrências da mesma posição, dois passes ou 80 turnos sem vencedor empatam.",
   ],
   mosaico: [
-    "Escolha uma casa vazia e a orientação do azulejo. Confira a prévia e confirme a colocação.",
+    "Escolha uma casa vazia e a orientação do azulejo. Repita o toque na casa escolhida para colocar.",
     "Olhe onde quatro azulejos se encontram. Quando os quatro cantos desse encontro estiverem preenchidos, três ou quatro da mesma cor dão um selo para essa equipe.",
     "Se houver dois cantos de cada cor, ninguém ganha o selo. Um azulejo pode completar mais de um encontro e também dar pontos ao rival.",
     "Quando as 25 casas estiverem preenchidas, vence quem tiver mais selos. Quantidades iguais empatam.",
   ],
   quinhao: [
-    "Na sua vez de oferecer, escolha três cestos vizinhos no anel e confirme. O último e o primeiro também são vizinhos; espaços já vazios não separam os cestos.",
-    "O rival escolhe um dos três. Ele recebe esse fruto e você recebe os outros dois. Depois, os cestos retirados somem e os que sobraram voltam a ser vizinhos.",
+    "Na sua vez de oferecer, toque duas vezes no primeiro de três cestos vizinhos no anel. O último e o primeiro também são vizinhos; espaços já vazios não separam os cestos.",
+    "O rival toca duas vezes num dos três. Ele recebe esse fruto e você recebe os outros dois. Depois, os cestos retirados somem e os que sobraram voltam a ser vizinhos.",
     "Quem acabou de escolher faz a próxima oferta. Continue até distribuir os 24 frutos.",
     "No seu depósito, cada trio com uma castanha-do-pará, uma pitanga e uma jabuticaba vale 5 pontos. Forme primeiro todos os trios possíveis.",
     "Com as sobras, cada par de tipos diferentes vale 2 pontos. Um fruto só pode pontuar uma vez. Vence quem somar mais pontos; empate continua empate.",
   ],
   estalo: [
-    "Escolha uma vagem da sua cor. Mantenha a seta ou gire 90° para um dos lados. Veja a sequência prevista e confirme.",
+    "Escolha uma vagem da sua cor. Mantenha a seta ou gire 90° para um dos lados. Veja a sequência prevista e toque novamente na vagem para abri-la.",
     "A vagem abre e a sequência segue a seta para a casa ao lado. Cada nova vagem alcançada abre e manda a sequência na direção da própria seta.",
     "A sequência pode abrir vagens dos dois times. Ela para na borda, num recorte vazio ou numa casa que já foi aberta, inclusive se voltar a uma casa da mesma sequência.",
     "Cada vagem aberta dá um ponto ao seu dono. Só depois de toda a sequência terminar se verifica a vitória: quem abrir todas as suas vagens vence. Se os dois completarem juntos, empata.",
@@ -59,7 +59,7 @@ const summaries = {
     "Some as áreas conquistadas. Quem tiver mais vence; totais iguais empatam.",
   ],
   acorde: [
-    "O Verde escolhe um sino na linha do carrinho; o Âmbar, na coluna. O eixo disponível fica destacado. Escolha um sino e confirme.",
+    "O Verde escolhe um sino na linha do carrinho; o Âmbar, na coluna. O eixo disponível fica destacado. Toque duas vezes num sino para recolher.",
     "O sino vai para sua coleção, e o carrinho fica na casa escolhida. Essa posição define as opções do outro jogador.",
     "Um par são dois sinos com o mesmo símbolo. Você vence ao ter pares de três símbolos diferentes, por exemplo: duas folhas, duas gotas e dois sóis.",
     "Se não houver sino no seu eixo, passe a vez. Se os dois passarem seguidamente ou os sinos acabarem, vence quem tiver pares de mais tipos. Quantidades iguais empatam.",

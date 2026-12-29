@@ -214,3 +214,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 
 </details>
 
+
+## Interação direta
+
+Toque numa casa disponível para ver a prévia e nela novamente para confirmar. A opção antiga de jogada em um clique não controla mais a interação. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.

@@ -180,13 +180,13 @@ export function initBroto() {
   }
   // Monta as orientações e exemplos de regras apresentados na partida.
   function rulesMarkup() {
-    return `<aside id="b-rules-sidebar" class="rules-sidebar" ${rulesOpen ? "" : "hidden"} aria-label="Regras e como jogar">${rulesPreviewMarkup("broto")}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3>Um pequeno jardim de lógica</h3><div class="rules-body"><p><strong>Jardim ${getBrotoMap(state).name}.</strong> ${getBrotoMap(state).description} Só as casas de terra recebem sementes. Paredes naturais e limites do jardim interrompem os estímulos; não recebem marcas nem florescem.</p><p>Plante uma semente em qualquer casa vazia. Ela estimula o primeiro broto encontrado em cada direção: acima, abaixo, esquerda e direita.</p><p>Um broto floresce ao receber horizontal <strong>↔</strong> e vertical <strong>↕</strong>. A flor vale um ponto para seu dono, mesmo que o adversário a complete. Cada jogador tem oito sementes por rodada. O duelo tem duas rodadas.</p><p><strong>Repetir o mesmo eixo não completa uma flor.</strong> A colheita abre passagem somente para jogadas futuras. Colher não devolve sementes.</p><p>Após 16 plantios, a rodada termina sem pontuar os brotos restantes. Vence quem somar mais flores nas duas rodadas; totais iguais dão empate.</p><details class="rules-more"><summary>Exemplo guiado · jardim clássico · cinco plantios</summary><div id="b-example"></div></details><details class="rules-more"><summary>Controles e acessibilidade</summary><p>Use as setas para percorrer o tabuleiro. Enter ou espaço seleciona uma casa vazia; ative a mesma casa novamente ou use Confirmar jogada para plantar. Escape cancela a prévia. Folhas largas e ● identificam o Jogador 1; folhas pontudas e ◆, o Jogador 2. As formas identificam os donos além das cores e não mudam as regras. Os indicadores preenchidos mostram os eixos já recebidos.</p><p>No amistoso, desfazer e refazer exigem acordo. Avançar à segunda rodada consolida o resultado da primeira. No competitivo não há desfazer, refazer ou reinício.</p></details></div></details></aside>`;
+    return `<aside id="b-rules-sidebar" class="rules-sidebar" ${rulesOpen ? "" : "hidden"} aria-label="Regras e como jogar">${rulesPreviewMarkup("broto")}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3>Um pequeno jardim de lógica</h3><div class="rules-body"><p><strong>Jardim ${getBrotoMap(state).name}.</strong> ${getBrotoMap(state).description} Só as casas de terra recebem sementes. Paredes naturais e limites do jardim interrompem os estímulos; não recebem marcas nem florescem.</p><p>Plante uma semente em qualquer casa vazia. Ela estimula o primeiro broto encontrado em cada direção: acima, abaixo, esquerda e direita.</p><p>Um broto floresce ao receber horizontal <strong>↔</strong> e vertical <strong>↕</strong>. A flor vale um ponto para seu dono, mesmo que o adversário a complete. Cada jogador tem oito sementes por rodada. O duelo tem duas rodadas.</p><p><strong>Repetir o mesmo eixo não completa uma flor.</strong> A colheita abre passagem somente para jogadas futuras. Colher não devolve sementes.</p><p>Após 16 plantios, a rodada termina sem pontuar os brotos restantes. Vence quem somar mais flores nas duas rodadas; totais iguais dão empate.</p><details class="rules-more"><summary>Exemplo guiado · jardim clássico · cinco plantios</summary><div id="b-example"></div></details><details class="rules-more"><summary>Controles e acessibilidade</summary><p>Use as setas para percorrer o tabuleiro. Enter ou espaço seleciona uma casa vazia; ative a mesma casa novamente para plantar. Outra casa troca a prévia; toque fora ou pressione Escape para cancelar. Desfazer cancela uma prévia sem mexer no histórico. Folhas largas e ● identificam o Jogador 1; folhas pontudas e ◆, o Jogador 2. As formas identificam os donos além das cores e não mudam as regras. Os indicadores preenchidos mostram os eixos já recebidos.</p><p>No amistoso, desfazer e refazer exigem acordo. Avançar à segunda rodada consolida o resultado da primeira. No competitivo não há desfazer, refazer ou reinício.</p></details></div></details></aside>`;
   }
   function renderPlay() {
     resultLayout.beforeReplace();
     middle?.destroy();
     middle = null;
-    host.innerHTML = `<div class="collection-lab b-lab"><button id="b-back" class="quiet">← Seleção do duelo</button><div class="lab-heading"><div><h2 id="b-title" tabindex="-1">BROTO ·</h2><p class="b-tagline">Você planta. Mas quem floresce?</p></div><span class="b-round">Rodada ${state.round} de 2</span></div><div class="collection-workspace b-workspace"><div class="collection-surface experiment b-surface"><div class="stage-tools">${mode === "local" ? '<button id="b-undo" type="button" aria-label="Desfazer" title="Desfazer">↶</button><button id="b-redo" type="button" aria-label="Refazer" title="Refazer">↷</button><button id="b-reset" class="action-reset">↺ Reiniciar rodada</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="b-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="b-rules" aria-controls="b-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="b-score" class="b-score"></div><p id="b-turn" class="b-turn" aria-live="polite" aria-atomic="true"></p><div class="b-duel-layout"><div class="b-play-column"><div class="b-board-wrap"><div id="b-board" class="b-board" role="group" aria-label="Jardim ${getBrotoMap(state).name}, ${getBrotoMap(state).rows} linhas e ${getBrotoMap(state).cols} colunas"></div><div id="b-round-result" class="b-round-result" hidden></div></div><div class="board-check-controls b-check"><button id="b-confirm" class="primary confirm">Confirmar jogada</button><button id="b-cancel" class="quiet">Cancelar prévia</button></div><p id="b-status" class="b-status" role="status" aria-live="polite" aria-atomic="true"></p></div><div id="b-result"></div></div><p id="b-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. Mantenha esta página aberta para continuar.</p></div>${rulesMarkup()}</div></div>`;
+    host.innerHTML = `<div class="collection-lab b-lab"><button id="b-back" class="quiet">← Seleção do duelo</button><div class="lab-heading"><div><h2 id="b-title" tabindex="-1">BROTO ·</h2><p class="b-tagline">Você planta. Mas quem floresce?</p></div><span class="b-round">Rodada ${state.round} de 2</span></div><div class="collection-workspace b-workspace"><div class="collection-surface experiment b-surface"><div class="stage-tools">${mode === "local" ? '<button id="b-undo" type="button" aria-label="Desfazer" title="Desfazer">↶</button><button id="b-redo" type="button" aria-label="Refazer" title="Refazer">↷</button><button id="b-reset" class="action-reset">↺ Reiniciar rodada</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="b-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="b-rules" aria-controls="b-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="b-score" class="b-score"></div><p id="b-turn" class="b-turn" aria-live="polite" aria-atomic="true"></p><div class="b-duel-layout"><div class="b-play-column"><div class="b-board-wrap"><div id="b-board" class="b-board" role="group" aria-label="Jardim ${getBrotoMap(state).name}, ${getBrotoMap(state).rows} linhas e ${getBrotoMap(state).cols} colunas"></div><div id="b-round-result" class="b-round-result" hidden></div></div><p id="b-status" class="b-status" role="status" aria-live="polite" aria-atomic="true"></p></div><div id="b-result"></div></div><p id="b-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. Mantenha esta página aberta para continuar.</p></div>${rulesMarkup()}</div></div>`;
     $("b-back").onclick = () => {
       stopEffects();
       restart.dismiss();
@@ -204,8 +204,6 @@ export function initBroto() {
       $("b-rules-sidebar").hidden = !rulesOpen;
       $("b-rules").setAttribute("aria-expanded", String(rulesOpen));
     };
-    $("b-confirm").onclick = confirm;
-    $("b-cancel").onclick = cancelPreview;
     $("b-board").onclick = (e) => {
       const cell = e.target.closest("[data-b-cell]");
       if (cell) choose(Number(cell.dataset.bCell));
@@ -307,7 +305,7 @@ export function initBroto() {
             occupied = !!logical,
             ghost = isPreview && selected === cell,
             bloom = bloomCells.has(cell) && (isPreview || phase >= 2);
-          return `<button type="button" data-b-cell="${cell}" class="b-cell${selected === cell ? " b-selected" : ""}${receiverCells.has(cell) ? " b-receiver" : ""}${bloom ? " b-will-bloom" : ""}" aria-label="${coordinate(cell, map.cols)}. ${logical ? pieceLabel(logical) : "Casa vazia."}${ghost ? " Prévia selecionada." : ""}${bloom ? (isPreview ? " Floresceria neste plantio." : " Floresceu neste plantio.") : ""}" aria-disabled="${occupied || state.roundOver || !!animation}" tabindex="${cell === focusCell ? 0 : -1}">${piece ? pieceMarkup(piece, { ghost, bloom }) : '<span class="b-empty" aria-hidden="true">·</span>'}${bloom ? '<span class="b-bloom-marker" aria-hidden="true">✿</span>' : ""}</button>`;
+          return `<button type="button" data-b-cell="${cell}" class="b-cell${selected === cell ? " b-selected" : ""}${receiverCells.has(cell) ? " b-receiver" : ""}${bloom ? " b-will-bloom" : ""}" aria-label="${coordinate(cell, map.cols)}. ${logical ? pieceLabel(logical) : "Casa vazia."}${ghost ? " Prévia selecionada. Ative novamente para plantar." : ""}${bloom ? (isPreview ? " Floresceria neste plantio." : " Floresceu neste plantio.") : ""}" aria-disabled="${occupied || state.roundOver || !!animation}" tabindex="${cell === focusCell ? 0 : -1}">${piece ? pieceMarkup(piece, { ghost, bloom }) : '<span class="b-empty" aria-hidden="true">·</span>'}${bloom ? '<span class="b-bloom-marker" aria-hidden="true">✿</span>' : ""}</button>`;
         })
         .join("") +
       (events
@@ -331,14 +329,11 @@ export function initBroto() {
         ? `Duelo concluído: ${state.totals[0]} × ${state.totals[1]} flores.`
         : state.roundOver
           ? "Os 16 plantios foram resolvidos. Avance quando as duas pessoas estiverem prontas."
-          : `${state.turn} de 16 plantios confirmados. Selecione uma casa para ver os efeitos antes de plantar.`);
-    $("b-confirm").disabled = selected < 0 || !!animation || state.roundOver;
-    $("b-confirm").hidden = state.roundOver;
-    $("b-cancel").hidden = selected < 0 || !!animation || state.roundOver;
+          : `${state.turn} de 16 plantios confirmados. Toque em uma casa vazia para prever; toque nela de novo para plantar.`);
     if ($("b-undo"))
-      $("b-undo").disabled = !state.history.length || restart.isOpen;
+      $("b-undo").disabled = (selected < 0 && !state.history.length) || restart.isOpen;
     if ($("b-redo"))
-      $("b-redo").disabled = !state.future.length || restart.isOpen;
+      $("b-redo").disabled = (selected < 0 && !state.future.length) || restart.isOpen;
     const result = $("b-result"),
       roundResult = $("b-round-result");
     result.innerHTML = "";
@@ -400,7 +395,7 @@ export function initBroto() {
       return;
     }
     selected = cell;
-    message = previewText(previewBrotoMove(state, cell).events, state.player);
+    message = previewText(previewBrotoMove(state, cell).events, state.player) + " Toque novamente nesta casa para plantar; escolha outra ou toque fora para cancelar.";
     renderBoard();
     renderMeta();
     updateFocus(true);
@@ -491,6 +486,7 @@ export function initBroto() {
     });
   }
   function travel(redo) {
+    if (mode === "local" && selected >= 0 && !animation && !restart.isOpen) { cancelPreview(); return; }
     if (
       mode !== "local" ||
       restart.isOpen ||
@@ -579,7 +575,7 @@ export function initBroto() {
     if (
       selected >= 0 &&
       !animation &&
-      !e.target.closest("#b-board,#b-confirm,#b-cancel")
+      !e.target.closest("#b-board,#b-undo,#b-redo")
     ) {
       selected = -1;
       message = "";

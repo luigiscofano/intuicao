@@ -136,8 +136,8 @@ export function renderBoard(state, context = {}) {
       <div class="mosaico-row-labels" aria-hidden="true">${Array.from({ length: map.rows }, (_, row) => row + 1).map((row) => `<span>${row}</span>`).join("")}</div>
       <div class="mosaico-board"><div class="mosaico-grid">${cells}</div><div class="mosaico-seals">${sealsMarkup}</div></div>
     </div>
-    <p class="mosaico-instruction">${state.result ? "O painel está concluído." : pendingMove ? `Prévia em ${coord(pendingMove.cell, state)}. Você pode girar o azulejo antes de confirmar.` : "Escolha uma orientação e uma casa vazia do painel."}</p>
-    <div class="mosaico-tools"><span>Reserva comum: <strong>${state.tiles.filter(tile => tile === null).length}</strong> ${state.tiles.filter(tile => tile === null).length === 1 ? "azulejo" : "azulejos"}</span>${pendingMove ? `<button type="button" ${actionAttributes({ type: "reset" })} ${disabled ? "disabled" : ""}>Escolher outra colocação</button>` : ""}</div>
+    <p class="mosaico-instruction">${state.result ? "O painel está concluído." : pendingMove ? `Prévia em ${coord(pendingMove.cell, state)}. Escolha outra orientação ou toque novamente na casa para colocar.` : "Escolha uma orientação e uma casa vazia. Toque novamente na casa para colocar."}</p>
+    <div class="mosaico-tools"><span>Reserva comum: <strong>${state.tiles.filter(tile => tile === null).length}</strong> ${state.tiles.filter(tile => tile === null).length === 1 ? "azulejo" : "azulejos"}</span></div>
     <div class="mosaico-key"><span>● Verde</span><span>◆ Âmbar</span><span>3 a 1 ou 4 a 0: 1 selo</span><span>2 a 2: sem assinatura</span></div>
   </div>`;
 }

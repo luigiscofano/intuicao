@@ -56,6 +56,7 @@ jobs:
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/profile_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/perfil"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/controls_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/controles"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/gameplay_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/partidas-v7"
+          "$RUNNER_TEMP/qa/bin/python" scripts/pages/direct_duels_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/duelos-diretos"
       - name: Guardar evidências fora do site
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

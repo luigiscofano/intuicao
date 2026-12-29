@@ -249,13 +249,13 @@ export function initCerco() {
   }
   // Monta as orientações e exemplos de regras apresentados na partida.
   function rulesMarkup() {
-    return `<aside id="ce-rules-sidebar" class="rules-sidebar" ${rulesOpen ? "" : "hidden"} aria-label="Regras e como jogar">${rulesPreviewMarkup("cerco")}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3>Cada passo fecha um caminho</h3><p class="ce-map-rule"><strong>Mapa: ${esc(getCercoMap(state).name)}.</strong> ${esc(getCercoMap(state).description)} Paredes naturais já começam bloqueadas, são neutras e nunca desaparecem. Espaços fora do contorno não são casas jogáveis.</p><div class="rules-body"><p>Mova uma peça sua uma casa para cima, baixo, esquerda ou direita. A casa que ela deixou vira uma barreira para os dois times. Quem começar a própria vez sem nenhum movimento perde.</p><p>O destino precisa estar vazio e sem barreira. Não há diagonais, saltos, captura nem passagem de vez. As seis peças permanecem no tabuleiro; os mascotes não mudam suas capacidades.</p><p><strong>Uma peça presa não encerra a partida.</strong> A derrota só ocorre quando nenhuma peça do time da vez pode se mover. Se ambos ficarem sem saída, vence quem fez a última jogada.</p><details class="rules-more"><summary>Exemplo guiado · peça, destino e barreira</summary><div id="ce-example"></div></details><details class="rules-more"><summary>Controles e acessibilidade</summary><p>Setas percorrem as casas. Enter ou espaço seleciona uma peça ou destino; ative o mesmo destino de novo ou use Confirmar jogada. Escape cancela a prévia. ● identifica Verde; ◆ identifica Amarelo.</p><p>Desfazer e refazer no amistoso exigem acordo. Contra o bot, desfazer volta à decisão humana. O competitivo não oferece desfazer, reinício em andamento ou recomendações estratégicas.</p></details><details class="rules-more"><summary>Sobre o computador e o treino</summary><p>O bot usa as mesmas regras. Explorador escolhe uma ação legal; Intermediário observa vitórias e ameaças imediatas; Avançado explora mais respostas com orçamento limitado. A análise de mobilidade e regiões não é prova de vitória nem de equilíbrio.</p></details></div></details></aside>`;
+    return `<aside id="ce-rules-sidebar" class="rules-sidebar" ${rulesOpen ? "" : "hidden"} aria-label="Regras e como jogar">${rulesPreviewMarkup("cerco")}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3>Cada passo fecha um caminho</h3><p class="ce-map-rule"><strong>Mapa: ${esc(getCercoMap(state).name)}.</strong> ${esc(getCercoMap(state).description)} Paredes naturais já começam bloqueadas, são neutras e nunca desaparecem. Espaços fora do contorno não são casas jogáveis.</p><div class="rules-body"><p>Mova uma peça sua uma casa para cima, baixo, esquerda ou direita. A casa que ela deixou vira uma barreira para os dois times. Quem começar a própria vez sem nenhum movimento perde.</p><p>O destino precisa estar vazio e sem barreira. Não há diagonais, saltos, captura nem passagem de vez. As seis peças permanecem no tabuleiro; os mascotes não mudam suas capacidades.</p><p><strong>Uma peça presa não encerra a partida.</strong> A derrota só ocorre quando nenhuma peça do time da vez pode se mover. Se ambos ficarem sem saída, vence quem fez a última jogada.</p><details class="rules-more"><summary>Exemplo guiado · peça, destino e barreira</summary><div id="ce-example"></div></details><details class="rules-more"><summary>Controles e acessibilidade</summary><p>Setas percorrem as casas. Enter ou espaço seleciona uma peça ou destino; ative o mesmo destino de novo para mover. Escolha outra peça/destino, toque fora ou pressione Escape para cancelar a prévia. ● identifica Verde; ◆ identifica Amarelo.</p><p>Desfazer e refazer no amistoso exigem acordo. Contra o bot, desfazer volta à decisão humana. O competitivo não oferece desfazer, reinício em andamento ou recomendações estratégicas.</p></details><details class="rules-more"><summary>Sobre o computador e o treino</summary><p>O bot usa as mesmas regras. Explorador escolhe uma ação legal; Intermediário observa vitórias e ameaças imediatas; Avançado explora mais respostas com orçamento limitado. A análise de mobilidade e regiões não é prova de vitória nem de equilíbrio.</p></details></div></details></aside>`;
   }
   function renderPlay() {
     resultLayout.beforeReplace();
     middle?.destroy();
     middle = null;
-    host.innerHTML = `<div class="collection-lab ce-lab"><button id="ce-new" class="quiet" ${config.mode === "competitive" && !state.over ? "disabled" : ""}>← Nova partida</button><div class="lab-heading"><div><h2 id="ce-title" tabindex="-1">CERCO ·</h2><p class="ce-objective">Faça a última jogada. <span class="ce-active-map">${esc(getCercoMap(state).name)} · ${getCercoMap(state).rows} × ${getCercoMap(state).cols}</span></p></div></div><div class="collection-workspace ce-workspace"><div class="collection-surface experiment ce-surface"><div class="stage-tools">${config.mode !== "competitive" ? '<button id="ce-undo" aria-label="Desfazer" title="Desfazer">↶</button><button id="ce-redo" aria-label="Refazer" title="Refazer">↷</button><button id="ce-reset" class="action-reset">↺ Reiniciar</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="ce-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="ce-rules" aria-controls="ce-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="ce-teams" class="ce-teams"></div><p id="ce-turn" class="ce-turn" aria-live="polite" aria-atomic="true"></p><div class="ce-duel-layout" data-ce-size="${getCercoMap(state).rows}" style="--ce-board-max:${374 + (getCercoMap(state).rows - 5) * 62}px"><div class="ce-play-column"><div id="ce-board-wrap" class="collection-board-wrap experiment ce-board-wrap"><div id="ce-board" class="collection-board ce-board" role="group" aria-label="Tabuleiro CERCO, ${esc(getCercoMap(state).name)}, ${getCercoMap(state).rows} linhas e ${getCercoMap(state).cols} colunas" style="--ce-cols:${getCercoMap(state).cols}"></div></div><div class="ce-board-extras"><div class="board-check-controls ce-check"><button id="ce-confirm" class="primary confirm">Confirmar jogada</button><button id="ce-cancel" class="quiet">Cancelar prévia</button></div><p id="ce-status" class="ce-status" role="status" aria-live="polite" aria-atomic="true"></p>${config.mode === "training" ? '<div class="ce-help"><button id="ce-hint" class="action-hint">✦ Explicar posição</button><p id="ce-hint-text" class="hint" role="status"></p></div>' : ""}</div></div><div id="ce-result"></div></div><p id="ce-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. A partida pode continuar nesta página.</p></div>${rulesMarkup()}</div></div>`;
+    host.innerHTML = `<div class="collection-lab ce-lab"><button id="ce-new" class="quiet" ${config.mode === "competitive" && !state.over ? "disabled" : ""}>← Nova partida</button><div class="lab-heading"><div><h2 id="ce-title" tabindex="-1">CERCO ·</h2><p class="ce-objective">Faça a última jogada. <span class="ce-active-map">${esc(getCercoMap(state).name)} · ${getCercoMap(state).rows} × ${getCercoMap(state).cols}</span></p></div></div><div class="collection-workspace ce-workspace"><div class="collection-surface experiment ce-surface"><div class="stage-tools">${config.mode !== "competitive" ? '<button id="ce-undo" aria-label="Desfazer" title="Desfazer">↶</button><button id="ce-redo" aria-label="Refazer" title="Refazer">↷</button><button id="ce-reset" class="action-reset">↺ Reiniciar</button>' : '<span class="collection-small">Duelo competitivo</span>'}<details id="ce-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="ce-rules" aria-controls="ce-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details></div><div id="ce-teams" class="ce-teams"></div><p id="ce-turn" class="ce-turn" aria-live="polite" aria-atomic="true"></p><div class="ce-duel-layout" data-ce-size="${getCercoMap(state).rows}" style="--ce-board-max:${374 + (getCercoMap(state).rows - 5) * 62}px"><div class="ce-play-column"><div id="ce-board-wrap" class="collection-board-wrap experiment ce-board-wrap"><div id="ce-board" class="collection-board ce-board" role="group" aria-label="Tabuleiro CERCO, ${esc(getCercoMap(state).name)}, ${getCercoMap(state).rows} linhas e ${getCercoMap(state).cols} colunas" style="--ce-cols:${getCercoMap(state).cols}"></div></div><div class="ce-board-extras"><p id="ce-status" class="ce-status" role="status" aria-live="polite" aria-atomic="true"></p>${config.mode === "training" ? '<div class="ce-help"><button id="ce-hint" class="action-hint">✦ Explicar posição</button><p id="ce-hint-text" class="hint" role="status"></p></div>' : ""}</div></div><div id="ce-result"></div></div><p id="ce-save-warning" role="status" ${storageWarning ? "" : "hidden"}>Não foi possível salvar neste navegador. A partida pode continuar nesta página.</p></div>${rulesMarkup()}</div></div>`;
     $("ce-new").onclick = newPreparation;
     if ($("ce-undo")) $("ce-undo").onclick = () => travel(false);
     if ($("ce-redo")) $("ce-redo").onclick = () => travel(true);
@@ -265,8 +265,6 @@ export function initCerco() {
       $("ce-rules-sidebar").hidden = !rulesOpen;
       $("ce-rules").setAttribute("aria-expanded", String(rulesOpen));
     };
-    $("ce-confirm").onclick = confirm;
-    $("ce-cancel").onclick = cancelPreview;
     if ($("ce-hint")) $("ce-hint").onclick = requestHint;
     $("ce-board").onclick = (e) => {
       const b = e.target.closest("[data-ce-cell]");
@@ -391,21 +389,16 @@ export function initCerco() {
       const statusText = message ||
         (state.over
           ? `${teamNames[state.winner]} venceu. A partida terminou.`
-          : "Selecione uma peça sua e depois um destino destacado.");
+          : "Selecione uma peça sua e depois um destino destacado. Toque duas vezes no destino para mover.");
       if (status.textContent !== statusText) status.textContent = statusText;
     }
-    $("ce-confirm").hidden = state.over;
-    $("ce-confirm").disabled =
-      destination < 0 || thinking || !!animation || botTurn() || restart.isOpen;
-    $("ce-cancel").hidden =
-      selected < 0 || !!animation || thinking || state.over;
     const hasHumanPast = state.history.some(
       (_, i) => (state.starter + i) % 2 === 0,
     );
     if ($("ce-undo"))
       $("ce-undo").disabled =
-        !state.history.length || (config.mode === "bot" && !hasHumanPast);
-    if ($("ce-redo")) $("ce-redo").disabled = !state.future.length;
+        selected < 0 && (!state.history.length || (config.mode === "bot" && !hasHumanPast));
+    if ($("ce-redo")) $("ce-redo").disabled = selected < 0 && !state.future.length;
     if ($("ce-hint")) {
       $("ce-hint").disabled = state.over || !!animation || thinking;
       $("ce-hint-text").textContent = hint;
@@ -470,6 +463,7 @@ export function initCerco() {
       return;
     focusCell = cell;
     if (state.board[cell] === state.player) {
+      if (selected === cell) { cancelPreview(); return; }
       search.cancel();
       hint = "";
       hintTier = 0;
@@ -496,7 +490,7 @@ export function initCerco() {
       }
       destination = cell;
       previewCercoMove(state, move);
-      message = `Prévia: ${coord(selected, map.cols)} → ${coord(cell, map.cols)}. ${coord(selected, map.cols)} ficará bloqueada para os dois times.`;
+      message = `Prévia: ${coord(selected, map.cols)} → ${coord(cell, map.cols)}. ${coord(selected, map.cols)} ficará bloqueada para os dois times. Toque novamente no destino para mover.`;
       renderBoard();
       renderMeta();
       restoreFocus(true);
@@ -659,6 +653,7 @@ export function initCerco() {
     }
   }
   function travel(redo) {
+    if (config.mode !== "competitive" && selected >= 0 && !animation && !thinking && !restart.isOpen) { cancelPreview(); return; }
     if (
       config.mode === "competitive" ||
       restart.isOpen ||
@@ -838,7 +833,7 @@ export function initCerco() {
       selected >= 0 &&
       !animation &&
       !thinking &&
-      !e.target.closest("#ce-board,#ce-confirm,#ce-cancel")
+      !e.target.closest("#ce-board,#ce-undo,#ce-redo")
     ) {
       clearSelection();
       message = "";

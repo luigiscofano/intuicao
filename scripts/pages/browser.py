@@ -321,7 +321,7 @@ def check_cerco_quick_start(page, base, width):
     assert save()["config"]["mode"] == "local"
     activate(page.locator('[data-ce-cell="0"]'))
     activate(page.locator('[data-ce-cell="5"]'))
-    activate(page.locator("#ce-confirm"))
+    activate(page.locator('[data-ce-cell="5"]'))
     page.locator('[data-ce-cell="0"].ce-barrier').wait_for()
     original = save()
     assert original["state"]["turn"] == 1
@@ -363,7 +363,7 @@ def check_cerco_quick_start(page, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     activate(page.locator('[data-ce-cell="0"]'))
     activate(page.locator('[data-ce-cell="5"]'))
-    activate(page.locator("#ce-confirm"))
+    activate(page.locator('[data-ce-cell="5"]'))
     page.wait_for_function("JSON.parse(localStorage.getItem('intuicao.cerco.v1')).state.turn === 2")
     page.wait_for_function("window.cercoBotTurnSeen")
     page.locator(".ce-team-0.ce-current .ce-turn-badge").wait_for()
@@ -418,11 +418,11 @@ def check_cerco_latest_barrier(page, base, width):
     activate("#ce-quick-local")
     preview(0, 5)
     assert page.locator("#ce-board .ce-latest-barrier").count() == 0
-    activate("#ce-confirm")
+    activate('[data-ce-cell="5"]')
     highlighted(0, 1)
     preview(20, 15)
     highlighted(0, 1)
-    activate("#ce-confirm")
+    activate('[data-ce-cell="15"]')
     highlighted(20, 2)
     page.once("dialog", lambda dialog: dialog.accept())
     activate("#ce-undo")
@@ -475,7 +475,7 @@ def check_cerco_turn_until_result(page, base, width):
         assert page.locator("#ce-turn").inner_text() == f"Vez do Time {team}"
         activate(f'[data-ce-cell="{origin}"]')
         activate(f'[data-ce-cell="{destination}"]')
-        activate("#ce-confirm")
+        activate(f'[data-ce-cell="{destination}"]')
         page.locator(f'[data-ce-cell="{origin}"].ce-latest-barrier').wait_for()
     assert page.locator(".ce-team-card.ce-current").count() == 0
     assert page.locator("#ce-turn").inner_text() == "Time Verde venceu!"
@@ -497,7 +497,7 @@ def check_cerco_turn_until_result(page, base, width):
     assert page.locator("#ce-title").evaluate("(heading) => heading === document.activeElement")
     activate('[data-ce-cell="20"]')
     activate('[data-ce-cell="15"]')
-    activate("#ce-confirm")
+    activate('[data-ce-cell="15"]')
     page.locator('[data-ce-cell="20"].ce-latest-barrier').wait_for()
     assert page.locator("#ce-turn").inner_text() == "Vez do Time Verde"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -582,9 +582,9 @@ def check_versus_turn_announcement(page, base, width):
     else:
         choice.focus()
         page.keyboard.press("Enter")
-    assert page.locator("#nv-confirm").is_enabled()
+    assert page.locator("#nv-confirm,#nv-cancel").count() == 0
     assert page.evaluate("window.turnMutations") == 0
-    confirm = page.locator("#nv-confirm")
+    confirm = choice
     if width < 500:
         confirm.tap()
     else:
@@ -1189,7 +1189,8 @@ def check_site(browser, base, out, label):
                     selected = page.locator("#c-board .grid-cell.legal").first
                     selected.click()
                     assert page.locator("#c-board .grid-cell.preview").count() == 1
-                    page.locator("#c-confirm").click()
+                    assert page.locator("#c-confirm").count() == 0
+                    page.locator("#c-board .grid-cell.preview").click()
                     lane = page.locator("#c-board .desvio-legal-row, #c-board .desvio-legal-col")
                     assert lane.count() > 0
                     assert lane.count() == page.locator("#c-board .grid-cell.legal").count()
@@ -1205,9 +1206,11 @@ def check_site(browser, base, out, label):
                     assert first_frame.get_attribute("stroke") == "#c6d1c5"
                 capture(page, path / f"{game}-jogo.png")
                 if game == "broto":
-                    assert page.locator("#b-confirm").is_disabled()
-                    page.locator("[data-b-cell]:enabled").first.click()
-                    page.locator("#b-confirm").click()
+                    assert page.locator("#b-confirm,#b-cancel").count() == 0
+                    chosen = page.locator("[data-b-cell]:enabled").first
+                    cell = chosen.get_attribute("data-b-cell")
+                    chosen.click()
+                    page.locator(f'[data-b-cell="{cell}"]').click()
                     page.reload()
                     page.locator("#b-resume").click()
                     page.locator("#b-board").wait_for()
@@ -1309,8 +1312,10 @@ def check_backup(browser, source, target):
         new = after.new_page()
         old.goto(urljoin(source, "?game=broto"))
         old.locator("#b-start").click()
-        old.locator("[data-b-cell]:enabled").first.click()
-        old.locator("#b-confirm").click()
+        chosen = old.locator("[data-b-cell]:enabled").first
+        cell = chosen.get_attribute("data-b-cell")
+        chosen.click()
+        old.locator(f'[data-b-cell="{cell}"]').click()
         old.evaluate("""async () => {
           const { lightLevels } = await import(new URL('light-levels.mjs',document.baseURI));
           const { ACTION_MISSION_IDS } = await import(new URL('achievements/catalog.mjs',document.baseURI));

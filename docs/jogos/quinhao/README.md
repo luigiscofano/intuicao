@@ -139,3 +139,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 ## Leitura do tabuleiro
 
 Os três cestos da oferta recebem marcas numeradas de 1 a 3, inclusive quando a sequência cruza o início do anel. Os rótulos dos cestos também informam a posição na oferta.
+
+## Interação direta
+
+Toque duas vezes no mesmo cesto para concluir a oferta; o adversário toca duas vezes em um dos cestos oferecidos para escolher. A primeira escolha mostra a prévia. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.

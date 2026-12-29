@@ -53,8 +53,7 @@ export function simplifyGameActions({doc,section,panel,control,game,versus}){
   // Modos não são opções de um lance. Preserve o grupo inteiro, inclusive seus botões.
   const mode=section.querySelector('.lab-heading .modes');
   if(mode && !mode.closest('[hidden]'))safeMove(mode,more);
-  // Jogada em um clique é uma preferência opcional, não a confirmação em si.
-  // A barra de jogadas de Desvio é recriada a cada lance; sua preferência permanece no proprietário nativo.
+  // Desvio confirma no próprio tabuleiro, como os demais duelos ativos.
   // Revisão e análise são pós-lance; não movemos vitória, próximo nível ou ajuda de treino.
   // O controle de análise permanece ao lado do resultado que o habilita.
   const available=n=>!n.hidden&&(n.tagName!=='DIV'||[...n.querySelectorAll('button,input,select,a')].some(el=>!el.hidden && !el.parentElement?.closest('[hidden]:not(.v8-more)')));

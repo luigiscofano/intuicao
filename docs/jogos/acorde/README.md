@@ -138,3 +138,7 @@ Arquivo real aprovado, preservado em sua proporção original e com transparênc
 ## Leitura do tabuleiro
 
 Durante a prévia de recolha, o eixo do próximo jogador aparece com uma borda pontilhada e um rótulo. As escolhas permitidas continuam sendo as do turno atual até a confirmação; uma coleta que encerra a partida não antecipa outro turno.
+
+## Interação direta
+
+Toque duas vezes no sino para recolher. Quando não há opção, toque duas vezes no controle de passe obrigatório para passar a vez. Outra escolha altera a prévia. Escape ou toque fora cancela sem gastar a jogada.
