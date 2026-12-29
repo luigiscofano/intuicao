@@ -2104,7 +2104,7 @@ export function initCollection({ hideOriginal }) {
       $("c-answer-help").hidden = !progress().unlocked(answerKey());
       const next = $("c-next");
       if (next) {
-        const canAdvance = !custom && (Boolean(endless) || (!daily && Boolean(evaluated?.complete && evaluated.valid) && index + 1 < catalogue[game].length));
+        const canAdvance = Boolean(endless) || (!custom && !daily && Boolean(evaluated?.complete && evaluated.valid) && index + 1 < catalogue[game].length);
         next.hidden = !canAdvance;
         next.disabled = !canAdvance;
       }
