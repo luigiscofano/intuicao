@@ -21,7 +21,7 @@ def check_emblems(cards, width):
                 width:rect.width,height:rect.height,
                 overlaps:overlaps(rect,text)||controls.some(el=>overlaps(rect,el.getBoundingClientRect())||
                     overlaps(text,el.getBoundingClientRect())||
-                    overlaps(card.querySelector('small:not(.game-card-progress,.v5-card-category)').getBoundingClientRect(),el.getBoundingClientRect()))};
+                    overlaps(card.querySelector('small:not(.game-card-progress)').getBoundingClientRect(),el.getBoundingClientRect()))};
     }))""")
     assert len({icon["url"] for icon in emblems}) == 15
     assert all(icon["valid"] and "/game-emblems-v7/" in icon["url"] for icon in emblems), emblems
@@ -65,6 +65,7 @@ def check_header(page, output, width):
 def check_groups(page, cards):
     headings = page.locator(".games > .game-section-title:visible")
     assert headings.count() == 3
+    assert cards.locator(".v5-card-category").count()==0
     assert [headings.nth(i).locator(".opening-category-count").inner_text() for i in range(3)] == ["2 jogos", "6 jogos", "7 jogos"]
     layout = page.locator(".games > :is(.game-section-title, button.has-game-nav-icon):visible").evaluate_all(
         """nodes=>nodes.map(n=>({title:n.id,family:n.dataset.v5Family,top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom,color:getComputedStyle(n).color}))""")
@@ -80,13 +81,22 @@ def check_groups(page, cards):
     assert all(size == sizes[0] for size in sizes), sizes
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
-def check_group_filters(page, cards):
-    for group, count in [("intuicao", 2), ("logica", 6), ("versus", 7)]:
-        page.locator(f'#categories [data-category="{group}"]').click()
-        assert page.locator(".games > button.has-game-nav-icon:visible").count() == count
-        assert page.locator(".games > .game-section-title:visible").count() == 0
-    page.locator('#categories [data-category=""]').click()
-    check_groups(page, cards)
+def check_legacy_categories(page, cards, root, app):
+    assert page.locator("#library-controls").is_hidden()
+    assert page.locator("#categories [data-category]:visible").count()==0
+    assert page.locator("#categories [data-category]").count()==1
+    for group in ("intuicao","logica","versus","invalid"):
+        url=root+("?app=1&" if app else "?")+"category="+group
+        page.goto(url,wait_until="domcontentloaded")
+        page.locator(".games > button.has-game-nav-icon:visible").last.wait_for()
+        assert "category=" not in page.url
+        check_groups(page,cards)
+    mascot=page.locator(".library-heading-row #catalog-mascots-open")
+    assert mascot.is_visible()
+    mascot.focus();mascot.press("Enter")
+    assert page.locator("#mascots-dialog[open] .mascots-grid li").count()==15
+    page.locator("#mascots-dialog header [data-mascots-close]").click()
+    assert mascot.evaluate("el=>document.activeElement===el")
 
 def run(browser, root, output):
     for width, height in [(390, 844), (1366, 768)]:
@@ -103,7 +113,7 @@ def run(browser, root, output):
             assert cards.locator("img").count() == 0
             check_emblems(cards, width)
             check_groups(page, cards)
-            check_group_filters(page, cards)
+            check_legacy_categories(page,cards,root,width<500)
             check_header(page, output, width)
             sizes = cards.evaluate_all("nodes=>nodes.map(n=>[n.offsetWidth,n.offsetHeight])")
             assert all(size == sizes[0] for size in sizes), sizes
@@ -148,7 +158,7 @@ def run(browser, root, output):
                 assert cards.count() == 15
                 check_emblems(cards, width)
                 check_groups(page, cards)
-                check_group_filters(page, cards)
+                check_legacy_categories(page,cards,root,width<500)
                 assert page.evaluate("localStorage.getItem('app-v2-smoke')") == "ok"
                 page.locator(".games [data-game=cut]").click()
                 assert page.locator("#selection-title").is_visible()

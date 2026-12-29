@@ -115,7 +115,7 @@ def diagnosed_scenario(browser, base, width, height, name):
                     documento: document.readyState,
                     titulo: document.title,
                     painel: document.querySelector('.approved-game-section:not([hidden])')?.id,
-                    catalogoVisivel: !!document.querySelector('#categories')?.getClientRects().length
+                    catalogoVisivel: !!document.querySelector('#main>.games:not([hidden])')?.getClientRects().length
                 })""", timeout=1000)
                 print(f"  Estado final: {json.dumps(state, ensure_ascii=False)}", flush=True)
             except BrowserError:
@@ -1055,7 +1055,7 @@ def check_catalog_cards(page, base, width, output):
     star.click()
     assert page.locator('#library-visible-count').inner_text() == '0 jogos'
     assert page.locator("#favorites-edit").evaluate("(button) => button === document.activeElement")
-    page.get_by_role("button", name="Todos", exact=True).click()
+    page.locator("[data-app-tab=jogos]").click()
     if width < 500:
         card.tap()
         page.locator(".level-tile:visible").first.wait_for()
@@ -1084,9 +1084,9 @@ def check_library_desk(page, base, width):
     assert page.locator('[data-game="light"]').evaluate("(card) => card === document.activeElement")
     page.get_by_role("button", name="Recentes").click()
     assert page.locator('[data-game="light"]').is_visible()
-    page.get_by_role("button", name="Lógica", exact=True).click()
+    page.locator("[data-app-tab=jogos]").click()
     assert not favorites.is_visible()
-    assert page.locator("#library-visible-count").inner_text() == "6 jogos"
+    assert page.locator("#library-visible-count").inner_text() == "15 jogos"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     card = page.locator('[data-logic="renovo"]')
     card.scroll_into_view_if_needed()
@@ -1094,7 +1094,20 @@ def check_library_desk(page, base, width):
     card.click()
     page.locator("#category-back").click()
     page.wait_for_function("(y) => Math.abs(scrollY - y) < 3", arg=before)
-    assert page.locator('[data-category="logica"]').get_attribute("aria-pressed") == "true"
+    assert page.locator("[data-app-tab=jogos]").get_attribute("aria-current") == "page"
+    assert page.locator('.game-section-title:visible').count() == 3
+
+
+def wait_for_full_catalog(page):
+    # Após um redirecionamento estático, a grade pode aparecer antes de
+    # decoração e roteamento. Aguarde o estado final, não apenas o container.
+    page.wait_for_function("""()=>document.body.dataset.mainPage==='jogos'
+      && document.querySelector('[data-app-tab=jogos][aria-current=page]')
+      && !new URL(location.href).searchParams.has('category')
+      && [...document.querySelectorAll('.games .has-game-nav-icon')]
+         .filter(card=>card.getClientRects().length).length===15""")
+    assert page.locator(".games .has-game-nav-icon:visible").count() == 15
+    assert "category=" not in page.url
 
 
 def check_site(browser, base, out, label):
@@ -1225,7 +1238,7 @@ def check_site(browser, base, out, label):
                     page.locator("#b-resume").click()
                     page.locator("#b-board").wait_for()
                 page.locator("#category-back").click()
-                page.locator("#categories").wait_for()
+                page.locator("#main>.games:visible").wait_for()
             if label == "pages":
                 check_light_first_phase(page, base, width)
                 # O guia precisa começar sem uma tentativa salva.
@@ -1291,7 +1304,8 @@ def check_site(browser, base, out, label):
                 for retired in ("elo", "prumo", "pulso", "mirante"):
                     for alias in (f"?game={retired}&fase=1", f"#game={retired}", f"{retired}/"):
                         page.goto(urljoin(base, alias))
-                        page.locator('[data-category="logica"][aria-pressed="true"]').wait_for()
+                        page.locator("#main>.games:visible").wait_for()
+                        wait_for_full_catalog(page)
                         assert page.locator(f'[data-collection="{retired}"], [data-logic="{retired}"]').count() == 0
                         assert page.locator("#collection, #logic-games").filter(visible=True).count() == 0
             if label == "pages" and width == 1280:
@@ -1300,12 +1314,13 @@ def check_site(browser, base, out, label):
                                         ("enlace","versus"), ("lastro","versus"),
                                         ("dobra","versus"), ("vazante","versus")]:
                     page.goto(urljoin(base, alias + "/"))
-                    page.locator(f'[data-category="{category}"][aria-pressed="true"]').wait_for()
+                    page.locator("#main>.games:visible").wait_for()
+                    wait_for_full_catalog(page)
                 page.goto(base)
                 page.locator('[data-game="light"]').click()
                 page.locator(".level-tile:visible").first.wait_for()
                 page.go_back()
-                page.locator("#categories").wait_for()
+                page.locator("#main>.games:visible").wait_for()
                 page.go_forward()
                 page.reload()
                 page.locator(".level-tile:visible").first.wait_for()

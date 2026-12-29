@@ -364,22 +364,11 @@
         <h2 id="category-title" tabindex="-1">Todos os jogos</h2>
         <span id="library-visible-count" class="library-visible-count" aria-live="polite">15 jogos</span>
       </div>
-      <div id="library-controls">
-        <nav
-          id="categories"
-          class="category-choices"
-          aria-label="Navegar pelo catálogo de jogos"
-        >
-          <button type="button" data-category="" aria-pressed="true">
-            Todos</button
-          ><button type="button" data-category="intuicao" aria-pressed="false">
-            Visuais e espaciais</button
-          ><button type="button" data-category="logica" aria-pressed="false">
-            Lógica</button
-          ><button type="button" data-category="versus" aria-pressed="false">
-            Duelos
-          </button>
-          <button type="button" data-mesa aria-pressed="false">Minha mesa</button>
+      <!-- Gatilhos internos reaproveitados pelo menu principal, fora da interface e do Tab. -->
+      <div id="library-controls" hidden>
+        <nav id="categories" aria-hidden="true">
+          <button type="button" data-category="" tabindex="-1">Jogos</button>
+          <button type="button" data-mesa tabindex="-1" aria-pressed="false">Minha mesa</button>
         </nav>
       </div>
       </div>

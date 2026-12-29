@@ -154,7 +154,7 @@ O recorte de apresentação verifica a reutilização do botão Voltar, a missã
 
 ## Página de perfil
 
-`node --test tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/app-pwa.test.cjs` confere a rota e o contrato de perfil local. `scripts/pages/profile_browser.py` verifica pelo catálogo a criação/edição, cancelamento, histórico, independência e filtro da Mesa, quatro destinos do dock, deslize entre páginas, cache offline e persistência. `scripts/pages/main_nav_browser.py` percorre os quatro destinos nos dois sentidos, normaliza as antigas rotas de instalação e verifica o status offline nos Ajustes. Não é uma sessão em aparelho físico.
+`node --test tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/app-pwa.test.cjs` confere a rota e o contrato de perfil local. `scripts/pages/profile_browser.py` verifica pelo catálogo a criação/edição, cancelamento, histórico, independência e filtro da Mesa, quatro destinos do dock, deslize entre páginas, cache offline e persistência. `scripts/pages/main_nav_browser.py` percorre os quatro destinos nos dois sentidos, normaliza as antigas rotas de instalação e verifica o status offline nos Ajustes. A matriz do catálogo confere os 15 jogos e as três seções sem rótulos de categoria repetidos nos cartões, os links antigos normalizados, a galeria de mascotes via teclado e o retorno de Minha mesa. Não é uma sessão em aparelho físico.
 
 ## Controles compactos
 
