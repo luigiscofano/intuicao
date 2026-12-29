@@ -24,16 +24,18 @@ test('25 cartões não alteram motores, saves, campanhas, arte ou demais superf�
   assert.equal(normalize(current).replace(/\n[ \t]*\n/g,'\n'),normalize(previous).replace(/\n[ \t]*\n/g,'\n'),file);
  }
 });
-test('os onze exemplos preservam texto e geometria, salvo o novo rótulo de Reflexos',async()=>{
+test('os onze exemplos preservam texto e geometria, salvo o novo rótulo de Reflexos e a instrução do Corte certo',async()=>{
  const source=git(['show',base+':dist/rules-examples.mjs']);
  const prior=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const {RULE_EXAMPLES}=await import('../dist/rules-examples.mjs');
  assert.equal(Object.keys(prior.RULE_EXAMPLES).length,11);
  for(const [game,example] of Object.entries(prior.RULE_EXAMPLES)){
-  // A ajuda de Reflexos usa o rótulo atual; todo o resto continua no retrato histórico.
+  // Somente o rótulo de Reflexos e a instrução da alça do Corte certo foram atualizados.
   const expected=game==='light'
    ? {...example,steps:example.steps.map(step=>step.replace('Confirmar todos.','Disparar raios.'))}
-   : example;
+   : game==='cut'
+    ? {...example,steps:example.steps.map(step=>step.replace('Ajuste a linha ou curva. No Desafio básico, mova na direção da seta; buracos e recortes vazios não entram na conta.','Arraste a alça na direção da seta para mover a linha ou curva. Buracos e recortes vazios não entram na conta.'))}
+    : example;
   assert.deepEqual(RULE_EXAMPLES[game],expected,game);
  }
 });
