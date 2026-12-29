@@ -10,7 +10,7 @@ import { restoreEndless, endlessLevel, acceptGeneratedChallenge, markEndlessComp
 import { createLogicGenerator } from './endless-service.mjs';
 import { normalizeDifficulty } from './endless-generator.mjs';
 import { nextBoardCell } from './keyboard.mjs';
-import { readRefugioSkin, writeRefugioSkin } from './games/refugio/skin.mjs';
+import { readRefugioSkin } from './games/refugio/skin.mjs';
 import { readPulsoSkin, writePulsoSkin } from './games/pulso/skin.mjs';
 import { createRenovoTraceInput } from './games/renovo/trace-input.mjs';
 
@@ -348,15 +348,6 @@ export function initLogicGames() {
 
   host.addEventListener('click', event => {
     if (!active || !adapter || restart.isOpen) return;
-    const refugioSkinButton = event.target.closest('button[data-refugio-skin]');
-    if (metadata.id === 'refugio' && screen === 'play' && refugioSkinButton) {
-      if (writeRefugioSkin(refugioSkinButton.dataset.refugioSkin)) {
-        renderBoard();
-        find('board').querySelector(`[data-refugio-skin="${refugioSkinButton.dataset.refugioSkin}"]`)?.focus({ preventScroll: true });
-        globalThis.dispatchEvent(new Event('refugio-skin-change'));
-      }
-      return; // A preferência não cria jogadas, saves de campanha nem vitórias.
-    }
     const skinButton = event.target.closest('button[data-pulso-skin]');
     if (metadata.id === 'pulso' && screen === 'play' && skinButton) {
       if (writePulsoSkin(skinButton.dataset.pulsoSkin)) {

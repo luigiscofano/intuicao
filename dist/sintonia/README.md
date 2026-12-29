@@ -1,6 +1,6 @@
 # Módulos de SINTONIA
 
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+O visual Atualizado é usado na seleção e na partida, inclusive quando existe uma escolha clássica salva anteriormente. A atualização não modifica soluções, partidas ou progresso.
 
 Este diretório implementa comandos simultâneos e coordenação de estados. Comece pelo [manual completo](../../docs/jogos/sintonia/README.md), que reúne regras, exemplo, estado do catálogo e pontos de entrada.
 

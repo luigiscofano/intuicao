@@ -14,8 +14,6 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
   dialog.innerHTML = `
     <div class="preferences-heading"><h2 id="preferences-title">Configurações</h2><button type="button" data-preferences-close aria-label="Fechar configurações">Fechar</button></div>
     <p class="preferences-intro">Suas preferências ficam neste navegador. Elas não alteram as fases, as partidas nem o progresso salvo.</p>
-    <section aria-labelledby="preferences-visual-title"><h3 id="preferences-visual-title">Visual do jogo</h3>
-      <p data-skin-description></p><div data-skin-options class="preferences-options"></div></section>
     <section data-motion-slot aria-labelledby="preferences-motion-title"><h3 id="preferences-motion-title">Movimento</h3></section>
     <section aria-labelledby="preferences-sound-title"><h3 id="preferences-sound-title">Som</h3>
       <div class="sound-preferences">
@@ -52,28 +50,8 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
     try { storage?.setItem(INTERFACE_SIZE_KEY, size); } catch {}
     applySize();
   });
-  const updateSkins = () => {
-    const host = dialog.querySelector('[data-skin-options]');
-    host.replaceChildren();
-    const current = [...doc.querySelectorAll('button[data-refugio-skin]')]
-      .filter(button => !button.closest('[hidden]'));
-    dialog.querySelector('[data-skin-description]').textContent = current.length
-      ? 'A escolha usa o controle do jogo aberto e preserva a jogada atual.'
-      : 'Abra Refúgio para escolher entre o visual normal e a identidade própria. Os demais jogos mantêm seu visual atual.';
-    for (const original of current) {
-      const button = doc.createElement('button');
-      button.type = 'button'; button.textContent = original.textContent;
-      button.setAttribute('aria-pressed', original.getAttribute('aria-pressed') || 'false');
-      button.addEventListener('click', () => {
-        const label = original.textContent;
-        original.click(); updateSkins();
-        [...host.querySelectorAll('button')].find(option => option.textContent === label)?.focus();
-      });
-      host.append(button);
-    }
-  };
   trigger.addEventListener('click', () => {
-    updateSkins(); if (backup) backup.hidden = false;
+    if (backup) backup.hidden = false;
     dialog.showModal(); dialog.querySelector('[data-preferences-close]').focus();
   });
   dialog.querySelector('[data-preferences-close]').addEventListener('click', () => dialog.close());

@@ -181,13 +181,13 @@ legendas e áreas de toque do visual anterior. Acrescenta apenas:
 
 ![AIIJ do Refúgio](../../../platform-assets/refugio-aiij-folhas.svg)
 
-O seletor **Normal / Folhas** troca somente a apresentação. A escolha utiliza
-`intuicao:refugio:skin:v1`, separada do progresso, e não reinicia fases nem cria
-jogadas, tentativas ou conquistas. O visual Normal conserva o SVG anterior.
+O visual **Folhas** é único na interface. A preferência antiga
+`intuicao:refugio:skin:v1` fica inerte, sem reiniciar fases nem criar jogadas,
+tentativas ou conquistas. O SVG Normal permanece como referência histórica.
 Os marcos continuam anunciados por número no nome acessível; as folhas e os
 azulejos são decorativos, sem significado adicional nas regras.
 
-A seleção e a AIIJ são específicas do Refúgio. Nenhum motor, catálogo,
+O acabamento e a AIIJ são específicos do Refúgio. Nenhum motor, catálogo,
 gerador ou formato de save foi alterado. Verificação da camada visual:
 
 ```sh

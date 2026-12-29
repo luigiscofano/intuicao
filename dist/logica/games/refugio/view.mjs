@@ -90,10 +90,5 @@ function renderLeafMarker(x, y, size, label, color) {
 
 export function renderBoard(level, state, options = {}) {
   const skin = options.skin ?? readRefugioSkin();
-  const selector = `<div class="refugio-skin-picker" role="group" aria-label="Visual do Refúgio">
-    <span>Visual</span>
-    <button type="button" data-refugio-skin="normal" aria-pressed="${skin === 'normal'}">Normal</button>
-    <button type="button" data-refugio-skin="identity" aria-pressed="${skin === 'identity'}">Folhas</button>
-  </div>`;
-  return selector + renderBoardSvg(level, state, { ...options, skin });
+  return renderBoardSvg(level, state, { ...options, skin });
 }

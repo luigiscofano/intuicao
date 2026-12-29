@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { CAMPAIGN } from '../../dist/logica/games/refugio/campaign.mjs';
 import { initialState, applyAction, checkState, solutionState } from '../../dist/logica/games/refugio/engine.mjs';
 import { renderBoard } from '../../dist/logica/games/refugio/view.mjs';
-import { readRefugioSkin, writeRefugioSkin, REFUGIO_SKIN_KEY } from '../../dist/logica/games/refugio/skin.mjs';
+import { readRefugioSkin, REFUGIO_SKIN_KEY } from '../../dist/logica/games/refugio/skin.mjs';
 
 test('Normal preserva o SVG anterior exceto por assinaturas e hachura aprovadas', () => {
   const level = CAMPAIGN[0];
@@ -46,27 +46,22 @@ test('visual não altera uma partida editada nem o significado da verificação'
   assert.deepEqual(checkState(level, state), result);
 });
 
-test('preferência visual possui chave própria e tolera armazenamento indisponível', () => {
-  const writes = [];
-  const storage = { getItem: () => null, setItem: (...args) => writes.push(args) };
-  assert.equal(writeRefugioSkin('normal', storage), true);
-  assert.equal(readRefugioSkin(storage), 'normal');
-  assert.deepEqual(writes, [[REFUGIO_SKIN_KEY, 'normal']]);
-  assert.equal(writeRefugioSkin('invalid', storage), false);
-  const blocked = { getItem: () => 'normal', setItem() { throw Error('bloqueado'); } };
-  assert.equal(writeRefugioSkin('identity', blocked), true);
+test('visual Folhas é usado mesmo com preferência Normal antiga e armazenamento bloqueado', () => {
+  const storage = { getItem: () => 'normal', setItem() { throw Error('não deve gravar'); } };
+  assert.equal(REFUGIO_SKIN_KEY, 'intuicao:refugio:skin:v1');
+  assert.equal(readRefugioSkin(storage), 'identity');
+  const blocked = { getItem() { throw Error('não deve ler'); } };
   assert.equal(readRefugioSkin(blocked), 'identity');
+  const level = CAMPAIGN[0];
+  const markup = renderBoard(level, initialState(level));
+  assert.equal((markup.match(/class="refugio-leaf-marker"/g) ?? []).length, level.markers.length);
+  assert.doesNotMatch(markup, /refugio-skin-picker|data-refugio-skin/);
 });
 
-test('troca de skin apenas redesenha e mantém foco, sem mudar sessão', () => {
+test('Refúgio não registra mais ação de troca de visual na partida', () => {
   const ui = readFileSync(new URL('../../dist/logica/ui.mjs', import.meta.url), 'utf8');
-  const start = ui.indexOf('const refugioSkinButton');
-  const end = ui.indexOf('return;', start);
-  assert.ok(start >= 0 && end > start);
-  const handler = ui.slice(start, end);
-  assert.match(handler, /renderBoard\(\)/);
-  assert.match(handler, /preventScroll: true/);
-  assert.doesNotMatch(handler, /edit\(|start\(|save\(|complete\(/);
+  assert.doesNotMatch(ui, /refugioSkinButton|writeRefugioSkin|data-refugio-skin/);
+  assert.match(ui, /metadata.id === 'refugio' \? readRefugioSkin\(\)/);
 });
 
 test('AIIJ preservada continua transparente, sem ocupar o início do jogo', () => {

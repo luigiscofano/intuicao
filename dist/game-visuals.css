@@ -357,32 +357,6 @@
   stroke: color-mix(in srgb, var(--prumo-support, #3d5341), #344d40 55%);
 }
 
-/* O seletor muda apenas a aparência; fica na faixa do jogo, fora do tabuleiro. */
-.game-appearance-control {
-  display:inline-flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:4px 8px;
-  color:#314838;
-  font-size:.85rem;
-  font-weight:650;
-  margin:4px 0 8px;
-}
-.game-appearance-control select {
-  min-height:44px;
-  max-width:100%;
-  padding-inline:10px;
-  border:1px solid #83917e;
-  border-radius:7px;
-  background:#fffefa;
-  color:#223d30;
-  font:inherit;
-}
-.game-appearance-control select:focus-visible {
-  outline:2px solid #1d5470;
-  outline-offset:2px;
-}
-
 /* Pacto: pistas protegidas, anotações e pares ganham pistas distintas além da cor. */
 #collection[data-game-appearance="updated"] .board-pacto {
   border-color:#4b6052;
