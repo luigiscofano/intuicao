@@ -370,6 +370,19 @@ def check_cerco_quick_start(page, base, width):
     assert page.locator("#ce-turn").inner_text() == "Sua vez: Time Verde"
 
 
+def open_more_options(page, width):
+    """Abre o painel real como o jogador, mantendo o teste acessível por toque e teclado."""
+    details = page.locator(".v8-more:visible").first
+    assert not details.evaluate("(node) => node.open")
+    summary = details.locator("summary")
+    if width < 500:
+        summary.tap()
+    else:
+        summary.focus()
+        page.keyboard.press("Enter")
+    assert details.evaluate("(node) => node.open")
+
+
 def check_cerco_latest_barrier(page, base, width):
     def activate(selector):
         control = page.locator(selector)
@@ -414,6 +427,10 @@ def check_cerco_latest_barrier(page, base, width):
     page.once("dialog", lambda dialog: dialog.accept())
     activate("#ce-undo")
     highlighted(0, 1)
+    # Refazer foi recolhido em Mais opções, sem trocar o seu handler.
+    assert page.locator("#ce-redo").is_hidden()
+    open_more_options(page, width)
+    assert page.locator("#ce-redo").is_visible() and page.locator("#ce-redo").is_enabled()
     page.once("dialog", lambda dialog: dialog.accept())
     activate("#ce-redo")
     highlighted(20, 2)
@@ -439,8 +456,14 @@ def check_cerco_turn_until_result(page, base, width):
     page.locator("#ce-mascot-1").select_option(index=2)
     activate("#ce-start")
     page.locator("#ce-board").wait_for()
-    page.locator("#ce-rules").click()
-    # O toggle de <details> é entregue pelo navegador depois do clique.
+    # A regra completa começa recolhida; abra e feche pelo controle existente.
+    page.locator("#ce-rules-sidebar").wait_for(state="hidden")
+    assert page.locator("#ce-rules").get_attribute("aria-expanded") == "false"
+    activate("#ce-rules")
+    page.locator("#ce-rules-sidebar").wait_for(state="visible")
+    assert page.locator("#ce-rules").get_attribute("aria-expanded") == "true"
+    activate("#ce-rules")
+    # O toggle de <details> é entregue pelo navegador depois do gesto.
     page.locator("#ce-rules-sidebar").wait_for(state="hidden")
     assert page.locator("#ce-rules").get_attribute("aria-expanded") == "false"
     moves = [(2, 7), (22, 23), (7, 12), (24, 19), (12, 11), (19, 18),
@@ -936,6 +959,9 @@ def check_light_share(page, base, width):
     original = mirror.get_attribute("aria-label")
     mirror.press("ArrowRight")
     assert mirror.get_attribute("aria-label") != original
+    # O link de compartilhamento continua o mesmo; o acesso agora é pelo menu.
+    assert page.locator("#light-phase-copy").is_hidden()
+    open_more_options(page, width)
     copy = page.get_by_role("button", name="Copiar link da fase")
     assert copy.bounding_box()["height"] >= 44
 
