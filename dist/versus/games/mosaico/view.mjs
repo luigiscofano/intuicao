@@ -1,3 +1,4 @@
+import { boardCornerClasses } from "../../../board-corners.mjs";
 import { getMosaicoMap } from "./maps.mjs";
 import {
   actionAttributes,
@@ -21,10 +22,10 @@ const validOrientation = (value) =>
 
 function tileArtwork(orientation) {
   const paths = [
-    "M5 5H37L5 37Z",
-    "M95 5V37L63 5Z",
-    "M95 95H63L95 63Z",
-    "M5 95V63L37 95Z",
+    "M5 11Q5 5 11 5H37L5 37Z",
+    "M89 5Q95 5 95 11V37L63 5Z",
+    "M95 89Q95 95 89 95H63L95 63Z",
+    "M11 95Q5 95 5 89V63L37 95Z",
   ];
   const centers = [
     [14, 14],
@@ -110,7 +111,7 @@ export function renderBoard(state, context = {}) {
       const pending = pendingMove?.cell === cell;
       const empty = state.tiles[cell] === null;
       const label = `${coord(cell, state)}. ${tile === null ? "Casa vazia." : `Verdes voltados para ${orientationNames[tile]}.`}${pending ? " Prévia de colocação." : ""}`;
-      return `<button type="button" class="mosaico-cell${tile === null ? " mosaico-empty" : ""}${pending ? " mosaico-pending" : ""}" ${actionAttributes({ type: "cell", cell })} aria-label="${escapeHTML(label)}" aria-pressed="${pending}" ${disabled || state.result || !empty ? "disabled" : ""}>${tile === null ? '<span class="mosaico-empty-center" aria-hidden="true">·</span>' : tileArtwork(tile)}<span class="mosaico-cell-name" aria-hidden="true">${coord(cell, state)}</span></button>`;
+      return `<button type="button" class="mosaico-cell ${boardCornerClasses(cell, getMosaicoMap(state).rows, getMosaicoMap(state).cols)}${tile === null ? " mosaico-empty" : ""}${pending ? " mosaico-pending" : ""}" ${actionAttributes({ type: "cell", cell })} aria-label="${escapeHTML(label)}" aria-pressed="${pending}" ${disabled || state.result || !empty ? "disabled" : ""}>${tile === null ? '<span class="mosaico-empty-center" aria-hidden="true">·</span>' : tileArtwork(tile)}<span class="mosaico-cell-name" aria-hidden="true">${coord(cell, state)}</span></button>`;
     })
     .join("");
   // Realça a junção da jogada efetiva, sem repetir a animação durante prévias.

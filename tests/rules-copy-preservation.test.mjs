@@ -8,8 +8,13 @@ const previous=await import('data:text/javascript;base64,'+Buffer.from(oldSource
 // A revisão histórica só pode proteger os exemplos que existiam naquela data.
 for(const key of Object.keys(previous.RULE_EXAMPLES)){
  if(!RULE_EXAMPLES[key]) continue;
- const expected=key==='light'?previous.RULE_EXAMPLES[key].svg.replace('L112 43','L112 53').replace('cx="112" cy="30"','cx="112" cy="40"').replace('x="112" y="34"','x="112" y="44"'):previous.RULE_EXAMPLES[key].svg;
- assert.equal(RULE_EXAMPLES[key].svg,expected,key+' visual unchanged except authorized Reflexos target spacing');
+ // Só os dois preenchimentos de Corte certo mudaram, para respeitar os cantos da moldura.
+ const expected=key==='light'?previous.RULE_EXAMPLES[key].svg.replace('L112 43','L112 53').replace('cx="112" cy="30"','cx="112" cy="40"').replace('x="112" y="34"','x="112" y="44"'):key==='cut'
+  ?previous.RULE_EXAMPLES[key].svg
+   .replace('<rect x="18" y="35" width="19" height="70" rx="4" fill="#8b78b4" stroke="#a8b79c"/>','<path d="M20 40Q20 37 23 37H37V103H23Q20 103 20 100Z" fill="#8b78b4"/>')
+   .replace('<rect x="145" y="35" width="38" height="70" rx="4" fill="#8b78b4" stroke="#a8b79c"/>','<path d="M147 40Q147 37 150 37H183V103H150Q147 103 147 100Z" fill="#8b78b4"/>')
+  :previous.RULE_EXAMPLES[key].svg;
+ assert.equal(RULE_EXAMPLES[key].svg,expected,key+' visual unchanged except authorized Reflexos target spacing and Corte certo contained fills');
  assert.equal(RULE_EXAMPLES[key].steps.length,3);
  assert.ok(RULE_EXAMPLES[key].steps.join('').length<=500);
 }

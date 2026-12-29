@@ -74,11 +74,11 @@ export const RULE_EXAMPLES = {
     ],
     svg: panels(
       rect(18, 35, 76, 70, '#f8f8f0') +
-        rect(18, 35, 19, 70, purple) +
+        `<path d="M20 40Q20 37 23 37H37V103H23Q20 103 20 100Z" fill="${purple}"/>` +
         line(37, 35, 37, 105, ink, 2) +
         txt(56, 118, '25%', 10),
       rect(145, 35, 76, 70, '#f8f8f0') +
-        `<g class="rpx-cut-fill">${rect(145, 35, 38, 70, purple)}</g><g class="rpx-cut-line">${line(183, 35, 183, 105, ink, 2)}</g>` +
+        `<g class="rpx-cut-fill"><path d="M147 40Q147 37 150 37H183V103H150Q147 103 147 100Z" fill="${purple}"/></g><g class="rpx-cut-line">${line(183, 35, 183, 105, ink, 2)}</g>` +
         txt(183, 118, '50%', 10),
       'Exemplo: meta de 50% da área.',
     ),

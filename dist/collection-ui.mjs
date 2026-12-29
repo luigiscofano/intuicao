@@ -1,3 +1,4 @@
+import { boardCornerClasses } from "./board-corners.mjs";
 import { isRetiredGame } from "./retired-games.mjs";
 import { createGameAppearance } from "./game-appearance.mjs";
 import { boardCornerMarkup } from './logica/board-signature.mjs';
@@ -1972,6 +1973,7 @@ export function initCollection({ hideOriginal }) {
             .join("");
         }
       }
+      if (game === "pacto" || game === "desvio") classes.push(...boardCornerClasses(i, level.rows, level.cols).split(" ").filter(Boolean));
       cells += `<button data-cell="${i}" class="grid-cell ${classes.join(" ")}" style="background:${color};${borders}${checkFadeByCell.has(i) ? `--pacto-fade-offset:-${checkFadeByCell.get(i)}ms;` : ""}${pactoErrors?.fadeByCell.has(i) ? `--pacto-fade-offset:-${pactoErrors.fadeByCell.get(i)}ms;` : ""}" aria-label="${esc(label)}"${game === "desvio" ? ` aria-pressed="${duelPreview === i}"` : ""}${errorsByCell.has(i) ? ` aria-invalid="true" aria-describedby="${game === "prumo" ? "c-check-status" : "c-live-errors c-check-status"}"` : ""} title="${esc(label)}">${content}${showCoordinates ? `<span class="cell-coordinate">${coord(i, level)}</span>` : ""}</button>`;
     }
     board.innerHTML =

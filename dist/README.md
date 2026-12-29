@@ -120,4 +120,8 @@ Os módulos `v5-menu`, `v5-selection`, `v5-feedback`, `v5-personal` e `v5-update
 
 ### Emblemas refinados e cartões por categoria
 
-Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com os fundos e a linguagem V4 preservados. Pacto, Quinhão e Estalo têm bytes idênticos aos originais; Renovo representa uma semente germinando, com duas metades douradas e uma folha creme. O diretório V4 permanece como referência. O catálogo identifica Visual (verde), Lógica (azul) e Duelo (âmbar) por detalhes suaves no cartão e rótulos escritos.
+Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com os fundos e a linguagem V4 preservados. Pacto, Quinhão e Estalo têm bytes idênticos aos originais; Renovo representa uma semente germinando, com duas metades douradas e uma folha creme. O diretório V4 permanece como referência. O catálogo distingue as famílias pelos separadores e pelas cores suaves dos cartões, sem repetir o rótulo de categoria em cada cartão.
+
+As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do título. No celular, o botão original de iniciar um duelo aparece antes das opções de preparação; a configuração atual é preservada.
+
+As casas externas de Pacto, Desvio, Sintonia e Mosaico acompanham o contorno da moldura; a arte ilustrada evita cobrir os traços de borda, sem deslocar eixos, peças ou selos.

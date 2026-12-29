@@ -228,12 +228,12 @@
 }
 #cerco .ce-cell:focus-visible {
   outline: 3px solid #42693a;
-  outline-offset: 2px;
+  outline-offset: -2px;
   z-index: 4;
 }
 #cerco .ce-selected {
   outline: 2px solid #3f6b38;
-  outline-offset: 1px;
+  outline-offset: -1px;
   z-index: 2;
 }
 #cerco .ce-cell.ce-legal {

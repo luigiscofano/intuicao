@@ -1,3 +1,4 @@
+import { boardCornerClasses } from "../board-corners.mjs";
 import { createGameAppearance } from "../game-appearance.mjs";
 import { boardCornerMarkup } from '../logica/board-signature.mjs';
 import { levelCompletionState } from "../level-completion-state.mjs";
@@ -1566,7 +1567,7 @@ export function initSintonia({ hideOtherGames }) {
             .filter(Boolean)
             .join(' · ');
           cells.push(
-            `<span class="s-tile ${blocked ? 'wall' : 'floor'} ${broken ? 'collapsed' : ''} ${ice.has(cell) ? 'ice' : ''} ${fragile.has(cell) ? 'fragile' : ''} ${goal ? 'goal' : ''} ${arrived && goal ? 'goal-occupied' : ''} ${selected ? 's-highlight' : ''}" role="img" aria-label="${esc(title)}" title="${esc(title)}" ${relations.length ? `data-s-inspect="${esc(relations[0])}"` : ''}><span class="s-terrain" aria-hidden="true">${ice.has(cell) ? `<span class="s-floor-art">${accessoryIcon('ice')}</span>` : ''}${fragile.has(cell) ? `<span class="s-floor-art">${accessoryIcon('bridge', broken)}</span>` : ''}${goal ? `<span class="s-goal-ring">${accessoryIcon('goal', arrived)}</span>` : ''}${mark}${box ? `<span class="s-box">${accessoryIcon('box', !!plate)}</span>` : ''}${data.prefs.coordinates && !blocked ? `<span class="s-coord">${Math.floor(cell / board.cols) + 1},${(cell % board.cols) + 1}</span>` : ''}</span>${animal ? spriteMarkup(board) : ''}</span>`,
+            `<span class="s-tile ${boardCornerClasses(cell, board.rows, board.cols)} ${blocked ? 'wall' : 'floor'} ${broken ? 'collapsed' : ''} ${ice.has(cell) ? 'ice' : ''} ${fragile.has(cell) ? 'fragile' : ''} ${goal ? 'goal' : ''} ${arrived && goal ? 'goal-occupied' : ''} ${selected ? 's-highlight' : ''}" role="img" aria-label="${esc(title)}" title="${esc(title)}" ${relations.length ? `data-s-inspect="${esc(relations[0])}"` : ''}><span class="s-terrain" aria-hidden="true">${ice.has(cell) ? `<span class="s-floor-art">${accessoryIcon('ice')}</span>` : ''}${fragile.has(cell) ? `<span class="s-floor-art">${accessoryIcon('bridge', broken)}</span>` : ''}${goal ? `<span class="s-goal-ring">${accessoryIcon('goal', arrived)}</span>` : ''}${mark}${box ? `<span class="s-box">${accessoryIcon('box', !!plate)}</span>` : ''}${data.prefs.coordinates && !blocked ? `<span class="s-coord">${Math.floor(cell / board.cols) + 1},${(cell % board.cols) + 1}</span>` : ''}</span>${animal ? spriteMarkup(board) : ''}</span>`,
           );
         }
         const edges =
