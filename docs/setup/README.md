@@ -107,7 +107,7 @@ A cópia local não se atualiza automaticamente quando o site muda. Compare comm
 
 A versão web continua abrindo no navegador. No dispositivo, abra a origem HTTPS autorizada. No iPhone, Safari → Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo (quando disponível). A tela instalada pode ser simulada com `?app=1`. Em Ajustes, abra Instalação e modo offline e aguarde a confirmação de que os jogos estão disponíveis sem internet. No primeiro acesso, é necessário baixar os recursos estáticos; o navegador pode removê-los por falta de espaço.
 
-O progresso fica no armazenamento local da origem: não é automaticamente sincronizado entre um site de testes, outra origem ou outro aparelho. Exporte o backup pelo recurso existente antes de migrar. O cache não acessa saves ou dados pessoais. Não há contas, amigos online, Ateliê ou compras nesta entrega. Empacotamento nativo, assinatura, testes físicos e publicação nas lojas são etapas futuras, não executadas aqui.
+O progresso fica no armazenamento local da origem: não é automaticamente sincronizado entre um site de testes, outra origem ou outro aparelho. Exporte o backup pelo recurso existente antes de migrar. O cache não acessa saves ou dados pessoais. O perfil local e Ateliê não exigem conta e não incluem amigos online ou compras. O perfil tem JSON próprio e não modifica o backup de progresso. Empacotamento nativo, assinatura, testes físicos e publicação nas lojas são etapas futuras, não executadas aqui.
 
 Ao alterar qualquer arquivo público de `dist/`, regenere o inventário offline e confira os testes:
 
@@ -118,3 +118,5 @@ node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs
 ```
 
 O workflow Pages valida a PWA no mesmo subcaminho de produção.
+
+Quando a próxima versão está pronta no cache, aparece Atualizar agora fora da partida. Salve sua atividade e feche outras abas do Intuição antes de aceitar a troca. O armazenamento local não é apagado.

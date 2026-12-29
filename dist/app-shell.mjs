@@ -54,7 +54,7 @@ if(initialRoute.get('app')==='1'&&!initialRoute.has('game')&&!initialRoute.has('
 }
 // O cache é local, versionado, não armazena nem modifica progresso pessoal.
 if('serviceWorker' in navigator && window.isSecureContext){
- navigator.serviceWorker.register('./sw.js').then(async reg=>{
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
    const pending=reg.installing;
    if(pending) pending.addEventListener('statechange',()=>{
      if(pending.state==='redundant'&&!reg.active) status.textContent='O preparo offline não foi concluído. Reabra o aplicativo conectado à internet.';

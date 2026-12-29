@@ -101,3 +101,11 @@ Este README substitui a antiga mistura de notas de entrega. O conteúdo anterior
 
 </details>
 
+
+## Evolução V5
+
+A biblioteca contínua conserva todos os jogos, filtros e favoritos. Cada uma das oito campanhas oferece barra de progresso real, próxima fase disponível, acesso direto por número e filtros/expansão das faixas de dificuldade originais. Os sete duelos mantêm suas configurações e retomada nativas. Regras completas e pistas continuam disponíveis.
+
+Minha mesa inclui perfil e Ateliê locais, com apelido, título, cor e mascote livres. O arquivo do perfil é separado do backup de progresso; importação não sincroniza dispositivos e requer salvar a personalização. Não existem cadastro, amigos online ou compras. O link do desafio diário aponta para uma fase real do Reflexos e não leva dados pessoais ou tentativas.
+
+Os módulos `v5-menu`, `v5-selection`, `v5-feedback`, `v5-personal` e `v5-update` são camadas de apresentação. A comemoração é acionada pelos resultados existentes. A troca de versão do cache é oferecida quando a nova versão está pronta e não há partida aberta nesta aba.

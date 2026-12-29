@@ -21,12 +21,12 @@ def check_emblems(cards, width):
                 width:rect.width,height:rect.height,
                 overlaps:overlaps(rect,text)||controls.some(el=>overlaps(rect,el.getBoundingClientRect())||
                     overlaps(text,el.getBoundingClientRect())||
-                    overlaps(card.querySelector('small:not(.game-card-progress)').getBoundingClientRect(),el.getBoundingClientRect()))};
+                    overlaps(card.querySelector('small:not(.game-card-progress,.v5-card-category)').getBoundingClientRect(),el.getBoundingClientRect()))};
     }))""")
     assert len({icon["url"] for icon in emblems}) == 15
     assert all(icon["valid"] and "/game-emblems-v4/" in icon["url"] for icon in emblems), emblems
     assert not any(icon["overlaps"] for icon in emblems), emblems
-    assert all(icon["width"] == icon["height"] == (64 if width < 761 else 74) for icon in emblems), emblems
+    assert all(icon["width"] == icon["height"] == (64 if width < 761 else 66) for icon in emblems), emblems
 
 def run(browser, root, output):
     for width, height in [(390, 844), (1366, 768)]:

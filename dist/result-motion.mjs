@@ -1,3 +1,4 @@
+import { v5ResultArtMarkup } from './v5-feedback.mjs';
 import { createLevelFeedback, LEVEL_FEEDBACK_GAMES } from './level-feedback.mjs';
 import { LOGIC_GAMES } from './logica/metadata.mjs';
 // Ciclo das animações de resultado e limpeza dos efeitos ao trocar de partida.
@@ -150,7 +151,7 @@ export function resultMarkup(game, success, options = {}) {
     renovo: 'Cada semente encontrou seu botão e sua folha.',
   };
   const winner = Number.isInteger(options.winner) ? `✓ Jogador ${options.winner} venceu!` : 'Parabéns!';
-  return `<div class="result-badge result-${game} result-win tile-victory${options.animate === false ? ' game-victory-static' : ''}" data-outcome="win">${contextualVictoryMarkup(game, { animate: options.animate !== false }) || celebrationMarkup({ animate: options.animate !== false })}<div><strong>${winner}</strong><span>${copy[game] ?? captions[game]?.[0] ?? 'Cada escolha encontrou seu lugar.'}</span></div></div>${retry}`;
+  return `<div class="result-badge result-${game} result-win tile-victory${options.animate === false ? ' game-victory-static' : ''}" data-outcome="win">${v5ResultArtMarkup(game, { animate: options.animate !== false }) || contextualVictoryMarkup(game, { animate: options.animate !== false }) || celebrationMarkup({ animate: options.animate !== false })}<div><strong>${winner}</strong><span>${copy[game] ?? captions[game]?.[0] ?? 'Cada escolha encontrou seu lugar.'}</span></div></div>${retry}`;
 }
 function retryMarkup(game) {
   const label =

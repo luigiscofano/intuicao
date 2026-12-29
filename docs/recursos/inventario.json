@@ -5125,6 +5125,26 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
       "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/front.svg",
+      "sha256": "b4a7ea30a80ecc93c052ad4224925fee588de31fc7eb8c074a8b3af71af6cb20",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/side.svg",
+      "sha256": "9e509e907cee603b55f35eefdaabb8cc089bd7b5ea81f108899187838845fdef",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
     }
   ],
   "rightsReview": {

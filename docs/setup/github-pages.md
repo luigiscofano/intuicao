@@ -35,3 +35,5 @@ O navegador separa o armazenamento dos dois endereços. O backup existente leva 
 ## Cache offline e PWA
 
 O pacote público inclui o webmanifest e o service worker. A versão é determinada pelo conteúdo dos arquivos públicos. Em caso de atualização, a nova versão aguarda as abas antigas saírem para reduzir incompatibilidades durante partidas. Regere o inventário com `python3 scripts/pages/cache_manifest.py` ao modificar recursos públicos. O workflow verifica o arquivo e abre o aplicativo sob `/intuicao/`, inclusive offline.
+
+A atualização explícita V5 registra o service worker com `updateViaCache: 'none'` para revalidar também o manifesto importado, evitando a reutilização HTTP de uma lista de recursos antiga. A troca foi testada em uma cópia descartável, sem alterar o armazenamento local.

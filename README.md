@@ -112,7 +112,7 @@ O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** 
 
 Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; o modo Clássico de Pacto, Sintonia e Repasse fica fora desse acabamento.
 
-Cada cartão tem um emblema vetorial V4 aprovado, no mesmo espaço da arte anterior, e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+A biblioteca V5 usa uma grade contínua de cartões com emblemas V4, identificação da categoria, descrição curta e situação da campanha ou do duelo. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 
@@ -624,7 +624,7 @@ As ferramentas em [tools](tools/README.md) e os relatórios certificados guardam
 
 Os testes de motores verificam regras; testes de histórico/backup verificam preservação; testes de DOM/CSS verificam contratos da interface. Capturas e testes estruturais não são equivalentes a uma auditoria completa de acessibilidade ou a jogar todas as fases.
 
-**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). As propostas de perfil, Ateliê e amigos online continuam fora desta entrega até implementação real.
+**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). Em Minha mesa, o perfil local e o Ateliê permitem escolher apelido, mascote, título e cor, com exportação/importação separada do progresso. O desafio compartilhável usa um link real, mas não há contas, amigos online, sincronização ou compras.
 
 O GitHub Pages serve os arquivos públicos de `dist/` em `/intuicao/`. Depois do merge em `main`, o [workflow de publicação](.github/workflows/pages.yml) testa o commit integrado, publica o artefato validado e confere a URL pública.
 

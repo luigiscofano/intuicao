@@ -608,6 +608,8 @@ def check_foz_tab_stop(page, base):
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
+    disclosure = page.locator('.v5-rule-header[aria-expanded="false"]:visible')
+    if disclosure.count(): disclosure.first.click()
     example = page.locator('.rules-preview:visible').first
     marker = example.locator(".rp-tap").first
     example.scroll_into_view_if_needed()
@@ -634,6 +636,7 @@ def check_rules_example_motion(page, base, width):
     assert marker.evaluate("(el) => getComputedStyle(el).animationName") == "none"
 
     page.reload()
+    if disclosure.count(): disclosure.first.click()
     example.locator(".rp-reduced-note").wait_for()
     activate(settings)
     assert reduce.is_checked()
