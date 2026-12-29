@@ -169,3 +169,5 @@ A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis car
 `scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção.
 
 - Retorno elástico: `node --test tests/scroll-bounce.test.mjs` e `python scripts/pages/scroll_bounce_browser.py ENDERECO` verificam ambos os limites, gesto real, rolagem programática, barra fixa e movimento reduzido.
+
+**Abertura da marca:** `node --test tests/app-splash.test.mjs` valida os recortes, o tempo de encaixe, partículas, um segundo de logo completa e regras de entrada. `CHROME_BIN=/caminho/chromium python scripts/pages/splash_browser.py http://127.0.0.1:8765/intuicao/` testa a abertura real, toque/clique, retorno, preferências de acessibilidade e PWA offline no pacote Pages.

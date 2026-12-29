@@ -10,6 +10,32 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Intuição — um laboratório para experimentar</title>
+    <!-- Só evita o piscar entre o primeiro quadro e a abertura decorativa.
+         A marca continua dispensável: não bloqueia render, eventos nem foco. -->
+    <script>
+      (() => {
+        const root = document.documentElement, url = new URL(location.href);
+        const nav = performance.getEntriesByType("navigation")[0]?.type;
+        if (url.hash || [...url.searchParams].some(([k,v]) => k !== "app" || v !== "1") ||
+            nav === "back_forward" || nav === "reload" || document.hidden ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches || history.state?.intuicaoLibraryPosition) return;
+        try {
+          if (localStorage.getItem("intuicao.ui-motion.v1") === "reduce" ||
+              sessionStorage.getItem("intuicao.splash.seen.v1") === "1") return;
+        } catch { root.dataset.splashGate = "cancelled"; return; }
+        root.dataset.splashGate = "pending";
+        const events = ["pointerdown","touchstart","keydown","wheel"];
+        const cancel = () => {
+          if (root.dataset.splashGate === "pending") root.dataset.splashGate = "cancelled";
+          for (const type of events) document.removeEventListener(type,cancel,true);
+        };
+        for (const type of events) document.addEventListener(type,cancel,{capture:true,passive:true});
+        setTimeout(cancel,800);
+      })();
+    </script>
+    <link rel="preload" as="image" href="platform-assets/intuicao-logo-azulejos.png" />
+    <link rel="stylesheet" href="app-splash.css" />
+    <script type="module" async src="app-splash.mjs"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="platform-assets/intuicao-app-icon-32.png?v=azulejos" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="platform-assets/intuicao-app-icon.svg?v=azulejos" />
     <link rel="stylesheet" href="style.css" />
