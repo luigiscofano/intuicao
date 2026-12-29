@@ -7,28 +7,39 @@ import {
   resultMarkup,
 } from '../dist/result-motion.mjs';
 
-const activeCampaigns = [
+const historicalCampaigns = [
   'light', 'cut', 'elo', 'prumo', 'pacto', 'sintonia', 'repasse',
   'pulso', 'foz', 'refugio', 'mirante', 'renovo',
 ];
 
-test('as doze campanhas ativas têm motivos distintos sem reativar jogos retirados', () => {
-  assert.deepEqual(CONTEXTUAL_VICTORY_GAMES, activeCampaigns);
-  assert.equal(new Set(activeCampaigns.map(game => contextualVictoryMarkup(game))).size, 12);
-  for (const game of activeCampaigns) {
+const currentCampaigns = new Set(['light','cut','pacto','sintonia','repasse','foz','refugio','renovo']);
+
+test('as campanhas usam emblemas V5 próprios e preservam os motivos históricos', () => {
+  assert.deepEqual(CONTEXTUAL_VICTORY_GAMES, historicalCampaigns);
+  assert.equal(new Set(historicalCampaigns.map(game => contextualVictoryMarkup(game))).size, 12);
+  for (const game of historicalCampaigns) {
     const markup = resultMarkup(game, true);
-    assert.match(markup, new RegExp(`campaign-motion-${game}`));
     assert.match(markup, /aria-hidden="true"/);
-    assert.match(markup, /viewBox="0 0 120 84"/);
+    if (currentCampaigns.has(game)) {
+      assert(markup.includes(`src="./platform-assets/game-emblems-v4/${game}.svg"`));
+      assert.match(markup, /v5-celebration-motion/);
+      assert.match(markup, /victory-tiles-animate/);
+      assert.equal((markup.match(/class="victory-tile victory-tile-/g)||[]).length,4);
+      assert.doesNotMatch(markup, /campaign-motion|https?:/);
+    } else {
+      assert.match(markup, new RegExp(`campaign-motion-${game}`));
+      assert.match(markup, /viewBox="0 0 120 84"/);
+    }
   }
   assert.equal(contextualVictoryMarkup('divisa'), '');
   assert.equal(contextualVictoryMarkup('orbita'), '');
 });
 
 test('falha e retomada não iniciam celebração nova', () => {
-  for (const game of activeCampaigns) {
-    assert.doesNotMatch(resultMarkup(game, false), /campaign-motion/);
-    assert.doesNotMatch(resultMarkup(game, true, { animate: false }), /campaign-motion-animate/);
+  for (const game of historicalCampaigns) {
+    assert.doesNotMatch(resultMarkup(game, false), /campaign-motion|v5-celebration|victory-tiles/);
+    assert.doesNotMatch(resultMarkup(game, true, { animate: false }), /campaign-motion-animate|v5-celebration-motion|victory-tiles-animate/);
+    if(currentCampaigns.has(game))assert.match(resultMarkup(game,true,{animate:false}),/v5-celebration-static/);
     assert.match(resultMarkup(game, true, { animate: false }), /game-victory-static/);
   }
 });

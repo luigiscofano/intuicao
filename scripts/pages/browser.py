@@ -608,8 +608,16 @@ def check_foz_tab_stop(page, base):
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
-    disclosure = page.locator('.v5-rule-header[aria-expanded="false"]:visible')
-    if disclosure.count(): disclosure.first.click()
+    def open_selection_rules():
+        if page.locator('script[src="v5-selection.mjs"]').count():
+            disclosure = page.locator('.level-screen:visible .v5-rule-header').first
+            disclosure.wait_for()
+            if disclosure.get_attribute("aria-expanded") == "false":
+                disclosure.click()
+            assert disclosure.get_attribute("aria-expanded") == "true"
+        page.locator('.rules-preview:visible').first.wait_for()
+
+    open_selection_rules()
     example = page.locator('.rules-preview:visible').first
     marker = example.locator(".rp-tap").first
     example.scroll_into_view_if_needed()
@@ -636,7 +644,7 @@ def check_rules_example_motion(page, base, width):
     assert marker.evaluate("(el) => getComputedStyle(el).animationName") == "none"
 
     page.reload()
-    if disclosure.count(): disclosure.first.click()
+    open_selection_rules()
     example.locator(".rp-reduced-note").wait_for()
     activate(settings)
     assert reduce.is_checked()
