@@ -1646,6 +1646,10 @@ function status(label, value, message, success) {
       : message);
   // O raio redesenha o palco a cada quadro; o leitor de tela só precisa de mudanças de estado.
   if (feedback.textContent !== announcement) feedback.textContent = announcement;
+  // Só a indicação vazia, antes de disparar, sai da mesa; não escondemos o resultado real.
+  const readout = $("original-metric")?.closest(".readout");
+  if (readout) readout.dataset.v7Placeholder = String(game === "light" && label === "Prepare sua resposta" && !announcement);
+
   feedback.classList.toggle("success", success);
   feedback.classList.toggle(
     "sr-only",

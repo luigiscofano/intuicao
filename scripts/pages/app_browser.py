@@ -70,7 +70,12 @@ def run(browser, root, output):
             page.locator(".quick-rules-v2:visible").wait_for()
             assert page.locator(".app-dock").is_hidden()
             assert page.locator(".approved-game-title").filter(has_text="Reflexos").is_visible()
-            assert page.locator(".approved-play-surface:visible").bounding_box()["y"] < page.locator(".approved-action-panel:visible").bounding_box()["y"]
+            board_box = page.locator(".approved-play-surface:visible").bounding_box()
+            panel_box = page.locator(".approved-action-panel:visible").bounding_box()
+            if width < 900:
+                assert panel_box["y"] >= board_box["y"] + board_box["height"] - 1
+            else:
+                assert panel_box["x"] >= board_box["x"] + board_box["width"] - 1
             page.evaluate("window.scrollTo(0,0)")
             page.screenshot(path=output / f"partida-{width}.png")
             if width < 500:

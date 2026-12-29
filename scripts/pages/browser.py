@@ -1134,7 +1134,7 @@ def check_site(browser, base, out, label):
                         assert page.locator(".refugio-leaf-marker:visible").count() > 0
                         assert page.evaluate("localStorage.getItem('intuicao:refugio:skin:v1')") == "normal"
                 table_objective = page.locator(".table-shell-objective:visible")
-                if label == "pages" and game not in {"light", "cut"}:
+                if label == "pages":
                     table_objective.wait_for()
                     assert table_objective.inner_text().strip()
                     if width == 390 and game in {"desvio", "mosaico"}:
@@ -1154,13 +1154,11 @@ def check_site(browser, base, out, label):
                             }""")
                         finally:
                             page.set_viewport_size({"width": width, "height": height})
-                elif label == "pages":
-                    assert table_objective.count() == 0
                 if game == "light":
                     # O título editorial segue o sistema compartilhado, fora do tabuleiro.
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first
                     title.wait_for()
-                    assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(48, 65, 47)"
+                    assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 253, 245)"
                 if game == "desvio":
                     selected = page.locator("#c-board .grid-cell.legal").first
                     selected.click()

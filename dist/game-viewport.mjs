@@ -4,6 +4,10 @@ export const PLAY_PARTS = '.approved-game-heading, .table-shell-objective, .appr
 export function centeredScrollTop(top, height, viewport, scrollY, maximum) {
   return Math.max(0, Math.min(maximum, scrollY + top - Math.max(0, (viewport - height) / 2)));
 }
+// A abertura privilegia a faixa de identificação e o tabuleiro; não centra regras longas.
+export function headingScrollTop(top, scrollY, maximum, gap = 12) {
+  return Math.max(0, Math.min(maximum, scrollY + top - gap));
+}
 export function availableBoardHeight(boardHeight, contentHeight, viewportHeight, gap = 20) {
   return Math.max(72, boardHeight - Math.max(0, contentHeight - viewportHeight + gap));
 }
@@ -128,7 +132,7 @@ export function installGameViewport(doc = globalThis.document, win = globalThis)
       const height=win.visualViewport && Math.abs(win.visualViewport.scale-1)<.01 ? win.visualViewport.height : win.innerHeight;
       const maximum=Math.max(0,(doc.scrollingElement||doc.documentElement).scrollHeight-height);
       // Instantâneo evita movimento desnecessário e respeita reduced-motion sempre.
-      win.scrollTo({top:centeredScrollTop(bounds.top,bounds.height,height,win.scrollY,maximum),left:win.scrollX,behavior:'instant'});
+      win.scrollTo({top:headingScrollTop(bounds.top,win.scrollY,maximum),left:win.scrollX,behavior:'instant'});
     });
   }
   const interrupt=()=>{interrupted++;if(centerFrame)win.cancelAnimationFrame(centerFrame);centerFrame=0;};

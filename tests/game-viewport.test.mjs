@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { centeredScrollTop, availableBoardHeight, stableBoardWidth, stableBoardHeight, playBounds, installGameViewport, PLAY_PARTS } from '../dist/game-viewport.mjs';
+import { centeredScrollTop, headingScrollTop, availableBoardHeight, stableBoardWidth, stableBoardHeight, playBounds, installGameViewport, PLAY_PARTS } from '../dist/game-viewport.mjs';
 
 function fixture({dense=false, fonts=false}={}) {
   const queue=new Map(), events=new Map(), observers=[]; let id=0, mutate, resolveFonts;
@@ -43,9 +43,10 @@ test('bounds exclude hidden heading/actions and handle absent layout',()=>{
   assert.equal(playBounds(f.section).top,245);
   f.surface.hidden=true;assert.equal(playBounds(f.section).height,200);
 });
-test('first opening fits and centers, ordinary mutations do not steal scroll',()=>{
+test('first opening anchors the heading; ordinary mutations do not steal scroll',()=>{
   const f=fixture(),stop=installGameViewport(f.doc,f.win);f.flush();f.flush();
   assert.equal(f.win.scrolls.length,1);assert.equal(f.win.scrolls[0].behavior,'instant');
+  assert.equal(f.win.scrolls[0].top,188);
   assert.equal(f.board.getBoundingClientRect().width,400);
   f.mutate();f.mutate();assert.equal(f.queue.size,1);f.flush();f.flush();assert.equal(f.win.scrolls.length,1);
   f.heading.textContent='JOGO Fase 2';f.mutate();f.flush();f.flush();assert.equal(f.win.scrolls.length,2);stop();
@@ -102,4 +103,11 @@ test('stable dimensions use only board aspect and viewport, preserve tall shapes
  }
  const source=readFileSync(new URL('../dist/game-viewport.mjs',import.meta.url),'utf8');
  assert(!source.includes('Mover tabuleiro'));assert(!source.includes('scrollHosts'));assert(!source.includes('minimumBoardWidth'));
+});
+
+
+test('a abertura ancora o cabeçalho dentro dos limites de rolagem',()=>{
+  assert.equal(headingScrollTop(300,50,2000),338);
+  assert.equal(headingScrollTop(0,0,2000),0);
+  assert.equal(headingScrollTop(1200,500,700),700);
 });

@@ -61,9 +61,9 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. **Desafio de hoje** abre uma fase real de Reflexos, igual para todos no mesmo dia no horário de São Paulo. O desafio usa o progresso da própria fase e não cria um save separado. Em uma fase de campanha, **Copiar link da fase** compartilha só a fase e, no desafio diário, a data, nunca a tentativa. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
-Na composição V2, o tabuleiro vem primeiro, com as ações e regras rápidas abaixo. O nome do jogo identifica a tela e o nome editorial permanece junto ao número da fase. As regras completas e as variantes clássicas continuam disponíveis. Os desenhos dos tabuleiros e os motores não foram substituídos.
+Na composição V7, o tabuleiro vem primeiro, com as ações ao lado em telas amplas ou abaixo em telas estreitas; as regras rápidas ilustradas são recolhíveis. O nome do jogo identifica a tela e o nome editorial permanece junto ao número da fase. As regras completas continuam disponíveis; os arquivos de referência das versões clássicas permanecem preservados, sem reintroduzir seletores retirados. Os desenhos dos tabuleiros e os motores não foram substituídos.
 
-Cada cartão apresenta seu emblema V4 aprovado no mesmo espaço visual (com o pictograma anterior de reserva), uma descrição curta e, quando aplicável, o progresso da campanha. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+Cada cartão apresenta seu emblema V7 aprovado no mesmo espaço visual (com o pictograma anterior de reserva), uma descrição curta e, quando aplicável, o progresso da campanha. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 | Arquivo ou pasta | Papel |
 | --- | --- |
@@ -104,7 +104,7 @@ Este README substitui a antiga mistura de notas de entrega. O conteúdo anterior
 
 ## Evolução V5
 
-As partidas mantêm o tabuleiro em primeiro lugar, seguido dos controles, **Como jogar** (exemplo ilustrado e regras completas) e **Regras rápidas** (três explicações, cada uma com um desenho esquemático próprio). Os 45 desenhos são estáticos, vetoriais e independentes do estado da partida; a ajuda completa preserva os exemplos animados e as pistas específicas.
+A mesa de partida V7 prioriza o tabuleiro, com cabeçalho contendo **Voltar**, nome e fase ou modo, uma missão curta e os controles reais agrupados: ao lado do tabuleiro em telas amplas e abaixo no celular. Campanhas têm cabeçalho verde e duelos azul-petróleo; as equipes, placares, peças e regras originais não mudam. **Como jogar** conserva o exemplo ilustrado e as regras completas. **Regras rápidas** abre um resumo recolhível com três explicações ilustradas. Os 45 desenhos são estáticos, vetoriais e independentes do estado da partida. A ajuda, o reinício, a vitória e a troca de fases usam os mesmos controles e estados de antes.
 
 A biblioteca contínua conserva todos os jogos, filtros e favoritos. Cada uma das oito campanhas oferece barra de progresso real, próxima fase disponível, acesso direto por número e filtros/expansão das faixas de dificuldade originais. Os sete duelos mantêm suas configurações e retomada nativas. Regras completas e pistas continuam disponíveis.
 
