@@ -99,3 +99,7 @@ html body > header > .brand > .brand-image{
  opacity:1;
  image-rendering:auto;
 }
+
+/* Nos dois extremos, a mola controlada evita o retorno nativo duplicado.
+   No restante da página, a rolagem segue nativa. */
+html:is([data-scroll-start],[data-scroll-end]){overscroll-behavior-y:none}

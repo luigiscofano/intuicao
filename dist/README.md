@@ -71,6 +71,7 @@ Cada cartão apresenta seu emblema V7 aprovado no mesmo espaço visual (com o pi
 | [presentation-system.css](presentation-system.css) | Papel, títulos editoriais, faixa de azulejo e tokens das ações comuns |
 | [design-v2.css](design-v2.css) | Acabamento dos cartões, tabuleiro em primeiro lugar e controles |
 | [app-shell.mjs](app-shell.mjs) | Instalação e navegação do aplicativo |
+| [scroll-bounce.mjs](scroll-bounce.mjs) | Retorno elástico nos dois extremos da rolagem, com gestos passivos e movimento reduzido |
 | [sw.js](sw.js) | Cache estático versionado para acesso offline |
 | [app.mjs](app.mjs) | Integração principal dos experimentos e navegação |
 | [collection-ui.mjs](collection-ui.mjs) | Interface compartilhada de ELO, PRUMO, PACTO e DESVIO |
