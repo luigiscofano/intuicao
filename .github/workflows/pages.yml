@@ -28,6 +28,8 @@ jobs:
       - name: Verificar recursos, motores, conquistas e backup
         run: |
           node scripts/check-assets.mjs
+          python3 scripts/pages/cache_manifest.py --check
+          node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs
           node scripts/build-achievement-index.mjs --check
           node --test tests/{broto-engine,cerco-engine,cerco-bot,sintonia-engine,repasse-engine,progress-backup,endless-existing-procedural,game-aiij,retired-games,game-catalog-indices,achievements,library-navigation}.test.mjs tests/versus/*.test.mjs tests/logica/*.test.mjs
       - name: Preparar somente os arquivos públicos
@@ -48,6 +50,7 @@ jobs:
             referencia=(--reference https://intuicao-luigi-minigames.luigiscofano.chatgpt.site/)
           fi
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas" "${referencia[@]}"
+          "$RUNNER_TEMP/qa/bin/python" scripts/pages/app_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/app"
       - name: Guardar evidências fora do site
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

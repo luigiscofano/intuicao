@@ -6,7 +6,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "dist"
-PUBLIC_TYPES = {".html", ".mjs", ".css", ".png", ".svg", ".woff", ".woff2"}
+PUBLIC_TYPES = {".html", ".mjs", ".js", ".css", ".png", ".svg", ".woff", ".woff2", ".webmanifest"}
 # As licenças acompanham as fontes. Os exemplos de importação permanecem disponíveis.
 def is_public(path):
     if path.parts[0] == "development" or any(p.startswith(".") for p in path.parts):

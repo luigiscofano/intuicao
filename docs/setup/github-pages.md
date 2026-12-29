@@ -31,3 +31,7 @@ O navegador separa o armazenamento dos dois endereços. O backup existente leva 
 - **Sites v273** — commit `e9504242405b8dfbe928e38daa22430d83f2f4b1`, publicação confirmada em 16/11/2026. Raiz estática `dist/`.
 - **GitHub antes da migração** — commit `938a6f56a87d144bb905190ae7b9e462d4f160c6`. Inclui os manuais de 19 jogos e a correção integrada no [PR #146](https://github.com/luigiscofano/intuicao/pull/146) para manter a dificuldade selecionada no modo Sem Parar de Sintonia e Repasse.
 - **Configuração da hospedagem** — [PR #151](https://github.com/luigiscofano/intuicao/pull/151). [Documentação oficial de workflows do Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+## Cache offline e PWA
+
+O pacote público inclui o webmanifest e o service worker. A versão é determinada pelo conteúdo dos arquivos públicos. Em caso de atualização, a nova versão aguarda as abas antigas saírem para reduzir incompatibilidades durante partidas. Regere o inventário com `python3 scripts/pages/cache_manifest.py` ao modificar recursos públicos. O workflow verifica o arquivo e abre o aplicativo sob `/intuicao/`, inclusive offline.

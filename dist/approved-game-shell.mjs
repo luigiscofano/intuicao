@@ -93,6 +93,24 @@ export const GAME_PRESENTATION = Object.freeze({
   },
 });
 
+export const QUICK_RULES = Object.freeze({
+  light: ["Gire os espelhos para levar os raios aos alvos da mesma cor e símbolo.", "Raios de cores diferentes não podem se tocar. Paredes bloqueiam a luz.", "Dispare os raios e observe os caminhos. Consulte Como jogar para portais e fases especiais."],
+  cut: ["Mova o corte para que a área roxa alcance a porcentagem pedida.", "Buracos e espaços vazios não contam.", "Confirme: a margem aceita é de 3 pontos percentuais."],
+  pacto: ["Preencha a grade com os quatro símbolos. Não mude as pistas fixas.", "Cada linha e coluna deve ter dois de cada símbolo.", "Cada símbolo toca exatamente um igual pelos lados. Não valem trios nem diagonais."],
+  sintonia: ["Use as setas: todos os animais tentam mover uma casa na mesma direção.", "Quem encontra bloqueio fica parado; os demais podem avançar.", "Todos precisam estar nos destinos ao fim do mesmo comando. Consulte Como jogar para mecanismos especiais."],
+  repasse: ["Retire uma peça: seu valor inteiro segue uma vez por cada seta.", "O valor atravessa vazios e soma à primeira peça ou caixa encontrada.", "Esvazie a grade e alcance todas as metas exatamente."],
+  desvio: ["Escolha uma casa disponível na linha ou coluna indicada e confirme.", "A seta horizontal envia o rival à mesma linha; a vertical, à mesma coluna. A casa deixa de estar disponível.", "Quem chegar à sua vez sem nenhuma opção perde."],
+  broto: ["Plante em uma casa vazia. A semente estimula o primeiro broto de cada direção ortogonal.", "Um broto floresce ao receber estímulo horizontal e vertical. A flor vale um ponto para seu dono.", "São oito sementes por jogador em cada rodada. Após duas rodadas, vence quem somar mais flores."],
+  cerco: ["Mova uma das suas três peças uma casa para cima, baixo ou lado livre.", "A casa de origem vira barreira permanente. Não há saltos, capturas ou diagonais.", "Perde quem não conseguir mover nenhuma peça na sua vez."],
+  foz: ["Escolha uma seta para cada ponto, exceto a foz 0.", "Todos os caminhos precisam chegar à foz, sem formar ciclos.", "Os números indicam a quantidade de canais percorridos até a foz."],
+  refugio: ["Marque casas livres ou barreiras: cada refúgio tem exatamente um marco.", "Cada barreira toca exatamente dois refúgios diferentes.", "Conte apenas contatos pelos lados, nunca diagonais."],
+  renovo: ["Ligue cada botão a uma semente e a uma folha.", "Forme um L com um trecho horizontal e outro vertical.", "Não cruze linhas nem passe por outras peças. Use todas uma única vez."],
+  mosaico: ["Gire e coloque um azulejo por vez.", "Encontros completos com 3 ou 4 cantos iguais dão selo àquela cor; 2–2 não pontua.", "Ao preencher as 25 casas, vence quem tiver mais selos."],
+  quinhao: ["Ofereça três cestos vizinhos. O rival escolhe um; você fica com dois.", "Quem escolheu faz a próxima oferta.", "Cada trio de frutos diferentes vale 5; pares diferentes entre as sobras valem 2. Maior pontuação vence."],
+  estalo: ["Escolha uma vagem da sua cor, ajuste a seta e confirme.", "A reação segue as setas até encontrar borda, vazio ou vagem aberta.", "Vence quem abrir todas as suas vagens. Se ambos completarem juntos, empata."],
+  acorde: ["Verde recolhe um sino na linha do carrinho; Âmbar, na coluna.", "O carrinho vai até o sino escolhido e define as opções do rival.", "Vence quem formar pares de três símbolos diferentes. Passe apenas se não houver sino; ao acabar, vence quem tiver pares de mais tipos."]
+});
+
 function setText(node, text) {
   if (node.textContent !== text) node.textContent = text;
 }
@@ -184,7 +202,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       ) {
         navigationHome.insertBefore(navigation, navigationNext);
       }
-      if (!active) return;
+      if (!active) { doc.body.classList.toggle("board-first", false); return; }
       updateGameArt(artwork, game);
       setText(number, gameDisplayNumber(game) ?? presentation.number);
       setText(category, `${presentation.category} · ${presentation.name}`);
@@ -193,10 +211,20 @@ export function initApprovedGameShell(doc = document, win = window) {
         ".workspace > .experiment, .collection-workspace > .collection-surface",
       );
       const surface = [...surfaces].find((node) => !node.closest("[hidden]"));
+      doc.body.classList.toggle("board-first", Boolean(surface));
       if (!surface) return; // A seleção mantém seus próprios modos, mapas e importação.
       const workspace = surface.parentElement;
       const section = workspace.closest(".collection-lab, .lab");
       if (!section) return;
+      const options = section.querySelector(":scope > .lab-heading");
+      if (options && workspace.nextSibling !== options) {
+        // O motor pode focar o título antes de atualizar a composição (por exemplo, na revanche).
+        // Mover um nó remove o foco no navegador: restaure a mesma referência, sem rolagem.
+        const focused = doc.activeElement;
+        const restoreFocus = focused && options.contains(focused);
+        section.insertBefore(options, workspace.nextSibling);
+        if (restoreFocus) focused.focus({ preventScroll: true });
+      }
       section.classList.add("approved-game-section");
       // As duas referências conservam a composição original.
       const hasTableRefresh = game !== "light" && game !== "cut";
@@ -278,10 +306,10 @@ export function initApprovedGameShell(doc = document, win = window) {
         (prefix === ""
           ? doc.getElementById("original-rules-context-text")
           : null);
-      setText(heading.querySelector(".approved-game-title"), title);
+      setText(heading.querySelector(".approved-game-title"), presentation.name);
       setText(
         heading.querySelector(".approved-game-position"),
-        stage?.textContent ||
+        (stage?.textContent ? title + " · " + stage.textContent : null) ||
           (presentation.category === "Versus"
             ? "Partida local · confira o turno e as regras"
             : "Explore no seu ritmo"),
@@ -347,6 +375,22 @@ export function initApprovedGameShell(doc = document, win = window) {
         move(guidance, secondary);
       }
       arrangeActionSidebar({ doc, section, panel, control, game, versus });
+      // Regras resumidas sempre depois dos controles; explicações completas continuam no disclosure.
+      let quick = panel.querySelector(".quick-rules-v2");
+      if (!quick) {
+        quick = element(doc, "details", "quick-rules-v2");
+        quick.open = true;
+        quick.append(element(doc, "summary", "", "Regras rápidas"), element(doc, "ol", ""));
+        panel.append(quick);
+      }
+      const rules = QUICK_RULES[game] || GAME_INFO[game]?.rules || [];
+      const list = quick.querySelector("ol");
+      if (list.getAttribute("data-game") !== game) {
+        list.textContent = "";
+        for (const rule of rules) list.append(element(doc, "li", "", rule));
+        list.setAttribute("data-game", game);
+      }
+
       if (versus) arrangeVersusPlayers(surface, win.innerWidth);
       // O mesmo botão nativo fica acima da lateral em todas as campanhas.
       // Movê-lo (sem clonar) preserva o retorno, os handlers e o progresso.

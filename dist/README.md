@@ -61,14 +61,17 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. **Desafio de hoje** abre uma fase real de Reflexos, igual para todos no mesmo dia no horário de São Paulo. O desafio usa o progresso da própria fase e não cria um save separado. Em uma fase de campanha, **Copiar link da fase** compartilha só a fase e, no desafio diário, a data, nunca a tentativa. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
-Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; o modo Clássico de Pacto, Sintonia e Repasse fica fora desse acabamento.
+Na composição V2, o tabuleiro vem primeiro, com as ações e regras rápidas abaixo. O nome do jogo identifica a tela e o nome editorial permanece junto ao número da fase. As regras completas e as variantes clássicas continuam disponíveis. Os desenhos dos tabuleiros e os motores não foram substituídos.
 
-Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+Cada cartão mantém seu pictograma original no mesmo espaço visual, uma descrição curta e, quando aplicável, o progresso da campanha. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 | Arquivo ou pasta | Papel |
 | --- | --- |
 | [index.html](index.html) | Estrutura inicial, categorias, contêineres e entradas de módulos |
 | [presentation-system.css](presentation-system.css) | Papel, títulos editoriais, faixa de azulejo e tokens das ações comuns |
+| [design-v2.css](design-v2.css) | Acabamento dos cartões, tabuleiro em primeiro lugar e controles |
+| [app-shell.mjs](app-shell.mjs) | Instalação e navegação do aplicativo |
+| [sw.js](sw.js) | Cache estático versionado para acesso offline |
 | [app.mjs](app.mjs) | Integração principal dos experimentos e navegação |
 | [collection-ui.mjs](collection-ui.mjs) | Interface compartilhada de ELO, PRUMO, PACTO e DESVIO |
 | [sintonia/](sintonia/README.md) | Coordenação de comandos e mecanismos |

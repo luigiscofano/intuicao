@@ -4935,6 +4935,46 @@
       "rightsHolder": "Luigi Scofano de Araujo; direitos das fontes preservados",
       "license": "Documentação do acervo; sem nova licença aberta para as artes.",
       "permissionEvidence": "docs/identidade/manual/README.md; docs/recursos/declaracao-autoria.md"
+    },
+    {
+      "path": "dist/app-icons/icon-180.png",
+      "sha256": "73d322a10997c131f745ccb5084efc717c42869314d5964fda1843983cd58c6d",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-192.png",
+      "sha256": "52db2f9f0f8242e64818d89e0a5fe570a21eda717615f916b3c15f964cafaea1",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-512.png",
+      "sha256": "79aaf90208da2de17394a03bfa34b85314928d92de165e5ee1343fc133157b39",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
+    },
+    {
+      "path": "dist/app-icons/icon-maskable-512.png",
+      "sha256": "169f5be49ffd1c00a64dc5b27d1a7a68089ad1d7703e5cbe531893088d2963c3",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     }
   ],
   "rightsReview": {

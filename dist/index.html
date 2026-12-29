@@ -3,8 +3,12 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f2e6" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="app-icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Intuição — um laboratório para experimentar</title>
     <link rel="icon" type="image/png" sizes="32x32" href="platform-assets/intuicao-app-icon-32.png?v=azulejos" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="platform-assets/intuicao-app-icon.svg?v=azulejos" />
@@ -64,6 +68,8 @@
 <link rel="stylesheet" href="versus/map-selection.css">
 <link rel="stylesheet" href="logic-board-corners.css">
     <link rel="stylesheet" href="catalog-cards.css" />
+    <link rel="stylesheet" href="app-shell.css" />
+    <link rel="stylesheet" href="design-v2.css" />
 </head>
   <body>
     <a class="skip" href="#main">Pular para o laboratório</a>
@@ -833,6 +839,7 @@
     <link rel="stylesheet" href="presentation-system.css" />
     <link rel="stylesheet" href="header-utilities.css" />
     <link rel="stylesheet" href="game-header.css" />
+    <script type="module" src="app-shell.mjs"></script>
   </body>
 </html>
 
