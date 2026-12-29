@@ -177,3 +177,7 @@ As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do t
 `node --test tests/board-frame-corners.test.mjs` confere os quatro cantos e os 30 emblemas. `scripts/pages/board_corner_browser.py` valida molduras e diagramas nas partidas reais em 320/390/1366 e PWA.
 
 **Microinterações do aplicativo:** `CHROME_BIN=/caminho/chromium python scripts/pages/micro_motion_browser.py http://127.0.0.1:8765/intuicao/` verifica a resposta com o dedo pressionado, cancelamento ao arrastar, troca imediata de página, faixas expansíveis, redução do movimento manual e do aparelho e execução offline. Prepare o pacote Pages e sirva seu diretório pai antes de executar.
+
+**Cabeçalho de partida:** `CHROME_BIN=/caminho/chromium python scripts/pages/play_header_browser.py http://127.0.0.1:8765/intuicao/ /tmp/cabecalhos` confere os 15 jogos em 320/390/1366 e 390 PWA, áreas de toque, informação, níveis e retorno ao catálogo.
+
+**Smoke publicado e cache:** `scripts/pages/browser.py` mantém o service worker nas duas matrizes principais e na medição de primeira partida. Os cenários descartáveis de regras, acessibilidade e outras ações usam armazenamento isolado sem reinstalar o cache completo. A matriz principal móvel verifica explicitamente a instalação e abre uma partida de Corte certo offline no mesmo contexto. O teste dedicado `app_browser.py` continua obrigatório. Os mesmos asserts de funcionalidade permanecem; falhas no exemplo de Cerco também registram o diagnóstico de rede e DOM.

@@ -1,0 +1,68 @@
+/* Uma única faixa de identificação da partida. Os controles nativos e o
+   tabuleiro não mudam. A cor da família aparece num detalhe, não num bloco. */
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading{
+ --play-head-paper:#fffdf5;--play-head-ink:#284b36;--play-head-line:#d8d1bd;--play-head-accent:#39654c;
+ display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;align-items:center!important;
+ justify-content:normal!important;column-gap:10px!important;row-gap:2px!important;min-height:0!important;
+ max-width:none!important;margin:5px 0 0!important;padding:7px 12px!important;
+ border:1px solid var(--play-head-line)!important;border-top:3px solid var(--play-head-accent)!important;border-bottom:0!important;
+ border-radius:15px 15px 0 0!important;background:var(--play-head-paper)!important;color:var(--play-head-ink)!important;box-shadow:none!important;
+}
+body.board-first #main .approved-game-section[data-v7-kind=duel] .approved-game-heading{--play-head-ink:#244b63;--play-head-accent:#244b63}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>.approved-title-group{min-width:0!important;grid-column:2!important}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-game-title{
+ font-family:var(--font-ui)!important;font-size:clamp(23px,2.9vw,31px)!important;font-weight:800!important;
+ line-height:1.12!important;letter-spacing:-.018em!important;color:var(--play-head-ink)!important;margin:0!important;
+ overflow-wrap:normal!important;word-break:normal!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-game-position{
+ font:600 13px/1.38 var(--font-ui)!important;font-variant-numeric:tabular-nums!important;color:#5a6a58!important;
+ margin:3px 0 0!important;min-width:0!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>#category-back{
+ grid-column:1!important;align-self:center!important;justify-self:center!important;width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;padding:0!important;display:grid!important;place-items:center!important;
+ border:0!important;border-radius:11px!important;background:transparent!important;color:var(--play-head-ink)!important;box-shadow:none!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>#category-back .category-back-arrow{font-size:24px!important;line-height:1!important;color:var(--play-head-ink)!important}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>.approved-heading-actions{
+ grid-column:3!important;min-width:0!important;display:flex!important;flex-flow:row nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:3px!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>.approved-heading-actions:empty,
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions>.stage-tools:empty{display:none!important}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions button:not([hidden]){
+ min-height:44px!important;min-width:44px!important;height:auto!important;width:auto!important;margin:0!important;padding:6px 9px!important;
+ color:var(--play-head-ink)!important;background:transparent!important;border:0!important;border-radius:11px!important;box-shadow:none!important;
+ font:750 13px/1.1 var(--font-ui)!important;white-space:nowrap!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions>.campaign-levels-return:not([hidden]){
+ background:#edf0e4!important;color:#34583e!important;padding:6px 10px!important;min-width:58px!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions>.game-info-trigger:not([hidden]){
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;
+ background:radial-gradient(circle,#fffdf5 0 12px,#aab9a2 12.5px 13.5px,transparent 14px)!important;border-radius:11px!important;display:grid!important;place-items:center!important;font:italic 800 18px/1 var(--font-title)!important
+}
+body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading :is(button,#category-back):focus-visible{outline:3px solid #b08b2c!important;outline-offset:1px!important}
+@media(hover:hover){
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading :is(#category-back,.campaign-levels-return):hover{background:#e6edda!important}
+}
+body.board-first #main .approved-game-section[data-v7-game]>.table-shell-objective{
+ display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:7px 14px 9px!important;
+ background:#fffdf5!important;color:#34523e!important;border:1px solid #d8d1bd!important;border-top:1px solid #e9e4d5!important;border-radius:0 0 15px 15px!important;
+ font:600 14px/1.36 var(--font-ui)!important;box-shadow:none!important
+}
+@media(max-width:650px){
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading{column-gap:4px!important;row-gap:0!important;padding:4px 6px 6px!important;margin-top:3px!important;grid-template-columns:44px minmax(0,1fr) auto!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>.approved-title-group{display:contents!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-game-title{grid-column:2!important;grid-row:1!important;align-self:center!important;font-size:clamp(21px,5.8vw,27px)!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-game-position{grid-column:1/-1!important;grid-row:2!important;margin:0 5px 0!important;font-size:12px!important;line-height:1.35!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>#category-back{grid-row:1!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading>.approved-heading-actions{grid-row:1!important;gap:1px!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions>.campaign-levels-return:not([hidden]){min-width:54px!important;padding-inline:7px!important}
+ body.board-first #main .approved-game-section[data-v7-game]>.table-shell-objective{font-size:13px!important;line-height:1.35!important;padding:7px 11px 8px!important}
+}
+@media(max-width:350px){
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-game-title{font-size:20px!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions button:not([hidden]){font-size:12px!important}
+ body.board-first #main .approved-game-section[data-v7-game] .approved-game-heading .approved-heading-actions>.game-info-trigger:not([hidden]){font-size:18px!important}
+}

@@ -73,11 +73,16 @@ def capture(page, path):
     path.with_suffix(".json").write_text(json.dumps(geometry))
     page.screenshot(path=path, animations="disabled")
 
-def new_context(browser, width, height):
+def new_context(browser, width, height, *, service_workers="block"):
+    # Os cenários descartáveis verificam as ações e dados isolados, não a
+    # instalação do PWA. Sem isso cada um solicita novamente todo o cache
+    # estático em paralelo à navegação pública. A matriz principal e os
+    # testes explícitos de instalação/offline mantêm o worker habilitado.
     context = browser.new_context(viewport={"width": width, "height": height},
                                   device_scale_factor=1, reduced_motion="reduce",
                                   locale="pt-BR", timezone_id="America/Sao_Paulo",
-                                  has_touch=width < 500, is_mobile=width < 500)
+                                  has_touch=width < 500, is_mobile=width < 500,
+                                  service_workers=service_workers)
     # Semente e data controladas somente no perfil de teste.
     context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
     return context
@@ -115,7 +120,9 @@ def diagnosed_scenario(browser, base, width, height, name):
                     documento: document.readyState,
                     titulo: document.title,
                     painel: document.querySelector('.approved-game-section:not([hidden])')?.id,
-                    catalogoVisivel: !!document.querySelector('#main>.games:not([hidden])')?.getClientRects().length
+                    catalogoVisivel: !!document.querySelector('#main>.games:not([hidden])')?.getClientRects().length,
+                    telaSelecao: [...document.querySelectorAll('.level-screen')].find(n => n.getClientRects().length)?.className,
+                    regrasSelecao: document.querySelectorAll('.v5-rule-header').length
                 })""", timeout=1000)
                 print(f"  Estado final: {json.dumps(state, ensure_ascii=False)}", flush=True)
             except BrowserError:
@@ -129,7 +136,7 @@ def measure_first_play(browser, base, out):
     for profile, width, height, cpu in [("desktop", 1280, 900, 1), ("celular-emulado", 390, 844, 4)]:
         samples = []
         for _ in range(3):
-            with new_context(browser, width, height) as context:
+            with new_context(browser, width, height, service_workers="allow") as context:
                 # Amplia o buffer antes do primeiro carregamento para não truncar a amostra.
                 context.add_init_script("""(() => {
                     const capacity = 2000;
@@ -1110,13 +1117,35 @@ def wait_for_full_catalog(page):
     assert "category=" not in page.url
 
 
+def check_cached_public_session(page, base, out):
+    """Confere de verdade o cache offline na sessão principal já instalada."""
+    page.goto(urljoin(base, "?app=1"), wait_until="domcontentloaded")
+    # O mesmo contexto já abriu a biblioteca e os quinze jogos; não iniciamos
+    # outro worker que teria de baixar novamente centenas de arquivos.
+    page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=120000)
+    page.wait_for_function("document.querySelector('#app-offline-status')?.textContent.includes('preparados')",
+                           timeout=120000)
+    page.context.set_offline(True)
+    try:
+        page.reload(wait_until="domcontentloaded")
+        assert page.evaluate("navigator.onLine") is False
+        wait_for_full_catalog(page)
+        page.locator("#main>.games [data-game='cut']").click()
+        page.locator(".level-tile:visible").first.click()
+        page.locator("#scene:visible").wait_for()
+        capture(page, out / "partida-offline.png")
+    finally:
+        page.context.set_offline(False)
+    print("PWA da sessão principal: catálogo e uma partida abriram offline.", flush=True)
+
+
 def check_site(browser, base, out, label):
     origin = urlsplit(base).netloc
     errors = []
     for width, height in [(1280, 900), (390, 844)]:
         path = out / label / str(width)
         path.mkdir(parents=True, exist_ok=True)
-        with new_context(browser, width, height) as context:
+        with new_context(browser, width, height, service_workers="allow" if label == "pages" else "block") as context:
             page = context.new_page()
             page.set_default_timeout(12000)
             page.clock.set_fixed_time("2026-11-16T12:00:00Z")
@@ -1207,7 +1236,13 @@ def check_site(browser, base, out, label):
                     # O título editorial segue o sistema compartilhado, fora do tabuleiro.
                     title = page.locator(".approved-game-heading .approved-game-title:visible").first
                     title.wait_for()
-                    assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 253, 245)"
+                    if page.locator('link[href="v11-play-header.css"]').count():
+                        # Cabeçalho claro aprovado: título verde sobre papel creme.
+                        assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(40, 75, 54)"
+                        assert title.evaluate("(el) => getComputedStyle(el.closest('.approved-game-heading')).backgroundColor") == "rgb(255, 253, 245)"
+                    else:
+                        # Revisões anteriores mantêm o contrato de título branco.
+                        assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 253, 245)"
                 if game == "desvio":
                     selected = page.locator("#c-board .grid-cell.legal").first
                     selected.click()
@@ -1256,8 +1291,8 @@ def check_site(browser, base, out, label):
                     check_light_result_announcements(announcement.new_page(), base, width)
                 with new_context(browser, width, height) as audio:
                     check_light_shot_audio(audio.new_page(), base, width)
-                with new_context(browser, width, height) as motion:
-                    check_rules_example_motion(motion.new_page(), base, width)
+                with diagnosed_scenario(browser, base, width, height, "Cerco, exemplo e movimento reduzido") as motion:
+                    check_rules_example_motion(motion, base, width)
                 for system in (False, True):
                     name = "Reflexos, movimento reduzido " + ("do sistema" if system else "do site")
                     with diagnosed_scenario(browser, base, width, height, name) as scenario:
@@ -1324,6 +1359,8 @@ def check_site(browser, base, out, label):
                 page.go_forward()
                 page.reload()
                 page.locator(".level-tile:visible").first.wait_for()
+            if label == "pages" and width < 500:
+                check_cached_public_session(page, base, path)
     if errors:
         raise AssertionError("\n".join(sorted(set(errors))))
 
