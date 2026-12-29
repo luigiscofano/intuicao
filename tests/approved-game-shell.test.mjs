@@ -388,6 +388,7 @@ test("presentation module only reads visual preference, without progress writes,
     "./logica/metadata.mjs",
     "./contextual-guidance.mjs",
     "./game-info-content.mjs",
+    "./quick-rule-diagrams.mjs",
   ]);
 });
 
@@ -456,7 +457,7 @@ test('lateral A preserva confirmação automática e a ordem essencial', () => {
     const actions = f.section.querySelector('.approved-real-actions');
     assert.deepEqual(actions.children.map(node => node.className), [
       'approved-primary-action', 'approved-history-actions', 'approved-restart-action',
-      'sidebar-help', 'approved-secondary-actions',
+      'approved-secondary-actions', 'sidebar-help',
     ]);
     f.update();
     assert.equal(f.section.querySelectorAll('.sidebar-signature').length, 1);

@@ -47,3 +47,5 @@ Execute `node --test tests/doc-links.test.mjs`. O GitHub pode apresentar `.githu
 
 </details>
 
+
+`CHROME_BIN=/caminho/para/chrome python scripts/pages/illustrated_rules.py http://127.0.0.1:8765/intuicao/ /tmp/regras-ilustradas` verifica os 15 jogos em três larguras (320, 390 e 1366 px), incluindo posição do tabuleiro, controles, ajuda completa, as três regras ilustradas, ausência de recortes horizontais e mensagens de erro. As capturas ficam fora do pacote público.

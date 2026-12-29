@@ -112,6 +112,8 @@ O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** 
 
 Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; todos os jogos usam o visual mais recente sem um seletor de aparência.
 
+As partidas mantêm o tabuleiro em primeiro lugar, seguido dos controles, **Como jogar** (exemplo ilustrado e regras completas) e **Regras rápidas** (três explicações, cada uma com um desenho esquemático próprio). Os 45 desenhos são estáticos, vetoriais e independentes do estado da partida; a ajuda completa preserva os exemplos animados e as pistas específicas.
+
 A biblioteca V5 usa uma grade contínua de cartões com emblemas V4, identificação da categoria, descrição curta e situação da campanha ou do duelo. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
