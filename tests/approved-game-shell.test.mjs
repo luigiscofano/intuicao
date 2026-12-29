@@ -36,6 +36,7 @@ class Node {
       id,
       children: [],
       attrs: {},
+      dataset: {},
       textContent: "",
       hidden: false,
     });
@@ -70,6 +71,7 @@ class Node {
   append(...nodes) {
     for (const node of nodes) this.insertBefore(node, null);
   }
+  prepend(node) { this.insertBefore(node, this.children[0] || null); }
   insertBefore(node, next) {
     if (next && next.parentElement !== this)
       throw new Error("Âncora fora do contêiner");
@@ -137,6 +139,8 @@ function fixture(game = "light") {
   const main = new Node("main", "", "main");
   const navigation = new Node("nav", "", "library-navigation");
   const category = new Node("div", "category-heading");
+  const catalogBack = new Node("button", "quiet", "category-back");
+  category.append(catalogBack);
   const section = new Node(
     "section",
     logicGame ? "collection-lab logic-lab" : "lab",
@@ -645,7 +649,7 @@ test('retorno de campanha mantém alvo de toque44px e estilo compacto de referê
  assert.match(css, /button\.campaign-levels-return:focus-visible/);
 });
 
-test("mesa atualizada usa um único objetivo antes do tabuleiro, sem alterar as referências", () => {
+test("mesa usa um único objetivo antes do tabuleiro para todos os jogos, preservando a identidade", () => {
   const f = fixture("elo");
   initApprovedGameShell(f.doc, f.win);
   f.update();
@@ -658,7 +662,26 @@ test("mesa atualizada usa um único objetivo antes do tabuleiro, sem alterar as 
   for (const game of ["light", "cut"]) {
     const original = fixture(game);
     initApprovedGameShell(original.doc, original.win);
-    assert.equal(original.section.querySelector(".table-shell-objective"), null);
+    assert.equal(original.section.querySelectorAll(".table-shell-objective").length, 1);
+    assert.ok(original.section.querySelector(".table-shell-objective").textContent.trim());
     assert.equal(original.section.classList.contains("table-shell-refresh"), false);
   }
+});
+
+
+test("retorno ao catálogo usa o mesmo nó no cabeçalho, e restaura a origem ao sair", () => {
+  const f = fixture("light");
+  const back = f.doc.getElementById("category-back");
+  const initialParent = back.parentElement;
+  let clicks = 0; back.onclick = () => ++clicks;
+  initApprovedGameShell(f.doc, f.win);
+  assert.equal(back.parentElement, f.section.querySelector(".approved-game-heading"));
+  assert.equal(back.getAttribute("aria-label"), "Voltar ao catálogo");
+  assert.equal(f.section.querySelectorAll("#category-back").length, 1);
+  back.onclick(); assert.equal(clicks, 1);
+  assert.equal(f.section.dataset.v7Game, "light");
+  assert.equal(f.section.dataset.v7Kind, "campaign");
+  assert.equal(f.section.querySelector(".quick-rules-v2").open, false);
+  f.win.location.href = "https://example.test/"; f.events.popstate();
+  assert.equal(back.parentElement, initialParent);
 });

@@ -6,6 +6,8 @@ O site é uma **aplicação estática modular**. HTML, CSS, JavaScript ES Module
 
 > **Atenção:** `dist/` é código-fonte editável e versionado. Não apague como saída descartável de build.
 
+A composição responsiva da partida V7 é implementada em `dist/v7-play.css`, `dist/approved-game-shell.mjs` e `dist/game-viewport.mjs`. Reaproveita controles e eventos nativos, move o botão Voltar sem cloná-lo e restaura sua posição quando o jogador sai. `app.mjs` apenas identifica visualmente o resumo vazio de Reflexos; a vitória e o progresso continuam sendo decididos pelos módulos existentes.
+
 | Camada | Entradas | Responsabilidade |
 |---|---|---|
 | Inicialização | [index.html](../../dist/index.html), [app.mjs](../../dist/app.mjs) | Composição e abertura |

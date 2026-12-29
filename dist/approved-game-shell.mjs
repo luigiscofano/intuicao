@@ -127,6 +127,24 @@ function move(node, destination) {
   if (node && node.parentElement !== destination) destination.append(node);
 }
 
+// A missão fica em primeiro plano; as instruções completas permanecem acessíveis.
+export const GAME_PLAY_OBJECTIVES = Object.freeze({
+  light: 'Leve os raios aos alvos, sem cruzar luzes de cores diferentes.',
+  cut: 'Ajuste o corte até conseguir a proporção indicada.',
+  pacto: 'Forme duplas iguais e coloque dois de cada símbolo por linha e coluna.',
+  sintonia: 'Leve todos os animais aos seus destinos com os mesmos comandos.',
+  repasse: 'Retire as peças na ordem certa e alcance as metas das caixas.',
+  foz: 'Oriente os canais até a foz, respeitando as distâncias.',
+  refugio: 'Separe os refúgios: um marco por região e barreiras entre duas regiões.',
+  renovo: 'Ligue sementes, botões e folhas em trios, sem cruzar os caminhos.',
+  desvio: 'Deixe seu adversário sem casas disponíveis.', broto: 'Faça suas flores brotarem e some mais pontos.',
+  cerco: 'Feche os caminhos do adversário sem prender suas próprias peças.',
+  mosaico: 'Gire os azulejos e forme mais encontros da sua cor.',
+  quinhao: 'Ofereça cestos e forme a colheita mais variada.',
+  estalo: 'Abra suas vagens antes do adversário, seguindo as setas.',
+  acorde: 'Colete pares de três símbolos diferentes.',
+});
+
 export function initApprovedGameShell(doc = document, win = window) {
   const main = doc.getElementById("main");
   if (!main || !win.MutationObserver) return () => {};
@@ -134,6 +152,13 @@ export function initApprovedGameShell(doc = document, win = window) {
   const header = doc.querySelector("body > header");
   const navigationHome = navigation?.parentElement;
   const navigationNext = navigation?.nextSibling;
+  const catalogBack = doc.getElementById('category-back');
+  const catalogBackHome = catalogBack?.parentElement;
+  const catalogBackNext = catalogBack?.nextSibling;
+  function restoreCatalogBack() {
+    if (catalogBack && catalogBackHome && catalogBack.parentElement !== catalogBackHome) catalogBackHome.insertBefore(catalogBack, catalogBackNext);
+  }
+
 
   const hero = element(doc, "section", "approved-game-hero");
   hero.id = "approved-game-hero";
@@ -204,7 +229,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       ) {
         navigationHome.insertBefore(navigation, navigationNext);
       }
-      if (!active) { doc.body.classList.toggle("board-first", false); return; }
+      if (!active) { restoreCatalogBack(); doc.body.classList.toggle("board-first", false); return; }
       updateGameArt(artwork, game);
       setText(number, gameDisplayNumber(game) ?? presentation.number);
       setText(category, `${presentation.category} · ${presentation.name}`);
@@ -214,7 +239,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       );
       const surface = [...surfaces].find((node) => !node.closest("[hidden]"));
       doc.body.classList.toggle("board-first", Boolean(surface));
-      if (!surface) return; // A seleção mantém seus próprios modos, mapas e importação.
+      if (!surface) { restoreCatalogBack(); return; } // A seleção mantém seus próprios modos, mapas e importação.
       const workspace = surface.parentElement;
       const section = workspace.closest(".collection-lab, .lab");
       if (!section) return;
@@ -257,8 +282,15 @@ export function initApprovedGameShell(doc = document, win = window) {
         );
         section.insertBefore(heading, workspace);
       }
-      const objectiveText = GAME_INFO[game]?.summary || GAME_GUIDANCE[game];
-      if (hasTableRefresh && objectiveText) {
+      section.dataset.v7Game = game;
+      section.dataset.v7Kind = presentation.category === 'Versus' ? 'duel' : 'campaign';
+      if (catalogBack && catalogBack.parentElement !== heading) {
+        catalogBack.setAttribute('aria-label', 'Voltar ao catálogo');
+        catalogBack.setAttribute('title', 'Voltar ao catálogo');
+        heading.prepend(catalogBack);
+      }
+      const objectiveText = GAME_PLAY_OBJECTIVES[game] || GAME_INFO[game]?.summary || GAME_GUIDANCE[game];
+      if (objectiveText) {
         let objective = section.querySelector(".table-shell-objective");
         if (!objective) {
           objective = element(doc, "p", "table-shell-objective");
@@ -391,7 +423,7 @@ export function initApprovedGameShell(doc = document, win = window) {
       let quick = section.querySelector(".quick-rules-v2");
       if (!quick) {
         quick = element(doc, "details", "quick-rules-v2");
-        quick.open = true;
+        quick.open = false; // O resumo ilustrado continua acessível, sem empurrar as ações.
         quick.append(element(doc, "summary", "", "Regras rápidas"), element(doc, "ol", ""));
         const standaloneHelp = section.querySelector(".logic-rules, .nv-rules");
         const nativeHelp = workspace.querySelector(".rules-sidebar");
