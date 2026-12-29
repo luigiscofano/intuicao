@@ -748,3 +748,5 @@ Os 15 emblemas ativos são carregados de `platform-assets/game-emblems-v7/`, com
 ### Interação direta nos duelos ativos
 
 Desvio, Broto, Cerco, Mosaico, Quinhão, Estalo e Acorde usam prévia e repetição do alvo para realizar a jogada, sem botões separados de Confirmar ou Cancelar. Outra escolha altera a prévia; toque fora, Escape ou Desfazer cancelam uma prévia sem mudar turno ou histórico. Mosaico conserva as quatro orientações do azulejo; Estalo conserva as três direções de abertura; Acorde mantém o passe obrigatório. São decisões estratégicas, não ferramentas de edição.
+
+As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do título. No celular, o botão original de iniciar um duelo aparece antes das opções de preparação; a configuração atual é preservada.

@@ -171,3 +171,5 @@ A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis car
 - Retorno elástico: `node --test tests/scroll-bounce.test.mjs` e `python scripts/pages/scroll_bounce_browser.py ENDERECO` verificam ambos os limites, gesto real, rolagem programática, barra fixa e movimento reduzido.
 
 **Abertura da marca:** `node --test tests/app-splash.test.mjs` valida os recortes, o tempo de encaixe, partículas, um segundo de logo completa e regras de entrada. `CHROME_BIN=/caminho/chromium python scripts/pages/splash_browser.py http://127.0.0.1:8765/intuicao/` testa a abertura real, toque/clique, retorno, preferências de acessibilidade e PWA offline no pacote Pages.
+
+As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do título. No celular, o botão original de iniciar um duelo aparece antes das opções de preparação; a configuração atual é preservada.

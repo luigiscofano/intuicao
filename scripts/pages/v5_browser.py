@@ -68,10 +68,20 @@ def test_selection(page, root, app=False, output=None):
             tiles.last.click()
             assert not screen.is_visible(),game
         else:
-            screen.locator('.v5-duel-guide').wait_for()
-            assert screen.locator('.v5-duel-setup').count()>=1
-            if screen.locator('.v5-setup-shortcut').is_visible():
-                screen.locator('.v5-setup-shortcut').click()
+            guide=screen.locator('.v5-duel-guide')
+            guide.wait_for(state='attached')
+            setup=screen.locator('.v5-duel-setup')
+            shortcut=guide.locator('.v5-setup-shortcut')
+            assert setup.count()>=1
+            # O guia redundante só some quando o início nativo já está disponível.
+            compact=screen.evaluate("el=>el.classList.contains('v10-game-entry')")
+            mobile=page.evaluate("matchMedia('(max-width:760px)').matches") and page.locator('link[href="mobile-duel-start.css"]').count()>0
+            if guide.is_hidden():
+                assert (compact or mobile) and shortcut.get_attribute('hidden') is not None
+            if shortcut.is_visible():
+                shortcut.click()
+                assert setup.is_visible()
+                assert screen.locator('.v5-start-duel:visible').count()>=1
             else:
                 assert screen.locator('.v5-start-duel:visible').count()>=1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),game
