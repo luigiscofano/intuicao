@@ -24,7 +24,7 @@ export const QUICK_START = {
     'Equilibre na horizontal e na vertical. Casas mais distantes puxam mais para aquele lado. Confira a resposta.'
   ], 'Uma casa à direita compensa a casa à esquerda, à mesma distância do apoio.', ['A peça pesa à esquerda', 'Acrescente uma casa', 'Os lados se equilibram']),
   pacto: guide('Complete a grade com duplas de símbolos.', [
-    'Escolha um símbolo e toque em uma casa livre, sem mudar as pistas fixas.',
+    'Toque na casa para alternar círculo, quadrado, triângulo, losango e vazia. Preserve as pistas fixas.',
     'Cada linha e coluna precisa de dois círculos, dois triângulos, dois quadrados e dois losangos.',
     'Cada símbolo deve tocar exatamente um igual pelos lados. Diagonais não valem.'
   ], 'Dois círculos lado a lado formam uma dupla; um terceiro não pode encostar neles.', ['Há um círculo', 'Coloque outro ao lado', 'Cada um tem um par']),
@@ -44,22 +44,22 @@ export const QUICK_START = {
     'Confira os totais das colunas e marque todos os vazios com ×.'
   ], 'Nas casas 1, 3 e 5, as distâncias são iguais: duas casas de uma batida à outra.', ['Duas batidas marcadas', 'Marque a casa 5', 'Três batidas: 2 + 2']),
   foz: guide('Faça todas as setas levarem à foz, marcada com 0.', [
-    'Em cada ponto, escolha uma seta para um vizinho ligado por um canal.',
+    'Toque no ponto para alternar as setas dos canais até voltar ao vazio.',
     'Siga as setas: o caminho precisa chegar ao 0, sem ficar dando voltas.',
     'Um número conta os trechos até a foz. Caminhos podem se juntar.'
   ], 'Da pista 2 até a foz são dois trechos: um para a direita e outro para baixo.', ['A pista pede 2 trechos', 'Complete a seta', 'O caminho chega ao 0']),
   refugio: guide('Separe as áreas livres: cada uma precisa de um marco.', [
-    'Marque cada casa como Livre ou Barreira, sem alterar as pistas fixas.',
+    'Toque na casa: livre, barreira, vazia. As pistas fixas não mudam.',
     'Casas livres ligadas pelos lados formam uma região. Cada região deve ter um marco.',
     'Cada barreira deve tocar exatamente duas regiões livres diferentes pelos lados.'
-  ], 'A barreira do meio separa os marcos. Ela toca uma região livre de cada lado.', ['Dois marcos, falta uma casa', 'Crie a barreira', 'Um marco por região']),
+  ], 'A barreira do meio separa os marcos. Ela toca uma região livre de cada lado.', ['Dois marcos, casa central livre', 'Crie a barreira', 'Um marco por região']),
   mirante: guide('Coloque as formas para que todos os observadores vejam a peça certa.', [
     'Use o estoque de círculos e triângulos. Marque casas vazias com ×.',
     'Siga cada seta da borda: a primeira peça encontrada deve ser a forma indicada.',
     'Cada peça precisa ser vista por pelo menos dois observadores. Vazios deixam a visão passar.'
   ], 'O círculo no meio é visto pelos observadores dos dois lados.', ['Observe as duas placas', 'Coloque o círculo', 'Duas placas veem a peça']),
   renovo: guide('Ligue cada semente a um botão e a uma folha.', [
-    'Arraste pelas peças para criar o caminho, ou clique nas duas pontas de uma ligação.',
+    'Arraste ou toque nas duas pontas para ligar. Toque na linha para apagar o trecho.',
     'No botão, faça uma curva de 90°: uma ligação horizontal e outra vertical.',
     'Use cada peça uma vez. As linhas não podem cruzar, se sobrepor nem atravessar outras peças.'
   ], 'A semente chega pela esquerda do botão; a folha se liga por baixo.', ['Semente ligada ao botão', 'Ligue o botão à folha', 'Um trio com uma curva']),

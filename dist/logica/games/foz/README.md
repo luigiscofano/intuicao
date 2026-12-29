@@ -98,3 +98,7 @@ O solver enumera orientações com podas seguras. Encontrar uma segunda soluçã
 
 </details>
 
+
+## Interação direta
+
+Toque repetidamente no ponto para percorrer os canais conectados em ordem e, depois, voltar ao vazio. Não há seletor de direção; a foz e o mecanismo de verificação não mudam.

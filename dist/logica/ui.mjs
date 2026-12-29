@@ -52,6 +52,7 @@ export function initLogicGames() {
     getContext: () => active && screen === 'play' && metadata?.id === 'renovo' && session && selectedTool === 'select' && !restart.isOpen
       ? { level, state: currentState(session) } : null,
     commit: edit,
+    tap: index => edit({ type: 'cell', index, tool: 'select' }, index),
     hint: text => { message = text; outcome = 'idle'; renderStatus(); },
   });
 
@@ -171,9 +172,23 @@ export function initLogicGames() {
     }
   }
 
+  // As três campanhas ativas usam uma interação direta, sem botão de ferramenta.
+  // Os adaptadores legados mantêm sua interface e as ações puras continuam disponíveis.
+  const directInstructions = Object.freeze({
+    foz: 'Toque para alternar a seta pelos canais, até voltar ao vazio.',
+    refugio: 'Toque na casa: livre → barreira → vazia.',
+    renovo: 'Arraste para ligar; toque no traço para apagar.'
+  });
   function renderTools() {
     const toolbar = find('tools');
     if (!toolbar) return;
+    if (Object.hasOwn(directInstructions, metadata.id)) {
+      toolbar.classList.add('logic-direct-note');
+      toolbar.removeAttribute('role');
+      toolbar.removeAttribute('aria-label');
+      toolbar.textContent = directInstructions[metadata.id];
+      return;
+    }
     toolbar.innerHTML = adapter.toolsForLevel(level).map(tool => `<button type="button" data-logic-tool="${esc(tool.id)}" aria-pressed="${tool.id === selectedTool}" class="logic-tool">${esc(tool.label)}</button>`).join('');
   }
 
@@ -346,8 +361,59 @@ export function initLogicGames() {
     edit({ type: 'cell', index, tool }, index);
   }
 
+  // Um traço tocado é uma ação; deslizar/rolar sobre ele não deve apagar nada.
+  let renovoLinkTouch = null;
+  let skipRenovoLinkClick = false;
+  host.addEventListener('pointerdown', event => {
+    renovoLinkTouch = null;
+    skipRenovoLinkClick = false;
+    if (metadata?.id !== 'renovo' || event.button !== 0 || event.isPrimary === false) return;
+    const target = event.target.closest('[data-renovo-link]');
+    if (target) {
+      renovoLinkTouch = { target, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    }
+  });
+  globalThis.addEventListener?.('pointermove', event => {
+    const touch = renovoLinkTouch;
+    if (touch?.id === event.pointerId && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) >= 7) touch.moved = true;
+  }, { passive: true });
+  globalThis.addEventListener?.('pointercancel', event => {
+    if (renovoLinkTouch?.id === event.pointerId) renovoLinkTouch.moved = true;
+  });
+
+  globalThis.addEventListener?.('pointerup', event => {
+    const touch = renovoLinkTouch;
+    if (touch?.id !== event.pointerId || event.pointerType !== 'touch') return;
+    const moved = touch.moved || Math.hypot(event.clientX - touch.x, event.clientY - touch.y) >= 7;
+    // Um toque curto é confirmado aqui; o click posterior é apenas compatibilidade.
+    renovoLinkTouch = null;
+    skipRenovoLinkClick = true;
+    if (event.cancelable) event.preventDefault();
+    if (!moved && !restart.isOpen) removeRenovoLink(touch.target);
+  }, { passive: false });
+  host.addEventListener('click', event => {
+    if (metadata?.id === 'renovo' && skipRenovoLinkClick && event.detail !== 0) {
+      skipRenovoLinkClick = false;
+      event.preventDefault(); event.stopImmediatePropagation();
+    }
+  }, true);
+
+  function removeRenovoLink(target) {
+    if (metadata?.id !== 'renovo' || !session || screen !== 'play' || !find('board').contains(target)) return;
+    const from = Number(target.dataset.linkFrom), to = Number(target.dataset.linkTo);
+    if (!currentState(session).links.some(([a,b]) => a === from && b === to || a === to && b === from)) return;
+    edit({ type: 'link', from, to }, from);
+  }
+
   host.addEventListener('click', event => {
     if (!active || !adapter || restart.isOpen) return;
+    const link = metadata?.id === 'renovo' ? event.target.closest('[data-renovo-link]') : null;
+    if (link) {
+      const moved = renovoLinkTouch?.moved;
+      renovoLinkTouch = null;
+      if (event.detail === 0 || !moved) removeRenovoLink(link);
+      return;
+    }
     const skinButton = event.target.closest('button[data-pulso-skin]');
     if (metadata.id === 'pulso' && screen === 'play' && skinButton) {
       if (writePulsoSkin(skinButton.dataset.pulsoSkin)) {
@@ -366,6 +432,7 @@ export function initLogicGames() {
     else if (target.hasAttribute('data-logic-daily')) start(adapter.CAMPAIGN[dailyLevelIndex(metadata.id, new Date(), adapter.CAMPAIGN.length)]);
     else if (target.hasAttribute('data-logic-random')) { const remaining = adapter.CAMPAIGN.filter(item => !isCompleted(item)); const pool = remaining.length ? remaining : adapter.CAMPAIGN; start(pool[Math.floor(Math.random() * pool.length)]); }
     else if (target.dataset.logicTool) {
+      if (Object.hasOwn(directInstructions, metadata.id)) return;
       selectedTool = target.dataset.logicTool;
       renderTools();
       // A ferramenta também muda as instruções acessíveis de cada alvo.
@@ -408,9 +475,15 @@ export function initLogicGames() {
 
   host.addEventListener('keydown', event => {
     if (!active || screen !== 'play' || restart.isOpen || event.target.closest('input,textarea,select')) return;
-    if (event.key === 'Escape' && metadata.id === 'renovo') { event.preventDefault(); renovoTrace.cancel(); edit({ type: 'cancel-selection' }); return; }
+    if (event.key === 'Escape' && metadata.id === 'renovo') { event.preventDefault(); if (renovoLinkTouch) renovoLinkTouch.moved = true; renovoTrace.cancel(); edit({ type: 'cancel-selection' }); return; }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); travel(event.shiftKey ? 1 : -1); return; }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); travel(1); return; }
+    const link = metadata?.id === 'renovo' ? event.target.closest('[data-renovo-link]') : null;
+    if (link && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      if (!event.repeat) removeRenovoLink(link);
+      return;
+    }
     const cell = event.target.closest('[data-cell]');
     if (!cell) return;
     if (['Enter', ' '].includes(event.key) && cell.tagName.toLowerCase() !== 'button') { event.preventDefault(); cellAction(cell); return; }

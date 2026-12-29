@@ -9,5 +9,5 @@ export const GAME = Object.freeze({
     'Cada região de casas livres ligadas por lados deve conter exatamente um marco.',
     'Toda casa de barreira deve tocar, por lados, exatamente duas regiões livres diferentes.'
   ],
-  instructions: 'Escolha Livre ou Barreira e toque em uma casa, ou use Alternar. Círculo indica livre; hachura indica barreira; ponto central indica casa indecidida. Pinos identificam pistas fixas. Números identificam marcos, não áreas. Só lados conectam; o exterior não é uma região. As barreiras não precisam estar conectadas.'
+  instructions: 'Toque na casa repetidamente: círculo livre → barreira hachurada → ponto indecidido; o ciclo reinicia. Círculo indica livre; hachura indica barreira; ponto central indica casa indecidida. Pinos identificam pistas fixas. Números identificam marcos, não áreas. Só lados conectam; o exterior não é uma região. As barreiras não precisam estar conectadas.'
 });

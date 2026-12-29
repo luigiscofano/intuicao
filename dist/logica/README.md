@@ -49,7 +49,7 @@ toolsForLevel(level);
 renderBoard(level, state, { selectedTool });
 ```
 
-`initialState` e `solutionState` retornam estados novos. `applyAction` não modifica argumentos; uma ação sem efeito devolve o estado anterior. A ação compartilhada é `{type:'cell', index, tool}`. FOZ e RENOVO também expõem operações de ligação no motor; a interface comum pode trabalhar com suas ferramentas por célula/peça, sem exigir arraste preciso.
+`initialState` e `solutionState` retornam estados novos. `applyAction` não modifica argumentos; uma ação sem efeito devolve o estado anterior. A ação compartilhada é `{type:'cell', index, tool}`. FOZ e RENOVO também expõem operações de ligação no motor; a interface comum aplica o ciclo por célula e, em Renovo, alterna ligações por toque nas pontas, arraste ou toque na linha existente.
 
 `isStateValid` é uma checagem de **integridade**, não de vitória: permite uma tentativa parcial ou errada, mas rejeita formato, domínio ou pistas alteradas. Isso permite salvar uma experiência em andamento sem legitimá-la como resposta correta.
 
@@ -149,3 +149,7 @@ Cada README de jogo contém seus comandos de geração/auditoria e o caminho dos
 
 
 No Foz, o tabuleiro tem uma única parada de Tab; as setas, Home e End movem o foco entre os pontos editáveis. A posição do foco é temporária e não integra o save.
+
+## Controles diretos dos jogos ativos
+
+Nos jogos individuais, as marcações acontecem diretamente no tabuleiro: Pacto alterna círculo, quadrado, triângulo, losango e vazio; Foz alterna somente os canais disponíveis e retorna ao vazio; Refúgio alterna livre, barreira e vazio. Em Renovo, arraste ou toque nas duas pontas para ligar e toque sobre o próprio trecho para apagá-lo, sem remover o restante. Enter/Espaço também removem uma ligação em foco; Escape cancela o traço. Desfazer/Refazer preservam cada ação. Disparar raios (Reflexos), os ajustes de corte, os comandos compartilhados de Sintonia e a retirada de peças de Repasse são ações necessárias e permanecem acessíveis. Conferir a solução final não é confirmar cada jogada.

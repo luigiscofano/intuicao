@@ -35,14 +35,14 @@ Células vazias podem ser atravessadas. Não existe diagonal nem exigência de c
 
 ### Geometria visual
 
-`geometry.mjs` exporta `boardGeometry(level)` e `cellCenter(level,index)` (par `[x,y]`). Células 68, passo 76, origem `[62,54]`; viewBox 5×5 de 500×532. As dimensões variáveis são `width*76-8+128` e `height*76-8+160`. O grupo `renovo-gesture-preview` fica depois das ligações e antes das peças. Apenas as peças usam `touch-action:none`; vazios preservam a rolagem nativa.
+`geometry.mjs` exporta `boardGeometry(level)` e `cellCenter(level,index)` (par `[x,y]`). Células 68, passo 76, origem `[62,54]`; viewBox 5×5 de 500×532. As dimensões variáveis são `width*76-8+128` e `height*76-8+160`. O grupo `renovo-gesture-preview` fica depois das ligações e antes das peças. As peças e os alvos transparentes dos segmentos usam `touch-action:none`; vazios preservam a rolagem nativa. Os alvos são renderizados acima das peças, limitados ao trecho entre os contornos, sem cobrir o centro de cada peça.
 
 ### Interação e eventos exatos
 
-Com mouse ou dedo, comece na semente ou folha e trace até o botão. Pode continuar em ângulo reto até o extremo oposto. Solte para confirmar; Escape cancela o gesto. Repetir um traçado adiciona os trechos que faltam, sem remover os existentes. O método de dois cliques continua alternando cada ligação. Tab, Enter e Espaço continuam disponíveis. Limpar peça remove as ligações incidentes.
+Com mouse ou dedo, comece na semente ou folha e trace até o botão. Pode continuar em ângulo reto até o extremo oposto. Solte para confirmar; Escape cancela o gesto. Repetir um traçado adiciona os trechos que faltam, sem remover os existentes. O método de dois cliques continua alternando cada ligação. Tab, Enter e Espaço continuam disponíveis. Toque diretamente no segmento para apagar uma única ligação.
 
 
-`toolsForLevel()` oferece `select` (padrão, “Ligar e traçar”) e `clear` (“Limpar peça”). A view coloca `data-cell` somente nas peças, com `role="button"`, `tabindex="0"`, `aria-pressed` e descrição em português do tipo, grau e seleção.
+O motor conserva `toolsForLevel()` com `select` e `clear` para compatibilidade e testes, mas a interface usa diretamente `select`. A view coloca `data-cell` somente nas peças e `data-renovo-link` somente nos segmentos existentes; ambos têm `role="button"`, `tabindex="0"` e descrição em português da ação.
 
 | Evento | Resultado |
 | --- | --- |
@@ -50,7 +50,7 @@ Com mouse ou dedo, comece na semente ou folha e trace até o botão. Pode contin
 | Segundo clique em peça compatível | Adiciona a ligação, ou a remove se já existir; limpa a seleção. |
 | Segundo clique na própria peça | Cancela a seleção. |
 | Segundo clique em outra peça incompatível | Move a seleção para a nova peça. |
-| `{type:'cell',index,tool:'clear'}` | Remove todos os trechos incidentes e limpa a seleção. |
+| `{type:'cell',index,tool:'clear'}` (API legada) | Remove todos os trechos incidentes e limpa a seleção; não é oferecido na interface ativa. |
 | `{type:'link',from,to}` | Alterna diretamente um trecho permitido e limpa a seleção. |
 | `{type:'cancel-selection'}` | Limpa somente a seleção. |
 | `{type:'trace',path:[inicio,botao,fim]}` (ou um par) | Adiciona os trechos permitidos em uma única jogada de histórico, sem alternar trechos existentes. |
@@ -118,3 +118,7 @@ O enumerador escolhe um trio por botão, excluindo conflitos, até esgotar alter
 
 </details>
 
+
+## Interação direta
+
+Arraste ou toque nas duas pontas de um trecho para ligar. Toque no próprio segmento para apagar somente aquela ligação. Pelo teclado, focalize o segmento e pressione Enter/Espaço; Escape cancela o gesto. Repetir o arraste não apaga ligações e as ações continuam reversíveis.

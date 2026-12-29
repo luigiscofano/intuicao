@@ -163,3 +163,7 @@ A validação de seleção em `scripts/pages/v5_browser.py` abre os novos disclo
 ### Duelo por interação direta
 
 `node --test tests/versus/repeat-choice.test.mjs tests/desvio-options-ui.test.mjs` verifica prévia, repetição, regras, replay e histórico. `scripts/pages/direct_duels_browser.py` testa os sete duelos no navegador em 390 e 1280 px: toca/teclado, cancelar e desfazer sem jogar, decisões de orientação/direção, empate/revanche, passe, computador e PWA offline.
+
+## Interações individuais diretas
+
+`scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção.

@@ -1,7 +1,7 @@
 import { startTrace, moveTrace, finishTrace, tracePreviewMarkup } from './trace-model.mjs';
 
 /** Adapta Pointer Events ao motor; cliques curtos e teclado continuam no host. */
-export function createRenovoTraceInput(host, { getContext, commit, hint = () => {}, window: win = host.ownerDocument.defaultView }) {
+export function createRenovoTraceInput(host, { getContext, commit, tap, hint = () => {}, window: win = host.ownerDocument.defaultView }) {
   let gesture = null;
   let suppressClick = null;
   const listeners = [];
@@ -30,7 +30,7 @@ export function createRenovoTraceInput(host, { getContext, commit, hint = () => 
     clearPreview(old.svg);
     // A supressão acompanha o ponteiro até seu click ou um novo pointerdown.
     // Escape continua valendo mesmo se a pessoa mantiver o dedo pressionado.
-    suppressClick = { pointerId: old.pointerId };
+    suppressClick = { pointerId: old.pointerId, pointerType: old.pointerType };
     try { if (host.hasPointerCapture?.(old.pointerId)) host.releasePointerCapture(old.pointerId); } catch { /* já liberado pelo navegador */ }
     return true;
   }
@@ -72,14 +72,24 @@ export function createRenovoTraceInput(host, { getContext, commit, hint = () => 
     const trace = startTrace(context.level, index);
     if (!trace) return;
     // Não capturar/prevenir ainda: um clique sem arraste usa a interação existente.
-    gesture = { context, trace, svg, pointerId: event.pointerId, clientStart: [event.clientX, event.clientY], moved: false };
+    gesture = { context, trace, svg, pointerId: event.pointerId, pointerType: event.pointerType, clientStart: [event.clientX, event.clientY], moved: false };
   });
   listen(win, 'pointermove', advance, { passive: false });
   listen(win, 'pointerup', event => {
     const active = current();
     if (!active || event.pointerId !== active.pointerId) return;
     advance(event);
-    if (!active.moved) { gesture = null; return; }
+    if (!active.moved) {
+      // Alguns navegadores não geram click logo após um gesto capturado.
+      // O pointerup de toque curto é a ativação; seu click sintético não pode repetir.
+      if (active.pointerType === 'touch' && tap) {
+        const index = active.trace.path[0];
+        cancel();
+        if (event.cancelable) event.preventDefault();
+        tap(index);
+      } else gesture = null;
+      return;
+    }
     if (event.cancelable) event.preventDefault();
     const action = finishTrace(active.context.level, active.trace);
     const focusIndex = action?.path.at(-1) ?? active.trace.path[0];
@@ -95,7 +105,7 @@ export function createRenovoTraceInput(host, { getContext, commit, hint = () => 
     if (!suppressClick) return;
     // Eventos de teclado têm detail=0 e não são o click sintético do ponteiro.
     if (event.detail === 0) return;
-    if (event.pointerId !== undefined && event.pointerId !== -1 && event.pointerId !== suppressClick.pointerId) return;
+    if (suppressClick.pointerType !== 'touch' && event.pointerId !== undefined && event.pointerId !== -1 && event.pointerId !== suppressClick.pointerId) return;
     suppressClick = null;
     event.preventDefault(); event.stopImmediatePropagation();
   }, true);
