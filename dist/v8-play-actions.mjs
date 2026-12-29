@@ -28,12 +28,9 @@ export function simplifyGameActions({doc,section,panel,control,game,versus}){
     const region=doc.getElementById(rules.querySelector('summary')?.getAttribute('aria-controls'));
     if(region)region.hidden=true;
   }
-  // Estes três avanços têm exatamente o mesmo handler que a seta da campanha.
-  // Quando não há seta (por exemplo, Sem Parar), o botão continua à vista.
-  if(['pacto','sintonia','repasse'].includes(game)){
-    const next=control('next'),arrow=control('level-next');
-    if(next)next.classList.toggle('v8-duplicate-next',Boolean(arrow&& !arrow.hidden));
-  }
+  // A passagem de fase agora é oferecida pelo próprio motor só após a vitória.
+  // A seta nativa permanece exclusivamente como ponte interna, sem foco ou layout.
+  control('next')?.classList.remove('v8-duplicate-next');
   // O ícone informativo continua sendo o próprio controle nativo, sem título duplicado.
   const info=section.querySelector('.lab-heading .game-info-trigger');
   const heading=section.querySelector('.approved-heading-actions');

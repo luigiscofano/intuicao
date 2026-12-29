@@ -684,7 +684,12 @@ test("retorno ao catálogo usa o mesmo nó no cabeçalho, e restaura a origem ao
   back.onclick(); assert.equal(clicks, 1);
   assert.equal(f.section.dataset.v7Game, "light");
   assert.equal(f.section.dataset.v7Kind, "campaign");
-  assert.equal(f.section.querySelector(".quick-rules-v2").open, false);
+  const quick = f.section.querySelector(".quick-rules-v2");
+  assert.equal(quick.tagName, "SECTION");
+  assert.equal(quick.querySelector("h3").textContent, "Regras rápidas");
+  assert.equal(quick.getAttribute("aria-labelledby"), quick.querySelector("h3").id);
+  assert.equal(quick.querySelector("summary"), null);
+  assert.equal(quick.querySelectorAll("li").length, 3);
   f.win.location.href = "https://example.test/"; f.events.popstate();
   assert.equal(back.parentElement, initialParent);
 });

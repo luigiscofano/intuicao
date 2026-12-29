@@ -38,7 +38,9 @@ body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-
 #main .v8-more>summary:focus-visible{outline:3px solid #244b63;outline-offset:2px}
 
 /* Só os avanços comprovadamente equivalentes são retirados da faixa. */
-body.board-first #main .v8-compact-play .v8-duplicate-next{display:none!important}
+/* A navegação direta entre fases permanece somente no seletor ou na vitória. */
+body.board-first #main .approved-game-section[data-v7-kind=campaign] .level-victory-next{display:none!important}
+body.board-first #main .approved-game-section[data-v7-kind=campaign] :is(#next,#c-next,#s-next,#r-next,#lg-victory-next)[hidden]{display:none!important}
 body.board-first #main .v8-compact-play[data-v7-game=pacto]>.lab-heading:not(:has(button:not([hidden]),input,select,summary)){display:none!important}
 body.board-first #main .v8-compact-play .approved-heading-actions>.game-info-trigger{
   margin:0!important;min-height:36px!important;min-width:36px!important;width:36px!important;height:36px!important;align-self:center!important;

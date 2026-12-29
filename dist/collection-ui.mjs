@@ -1700,8 +1700,9 @@ export function initCollection({ hideOriginal }) {
       $("c-analysis").onclick = analyze;
       $("c-review").onclick = reviewDuel;
     } else {
-      $("c-next").onclick = () => navigateLevel(1);
-      $("c-next").disabled = !endless && !custom && index === catalogue[game].length - 1;
+      $("c-next").onclick = () => { if (!$("c-next").hidden && !$("c-next").disabled) navigateLevel(1); };
+      $("c-next").disabled = !endless;
+      $("c-next").hidden = !endless;
       if ($("c-level-prev")) {
         $("c-level-prev").disabled = index === 0;
         $("c-level-next").disabled = index === catalogue[game].length - 1;
@@ -2101,6 +2102,12 @@ export function initCollection({ hideOriginal }) {
     if (game !== "desvio") {
       $("c-answer").hidden = !progress().unlocked(answerKey());
       $("c-answer-help").hidden = !progress().unlocked(answerKey());
+      const next = $("c-next");
+      if (next) {
+        const canAdvance = !custom && (Boolean(endless) || (!daily && Boolean(evaluated?.complete && evaluated.valid) && index + 1 < catalogue[game].length));
+        next.hidden = !canAdvance;
+        next.disabled = !canAdvance;
+      }
     }
     status.classList.toggle(
       "sr-only",

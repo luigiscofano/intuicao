@@ -1242,7 +1242,7 @@ export function initSintonia({ hideOtherGames }) {
     if ($('s-level-prev')) $('s-level-prev').onclick = () => navigate(-1);
     if ($('s-level-next')) $('s-level-next').onclick = () => navigate(1);
     $('s-confirm').onclick = confirm;
-    $('s-next').onclick = () => navigate(1);
+    $('s-next').onclick = () => { if (!$('s-next').hidden && !$('s-next').disabled) navigate(1); };
     $('s-hint').onclick = hint;
     $('s-answer').onclick = showAnswer;
     $('s-hint-apply').onclick = () => {
@@ -1667,7 +1667,9 @@ export function initSintonia({ hideOtherGames }) {
     );
     if ($('s-level-prev')) $('s-level-prev').disabled = index === 0;
     if ($('s-level-next')) $('s-level-next').disabled = index === CAMPAIGN.length - 1;
-    $('s-next').disabled = mode === 'campaign' ? index === CAMPAIGN.length - 1 : generationBusy;
+    const canAdvance = mode === 'endless' || (mode === 'campaign' && isWon(level, current()) && index < CAMPAIGN.length - 1);
+    $('s-next').hidden = !canAdvance;
+    $('s-next').disabled = !canAdvance || generationBusy;
     if (mode === 'endless')
       $('s-kicker').textContent =
         `Modo Sem Parar · DESAFIO ${data.endless.number} · ${data.endless.solved} CONCLUÍDOS`;

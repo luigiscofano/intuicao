@@ -25,13 +25,9 @@ body.approved-game-view #main .approved-game-section .quick-rules-v2 {
   border-radius:16px; box-shadow:0 3px 0 #e8e0ce; color:#284936; overflow:hidden;
 }
 body.approved-game-view #main .approved-workspace > .quick-rules-v2 { margin:0 auto; }
-.quick-rules-v2 > summary {
-  display:flex; align-items:center; justify-content:space-between; min-height:48px;
-  list-style:none; padding:14px 17px; font-size:18px; font-weight:800;
+.quick-rules-v2 > h3 {
+  margin:0; padding:14px 17px; font-size:18px; font-weight:800; color:inherit; line-height:1.25;
 }
-.quick-rules-v2 > summary::-webkit-details-marker { display:none; }
-.quick-rules-v2 > summary::after { content:'+'; font-size:24px; font-weight:600; }
-.quick-rules-v2[open] > summary::after { content:'−'; }
 .quick-rules-v2 > ol {
   list-style:none; counter-reset:quick-rule; margin:0; padding:0 14px 14px;
   display:grid; gap:0;

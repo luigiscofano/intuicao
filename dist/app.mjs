@@ -1471,8 +1471,8 @@ function render() {
     $("mission").textContent +=
       ` ${state.holes.length} espaço(s) vazio(s): não pertencem à área. Divida apenas a parte preenchida.`;
   $("hint").hidden = false;
-  $("next").hidden = free || !!customLevel;
-  $("next").disabled = level === catalogue[game].length - 1;
+  $("next").hidden = true;
+  $("next").disabled = true;
   const texts = {
     light:
       "A cada trecho, o raio encontra a superfície mais próxima. Paredes são retângulos sólidos com espessura real e absorvem a luz; espelhos refletem segundo d′ = d − 2(d·n)n. O disco da mesma cor aceita o raio: raio geométrico de 22 unidades do palco. A primeira entrada no disco precisa estar antes da próxima superfície; uma parede vence o empate. Cada raio para em 12 reflexões ou 40 eventos, sem loop infinito. Portais mantêm a direção e pulam para o par; o salto não é um segmento físico. Cores diferentes não podem cruzar nem tocar trajetórias. Portais seletivos bloqueiam cores não permitidas. Os ângulos são medidos em coordenadas de tela, com y para baixo. A normal pontilhada é perpendicular ao espelho no ponto de impacto. As setas indicam a direção de propagação. As bordas são paredes. Evite sobrepor objetos: paredes têm prioridade em empates.",
@@ -1685,12 +1685,11 @@ function status(label, value, message, success) {
         $("light-victory-detail").textContent = detail;
     }
   }
-  $("next").hidden = free || !!customLevel || lightCampaign;
-  $("next").disabled = phase !== "result" || !success;
-  $("next").textContent =
-    level === catalogue[game].length - 1
-      ? "Voltar ao início ↺"
-      : "Próximo desafio →";
+  const canAdvance = !free && !customLevel && !lightCampaign && !dailyEntry
+    && phase === "result" && success && hasNext;
+  $("next").hidden = !canAdvance;
+  $("next").disabled = !canAdvance;
+  $("next").textContent = "Próximo nível →";
 }
 function syncLightFirstPhaseGuide() {
   const guide = $("light-first-phase-guide");
@@ -2223,15 +2222,7 @@ $("light-victory-levels").onclick = () => {
   $("light-first-phase").focus();
 };
 $("next").onclick = () => {
-  if (
-    game === "cut" &&
-    !free &&
-    !customLevel &&
-    level === catalogue.cut.length - 1
-  ) {
-    showSelection();
-    return;
-  }
+  if ($("next").hidden || $("next").disabled) return;
   navigateLevel(1);
 };
 $("hint").onclick = showOriginalHint;

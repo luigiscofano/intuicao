@@ -101,7 +101,20 @@ def cut_other_levels(page,root,w,app,output,name):
         act(page,page.locator('#confirm'),w)
         page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
         cut_panel_hidden(page)
+        next_button=page.locator(':is(#next,.level-victory-next):visible')
+        assert next_button.count()==(0 if index==79 else 1),(index,next_button.count())
         page.screenshot(path=output/f'{name}-cut-fase-{index+1}.png')
+        # A vitória deixa de disponibilizar avanço após desfazer/reiniciar.
+        act(page,page.locator('#undo'),w)
+        assert next_button.count()==0,(index,'avanço após desfazer')
+        remaining=level['certificate']['travel']-float(page.locator('#basicTravel').input_value())
+        if abs(remaining)>0.1:
+            cut_drag(page,w,grip,math.cos(direction)*remaining,math.sin(direction)*remaining)
+        act(page,page.locator('#confirm'),w)
+        page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
+        act(page,page.locator('#reset'),w)
+        act(page,page.locator('#restart-original-confirm'),w)
+        assert next_button.count()==0,(index,'avanço após reiniciar')
         print('Corte direto:',name,index+1,'vitória por arraste',flush=True)
     # Simule somente uma tentativa avançada válida previamente gravada, usada
     # como fixture. O jogador continua a partir dela e confirma pelo tabuleiro.
@@ -161,7 +174,6 @@ def check(page,root,game,w,app,output,name):
         act(page,page.locator('#confirm'),w)
         page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
         page.screenshot(path=output/f'{name}-cut-fase-1.png')
-        cut_other_levels(page,root,w,app,output,name)
     elif game=='pacto':
         level=page.evaluate("async()=>{const {PACTO_LEVELS}=await import(new URL('pacto-campaign.mjs',document.baseURI));return PACTO_LEVELS[0]}")
         i=level['clues'].index(-1)
@@ -267,7 +279,16 @@ def check(page,root,game,w,app,output,name):
         assert logic_state(page,game)=={'links':expected,'selected':None}
         win(page,game)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    page.screenshot(path=output/f'{name}-{game}.png')
+    candidates = page.locator(':is(#next,#c-next,#s-next,#r-next,#lg-victory-next,#light-victory-next,.level-victory-next):visible')
+    assert candidates.count()==1,(game,'uma ação de vitória',candidates.count())
+    assert candidates.first.is_enabled()
+    assert page.locator('.level-arrow:visible').count()==0
+    if game in ['light','cut','renovo']: page.screenshot(path=output/f'{name}-{game}.png')
+    act(page,candidates.first,w)
+    assert candidates.count()==0,(game,'nova fase sem avanço')
+    assert page.locator('.level-arrow:visible').count()==0
+    assert page.locator('.approved-game-heading:visible .approved-game-position').is_visible()
+    if game=='cut':cut_other_levels(page,root,w,app,output,name)
     print('Interação direta:',name,game,'OK',flush=True)
 
 if __name__=='__main__':

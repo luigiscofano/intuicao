@@ -421,15 +421,21 @@ export function initApprovedGameShell(doc = document, win = window) {
       // recolhida. Não movemos o sidebar nativo: seus eventos usam o workspace.
       let quick = section.querySelector(".quick-rules-v2");
       if (!quick) {
-        quick = element(doc, "details", "quick-rules-v2");
-        quick.open = false; // O resumo ilustrado continua acessível, sem empurrar as ações.
-        quick.append(element(doc, "summary", "", "Regras rápidas"), element(doc, "ol", ""));
+        quick = element(doc, "section", "quick-rules-v2");
+        quick.append(element(doc, "h3", "", "Regras rápidas"), element(doc, "ol", ""));
         const standaloneHelp = section.querySelector(".logic-rules, .nv-rules");
         const nativeHelp = workspace.querySelector(".rules-sidebar");
         if (standaloneHelp?.parentElement === section)
           section.insertBefore(quick, standaloneHelp.nextSibling);
         else
           workspace.insertBefore(quick, nativeHelp?.nextSibling || null);
+      }
+      // Cabeçalho informativo: as três regras permanecem visíveis em todas as partidas.
+      const quickHeading = quick.querySelector("h3");
+      const quickHeadingId = "quick-rules-heading-" + game;
+      if (quickHeading.id !== quickHeadingId) {
+        quickHeading.id = quickHeadingId;
+        quick.setAttribute("aria-labelledby", quickHeadingId);
       }
       const rules = QUICK_RULES[game] || GAME_INFO[game]?.rules || [];
       const list = quick.querySelector("ol");

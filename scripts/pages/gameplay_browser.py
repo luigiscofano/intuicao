@@ -63,8 +63,13 @@ def run(browser, root, output):
                 assert geometry['overflow'] <= 1, (game, profile, geometry)
                 assert not geometry['intersects'] and geometry['arrangement'], (game, profile, geometry)
                 assert geometry['controls'] >= 3 and geometry['width'] > 100, (game, profile, geometry)
-                assert page.locator('.quick-rules-v2:visible').first.evaluate('node => !node.open')
-                if width >= 390:
+                quick = page.locator('.quick-rules-v2:visible').first
+                assert quick.evaluate("q => q.tagName === 'SECTION' && !!q.getAttribute('aria-labelledby') && !q.querySelector('summary,button,[role=button],[tabindex]')")
+                assert quick.locator('.quick-rule-item:visible').count() == 3
+                assert quick.locator('.quick-rule-diagram:visible').count() == 3
+                assert page.locator('.level-arrow:visible').count() == 0
+                assert page.locator(':is(#next,#c-next,#s-next,#r-next,#lg-victory-next,#light-victory-next,.level-victory-next):visible').count() == 0
+                if width >= 390 and game in ["pacto","mosaico","sintonia"]:
                     page.screenshot(path=output/f'{profile}-{game}.png', animations='disabled')
                 page.locator('.approved-game-heading #category-back').click()
                 page.locator('#main>.games:not([hidden])').wait_for()
@@ -86,7 +91,7 @@ def run(browser, root, output):
             assert not page.locator('#light-victory-next').is_visible()
             open_game(page, root, 'pacto', app)
             quick = page.locator('.quick-rules-v2:visible').first
-            quick.locator('summary').click()
+            assert quick.get_by_role('heading',name='Regras rápidas').is_visible()
             quick.locator('.quick-rule-diagram:visible').first.wait_for()
             assert quick.locator('.quick-rule-diagram:visible').count() == 3
             if not page.locator('#c-rules-sidebar').is_visible():
