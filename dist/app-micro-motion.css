@@ -17,7 +17,7 @@
     #v5-atelier button, .approved-action-panel button,
     .approved-heading-actions button, .app-install-dialog button,
     #preferences-open, #about-open,
-    .v8-more>summary
+    .v8-more>summary, #progress-page :is(button,a)
   ){
     transition:scale var(--app-touch-release) var(--app-touch-ease),
       translate var(--app-touch-release) var(--app-touch-ease),
@@ -35,7 +35,7 @@
     #v5-atelier button, .approved-action-panel button,
     .approved-heading-actions button, .app-install-dialog button,
     #preferences-open, #about-open,
-    .v8-more>summary
+    .v8-more>summary, #progress-page :is(button,a)
   ):is(:active,[data-app-press]):not(:disabled):not([aria-disabled="true"]){
     scale:.975;
     transition-duration:var(--app-touch-press)!important;
@@ -67,6 +67,7 @@
      A grade de catálogo já tem sua animação de categoria em ui-motion.mjs. */
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="jogos"] #main>#library-feature:not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="mesa"] #main>#personal-v5:not([hidden]),
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="progress"] #main>#progress-page:not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="profile"] #main>:is(#v8-profile-home,#v5-atelier):not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="config"] #main>#preferences-page:not([hidden]){
     animation:app-content-enter var(--app-page-enter) var(--app-touch-ease) both;
@@ -74,6 +75,7 @@
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .level-screen.unified-selection:not([hidden]) :is(.v5-campaign-overview,.v5-duel-guide),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .v5-level-grid:not(.v5-collapsed):not(.v5-filtered),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main [data-selection-section="rules"]:not(.v5-rule-closed)>.v5-rule-content,
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main #progress-page .journey-game-detail:not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .v8-more[open]>:not(summary){
     animation:app-detail-enter 150ms var(--app-touch-ease) both;
   }

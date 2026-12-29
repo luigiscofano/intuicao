@@ -7,7 +7,7 @@ const CONTROLS = [
   '.app-top-page button', '#personal-v5 :is(button,a)', '#v8-profile-home button',
   '#v5-atelier button', '.approved-action-panel button', '.approved-heading-actions button',
   '.app-install-dialog button', '#preferences-open', '#about-open',
-  '.v8-more>summary'
+  '.v8-more>summary', '#progress-page :is(button,a)'
 ].join(',');
 
 export function initAppPress(doc = globalThis.document, win = doc?.defaultView) {

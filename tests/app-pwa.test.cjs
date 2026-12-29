@@ -124,16 +124,17 @@ test('os quinze emblemas V4 históricos e os V7 aprovados são preservados e ent
 
 });
 
-test('quatro destinos, atualização de rotas antigas e instalação nos Ajustes',()=>{
+test('cinco destinos, atualização de rotas antigas e instalação nos Ajustes',()=>{
  const js=read('app-shell.mjs');
- assert.deepEqual([...js.matchAll(/^ \['([^']+)','([^']+)'/gm)].map(m=>m[1]),['jogos','mesa','profile','config']);
+ assert.deepEqual([...js.matchAll(/^ \['([^']+)','([^']+)'/gm)].map(m=>m[1]),['jogos','mesa','progress','profile','config']);
  assert(!js.includes('app-install-page'));
  assert(js.includes("['app','offline'].includes(url.searchParams.get('screen'))"));
  assert(js.includes("history.replaceState(history.state,'',url)"));
  assert(js.includes('preferences?.append(offlinePanel)'));
  const css=read('app-shell.css');
- assert(!css.includes('repeat(5,minmax(0,1fr))'));
- assert(css.includes('repeat(4,minmax(0,1fr))'));
+ assert(!css.includes('repeat(4,minmax(0,1fr))'));
+ assert(css.includes('repeat(5,minmax(0,1fr))'));
+ assert(js.includes('createProgressPage(main)'));
 });
 
 test('a superfície superior instalada compartilha cor opaca com o tema nativo',()=>{
