@@ -154,11 +154,11 @@ O recorte de apresentação verifica a reutilização do botão Voltar, a missã
 
 ## Página de perfil
 
-`node --test tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/app-pwa.test.cjs` confere a rota e o contrato de perfil local. `scripts/pages/profile_browser.py` verifica pelo catálogo a criação/edição, cancelamento, histórico, independência e filtro da Mesa, cinco destinos do dock, deslize entre páginas, cache offline e persistência. Não é uma sessão em aparelho físico.
+`node --test tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/app-pwa.test.cjs` confere a rota e o contrato de perfil local. `scripts/pages/profile_browser.py` verifica pelo catálogo a criação/edição, cancelamento, histórico, independência e filtro da Mesa, quatro destinos do dock, deslize entre páginas, cache offline e persistência. `scripts/pages/main_nav_browser.py` percorre os quatro destinos nos dois sentidos, normaliza as antigas rotas de instalação e verifica o status offline nos Ajustes. Não é uma sessão em aparelho físico.
 
 ## Controles compactos
 
-A validação de seleção em `scripts/pages/v5_browser.py` abre os novos disclosures antes de escolher fases ou filtros; `scripts/pages/controls_browser.py` verifica os controles reais, foco, dicas, reinício e o histórico em telas pequenas e amplas. Os testes de mesa conservam a matriz de 60 aberturas e a verificação de vitória e empate.
+A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis cartões de dificuldade com medidas uniformes, expande e recolhe as faixas e seleciona a última fase real; os atalhos de entrada por número e filtro foram retirados; `scripts/pages/controls_browser.py` verifica os controles reais, foco, dicas, reinício e o histórico em telas pequenas e amplas. Os testes de mesa conservam a matriz de 60 aberturas e a verificação de vitória e empate.
 
 ### Duelo por interação direta
 

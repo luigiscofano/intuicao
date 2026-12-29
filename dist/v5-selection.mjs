@@ -28,12 +28,37 @@ function groupEntries(root) {
     if (!tiles.length || !heading?.matches('.stage-heading,.logic-tier-heading')) return null;
     // O conteúdo original do título define a dificuldade/faixa. Não dividimos números artificialmente.
     const title = Array.from(heading.childNodes).filter(n=>!n.classList?.contains('v5-group-toggle')).map(n=>n.textContent).join(' ').trim();
-    const name = title.replace(/^\d+\s*·\s*/, '').replace(/\s*·\s*\d+[–-]\d+\s*$/, '').replace(/\s+Níveis\s+\d+[–-]\d+\s*$/,'').replace(/\s*\d+\s*\/\s*\d+\s*$/, '').trim();
+    const name = heading.querySelector(':scope > .v5-band-name')?.textContent || title.replace(/^\d+\s*·\s*/, '').replace(/\s*·\s*\d+[–-]\d+\s*$/, '').replace(/\s+Níveis\s+\d+[–-]\d+\s*$/,'').replace(/\s*\d+\s*\/\s*\d+\s*$/, '').trim();
     return {grid,heading,tiles,name:name || title, key:tiles.map(phaseNumber).join('-')};
   }).filter(Boolean);
 }
+// A mesma estrutura visual atende as oito campanhas, inclusive os catálogos
+// antigos com títulos avulsos. Os botões, IDs e grupos das fases permanecem.
+function normalizeBand(doc, item) {
+  const { heading, grid, tiles, name } = item;
+  if (!heading.querySelector(':scope > .v5-band-name')) {
+    const nativeTitle = heading.querySelector(':scope > h3');
+    const label = nativeTitle || element(doc, 'span', '');
+    label.classList.add('v5-band-name');
+    setText(label, name);
+    const numbers = tiles.map(phaseNumber).filter(n => n > 0);
+    const range = element(doc, 'small', 'v5-band-range',
+      'Fases ' + Math.min(...numbers) + '–' + Math.max(...numbers));
+    // Preserva a separação textual usada pela paleta e pelos leitores de tela.
+    heading.replaceChildren(label, doc.createTextNode(' '), range);
+  }
+  let section = grid.parentElement;
+  if (!section.matches('.logic-tier,.pacto-stage,.s-chapter,.r-chapter,.v5-level-band')) {
+    section = element(doc, 'section', 'v5-level-band');
+    heading.before(section);
+    section.append(heading, grid);
+  }
+  section.classList.add('v5-level-band');
+  return section;
+}
 function addGroupControls(doc, entries, state) {
   for (const item of entries) {
+    normalizeBand(doc, item);
     let button = item.heading.querySelector(':scope > .v5-group-toggle');
     if (!button) {
       button = element(doc,'button','v5-group-toggle');
@@ -42,7 +67,6 @@ function addGroupControls(doc, entries, state) {
     }
     const done = item.tiles.filter(isCompleted).length;
     const open = state.open.has(item.key);
-    const visible = state.filter === 'all' || state.filter === item.key;
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', (open?'Recolher ':'Expandir ') + item.name + ', ' + done + ' de ' + item.tiles.length + ' concluídas');
     setText(button, done + '/' + item.tiles.length + (open?'  −':'  +'));
@@ -51,13 +75,6 @@ function addGroupControls(doc, entries, state) {
       state.refresh();
     };
     item.grid.classList.toggle('v5-collapsed',!open);
-    item.grid.classList.toggle('v5-filtered',!visible);
-    item.heading.classList.toggle('v5-filtered',!visible);
-    const section=item.grid.parentElement;
-    if(section.matches('.logic-tier,.pacto-stage,.s-chapter,.r-chapter')) {
-      section.classList.toggle('v5-filtered',!visible);
-      section.classList.add('v5-level-band');
-    }
     item.heading.classList.add('v5-band-heading');
     item.grid.classList.add('v5-level-grid');
   }
@@ -66,23 +83,13 @@ function createOverview(root) {
   const doc=root.ownerDocument;
   const overview=element(doc,'section','v5-campaign-overview');
   overview.setAttribute('aria-label','Seu caminho na campanha');
-  overview.innerHTML='<div class="v5-overview-label"><span>CAMPANHA</span><strong data-v5-count></strong></div><progress class="v5-campaign-bar" aria-label="Progresso da campanha"></progress><p class="v5-overview-copy" data-v5-copy></p><button type="button" class="primary v5-next-phase"></button><form class="v5-direct-form" aria-label="Abrir uma fase pelo número"><label>Ir à fase <input type="number" min="1" step="1" inputmode="numeric" required aria-label="Número da fase"></label><button type="submit" class="v5-direct-button">Abrir <span aria-hidden="true">→</span></button><p role="status" class="v5-direct-message"></p></form>';
+  overview.innerHTML='<div class="v5-overview-label"><span>CAMPANHA</span><strong data-v5-count></strong></div><progress class="v5-campaign-bar" aria-label="Progresso da campanha"></progress><p class="v5-overview-copy" data-v5-copy></p><button type="button" class="primary v5-next-phase"></button>';
   return overview;
 }
 function createNavigator(doc) {
   const navigator=element(doc,'div','v5-level-navigator');
-  navigator.innerHTML='<div class="v5-navigator-row"><strong>Escolha a dificuldade</strong><button type="button" class="v5-expand-all"></button></div><div class="v5-difficulty-filters" role="group" aria-label="Filtrar níveis por dificuldade"></div><p class="v5-filter-caption" role="status"></p>';
+  navigator.innerHTML='<button type="button" class="v5-expand-all"></button>';
   return navigator;
-}
-// Recolhe apenas atalhos opcionais; seus controles e mensagens continuam no documento.
-function compactSelectionOptions(doc, parent, key, label, nodes) {
-  let details=parent.querySelector(':scope > .'+key);
-  if(!details){
-    details=element(doc,'details',key);
-    details.append(element(doc,'summary','',label));
-    parent.insertBefore(details,nodes[0]);
-  }
-  for(const node of nodes)if(node&&node.parentElement!==details)details.append(node);
 }
 function enhanceRuleDisclosure(root) {
   const block=root.querySelector(':scope > [data-selection-section="rules"]');
@@ -92,13 +99,13 @@ function enhanceRuleDisclosure(root) {
   original.classList.add('v5-rule-content');
   let header=block.querySelector(':scope > .v5-rule-header');
   if(!header){
-    header=element(root.ownerDocument,'button','v5-rule-header','Como jogar  +');
+    header=element(root.ownerDocument,'button','v5-rule-header','Como jogar');
     header.type='button';header.setAttribute('aria-expanded','false');
     block.prepend(header);block.classList.add('v5-rule-closed');
   }
   header.onclick=()=>{
     const closed=block.classList.toggle('v5-rule-closed');
-    header.setAttribute('aria-expanded',String(!closed));setText(header,closed?'Como jogar  +':'Como jogar  −');
+    header.setAttribute('aria-expanded',String(!closed));
   };
 }
 export function enhanceCampaign(root) {
@@ -114,7 +121,7 @@ export function enhanceCampaign(root) {
   let state=STATE.get(stateKey);
   if(!state || state.signature!==signature){
     const first=entries.find(item=>item.tiles.includes(next));
-    state={signature,filter:'all',open:new Set(first?[first.key]:[]),initialized:false};
+    state={signature,open:new Set(first?[first.key]:[]),initialized:false};
     STATE.set(stateKey,state);
   }
   // Se o motor recriou os botões, mantém a apresentação atual, mas os atalhos usam os botões novos.
@@ -138,17 +145,6 @@ export function enhanceCampaign(root) {
   const reuseFirst=originalFirst && !originalFirst.hidden && phaseNumber(next)===1;
   cta.classList.toggle('v5-duplicate-cta',Boolean(reuseFirst));
   if(originalFirst)originalFirst.classList.toggle('v5-native-next',Boolean(reuseFirst));
-  const form=overview.querySelector('form'), input=form.querySelector('input');
-  compactSelectionOptions(doc,overview,'v8-phase-direct','Ir à fase pelo número',[form]);
-  input.max=Math.max(...tiles.map(phaseNumber));
-  input.min=Math.min(...tiles.map(phaseNumber));
-  input.placeholder=input.min+"–"+input.max;
-  form.onsubmit=event=>{
-    event.preventDefault();
-    const target=tiles.find(tile=>phaseNumber(tile)===Number(input.value));
-    if(target)target.click();
-    else setText(form.querySelector('.v5-direct-message'),'Escolha uma fase disponível na campanha.');
-  };
   const levelSection=root.querySelector('[data-selection-section="levels"]');
   if(!levelSection) return;
   let navigator=levelSection.querySelector(':scope > .v5-level-navigator');
@@ -156,34 +152,13 @@ export function enhanceCampaign(root) {
     navigator=createNavigator(doc);
     levelSection.insertBefore(navigator,levelSection.querySelector('.selection-section-title')?.nextSibling||levelSection.firstChild);
   }
-  const filters=navigator.querySelector('.v5-difficulty-filters');
-  compactSelectionOptions(doc,navigator,'v8-difficulty-disclosure','Filtrar dificuldades',[navigator.querySelector('.v5-navigator-row'),filters,navigator.querySelector('.v5-filter-caption')]);
-  if(filters.dataset.signature!==signature){
-    filters.replaceChildren();
-    const options=[['all','Todas'],...entries.map(item=>[item.key,item.name])];
-    for(const [key,name] of options) {
-      const button=element(doc,'button','v5-filter-button',name);
-      button.type='button';button.dataset.v5Filter=key;filters.append(button);
-    }
-    filters.dataset.signature=signature;
-  }
   state.refresh=()=>{
-    for(const button of filters.querySelectorAll('button')){
-      button.setAttribute('aria-pressed',String(state.filter===button.dataset.v5Filter));
-      button.onclick=()=>{
-        state.filter=button.dataset.v5Filter;
-        if(state.filter!=='all')state.open.add(state.filter);
-        state.refresh();
-      };
-    }
     const allOpen=entries.every(item=>state.open.has(item.key));
     const expand=navigator.querySelector('.v5-expand-all');
-    setText(expand,allOpen&&state.filter==='all'?'Recolher todas':'Expandir todas');
+    setText(expand,allOpen?'Recolher todas':'Expandir todas');
     expand.onclick=()=>{
-      const collapse=entries.every(item=>state.open.has(item.key))&&state.filter==='all';
-      state.filter='all';state.open=new Set(collapse?[]:entries.map(item=>item.key));state.refresh();
+      state.open=new Set(allOpen?[]:entries.map(item=>item.key));state.refresh();
     };
-    setText(navigator.querySelector('.v5-filter-caption'),state.filter==='all'?tiles.length+' fases disponíveis':(entries.find(e=>e.key===state.filter)?.tiles.length||0)+' fases nesta dificuldade');
     addGroupControls(doc,entries,state);
   };
   state.refresh();

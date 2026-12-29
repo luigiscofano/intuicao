@@ -34,9 +34,9 @@ def saved(page):return page.evaluate('(key)=>JSON.parse(localStorage.getItem(key
 
 def dock_layout(page):
     dock=page.locator('.app-dock')
-    assert dock.locator('button').count()==5
+    assert dock.locator('button').count()==4
     assert dock.locator('button[aria-current=page]').count()==1
-    assert dock.locator('button span').all_inner_texts()==['Jogos','Minha mesa','Perfil','Aplicativo','Ajustes']
+    assert dock.locator('button span').all_inner_texts()==['Jogos','Minha mesa','Perfil','Ajustes']
     rects=dock.locator('button').evaluate_all("nodes=>nodes.map(x=>({x:x.offsetLeft,width:x.offsetWidth,label:x.querySelector('span').scrollWidth}))")
     assert all(r['label']<=r['width'] and r['width']>=44 for r in rects),rects
     assert all(a['x']+a['width']<=b['x'] for a,b in zip(rects,rects[1:])),rects
@@ -83,11 +83,11 @@ def run(browser,base,output):
             if w<500:
                 cdp=context.new_cdp_session(page)
                 x,y=center(page,'.v8-profile-header p:not(.v5-eyebrow)')
-                swipe(page,cdp,x,y,-105);route(page,'offline')
+                swipe(page,cdp,x,y,-105);route(page,'config')
                 page.go_back();edit=editor(page)
                 assert edit.locator('input[name=name]').input_value()=='Exploradora'
             else:
-                page.locator('[data-app-tab=offline]').click();route(page,'offline')
+                page.locator('[data-app-tab=config]').click();route(page,'config')
                 page.go_back();edit=editor(page)
                 assert edit.locator('input[name=name]').input_value()=='Exploradora'
             edit.get_by_role('button',name='Voltar ao Perfil').click();card=home(page)

@@ -123,3 +123,27 @@ test('os quinze emblemas V4 históricos e os V7 aprovados são preservados e ent
  }
 
 });
+
+test('quatro destinos, atualização de rotas antigas e instalação nos Ajustes',()=>{
+ const js=read('app-shell.mjs');
+ assert.deepEqual([...js.matchAll(/^ \['([^']+)','([^']+)'/gm)].map(m=>m[1]),['jogos','mesa','profile','config']);
+ assert(!js.includes('app-install-page'));
+ assert(js.includes("['app','offline'].includes(url.searchParams.get('screen'))"));
+ assert(js.includes("history.replaceState(history.state,'',url)"));
+ assert(js.includes('preferences?.append(offlinePanel)'));
+ const css=read('app-shell.css');
+ assert(!css.includes('repeat(5,minmax(0,1fr))'));
+ assert(css.includes('repeat(4,minmax(0,1fr))'));
+});
+
+test('a superfície superior instalada compartilha cor opaca com o tema nativo',()=>{
+ const manifest=JSON.parse(read('manifest.webmanifest'));
+ assert.equal(manifest.theme_color,'#fffdf5');
+ assert(read('index.html').includes('name="theme-color" content="#fffdf5"'));
+ assert(read('index.html').includes('name="apple-mobile-web-app-status-bar-style" content="default"'));
+ const css=read('app-shell.css');
+ assert(css.includes('padding-top:env(safe-area-inset-top,0px)'));
+ assert(css.includes('background:#fffdf5'));
+ assert(css.includes('backdrop-filter:none'));
+ assert(css.includes('transform:none'));
+});
