@@ -1008,13 +1008,13 @@
     },
     {
       "path": "dist/platform-assets/game-emblems-v7/renovo.svg",
-      "sha256": "86071fd79e78271904b2e1f14cd43173ba6d62d8bc03d62d4480b029d614cb92",
+      "sha256": "d6bc6f3a610612efe4b23ba459b96aa1cf7861f2036dfa173321e93b056a01e4",
       "group": "identidade",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
-      "reviewBasis": "Refinamento do ramo orgânico solicitado pelo titular em 29/12/2026, preservando fundo e linguagem do projeto."
+      "reviewBasis": "Novo conceito de semente germinando, aprovado expressamente pelo titular em 29/12/2026; preserva fundo e linguagem do projeto."
     },
     {
       "path": "dist/platform-assets/game-emblems-v7/repasse.svg",

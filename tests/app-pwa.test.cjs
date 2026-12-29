@@ -104,7 +104,7 @@ test('os quinze emblemas V4 históricos e os V7 aprovados são preservados e ent
   "pacto.svg": "f1f154e9cc7de5088a55a171ba256f54da794d19ab520a4719a665633d160145",
   "quinhao.svg": "b8ee118cca280736b398f6f301c0c08b4c72c84a1b9e3cc92382285792132cce",
   "refugio.svg": "97b14a08e37fc98fe63b200343a0c93b908d765de345ec2e55bd82e083c73cdc",
-  "renovo.svg": "86071fd79e78271904b2e1f14cd43173ba6d62d8bc03d62d4480b029d614cb92",
+  "renovo.svg": "d6bc6f3a610612efe4b23ba459b96aa1cf7861f2036dfa173321e93b056a01e4",
   "repasse.svg": "29c61418711f88b13cb19fe2502a0b135e9d129f2d45b7de6fd40e1bd8fa6857",
   "sintonia.svg": "899766adcb40419a1deb0691403c741fe36052433b89ee92f5ba7d1363cd331b"
 };
