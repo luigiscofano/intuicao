@@ -1,3 +1,4 @@
+import { v5ResultArtMarkup } from './v5-feedback.mjs';
 /** Apresentação dos onze duelos. O motor e o chamador fornecem o resultado real. */
 import { VERSUS_VICTORY_IDS, versusVictoryMotif } from './versus-victory-art.mjs';
 import { playerAvatar } from './versus/player-identities.mjs';
@@ -41,7 +42,7 @@ export function renderVersusVictory(host, {
   const finalArt = art(2);
   host.innerHTML = `<section class="versus-victory vv-game-${game} vv-owner-${player} ${draw ? 'vv-draw' : lost ? 'vv-loss' : 'vv-win'} ${moving ? 'vv-animate' : 'vv-static'}" ${announce ? 'role="status"' : 'role="group"'} aria-label="${esc(label)}">
     <div class="vv-emblem" aria-hidden="true">${moving ? art(0) : finalArt}</div>
-    <div class="vv-copy"><span class="vv-kicker">${draw ? 'RESULTADO DO DUELO' : 'VENCEDOR DO DUELO'}</span>
+    <div class="vv-copy">${v5ResultArtMarkup(game, { animate: moving && !lost })}<span class="vv-kicker">${draw ? 'RESULTADO DO DUELO' : 'VENCEDOR DO DUELO'}</span>
       <strong class="vv-winner${!draw && playerAvatar(game, player) ? " vv-animal-winner" : ""}">${draw ? "" : playerAvatar(game, player)}${draw ? '' : `<span class="vv-player-mark" aria-hidden="true">${player === 0 ? '●' : '◆'}</span> `}${esc(label)}</strong>
       <span class="vv-caption">${esc(subtitle)}</span>${reason ? `<span class="vv-reason">${esc(reason)}</span>` : ''}
     </div></section>`;

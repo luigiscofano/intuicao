@@ -1,6 +1,6 @@
 # SINTONIA
 
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+O visual Atualizado é usado na seleção e na partida, inclusive quando existe uma escolha clássica salva anteriormente. A atualização não modifica soluções, partidas ou progresso.
 
 [Catálogo atual](../README.md) · [Projeto](../../../README.md) · [Arquitetura](../../arquitetura/README.md)
 

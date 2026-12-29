@@ -14,9 +14,10 @@ test('manifest, entrada e quatro ícones com dimensões corretas',()=>{
  const icons=[...manifest.icons,{src:'app-icons/icon-180.png',sizes:'180x180'}];
  assert(icons.some(icon=>icon.purpose==='maskable'));
  for(const icon of icons){
-  const bytes=fs.readFileSync(path.join(root,icon.src));
+  const bytes=fs.readFileSync(path.join(root,icon.src.split("?")[0]));
   const [w,h]=icon.sizes.split('x').map(Number);
   assert.equal(bytes.readUInt32BE(16),w);assert.equal(bytes.readUInt32BE(20),h);
+  assert.equal(bytes[25],2,"PNG RGB opaco, sem cantos transparentes");
  }
  for(const src of ['manifest.webmanifest','app-shell.mjs','app-shell.css','app-icons/icon-180.png']) assert(read('index.html').includes(src));
 });

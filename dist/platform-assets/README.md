@@ -125,3 +125,7 @@ A presença de um recurso visual no repositório não estabelece, por si só, pe
 ## Emblemas dos jogos V4
 
 Aprovados pelo titular em 29/12/2026, os quinze SVGs de `game-emblems-v4/` são os arquivos exatos da prévia V4. Cada um corresponde ao ID de um jogo ativo e ocupa apenas a caixa de 74 px/64 px de seu cartão. O pictograma anterior permanece como fallback. A marca, os tabuleiros, a arte das partidas e as regras não mudam.
+
+## Fauna sem fundo V5
+
+As máscaras SVG `fauna-masks-v5/front.svg` e `side.svg` retiram somente a área de fundo branco dos recortes decorativos da fauna na abertura, perfil, Ateliê e fichas dos animais. Os arquivos originais e sprites utilizados nos tabuleiros foram mantidos. Olhos e detalhes brancos internos permanecem preservados. Ajuste aprovado pelo titular em 29/12/2026.

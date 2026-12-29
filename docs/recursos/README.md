@@ -62,3 +62,7 @@ Os quatro PNGs de instalação reutilizam a composição do favicon já aprovado
 ## Emblemas V4
 
 Os quinze SVGs do catálogo foram aprovados expressamente em 29/12/2026 e preservados sem alteração. Seus caminhos e hashes individuais constam do inventário e são conferidos por teste. Aplicam-se os direitos reservados dos elementos visuais do projeto.
+
+## Ajuste V5 da fauna
+
+As duas máscaras SVG autorizadas preservam os desenhos originais e removem somente o fundo dos recortes de apresentação. São recursos derivados, inventariados individualmente, sujeitos aos mesmos direitos reservados da fauna. Não substituem sprites dos jogos.

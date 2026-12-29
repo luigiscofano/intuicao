@@ -110,9 +110,9 @@ Ao voltar, **Continuar Reflexos** reabre a última fase visitada neste navegador
 
 O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** na mesma faixa. Em **Minha mesa**, encontre favoritos e jogos recentes deste navegador. **Desafio de hoje** abre uma fase real de Reflexos, igual para todos no mesmo dia no horário de São Paulo. O desafio usa o progresso da própria fase e não cria um save separado. Em uma fase de campanha, **Copiar link da fase** compartilha só a fase e, no desafio diário, a data, nunca a tentativa. Ao voltar de um jogo pelo catálogo, a interface restaura o filtro, o cartão e a posição de rolagem; essa navegação não altera o progresso.
 
-Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; o modo Clássico de Pacto, Sintonia e Repasse fica fora desse acabamento.
+Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; todos os jogos usam o visual mais recente sem um seletor de aparência.
 
-Cada cartão tem um emblema vetorial V4 aprovado, no mesmo espaço da arte anterior, e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+A biblioteca V5 usa uma grade contínua de cartões com emblemas V4, identificação da categoria, descrição curta e situação da campanha ou do duelo. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 
@@ -158,7 +158,7 @@ Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.
 
 ### 03 · PACTO
 
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+O visual Atualizado é usado na seleção e na partida, inclusive quando existe uma escolha clássica salva anteriormente. A atualização não modifica soluções, partidas ou progresso.
 
 Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
@@ -168,7 +168,7 @@ Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.
 
 ### 04 · SINTONIA
 
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+O visual Atualizado é usado na seleção e na partida, inclusive quando existe uma escolha clássica salva anteriormente. A atualização não modifica soluções, partidas ou progresso.
 
 Leve todos os animais aos seus destinos ao mesmo tempo.
 
@@ -178,7 +178,7 @@ Leve todos os animais aos seus destinos ao mesmo tempo.
 
 ### 05 · REPASSE
 
-no seletor de fases e durante a partida, **Visual** alterna **Atualizado** (padrão) e **Clássico**, sem reiniciar nem alterar soluções ou saves. A escolha é independente por jogo e fica no navegador.
+O visual Atualizado é usado na seleção e na partida, inclusive quando existe uma escolha clássica salva anteriormente. A atualização não modifica soluções, partidas ou progresso.
 
 Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.
 
@@ -624,7 +624,7 @@ As ferramentas em [tools](tools/README.md) e os relatórios certificados guardam
 
 Os testes de motores verificam regras; testes de histórico/backup verificam preservação; testes de DOM/CSS verificam contratos da interface. Capturas e testes estruturais não são equivalentes a uma auditoria completa de acessibilidade ou a jogar todas as fases.
 
-**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). As propostas de perfil, Ateliê e amigos online continuam fora desta entrega até implementação real.
+**Aplicativo instalável (PWA):** no Safari do iPhone, use Compartilhar → Adicionar à Tela de Início; no Android, use Instalar aplicativo no navegador. O ícone instalado tem fundo branco opaco e a marca original centralizada, sem recortes artificiais; a máscara é aplicada pelo sistema. A versão instalada abre o catálogo com atalhos reais para Jogos, Minha mesa, Aplicativo e Ajustes. Aguarde o modo offline ficar pronto primeiro. O mesmo catálogo e os registros locais são mantidos. Veja [instalação e cuidados com o progresso](docs/setup/README.md#aplicativo-instalável-pwa). Em Minha mesa, o perfil local e o Ateliê permitem escolher apelido, mascote, título e cor, com exportação/importação separada do progresso. O desafio compartilhável usa um link real, mas não há contas, amigos online, sincronização ou compras.
 
 O GitHub Pages serve os arquivos públicos de `dist/` em `/intuicao/`. Depois do merge em `main`, o [workflow de publicação](.github/workflows/pages.yml) testa o commit integrado, publica o artefato validado e confere a URL pública.
 

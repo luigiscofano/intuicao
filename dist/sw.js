@@ -39,3 +39,9 @@ self.addEventListener('fetch',event=>{
   return cached||fetch(request);
  })());
 });
+
+// A troca de versão é feita somente por uma ação explícita na interface, quando
+// não há partida aberta. O cache estático não inclui o progresso local.
+self.addEventListener('message',event=>{
+ if(event.data?.type==='INTUICAO_UPDATE_READY') self.skipWaiting();
+});

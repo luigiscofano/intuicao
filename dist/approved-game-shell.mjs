@@ -414,13 +414,11 @@ export function initApprovedGameShell(doc = document, win = window) {
   win.addEventListener("resize", update);
   win.addEventListener("popstate", update);
   win.addEventListener("pulso-skin-change", update);
-  win.addEventListener("refugio-skin-change", update);
   return () => {
     observer.disconnect();
     win.removeEventListener("resize", update);
     win.removeEventListener("popstate", update);
     win.removeEventListener("pulso-skin-change", update);
-    win.removeEventListener("refugio-skin-change", update);
   };
 }
 

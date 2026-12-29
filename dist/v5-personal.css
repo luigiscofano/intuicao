@@ -1,0 +1,68 @@
+#personal-v5 {margin:12px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#personal-v5[hidden]{display:none!important}
+.v5-profile-card,.v5-share-card{box-sizing:border-box;min-width:0;border:1px solid #d8cfb9;border-radius:18px;background:#fffdf5;padding:18px;box-shadow:0 4px 0 #ddd3bd;color:#254633}
+.v5-profile-card{display:flex;align-items:center;gap:16px;border-left:6px solid var(--profile-color,#39654c)}
+.v5-profile-card .v5-mascot{width:100px;height:100px;flex:0 0 100px;background:#f2ead5;border:1px solid #d8cfb9;border-radius:16px;padding:8px;box-sizing:border-box;display:grid;place-items:center}
+.v5-profile-card h2,.v5-profile-card h3,.v5-share-card h2{margin:0 0 5px;color:inherit;font-family:inherit;font-size:clamp(20px,2.1vw,25px);line-height:1.16;overflow-wrap:anywhere}
+.v5-profile-card p,.v5-share-card p{margin:5px 0;line-height:1.4}
+.v5-profile-copy{min-width:0}.v5-profile-card .v5-eyebrow,.v5-eyebrow{color:#526d54;font-size:12px;letter-spacing:.08em;font-weight:800;margin:0 0 6px}
+#personal-v5 button,#personal-v5 a,.v5-personal-dialog button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid #b8bfa6;border-radius:11px;padding:8px 13px;color:#254633;background:#f2ecdd;font:inherit;font-weight:750;text-decoration:none;cursor:pointer;white-space:normal;max-width:100%}
+#personal-v5 button{margin-top:8px}
+#personal-v5 a,.v5-personal-dialog .v5-primary{background:#39654c;border-color:#315b45;color:#fffdf5;font-weight:800;box-shadow:0 2px 0 #274934}
+.v5-share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#personal-v5 .v5-share-actions button{margin:0}.v5-share-card small{display:block;color:#5e6658;line-height:1.35}
+.v5-mascot .fauna-art-view{display:grid!important;place-items:center;width:100%!important;height:100%!important;aspect-ratio:1;position:relative}
+.v5-mascot .fauna-sheet-crop{position:relative;display:block;overflow:hidden;flex:none}
+.v5-mascot .fauna-sheet-crop img{position:absolute;max-width:none!important;max-height:none!important;display:block;object-fit:fill}
+.v5-personal-dialog{box-sizing:border-box;width:min(672px,calc(100% - 28px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;background:#fffdf5;border:1px solid #c9c9b1;border-radius:20px;box-shadow:0 14px 46px #233b303b;color:#254633;overflow:auto;overscroll-behavior:contain}
+.v5-personal-dialog::backdrop{background:#193b31a0}
+.v5-personal-dialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 12px;padding:0;min-height:0;border:none;box-shadow:none;background:transparent}
+.v5-personal-dialog h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:0;color:#254633}
+.v5-personal-dialog header button{min-width:44px;padding:0;font-size:25px;line-height:1;flex:0 0 44px}
+.v5-personal-dialog p{margin:12px 0;line-height:1.45;color:#415748}
+.v5-personal-dialog .v5-profile-preview{margin:15px 0;box-shadow:none}
+.v5-personal-dialog .v5-profile-preview p{margin:4px 0}.v5-personal-dialog .v5-profile-preview h3{margin:3px 0}
+.v5-personal-dialog .v5-field{display:grid;gap:6px;margin:14px 0;font-weight:750}
+.v5-personal-dialog :is(input:not([type=radio]),select){box-sizing:border-box;min-height:46px;width:100%;max-width:100%;border:1px solid #bcbfa8;border-radius:10px;background:#fffdf9;padding:10px;font:inherit;color:#254633}
+.v5-personal-dialog input[type=file]{padding:8px 5px;overflow:hidden;font-size:13px}
+.v5-personal-dialog fieldset{min-width:0;margin:16px 0;padding:10px 0 0;border:0}.v5-personal-dialog legend{font-weight:800}
+.v5-colors,.v5-mascot-grid{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.v5-colors label,.v5-mascot-grid label{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-width:0;padding:9px 4px;border:1px solid #d8cfb9;border-radius:12px;background:#f7f2e4;text-align:center;font-size:13px;font-weight:700;cursor:pointer;line-height:1.15;overflow-wrap:anywhere}
+.v5-colors label{min-height:66px}.v5-mascot-grid label{min-height:94px}
+.v5-colors input,.v5-mascot-grid input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.v5-colors label:has(input:checked),.v5-mascot-grid label:has(input:checked){border:2px solid #39654c;background:#e4eadc;box-shadow:inset 0 0 0 1px #fffdf5}
+.v5-colors label:has(input:focus-visible),.v5-mascot-grid label:has(input:focus-visible){outline:3px solid #a57a24;outline-offset:2px}
+.v5-colors label>span{display:block;width:26px;height:26px;border-radius:50%;background:var(--swatch);border:1px solid #425744}
+.v5-mascot-grid .v5-mascot{width:64px;height:64px;display:grid;place-items:center}
+.v5-personal-dialog details{margin:18px 0 0;padding:14px 0 0;border-top:1px solid #d8cfb9}.v5-personal-dialog summary{min-height:44px;cursor:pointer;display:list-item;padding:8px 0;font-weight:800}
+.v5-personal-dialog [role=status]{color:#244b63;font-weight:700}.v5-personal-dialog [role=status]:empty{display:none}
+.v5-share-dialog{width:min(450px,calc(100% - 28px))}
+.v5-personal-dialog button:focus-visible,#personal-v5 :is(a,button):focus-visible,.v5-personal-dialog :is(input,select):focus-visible{outline:3px solid #a57a24;outline-offset:2px}
+@media(max-width:760px){#personal-v5{grid-template-columns:1fr;gap:12px}.v5-profile-card,.v5-share-card{padding:13px}.v5-profile-card .v5-mascot{width:84px;height:84px;flex-basis:84px}.v5-personal-dialog{padding:15px}.v5-mascot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v5-mascot-grid .v5-mascot{width:54px;height:54px}}
+@media(max-width:355px){.v5-mascot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-profile-card .v5-mascot{width:68px;height:68px;flex-basis:68px}.v5-share-actions{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#personal-v5 *, .v5-personal-dialog *{animation:none!important;transition:none!important}}
+.v5-mascot .fauna-art-view {display:flex!important;align-items:center;justify-content:center;aspect-ratio:1;position:relative}
+.v5-mascot .fauna-sheet-crop {mix-blend-mode:multiply}
+.v5-mesa-shortcuts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.v5-mesa-shortcuts[hidden]{display:none!important}
+#library-filters .v5-mesa-shortcuts button{background:#edf1e4;color:#254633;border:1px solid #bfccb6;border-radius:11px;font-size:14px;font-weight:750;min-height:44px}
+@media(max-width:760px){.v5-mesa-shortcuts{width:100%}.v5-mesa-shortcuts button{flex:1 1 120px}#personal-v5{margin-top:10px}}
+/* Recortes originais permanecem intocados. A composição em multiply deixa a
+   área branca dos atlas desaparecer sobre o papel, inclusive na galeria. */
+:is(.v5-mascot,#mascots-dialog,#fauna-dialog) :is(.fauna-art-view,.fauna-sheet-crop){background:transparent!important}
+:is(.v5-mascot,#mascots-dialog,#fauna-dialog) .fauna-sheet-crop img{mix-blend-mode:multiply;background:transparent!important}
+.hero-fauna .hero-fauna-crop{background:transparent!important;mix-blend-mode:multiply}
+.v5-profile-card .v5-mascot{background:#f2ead5;border-color:#e2d8c0}
+/* Máscara vetorial de silhueta: retira só a área exterior clara da prancha.
+   Os detalhes brancos internos continuam opacos; PNGs originais e sprites
+   direcionais do Sintonia permanecem exatamente os mesmos. */
+:is(.v5-mascot,#mascots-dialog,#fauna-dialog,.hero-fauna) img[src$="fauna-green-original.png"]{
+ -webkit-mask-image:url("platform-assets/fauna-masks-v5/front.svg");mask-image:url("platform-assets/fauna-masks-v5/front.svg");
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal!important;
+}
+:is(.v5-mascot,#mascots-dialog,#fauna-dialog) img[src$="fauna-side-original.png"]{
+ -webkit-mask-image:url("platform-assets/fauna-masks-v5/side.svg");mask-image:url("platform-assets/fauna-masks-v5/side.svg");
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal!important;
+}
+:is(.v5-mascot,#mascots-dialog,#fauna-dialog) .fauna-sheet-crop:has(img:is([src$="fauna-green-original.png"],[src$="fauna-side-original.png"])),
+.hero-fauna .hero-fauna-crop:has(img[src$="fauna-green-original.png"]){mix-blend-mode:normal!important}

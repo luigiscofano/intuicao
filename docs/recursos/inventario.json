@@ -4938,7 +4938,7 @@
     },
     {
       "path": "dist/app-icons/icon-180.png",
-      "sha256": "73d322a10997c131f745ccb5084efc717c42869314d5964fda1843983cd58c6d",
+      "sha256": "5cb654ed7e27f915dbb5c5b1abf967b12f77e7003296397d0acfaa2ba10eb05a",
       "group": "icone-app-futuro",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
@@ -4948,7 +4948,7 @@
     },
     {
       "path": "dist/app-icons/icon-192.png",
-      "sha256": "52db2f9f0f8242e64818d89e0a5fe570a21eda717615f916b3c15f964cafaea1",
+      "sha256": "8b870442ef5ab92bd474b886d998dc22a26c839b0d41bbfef80eddf4822e95b0",
       "group": "icone-app-futuro",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
@@ -4958,7 +4958,7 @@
     },
     {
       "path": "dist/app-icons/icon-512.png",
-      "sha256": "79aaf90208da2de17394a03bfa34b85314928d92de165e5ee1343fc133157b39",
+      "sha256": "340e4241ea34672d67c22cb507c46655a52ee517a7f931afa18f7bf8fdcb0557",
       "group": "icone-app-futuro",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
@@ -4968,7 +4968,7 @@
     },
     {
       "path": "dist/app-icons/icon-maskable-512.png",
-      "sha256": "169f5be49ffd1c00a64dc5b27d1a7a68089ad1d7703e5cbe531893088d2963c3",
+      "sha256": "5e451381cb4c911d703ab29ce6fe578663017e81d01892b7a7f9596c416ff0a1",
       "group": "icone-app-futuro",
       "status": "cleared",
       "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
@@ -5125,6 +5125,36 @@
       "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
       "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
       "reviewBasis": "Aprovação expressa do titular em 29/12/2026 dos 15 emblemas V4"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/front.svg",
+      "sha256": "b4a7ea30a80ecc93c052ad4224925fee588de31fc7eb8c074a8b3af71af6cb20",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+    },
+    {
+      "path": "dist/platform-assets/fauna-masks-v5/side.svg",
+      "sha256": "9e509e907cee603b55f35eefdaabb8cc089bd7b5ea81f108899187838845fdef",
+      "group": "fauna",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "dist/platform-assets/README.md; docs/recursos/README.md",
+      "reviewBasis": "Ajuste de transparência da fauna original autorizado pelo titular em 29/12/2026; não altera sprites dos jogos"
+    },
+    {
+      "path": "docs/identidade/app-futuro/intuicao-app-branco-1024.png",
+      "sha256": "45eea1261c08bbf4468c95e936136c192e0b598e18a9d5a30292585b67b827f8",
+      "group": "icone-app-futuro",
+      "status": "cleared",
+      "rightsHolder": "Luigi Scofano de Araujo (elementos autorais do projeto)",
+      "license": "Direitos reservados; recursos visuais excluídos da licença MIT do código.",
+      "permissionEvidence": "docs/identidade/app-futuro/README.md",
+      "reviewBasis": "owner-approved-project-composition; existing-visual-rights-policy"
     }
   ],
   "rightsReview": {

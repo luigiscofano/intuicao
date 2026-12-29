@@ -1,0 +1,86 @@
+/* V5: campanhas e preparações reais, sem tocar na apresentação das partidas. */
+#main .v5-campaign-selection, #main .v5-duel-selection { --v5-green:#28694b;--v5-ink:#254633;--v5-border:#d8cfb9; }
+#main .v5-campaign-overview, #main .v5-duel-guide {
+  margin:12px 0 16px; padding:20px; border:1px solid #c7d4bd;
+  border-radius:20px; color:#fffdf5; background:linear-gradient(120deg,#265841,#3e7858);
+  box-shadow:0 4px 0 #214b39;
+}
+#main .v5-overview-label{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#main .v5-overview-label>span,#main .v5-duel-guide span{font-size:12px;letter-spacing:.11em;font-weight:800;color:#f8d276}
+#main .v5-overview-label>strong{font-size:18px;font-weight:800}
+#main .v5-campaign-bar{width:100%;height:12px;appearance:none;margin-top:12px;border:0;border-radius:8px;background:#154832;overflow:hidden}
+#main .v5-campaign-bar::-webkit-progress-bar{background:#154832;border-radius:8px}
+#main .v5-campaign-bar::-webkit-progress-value{background:#f4c968;border-radius:8px}
+#main .v5-campaign-bar::-moz-progress-bar{background:#f4c968;border-radius:8px}
+#main .v5-overview-copy{margin:10px 0;color:#fffdf5;line-height:1.5;font-size:14px}
+#main :is(.v5-next-phase,.v5-setup-shortcut){min-height:48px;padding:11px 17px;border-radius:12px;background:#f4c968;color:#294334;border:0;box-shadow:0 3px 0 #b78a35;font-size:16px;font-weight:800;width:100%;text-align:center}
+#main .v5-direct-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:15px}
+#main .v5-direct-form label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fffdf5}
+#main .v5-direct-form input{min-width:0;width:78px;min-height:44px;padding:8px;border:1px solid #d8cfb9;background:#fffdf5;color:#254633;border-radius:10px;font:inherit}
+#main .v5-direct-form .v5-direct-button{min-height:44px;padding:9px 14px;background:#e6efdb;color:#254633;border:0;border-radius:10px;font-weight:800}
+#main .v5-direct-message{width:100%;margin:0;font-size:13px;color:#fffdf5}
+#main .v5-direct-message:empty{display:none}
+#main .v5-campaign-selection>.campaign-progress{margin-top:8px}
+#main .v5-level-navigator{margin:12px 0 20px;padding:13px;border:1px solid var(--v5-border);border-radius:15px;background:#f8f2e4}
+#main .v5-navigator-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#main .v5-navigator-row strong{font-size:16px;color:var(--v5-ink)}
+#main .v5-expand-all{min-height:40px;background:#fffdf5;border:1px solid #c5d2b9;border-radius:9px;padding:8px 11px;color:#28694b;font-weight:800}
+#main .v5-difficulty-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#main .v5-filter-button{flex:0 0 auto;min-height:40px;min-width:56px;padding:8px 13px;border-radius:10px;background:#fffdf5;color:#254633;border:1px solid #d8cfb9;font-size:13px;font-weight:700}
+#main .v5-filter-button[aria-pressed=true]{background:#28694b;color:#fffdf5;border-color:#28694b}
+#main .v5-filter-caption{margin:8px 0 0;font-size:12px;color:#4f6550}
+#main .v5-band-heading{display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:48px;padding:8px 10px!important;border-radius:10px;margin-bottom:6px!important}
+#main .v5-group-toggle{margin-left:auto;min-height:40px;min-width:74px;border-radius:10px;padding:7px 10px;color:#254633;background:#fffdf5;border:1px solid #c2ccb8;font-size:13px;font-weight:800;cursor:pointer}
+#main .v5-level-band{margin:10px 0;padding:10px;border:1px solid #ded6c3;border-radius:15px;background:#fffdf5}
+#main .v5-level-grid{margin:7px 0 18px;gap:7px!important}
+#main .v5-level-grid :is(.level-tile,.logic-level){min-width:0;min-height:56px;border-radius:11px!important;box-shadow:0 2px 0 #ddd5c1}
+#main .v5-level-grid :is(.level-tile,.logic-level)[aria-current=true]{outline:2px solid #c98c2c;outline-offset:1px}
+#main .v5-filtered,#main .v5-level-grid.v5-collapsed{display:none!important}
+#main .v5-duel-guide{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#main .v5-duel-guide strong{display:block;font-size:22px;line-height:1.2;margin:5px 0;color:#fffdf5}
+#main .v5-duel-guide p{font-size:14px;color:#fffdf5;margin:6px 0}
+#main .v5-duel-guide .v5-setup-shortcut{width:auto;flex:0 0 auto}
+#main .v5-duel-setup{border:1px solid #cdd8c3!important;border-radius:17px!important;background:#fffdf5!important;box-shadow:0 3px 0 #ded5c0;padding:16px!important;scroll-margin-top:14px}
+#main .v5-duel-setup label{font-weight:700;color:#254633}
+#main .v5-duel-setup select{min-height:44px;border-radius:10px}
+#main .v5-duel-setup :is(.nv-setup-options,.ce-setup-controls,.vs-map-setup,.b-map-setup,.ce-map-setup){min-width:0}
+#main .v5-start-duel{min-height:48px!important;border-radius:12px!important;background:#28694b!important;color:#fffdf5!important;box-shadow:0 3px 0 #214b39!important}
+#main .v5-duel-setup :is(.nv-duration,.collection-small){line-height:1.5}
+@media(max-width:600px){
+  #main :is(.v5-campaign-overview,.v5-duel-guide){padding:15px;margin:10px 0 15px}
+  #main .v5-overview-label>strong{font-size:16px}
+  #main .v5-duel-guide{display:block}
+  #main .v5-duel-guide .v5-setup-shortcut{width:100%;margin-top:9px}
+  #main .v5-level-band{padding:7px}
+  #main .v5-level-grid{gap:6px!important}
+  #main .v5-level-grid :is(.level-tile,.logic-level){min-height:52px}
+  #main .v5-filter-button,#main .v5-expand-all,#main .v5-group-toggle{min-height:44px}
+  #main .v5-duel-setup{padding:12px!important}
+}
+
+/* O contador original segue no DOM, com anúncio de progresso para leitores de tela. */
+body #main .v5-campaign-selection > .campaign-progress {
+  position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+  clip-path:inset(50%)!important;margin:0!important;padding:0!important;white-space:nowrap;
+}
+body #main .v5-campaign-overview .v5-duplicate-cta{display:none!important}
+body #main .v5-campaign-overview :is(.v5-next-phase,#light-first-phase.v5-native-next):not([hidden]),
+body #main .v5-duel-guide .v5-setup-shortcut{
+ background:#f4c968!important;color:#294334!important;font-size:16px!important;font-weight:800!important;
+ border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #b78a35!important;min-height:48px!important;
+}
+body #main .v5-campaign-overview #light-first-phase:not([hidden]){margin:6px 0;width:100%;min-height:44px}
+body #main .v5-campaign-overview #light-first-phase:not(.v5-native-next):not([hidden]){width:auto;background:#e6efdb!important;color:#254633!important}
+body #main :is(.v5-campaign-selection,.v5-duel-selection) .v5-rule-header{
+ width:100%;min-height:48px;color:#254633;background:#f4efe1;border:1px solid #d8cfb9;border-radius:12px;
+ font-size:16px;font-weight:800;text-align:left;padding:12px 15px;margin-bottom:8px;
+}
+body #main .v5-rule-closed>.v5-rule-content{display:none!important}
+body #main .v5-campaign-selection .v5-navigator-row strong{font-size:17px}
+body #main .v5-campaign-selection .v5-filter-button[aria-pressed=true]{background:#28694b!important;color:#fffdf5!important}
+body #main .v5-campaign-selection .v5-filter-button{border-radius:10px!important;font-size:13px!important;font-weight:700!important}
+body #main .v5-campaign-selection .v5-group-toggle{border-radius:10px!important;font-size:13px!important}
+
+/* O botão do grupo já contém a contagem; não mostrar a mesma informação duas vezes. */
+body #main .v5-campaign-selection .logic-tier-heading.v5-band-heading>span{display:none!important}
+body #main :is(.v5-campaign-selection,.v5-duel-selection) .v5-rule-header{font-size:16px!important;font-weight:800!important;border-radius:12px!important;}

@@ -14,11 +14,7 @@ A matriz de publicação também verifica em desktop e celular emulado que `?scr
 
 A verificação de ELO joga a primeira fase com teclado ou toque, confere a diferença entre pino e peça e verifica a animação só das novas ligações, incluindo o sistema em movimento reduzido. A matriz também carrega a fase 80 e guarda a imagem do tabuleiro e de suas pistas nos dois tamanhos.
 
-Para PACTO, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
-
-Para SINTONIA, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
-
-Para REPASSE, a matriz confere a alternância de **Visual** sem recriar o tabuleiro nem modificar os registros da partida.
+A matriz verifica os 15 jogos sem seletor de aparência na seleção nem na partida. Em PACTO, SINTONIA e REPASSE, uma preferência Clássico antiga não impede o visual Atualizado; em Refúgio, uma preferência Normal antiga não impede Folhas. As outras configurações, as regras e os registros continuam independentes.
 
 A passagem pelos jogos em computador e celular emulado também confere o tratamento visual do Prumo.
 

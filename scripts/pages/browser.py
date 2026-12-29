@@ -608,6 +608,16 @@ def check_foz_tab_stop(page, base):
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
+    def open_selection_rules():
+        if page.locator('script[src="v5-selection.mjs"]').count():
+            disclosure = page.locator('.level-screen:visible .v5-rule-header').first
+            disclosure.wait_for()
+            if disclosure.get_attribute("aria-expanded") == "false":
+                disclosure.click()
+            assert disclosure.get_attribute("aria-expanded") == "true"
+        page.locator('.rules-preview:visible').first.wait_for()
+
+    open_selection_rules()
     example = page.locator('.rules-preview:visible').first
     marker = example.locator(".rp-tap").first
     example.scroll_into_view_if_needed()
@@ -634,6 +644,7 @@ def check_rules_example_motion(page, base, width):
     assert marker.evaluate("(el) => getComputedStyle(el).animationName") == "none"
 
     page.reload()
+    open_selection_rules()
     example.locator(".rp-reduced-note").wait_for()
     activate(settings)
     assert reduce.is_checked()
@@ -1068,6 +1079,10 @@ def check_site(browser, base, out, label):
             page.on("requestfailed", lambda req: errors.append(f"{req.failure} {req.url}")
                     if req.failure != "net::ERR_ABORTED" else None)
             if label == "pages":
+                # Uma instalação antiga pode ter preferências clássicas persistidas.
+                context.add_init_script("""for (const game of ['pacto','sintonia','repasse'])
+                    localStorage.setItem('intuicao.visual.'+game+'.v1', 'classic');
+                    localStorage.setItem('intuicao:refugio:skin:v1', 'normal');""")
                 # Na cópia de teste, desligue a origem antiga. No site real, observe
                 # as requisições sem interceptar: interceptação desativa o cache HTTP.
                 if urlsplit(base).hostname == "127.0.0.1":
@@ -1102,71 +1117,22 @@ def check_site(browser, base, out, label):
                 start, board = SCREENS[game]
                 button = page.locator(start + ":visible").first
                 button.wait_for()
+                if label == "pages":
+                    assert page.locator(".game-appearance-control, .refugio-skin-picker").count() == 0
                 capture(page, path / f"{game}-selecao.png")
                 button.click()
                 page.locator(board).wait_for()
-                if label == "pages" and game == "pacto":
-                    view = page.locator("#collection")
-                    appearance = view.get_by_role("combobox", name="Visual do jogo")
-                    assert appearance.input_value() == "updated"
-                    board_before = page.locator("#c-board").element_handle()
-                    saved_before = page.evaluate("Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.pacto.v1')")
-                    updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.grid-cell:not(.fixed)')).backgroundColor")
-                    appearance.select_option("classic")
-                    assert view.get_attribute("data-game-appearance") == "classic"
-                    assert page.locator(".table-shell-objective:visible").count() == 0
-                    assert page.locator("#c-board").evaluate("(board, before) => board === before", board_before)
-                    assert view.evaluate("el => getComputedStyle(el.querySelector('.grid-cell:not(.fixed)')).backgroundColor") != updated_style
-                    assert page.evaluate("Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.pacto.v1')") == saved_before
-                    assert page.evaluate("localStorage.getItem('intuicao.visual.pacto.v1')") == "classic"
-                    appearance.select_option("updated")
-                    assert view.get_attribute("data-game-appearance") == "updated"
-                if label == "pages" and game == "sintonia":
-                    view = page.locator("#sintonia")
-                    appearance = view.get_by_role("combobox", name="Visual do jogo")
-                    assert appearance.input_value() == "updated"
-                    board_before = page.locator("#s-boards").element_handle()
-                    # Capture o estado durante o change; o jogo também pode gravar metadados ao terminar de abrir.
-                    appearance.evaluate("""control => {
-                        const snapshot = () => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.sintonia.v1'));
-                        const parent = control.closest('label');
-                        parent.addEventListener('change', () => control.saveBeforeVisual = snapshot(), {capture: true, once: true});
-                        parent.addEventListener('change', () => control.saveAfterVisual = snapshot(), {once: true});
-                    }""")
-                    updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart")
-                    appearance.select_option("classic")
-                    assert view.get_attribute("data-game-appearance") == "classic"
-                    assert page.locator(".table-shell-objective:visible").count() == 0
-                    assert page.locator("#s-boards").evaluate("(board, before) => board === before", board_before)
-                    assert view.evaluate("el => getComputedStyle(el.querySelector('.s-command-row')).gridRowStart") != updated_style
-                    snapshots = appearance.evaluate("control => [control.saveBeforeVisual, control.saveAfterVisual]")
-                    assert snapshots[0] is not None and snapshots[0] == snapshots[1]
-                    assert page.evaluate("localStorage.getItem('intuicao.visual.sintonia.v1')") == "classic"
-                    appearance.select_option("updated")
-                    assert view.get_attribute("data-game-appearance") == "updated"
-                if label == "pages" and game == "repasse":
-                    view = page.locator("#repasse")
-                    appearance = view.get_by_role("combobox", name="Visual do jogo")
-                    assert appearance.input_value() == "updated"
-                    board_before = page.locator("#r-board").element_handle()
-                    # Capture o estado durante o change, separado da abertura da fase.
-                    appearance.evaluate("""control => {
-                        const snapshot = () => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key !== 'intuicao.visual.repasse.v1'));
-                        const parent = control.closest('label');
-                        parent.addEventListener('change', () => control.saveBeforeVisual = snapshot(), {capture: true, once: true});
-                        parent.addEventListener('change', () => control.saveAfterVisual = snapshot(), {once: true});
-                    }""")
-                    updated_style = view.evaluate("el => getComputedStyle(el.querySelector('.r-tutorial')).borderLeftWidth")
-                    appearance.select_option("classic")
-                    assert view.get_attribute("data-game-appearance") == "classic"
-                    assert page.locator(".table-shell-objective:visible").count() == 0
-                    assert page.locator("#r-board").evaluate("(board, before) => board === before", board_before)
-                    assert view.evaluate("el => getComputedStyle(el.querySelector('.r-tutorial')).borderLeftWidth") != updated_style
-                    snapshots = appearance.evaluate("control => [control.saveBeforeVisual, control.saveAfterVisual]")
-                    assert snapshots[0] is not None and snapshots[0] == snapshots[1]
-                    assert page.evaluate("localStorage.getItem('intuicao.visual.repasse.v1')") == "classic"
-                    appearance.select_option("updated")
-                    assert view.get_attribute("data-game-appearance") == "updated"
+                if label == "pages":
+                    # A aparência atual é única; opções históricas não podem reaparecer.
+                    assert page.locator('.game-appearance-control, .refugio-skin-picker').count() == 0
+                    assert page.get_by_role("combobox", name="Visual do jogo").count() == 0
+                    if game in {"pacto", "sintonia", "repasse"}:
+                        selector = "#collection" if game == "pacto" else "#" + game
+                        assert page.locator(selector).get_attribute("data-game-appearance") == "updated"
+                        assert page.evaluate("(game) => localStorage.getItem('intuicao.visual.'+game+'.v1')", game) == "classic"
+                    if game == "refugio":
+                        assert page.locator(".refugio-leaf-marker:visible").count() > 0
+                        assert page.evaluate("localStorage.getItem('intuicao:refugio:skin:v1')") == "normal"
                 table_objective = page.locator(".table-shell-objective:visible")
                 if label == "pages" and game not in {"light", "cut"}:
                     table_objective.wait_for()
@@ -1280,6 +1246,7 @@ def check_site(browser, base, out, label):
                 preferences = page.locator("#preferences-dialog")
                 preferences.wait_for()
                 assert "conquistas" not in preferences.inner_text().lower()
+                assert preferences.locator("[data-skin-options]").count() == 0
                 page.locator("[data-preferences-close]").click()
             if label == "pages":
                 # Nenhum atalho antigo deve reabrir uma campanha no catálogo oficial.

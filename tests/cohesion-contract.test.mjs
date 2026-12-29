@@ -28,11 +28,25 @@ test('home usa um único Todos e agrupa favoritos e recentes em Minha mesa', () 
   for (const kind of ['favorites', 'recent']) assert.match(desk, new RegExp(`data-library-filter="${kind}"`));
 });
 
-test('skin centralizada usa apenas botões reais sem copiar tabuleiros nem valores do estado', () => {
+test('configurações não oferecem alternância visual nem alteram o estado dos jogos', () => {
   const preferences = read('preferences-dialog.mjs');
-  assert.match(preferences, /querySelectorAll\('button\[data-refugio-skin\]'\)/);
-  assert.match(preferences, /original\.click\(\)/);
-  assert.doesNotMatch(preferences, /cloneNode|solutionState|applyAction|writeProgress|intuicao\.logica\.v1/);
+  assert.doesNotMatch(preferences, /data-skin-options|data-refugio-skin|cloneNode|solutionState|applyAction|writeProgress|intuicao\.logica\.v1/);
+  for (const setting of ['preferences-motion-title','preferences-sound-title','preferences-size-title','preferences-backup-title'])
+    assert(preferences.includes(setting), setting);
+});
+
+test('visual Atualizado ignora preferência histórica sem escrever no armazenamento', async () => {
+  const { createGameAppearance } = await import('../dist/game-appearance.mjs');
+  for (const game of ['pacto', 'sintonia', 'repasse']) {
+    const attributes = new Map();
+    const scope = { localStorage: { getItem() { throw Error('valor clássico inerte'); }, setItem() { throw Error('não gravar'); } } };
+    const host = { setAttribute: (key, value) => attributes.set(key, value), removeAttribute: key => attributes.delete(key) };
+    const appearance = createGameAppearance(host, game, scope);
+    appearance.mount({insertAdjacentHTML() { throw Error('não montar seletor'); }});
+    assert.equal(attributes.get('data-game-appearance'), 'updated');
+    appearance.leave();
+    assert(!attributes.has('data-game-appearance'));
+  }
 });
 
 test('preferências removem referências retiradas sem alterar o objeto recebido', () => {
