@@ -519,18 +519,28 @@ def check_foz_ignored_action(page, base, width):
     assert "foz 0 é fixa" in feedback.inner_text()
     assert page.locator("#lg-undo").is_disabled()
 
-    page.locator('[data-logic-tool="up"]').click()
-    top_row = board.locator('[data-cell="0"][aria-disabled="false"], [data-cell="1"][aria-disabled="false"]').first
-    if width < 500:
-        top_row.locator(".foz-focus").tap()
-    else:
-        top_row.focus()
-        page.keyboard.press("Enter")
-    assert "Não há canal" in feedback.inner_text()
-    assert page.locator("#lg-undo").is_disabled()
-
-    page.locator('[data-logic-tool="cycle"]').click()
-    top_row.locator(".foz-focus").click()
+    # A direção inexistente não é mais uma opção de interface: o ciclo visita
+    # somente os canais reais e volta ao vazio, sem alterar a foz fixa.
+    assert page.locator('#lg-tools button').count() == 0
+    data = page.evaluate("""async () => {
+      const {CAMPAIGN} = await import(new URL('logica/games/foz/campaign.mjs', document.baseURI));
+      const {neighborsFor} = await import(new URL('logica/games/foz/engine.mjs', document.baseURI));
+      const level = CAMPAIGN[0];
+      const index = [...Array(level.width * level.height).keys()].find(i => i !== level.root && neighborsFor(level,i).length);
+      return {index, neighbors:neighborsFor(level,index),width:level.width};
+    }""")
+    cell = board.locator(f'[data-cell="{data["index"]}"]')
+    original = cell.get_attribute("aria-label")
+    for neighbor in data["neighbors"]:
+        if width < 500:
+            cell.locator(".foz-focus").tap()
+        else:
+            cell.focus()
+            page.keyboard.press("Enter")
+        coord = chr(65 + neighbor % data["width"]) + str(neighbor // data["width"] + 1)
+        assert f"Seta para {coord}." in cell.get_attribute("aria-label")
+    cell.locator(".foz-focus").click()
+    assert cell.get_attribute("aria-label") == original
     assert feedback.inner_text() == ""
     assert page.locator("#lg-undo").is_enabled()
 

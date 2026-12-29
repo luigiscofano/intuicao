@@ -90,7 +90,7 @@ As faixas são editoriais e não foram calibradas com jogadores. Quantidade de c
 <details>
 <summary>Expandir Controles e conclusão</summary>
 
-Todas as fases estão disponíveis desde a seleção. Escolha uma ferramenta e toque/clique na casa ou peça. FOZ oferece setas diretas e alternância; RENOVO liga duas peças com dois cliques, e repetir a ligação a remove. Pinos indicam pistas fixas. Casas indecisas precisam ser resolvidas quando o jogo exige preencher a grade.
+Todas as fases estão disponíveis desde a seleção. Nas campanhas ativas, toque diretamente na casa ou peça. FOZ alterna os canais possíveis e volta ao vazio; REFÚGIO alterna livre, barreira e indecidida; RENOVO liga duas peças por toque nas pontas ou arraste. Toque no próprio trecho para apagá-lo. Pinos indicam pistas fixas. Casas indecisas precisam ser resolvidas quando o jogo exige preencher a grade.
 
 Tab percorre os controles; Enter ou espaço aciona o alvo focado. Desfazer usa Ctrl/⌘ Z; refazer usa Ctrl/⌘ Shift Z ou Ctrl/⌘ Y. Há botões de histórico, reinício, fase anterior/seguinte e retorno aos níveis. Algumas grades mantêm rolagem horizontal em telas estreitas para preservar a leitura.
 

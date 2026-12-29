@@ -10,7 +10,7 @@ export const GAME = {
     'Seguindo as setas, todos os pontos devem chegar à foz; não pode haver ciclo. Caminhos podem se juntar.',
     'Um número indica quantos trechos a gota percorre daquele ponto até a foz. Conte os trechos, não os pontos.'
   ],
-  instructions: 'Clique em um ponto para alternar a seta. Você também pode escolher uma direção ou limpar o ponto. As setas só usam os canais desenhados; a foz permanece fixa.'
+  instructions: 'Toque no ponto repetidamente para alternar as setas pelos canais disponíveis. Depois da última direção, o ponto fica sem seta e o ciclo reinicia. A foz permanece fixa.'
 };
 export { CAMPAIGN } from './campaign.mjs';
 export { initialState, applyAction, checkState, isStateValid, solutionState, toolsForLevel } from './engine.mjs';
@@ -26,7 +26,7 @@ export function describeIgnoredAction(level, { type, index, tool }) {
   const col = index % level.width + colStep;
   const neighbor = row * level.width + col;
   if (col < 0 || col >= level.width || !neighborsFor(level, index).includes(neighbor)) {
-    return 'Não há canal nessa direção. Escolha outra direção ou use Alternar seta.';
+    return 'Não há canal nessa direção. Toque no ponto para alternar entre os canais disponíveis.';
   }
   return ''; // Reaplicar a mesma seta não é inválido e não precisa de aviso.
 }

@@ -196,3 +196,7 @@ node --test tests/logica/refugio-visual-approved.test.mjs
 
 </details>
 
+
+## Interação direta
+
+Toque na casa para alternar livre, barreira e indecidida. O próximo toque volta ao estado livre. As pistas fixas e os marcos são preservados.

@@ -30,7 +30,7 @@ export const LOGIC_GAME_INFO = Object.freeze({
     "description": "Oriente os canais para que toda gota alcance a foz, respeitando o número de passos indicado nas pistas.",
     "summary": "Faça todos os caminhos de água chegarem à foz, o ponto marcado com 0.",
     "rules": [
-      "Toque em um ponto para escolher a seta, ou escolha uma direção na barra. A seta precisa apontar para um vizinho ligado por um canal.",
+      "Toque no ponto para alternar a seta entre os canais disponíveis; depois da última seta, ele volta ao vazio.",
       "Cada ponto tem uma seta, menos a foz 0. Seguindo as setas de qualquer ponto, você precisa chegar à foz.",
       "Os caminhos podem se juntar, mas não podem dar voltas sem saída.",
       "Os números mostram quantos trechos faltam até a foz. Conte os canais percorridos, não os pontos. Confira as pistas e confirme.",
@@ -43,7 +43,7 @@ export const LOGIC_GAME_INFO = Object.freeze({
     "description": "Separe os marcos em espaços livres, usando apenas barreiras que realmente separam dois refúgios.",
     "summary": "Separe o espaço em refúgios. Cada um precisa ter um único marco.",
     "rules": [
-      "Marque as casas como livres ou barreiras. Preserve as pistas fixas; os marcos são sempre casas livres.",
+      "Toque na casa para alternar livre, barreira e vazia. Preserve as pistas fixas; os marcos são sempre casas livres.",
       "Casas livres que se tocam pelos lados formam um refúgio. Cada refúgio precisa conter exatamente um marco.",
       "Cada casa de barreira deve tocar exatamente dois refúgios diferentes pelos lados. Tocar o mesmo refúgio duas vezes ainda conta como um só.",
       "Diagonais não ligam casas nem contam como contato. Complete a marcação e confirme.",
@@ -73,7 +73,7 @@ export const LOGIC_GAME_INFO = Object.freeze({
       "Cada botão deve se ligar a uma semente e a uma folha. Use todas as peças, uma única vez.",
       "As duas ligações do botão formam um L: uma horizontal e outra vertical. Cada trecho termina na primeira peça que encontra naquela direção.",
       "As linhas não podem cruzar, passar por outra peça nem ficar uma sobre a outra. Só as duas linhas do mesmo trio se encontram, no botão.",
-      "Trace uma ligação entre as peças ou toque nas duas pontas alinhadas. Você pode retirar um trecho tocando nas pontas novamente. Complete os trios e confirme.",
+      "Trace uma ligação entre as peças ou toque nas duas pontas alinhadas. Toque diretamente na linha para apagar apenas aquele trecho, ou toque nas pontas novamente. Complete os trios e confirme.",
     ],
     "purpose": "Praticar associação de parceiros, planejamento e leitura de conflitos geométricos. As sementes, os botões e as folhas também ilustram temas reais de biologia vegetal: a germinação, que dá início ao desenvolvimento de uma nova planta; as folhas, que realizam fotossíntese; e os botões florais, que podem se abrir em flores ligadas à reprodução. Esses elementos aproximam o raciocínio lógico da observação das plantas e convidam a reconhecer suas diferentes funções. As ligações do tabuleiro são uma metáfora visual: não representam a ordem de crescimento nem o transporte de água ou nutrientes de uma planta real.",
     "why": "Uma ligação pode consumir o parceiro de outro botão ou bloquear seu trecho. As escolhas simples precisam coexistir sem cruzamento."

@@ -80,17 +80,17 @@ class Target {
   removeEventListener(type,fn){this.listeners.set(type,(this.listeners.get(type)||[]).filter(f=>f!==fn));}
   emit(type,extra={}){const e={type,button:0,isPrimary:true,pointerId:1,pointerType:'mouse',cancelable:true,detail:1,preventDefault(){this.defaultPrevented=true;},stopImmediatePropagation(){this.stopped=true;},...extra};for(const fn of this.listeners.get(type)||[]){fn(e);if(e.stopped)break;}return e;}
 }
-function harness(pointerType='mouse'){
+function harness(pointerType='mouse', tapEnabled=false){
   const win=new Target();win.performance={now:()=>100};const doc=new Target();doc.defaultView=win;
   const host=new Target();host.ownerDocument=doc;const capture=new Set();host.setPointerCapture=id=>capture.add(id);host.hasPointerCapture=id=>capture.has(id);host.releasePointerCapture=id=>capture.delete(id);
   const overlay={innerHTML:''};let svg={isConnected:true,attrs:{},querySelector:()=>overlay,setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},getScreenCTM:()=>({inverse:()=>({})}),createSVGPoint(){return {x:0,y:0,matrixTransform(){return {x:this.x,y:this.y};}};}};
   host.contains=x=>x===svg && x.isConnected;
   let cells;const createCells=()=>Object.fromEntries([0,2,8].map(i=>[i,{dataset:{cell:String(i)},closest:s=>s==='[data-cell]'?cells[i]:svg}]));cells=createCells();
   const replaceBoard=()=>{svg.isConnected=false;svg={...svg,isConnected:true,attrs:{}};cells=createCells();};
-  let context={level,state:engine.initialState()};const commits=[]; const hints=[];
-  const input=createRenovoTraceInput(host,{window:win,getContext:()=>context,commit:(...args)=>{commits.push(args);svg.isConnected=false;},hint:x=>hints.push(x)});
+  let context={level,state:engine.initialState()};const commits=[]; const hints=[]; const taps=[];
+  const input=createRenovoTraceInput(host,{window:win,getContext:()=>context,commit:(...args)=>{commits.push(args);svg.isConnected=false;},tap:tapEnabled?index=>taps.push(index):undefined,hint:x=>hints.push(x)});
   const event=(type,index,extra={})=>{const p=typeof index==='number'?cellCenter(level,index):index;return (type==='pointerdown'||type==='click'||type==='lostpointercapture'?host:win).emit(type,{pointerType,target:cells[typeof index==='number'?index:0],clientX:p?.[0],clientY:p?.[1],...extra});};
-  return {win,doc,host,get svg(){return svg;},replaceBoard,overlay,capture,input,commits,hints,event,setContext:x=>context=x};
+  return {win,doc,host,get svg(){return svg;},replaceBoard,overlay,capture,input,commits,hints,taps,event,setContext:x=>context=x};
 }
 for(const type of ['mouse','touch','pen'])test(`independent pointer ${type}: full trace, capture, rerender, synthetic click and keyboard`,()=>{
   const h=harness(type);h.event('pointerdown',0);assert.equal(h.capture.size,0);h.event('pointermove',2);assert.equal(h.capture.size,1);assert.match(h.overlay.innerHTML,/path/);h.event('pointerup',8);
@@ -148,4 +148,27 @@ for(const moved of [false,true])test(`independent pointer: Escape remains cancel
   assert.equal(h.event('click',moved?2:0).stopped,true,'Holding after Escape must not reselect a piece');
   h.event('pointerdown',0);h.event('pointerup',0);
   assert.equal(h.event('click',0).stopped,undefined,'A new ordinary click remains usable');
+});
+
+test('touch: pointerup curto ativa uma única vez, inclusive depois de arraste sem click sintético',()=>{
+  const h=harness('touch',true);
+  h.event('pointerdown',0);h.event('pointermove',2);h.event('pointerup',2);
+  assert.equal(h.commits.length,1);
+  h.replaceBoard();
+  h.event('pointerdown',8,{pointerId:2});h.event('pointerup',8,{pointerId:2});
+  assert.deepEqual(h.taps,[8]);
+  assert.equal(h.event('click',8,{pointerId:2}).stopped,true);
+  h.event('pointerdown',2,{pointerId:3});h.event('pointerup',2,{pointerId:3});
+  assert.deepEqual(h.taps,[8,2]);
+  assert.equal(h.event('click',2,{pointerId:0}).stopped,true);
+  assert.equal(h.event('click',2,{detail:0}).stopped,undefined);
+});
+test('touch: cancelamento nem pointercancel viram seleção; mouse preserva click',()=>{
+  const h=harness('touch',true);
+  h.event('pointerdown',0);h.event('pointercancel',0);h.event('pointerup',0);
+  assert.deepEqual(h.taps,[]);assert.equal(h.event('click',0).stopped,true);
+  h.event('pointerdown',2,{pointerId:2});h.event('pointerup',2,{pointerId:2});
+  assert.deepEqual(h.taps,[2]);
+  const m=harness('mouse',true);m.event('pointerdown',0);m.event('pointerup',0);
+  assert.deepEqual(m.taps,[]);assert.equal(m.event('click',0).stopped,undefined);
 });

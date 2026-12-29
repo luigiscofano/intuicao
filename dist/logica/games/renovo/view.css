@@ -52,3 +52,8 @@
     grid-row: 2 !important;
   }
 }
+
+/* A linha permanece inteira e o foco desta ação tem contorno próprio. */
+.renovo-board [data-renovo-link]{cursor:pointer;touch-action:none;}
+.renovo-board [data-renovo-link]:focus-visible{outline:none;}
+.renovo-board [data-renovo-link]:focus-visible .renovo-link-hit{stroke:#73965e;stroke-opacity:.42;}
