@@ -166,7 +166,7 @@ A validação de seleção em `scripts/pages/v5_browser.py` verifica os seis car
 
 ## Interações individuais diretas
 
-`scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção.
+`scripts/pages/individual_direct_browser.py` abre os oito jogos individuais em 320/390/1366 web e 390 PWA, verificando os ciclos, remoção de segmentos de Renovo, histórico, teclado/toque e regras existentes. A suíte legado `scripts/pages/browser.py` verifica foz fixa e o ciclo entre canais disponíveis, sem botões de direção. Corte certo usa apenas as alças do tabuleiro, com ensaios de teclado fino, arraste, reinício, curvas e vitória sem painel técnico.
 
 - Retorno elástico: `node --test tests/scroll-bounce.test.mjs` e `python scripts/pages/scroll_bounce_browser.py ENDERECO` verificam ambos os limites, gesto real, rolagem programática, barra fixa e movimento reduzido.
 

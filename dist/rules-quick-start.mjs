@@ -10,7 +10,7 @@ export const QUICK_START = {
   ], 'O espelho faz a luz virar e alcançar o alvo.', ['Veja a fonte e o alvo', 'Gire e dispare', 'O raio chega ao alvo']),
   cut: guide('Deixe a porcentagem pedida da figura no lado roxo.', [
     'Leia a meta: 50% significa metade da área preenchida.',
-    'Mova a linha ou curva. Buracos e espaços vazios não contam.',
+    'Arraste a alça da linha ou curva. Buracos e espaços vazios não contam.',
     'Confirme sua estimativa. A margem aceita é de 3 pontos percentuais.'
   ], 'A meta é 50%: mover o corte ao centro divide o retângulo ao meio.', ['A área roxa é 25%', 'Mova o corte', 'Agora são 50%']),
   elo: guide('Forme um único circuito fechado, com um ponto em cada região.', [

@@ -69,7 +69,7 @@ export const RULE_EXAMPLES = {
   cut: {
     steps: [
       'A meta indica quanto da área preenchida deve ficar no lado roxo: 50% significa metade.',
-      'Ajuste a linha ou curva. No Desafio básico, mova na direção da seta; buracos e recortes vazios não entram na conta.',
+      'Arraste a alça na direção da seta para mover a linha ou curva. Buracos e recortes vazios não entram na conta.',
       'Confirme quando chegar à meta. A margem é de 3 pontos percentuais para mais ou para menos: 50% aceita de 47% a 53%.',
     ],
     svg: panels(

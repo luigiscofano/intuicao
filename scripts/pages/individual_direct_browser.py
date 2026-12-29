@@ -28,6 +28,114 @@ def win(page,game):
         assert page.locator('#s-arrived').inner_text()=='2 / 2'
     elif game=='repasse':page.locator('#r-status').filter(has_text='Todas as peças retiradas e todas as metas exatas').wait_for()
 
+def cut_panel_hidden(page):
+    assert page.locator('#level-notes').is_hidden()
+    assert page.locator('#level-notes').evaluate('n=>n.inert')
+    assert page.locator('#cut-mode-basic,#cut-mode-advanced,#cut-control-panel input,#toggle-controls,#advanced-controls').filter(visible=True).count()==0
+
+def cut_open(page,root,w,app,index):
+    page.goto(root+('?app=1' if app else ''),wait_until='domcontentloaded')
+    act(page,page.locator('.games [data-game=cut]'),w)
+    screen=page.locator('.level-screen:visible').first
+    tile=screen.locator(f'.level-tile[data-level="{index}"]')
+    tile.wait_for(state='attached')
+    toggle=screen.locator('.v5-level-band').filter(has=page.locator(f'.level-tile[data-level="{index}"]')).locator('.v5-group-toggle')
+    toggle.wait_for()
+    if tile.is_hidden():act(page,toggle,w)
+    act(page,tile,w)
+    page.locator('#scene:visible .cut-grip').first.wait_for()
+    cut_panel_hidden(page)
+
+def cut_drag(page,w,grip,dx,dy):
+    grip.scroll_into_view_if_needed()
+    coords=grip.evaluate("""(el,d)=>{
+      const m=el.getScreenCTM();
+      return [new DOMPoint(0,0).matrixTransform(m),new DOMPoint(d[0],d[1]).matrixTransform(m)].map(p=>[p.x,p.y]);
+    }""",[dx,dy])
+    (x1,y1),(x2,y2)=coords
+    if w<500:
+        cdp=page.context.new_cdp_session(page)
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x1,'y':y1}]})
+        for t in [0.25,0.5,0.75,1]:
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x1+(x2-x1)*t,'y':y1+(y2-y1)*t}]})
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    else:
+        page.mouse.move(x1,y1);page.mouse.down();page.mouse.move(x2,y2,steps=8);page.mouse.up()
+
+def cut_other_levels(page,root,w,app,output,name):
+    # Fases 7 (curva inicial), 46 (fauna) e 80 (Modo Sábio) resolvidas
+    # por arraste real; os certificados são lidos apenas pelo teste.
+    import math
+    for index in (6,45,79):
+        cut_open(page,root,w,app,index)
+        level=page.evaluate("""async index=>{const {cutLevels}=await import(new URL('cut-campaign.mjs',document.baseURI));return cutLevels[index]}""",index)
+        grip=page.locator('#scene [data-item=basic-cut]')
+        initial=float(page.locator('#basicTravel').input_value())
+        direction=math.radians(level['basicDirection'])
+        if index==6 and w<500:
+            # Dois passos distintos: o primeiro toque depois do arraste
+            # desfaz só o último; Enter imediatamente depois desfaz o primeiro.
+            grip.press('ArrowRight')
+            cut_drag(page,w,grip,math.cos(direction)*15,math.sin(direction)*15)
+            act(page,page.locator('#undo'),w)
+            assert abs(float(page.locator('#basicTravel').input_value())-initial-1)<0.000001
+            page.locator('#undo').press('Enter')
+            assert abs(float(page.locator('#basicTravel').input_value())-initial)<0.000001
+        delta=level['certificate']['travel']-initial
+        cut_drag(page,w,grip,math.cos(direction)*delta,math.sin(direction)*delta)
+        reached=float(page.locator('#basicTravel').input_value())
+        assert abs(reached-level['certificate']['travel'])<5,(index,reached,level['certificate']['travel'])
+        assert page.locator('#undo').is_enabled()
+        act(page,page.locator('#undo'),w)
+        assert abs(float(page.locator('#basicTravel').input_value())-initial)<0.000001
+        page.locator('.v8-more:visible summary').click()
+        act(page,page.locator('#redo'),w)
+        assert abs(float(page.locator('#basicTravel').input_value())-reached)<0.000001
+        act(page,page.locator('#reset'),w)
+        act(page,page.locator('#restart-original-cancel'),w)
+        assert abs(float(page.locator('#basicTravel').input_value())-reached)<0.000001
+        act(page,page.locator('#reset'),w)
+        act(page,page.locator('#restart-original-confirm'),w)
+        assert abs(float(page.locator('#basicTravel').input_value())-initial)<0.000001
+        cut_drag(page,w,grip,math.cos(direction)*delta,math.sin(direction)*delta)
+        act(page,page.locator('#confirm'),w)
+        page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
+        cut_panel_hidden(page)
+        page.screenshot(path=output/f'{name}-cut-fase-{index+1}.png')
+        print('Corte direto:',name,index+1,'vitória por arraste',flush=True)
+    # Simule somente uma tentativa avançada válida previamente gravada, usada
+    # como fixture. O jogador continua a partir dela e confirma pelo tabuleiro.
+    fixture=page.evaluate("""async()=>{const {cutLevels}=await import(new URL('cut-campaign.mjs',document.baseURI));const {basicCutState}=await import(new URL('curves.mjs',document.baseURI));const key='intuicao.campaign.original.v1',data=JSON.parse(localStorage.getItem(key));const id='cut:'+cutLevels[0].id;const state=basicCutState(cutLevels[0]);data[id]={...data[id],cutMode:'advanced',state,cutDrafts:{basic:state,advanced:state}};return data;}""")
+    # A saída da partida grava o estado atual. Instale o fixture somente no
+    # início do novo documento, antes de app.mjs ler a tentativa antiga.
+    page.add_init_script("""(()=>{if(!sessionStorage.getItem('qa-cut-advanced-loaded')){sessionStorage.setItem('qa-cut-advanced-loaded','1');localStorage.setItem('intuicao.campaign.original.v1',JSON.stringify("""+json.dumps(fixture)+"""));}})()""")
+    cut_open(page,root,w,app,0)
+    for id in ('move-curve','rotate-curve','cut'):
+        page.locator(f'#scene [data-item={id}]').wait_for()
+    move=page.locator('#scene [data-item=move-curve]')
+    move.press('ArrowRight');assert page.locator('#undo').is_enabled()
+    act(page,page.locator('#undo'),w)
+    rotate=page.locator('#scene [data-item=rotate-curve]')
+    rotate.press('ArrowRight');assert page.locator('#undo').is_enabled()
+    act(page,page.locator('#undo'),w)
+    delta=-82.8
+    cut_drag(page,w,page.locator('#scene [data-item=cut]'),delta,0)
+    act(page,page.locator('#confirm'),w)
+    page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
+    page.screenshot(path=output/f'{name}-cut-avancado-salvo.png')
+    # Modo Sem Parar: alças livres e opções próprias continuam disponíveis.
+    page.goto(root+('?app=1' if app else ''),wait_until='domcontentloaded')
+    act(page,page.locator('.games [data-game=cut]'),w)
+    act(page,page.locator('#selection-free:visible'),w)
+    page.locator('#scene [data-item=move-curve]').wait_for()
+    cut_panel_hidden(page)
+    assert page.locator('#original-endless').is_visible()
+    page.locator('#scene [data-item=move-curve]').press('Shift+ArrowRight')
+    assert page.locator('#undo').is_enabled()
+    act(page,page.locator('#undo'),w)
+    page.screenshot(path=output/f'{name}-cut-sem-parar.png')
+    print('Corte direto:',name,'modo avançado salvo e Sem Parar OK',flush=True)
+
 def check(page,root,game,w,app,output,name):
     open_game(page,root,game,app)
     if game=='light':
@@ -35,8 +143,15 @@ def check(page,root,game,w,app,output,name):
         for _ in range(31): mirror.press('ArrowRight')
         act(page,page.get_by_role('button',name='Disparar raios',exact=True),w);win(page,game)
     elif game=='cut':
+        assert page.locator('#level-notes').is_hidden()
+        assert page.locator('#cut-mode-basic,#cut-mode-advanced,#cut-control-panel input').filter(visible=True).count()==0
         grip=page.locator('#scene .cut-grip:visible').first
         first=grip.get_attribute('aria-label')
+        original=float(page.locator('#basicTravel').input_value())
+        grip.press('Shift+ArrowRight')
+        assert abs(float(page.locator('#basicTravel').input_value())-original-0.1)<0.000001
+        act(page,page.locator('#undo'),w)
+        assert abs(float(page.locator('#basicTravel').input_value())-original)<0.000001
         grip.press('ArrowRight')
         assert page.locator('#undo').is_enabled()
         act(page,page.locator('#undo'),w)
@@ -45,6 +160,8 @@ def check(page,root,game,w,app,output,name):
         for _ in range(83):grip.press('ArrowLeft')
         act(page,page.locator('#confirm'),w)
         page.locator('#feedback').filter(has_text='Corte encontrado!').wait_for()
+        page.screenshot(path=output/f'{name}-cut-fase-1.png')
+        cut_other_levels(page,root,w,app,output,name)
     elif game=='pacto':
         level=page.evaluate("async()=>{const {PACTO_LEVELS}=await import(new URL('pacto-campaign.mjs',document.baseURI));return PACTO_LEVELS[0]}")
         i=level['clues'].index(-1)

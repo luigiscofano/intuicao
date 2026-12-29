@@ -82,7 +82,8 @@ body.approved-game-view #main .viewport-game .rules-card:not(.endless-panel) sum
 body.approved-game-view #main .viewport-game .rules-card:not(.endless-panel) summary::before { margin:0 6px 0 0; }
 body.approved-game-view #main .viewport-game .approved-play-surface > .stage-top { display:none; }
 /* Corte: os ajustes numéricos continuam visíveis, sem os parágrafos duplicados. */
-body.approved-game-view #main .viewport-game #level-notes { display:flex; flex-direction:column; gap:4px; padding:4px; }
+body.approved-game-view #main .viewport-game #level-notes[hidden] { display:none!important; }
+body.approved-game-view #main .viewport-game #level-notes:not([hidden]) { display:flex; flex-direction:column; gap:4px; padding:4px; }
 body.approved-game-view #main .viewport-game .cut-mode-tabs { padding:2px; margin:0; gap:4px; }
 body.approved-game-view #main .viewport-game .cut-mode-tabs button { min-height:44px; padding:5px; }
 body.approved-game-view #main .viewport-game .cut-basic-panel { padding:5px 8px; }

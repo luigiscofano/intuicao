@@ -34,7 +34,7 @@ Quando o tabuleiro é redesenhado, o leitor de tela só recebe um novo aviso se 
 <summary>Expandir Como começar</summary>
 
 1. Leia a meta: 50% significa metade da área preenchida.
-2. Mova a linha ou curva. Buracos e espaços vazios não contam.
+2. Arraste a alça da linha ou curva. Buracos e espaços vazios não contam.
 3. Confirme sua estimativa. A margem aceita é de 3 pontos percentuais.
 
 
@@ -47,7 +47,7 @@ Quando o tabuleiro é redesenhado, o leitor de tela só recebe um novo aviso se 
 
 1. Confira a meta. Mova a linha ou ajuste a curva para mudar o tamanho da parte roxa.
 2. Conte só a parte preenchida da figura. Buracos e espaços vazios não entram na conta.
-3. No Desafio básico, mova o corte na direção da seta. Use Controles da curva para os outros ajustes disponíveis, sem trocar o tipo de curva da fase.
+3. Na campanha, arraste a alça na direção da seta; Tab e as setas também ajustam o corte (Shift para precisão de 0,1 unidade). No Sem Parar e nas tentativas avançadas gravadas, as alças de mover, girar e deslizar continuam no tabuleiro. Não há abas ou campos técnicos expostos.
 4. Confirme sua resposta. A margem aceita é de 3 pontos percentuais para mais ou para menos: uma meta de 50% aceita de 47% a 53%.
 
 
