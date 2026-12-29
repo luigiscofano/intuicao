@@ -4,6 +4,30 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+def check_emblems(cards, width):
+    emblems = cards.evaluate_all(r"""async nodes => Promise.all(nodes.map(async card => {
+        const icon=card.querySelector('.game-nav-icon');
+        const style=getComputedStyle(icon,'::after');
+        const url=style.backgroundImage.match(/^url\("(.+)"\)$/)?.[1];
+        const response=url ? await fetch(url) : null;
+        const rect=icon.getBoundingClientRect();
+        const label=[...card.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+        const range=document.createRange();range.selectNodeContents(label);
+        const text=range.getBoundingClientRect();
+        const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+        const controls=[card.nextElementSibling,card.nextElementSibling?.nextElementSibling]
+            .filter(el=>el?.classList.contains('game-info-nav')&&el.getClientRects().length);
+        return {url, valid:response?.ok && (await response.text()).startsWith('<svg'),
+                width:rect.width,height:rect.height,
+                overlaps:overlaps(rect,text)||controls.some(el=>overlaps(rect,el.getBoundingClientRect())||
+                    overlaps(text,el.getBoundingClientRect())||
+                    overlaps(card.querySelector('small:not(.game-card-progress)').getBoundingClientRect(),el.getBoundingClientRect()))};
+    }))""")
+    assert len({icon["url"] for icon in emblems}) == 15
+    assert all(icon["valid"] and "/game-emblems-v4/" in icon["url"] for icon in emblems), emblems
+    assert not any(icon["overlaps"] for icon in emblems), emblems
+    assert all(icon["width"] == icon["height"] == (64 if width < 761 else 74) for icon in emblems), emblems
+
 def run(browser, root, output):
     for width, height in [(390, 844), (1366, 768)]:
         with browser.new_context(viewport={"width": width, "height": height},
@@ -17,6 +41,7 @@ def run(browser, root, output):
             assert cards.count() == 15
             assert cards.locator(".game-nav-icon svg").count() == 15
             assert cards.locator("img").count() == 0
+            check_emblems(cards, width)
             sizes = cards.evaluate_all("nodes=>nodes.map(n=>[n.offsetWidth,n.offsetHeight])")
             assert all(size == sizes[0] for size in sizes), sizes
             page.evaluate("window.scrollTo(0,0)")
@@ -48,13 +73,14 @@ def run(browser, root, output):
                 context.set_offline(True)
                 page.goto(root + "?app=1", wait_until="networkidle")
                 assert cards.count() == 15
+                check_emblems(cards, width)
                 assert page.evaluate("localStorage.getItem('app-v2-smoke')") == "ok"
                 page.locator(".games [data-game=cut]").click()
                 assert page.locator("#selection-title").is_visible()
                 page.goto(root + "pulso/", wait_until="networkidle")
                 assert cards.count() == 15
             assert not errors, errors
-    print("PWA: 15 jogos e pictogramas preservados; navegação real, cache offline, rotas e desktop/mobile conferidos.")
+    print("PWA: 15 jogos e emblemas V4 conferidos; navegação real, cache offline, rotas e desktop/mobile conferidos.")
 
 if __name__ == "__main__":
     output = Path(sys.argv[2])

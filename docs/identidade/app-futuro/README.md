@@ -50,4 +50,4 @@ O PNG é uma referência visual aprovada, **não um pacote final de ícones iOS/
 
 ## Versão web instalável
 
-O SVG do favicon permanece intacto. A PWA usa exportações derivadas desse mesmo recurso em [manifesto do aplicativo](../../../dist/manifest.webmanifest): 180, 192 e 512 pixels e uma versão maskable de 512 pixels com fundo claro e espaço seguro. Os pictogramas antigos de cada jogo continuam no catálogo; a futura arte individual requer aprovação separada. A matriz original aprovada deste documento não foi alterada. Isso não é um pacote nativo de loja nem comprova instalação em aparelho físico.
+O SVG do favicon permanece intacto. A PWA usa exportações derivadas desse mesmo recurso em [manifesto do aplicativo](../../../dist/manifest.webmanifest): 180, 192 e 512 pixels e uma versão maskable de 512 pixels com fundo claro e espaço seguro. Os quinze emblemas V4, aprovados em 29/12/2026, passaram a identificar os cartões; o ícone de instalação e a marca permanecem iguais. A matriz original aprovada deste documento não foi alterada. Isso não é um pacote nativo de loja nem comprova instalação em aparelho físico.

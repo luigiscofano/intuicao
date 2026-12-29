@@ -109,7 +109,7 @@ body.board-first #main .approved-game-section>.table-shell-objective{max-width:7
 body.board-first #main .viewport-game .approved-workspace.approved-workspace{margin-top:5px!important}
 @media(max-width:760px){body.board-first #main>.library-heading-row{padding:6px 0!important}body.board-first #main .approved-game-section>.lab-heading{padding:10px!important}}
 
-/* A caixa de cada ícone reserva o espaço da futura arte aprovada. O pictograma SVG atual permanece intacto. */
+/* Emblemas V4 aprovados, na mesma caixa dos pictogramas. O SVG anterior fica como fallback. */
 #main>.games>button.has-game-nav-icon>.game-nav-icon {
   position:static!important; display:grid!important; place-items:center;
   width:74px!important;height:74px!important; flex:none; align-self:flex-start;
@@ -127,4 +127,36 @@ body.board-first #main .viewport-game .approved-workspace.approved-workspace{mar
 @media(max-width:720px), (display-mode:standalone) {
  body.app-mode:not(.approved-game-view) .app-dock {background:#fffdf5;border-color:#d8cfb9;}
  .app-dock button[aria-pressed=true] {background:#dce8d3;color:#254633;}
+}
+
+#main>.games>button[data-game="light"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/light.svg"); }
+#main>.games>button[data-game="cut"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/cut.svg"); }
+#main>.games>button[data-collection="pacto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/pacto.svg"); }
+#main>.games>button[data-sintonia="sintonia"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/sintonia.svg"); }
+#main>.games>button[data-repasse="repasse"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/repasse.svg"); }
+#main>.games>button[data-logic="foz"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/foz.svg"); }
+#main>.games>button[data-logic="refugio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/refugio.svg"); }
+#main>.games>button[data-logic="renovo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/renovo.svg"); }
+#main>.games>button[data-collection="desvio"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/desvio.svg"); }
+#main>.games>button[data-broto="broto"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/broto.svg"); }
+#main>.games>button[data-cerco="cerco"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/cerco.svg"); }
+#main>.games>button[data-versus="mosaico"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/mosaico.svg"); }
+#main>.games>button[data-versus="quinhao"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/quinhao.svg"); }
+#main>.games>button[data-versus="estalo"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/estalo.svg"); }
+#main>.games>button[data-versus="acorde"]>.game-nav-icon { --game-emblem:url("platform-assets/game-emblems-v4/acorde.svg"); }
+#main>.games>button.has-game-nav-icon>.game-nav-icon {
+  position:relative!important; inset:auto!important; background:transparent; border:0; margin-bottom:5px;
+  box-shadow:0 3px 0 #26463322;
+}
+#main>.games>button.has-game-nav-icon>.game-nav-icon::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:var(--game-emblem,none) center/contain no-repeat;
+  pointer-events:none;
+}
+
+/* No desktop, reserve a faixa do atalho de informações para não encobrir descrições longas. */
+@media (min-width:761px) {
+  #main>.games>button.has-game-nav-icon small:not(.game-card-progress) {
+    max-width:calc(100% - 44px)!important;
+  }
 }

@@ -112,7 +112,7 @@ O catálogo reúne **Todos**, **Visuais e espaciais**, **Lógica** e **Duelos** 
 
 Nos jogos com o visual atualizado, a mesa traz o objetivo perto do tabuleiro. Em telas estreitas, as ações ficam abaixo, inclusive em janelas baixas, sem dividir a largura do tabuleiro. Reflexos e Corte Certo preservam suas composições; o modo Clássico de Pacto, Sintonia e Repasse fica fora desse acabamento.
 
-Cada cartão tem um ícone ilustrado e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
+Cada cartão tem um emblema vetorial V4 aprovado, no mesmo espaço da arte anterior, e uma descrição curta. Clique ou toque no próprio cartão para abrir o jogo e na estrela para favoritar em **Minha mesa**. No computador, o ícone **i** abre as informações sem iniciar uma partida; no celular, as instruções ficam disponíveis após abrir o jogo.
 
 ![Biblioteca real com os 19 jogos em suas categorias](docs/imagens/galeria-atual/home.png)
 

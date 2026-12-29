@@ -58,3 +58,7 @@ As 11 imagens ilustrativas dos jogos permanecem no README. O repositório foi to
 ## Exportações para o aplicativo web
 
 Os quatro PNGs de instalação reutilizam a composição do favicon já aprovado, sem introduzir novas artes dos jogos. Os caminhos e hashes individuais constam do inventário; a origem e os direitos reservados permanecem os mesmos. A exportação maskable adiciona apenas fundo e área de segurança.
+
+## Emblemas V4
+
+Os quinze SVGs do catálogo foram aprovados expressamente em 29/12/2026 e preservados sem alteração. Seus caminhos e hashes individuais constam do inventário e são conferidos por teste. Aplicam-se os direitos reservados dos elementos visuais do projeto.
