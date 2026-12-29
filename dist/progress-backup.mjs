@@ -11,6 +11,7 @@ const MAX_RECORD_BYTES = 8 * 1024 * 1024;
 const STORAGE_VERSIONS = Object.freeze({
   "intuicao.approved-attempts.v1": [1],
   "intuicao.missions.v1": [1],
+  "intuicao.daily-archive.v1": [1],
   "intuicao.versus.v1": [1],
   "intuicao.logica.v1": [1],
   "intuicao.broto.v1": [1],
@@ -25,6 +26,7 @@ const STORAGE_VERSIONS = Object.freeze({
 export const PROGRESS_KEYS = Object.freeze([
   "intuicao.approved-attempts.v1",
   "intuicao.missions.v1",
+  "intuicao.daily-archive.v1",
   "intuicao.versus.v1",
   "intuicao.logica.v1",
   "intuicao.advanced-hidden",

@@ -1,4 +1,5 @@
 import { boardCornerClasses } from "../board-corners.mjs";
+import { saveDailyCampaign, dailyCampaignSession, resolveCampaignDaily, requestedDailyDay, validDay, dateLabel, recordDailyCompletion } from '../daily-archive.mjs';
 import { createGameAppearance } from "../game-appearance.mjs";
 import { boardCornerMarkup } from '../logica/board-signature.mjs';
 import { levelCompletionState } from "../level-completion-state.mjs";
@@ -45,7 +46,7 @@ export {
 import { ANIMAL_SPRITES, ANIMAL_NAMES, resolveAnimalRoster } from './animal-roster.mjs';
 import { createRestartConfirmation } from '../restart-confirmation.mjs';
 import { createResultMotion } from '../result-motion.mjs';
-import { dailyIndex, recordEvent } from '../collection-state.mjs';
+import { recordEvent } from '../collection-state.mjs';
 
 // Milestones describe this campaign only. Endless receives learned mechanic names,
 // never ordinal thresholds from an archived campaign.
@@ -348,7 +349,7 @@ export function initSintonia({ hideOtherGames }) {
     mode = 'campaign',
     index = 0,
     screen = 'selection',
-    daily = false;
+    daily = false, dailyDay = null;
   // Cosmetic identities stay separate from the certified level and history.
   let animalRoster = [],
     accessoryPalette = 'C';
@@ -406,7 +407,10 @@ export function initSintonia({ hideOtherGames }) {
         ...serializeSintoniaSession(session), animalRoster: animalRoster.slice(),
         movementMission: serializeMovementAttempt(missionAttempt, { session, definition: sintoniaDefinitionKey(level) }),
       };
-      if (mode === 'campaign' || mode === 'archive') {
+      if (mode==='campaign' && daily && dailyDay) {
+        saveDailyCampaign('sintonia',dailyDay,level.id,saved,isWon(level,current()));
+        return;
+      } else if (mode === 'campaign' || mode === 'archive') {
         for (const record of Object.values(data.archivedAttempts)) {
           if (
             record.source === 'campaign.sessions' &&
@@ -566,11 +570,11 @@ export function initSintonia({ hideOtherGames }) {
             data.campaign.sessions[data.campaign.lastId],
           ),
         );
-    $('s-daily').onclick = () =>
-      startCampaign(
-        dailyIndex('sintonia', new Date().toLocaleDateString('sv-SE'), CAMPAIGN.length),
-        true,
-      );
+    $('s-daily').onclick = event => {
+      const day = requestedDailyDay('sintonia',event);
+      const challenge=day && resolveCampaignDaily('sintonia',day,CAMPAIGN,{pin:true});
+      if (challenge) startCampaign(challenge.index,true,day);
+    };
     $('s-endless-entry').onclick = () =>
       endlessSaved ? resumeEndless() : newEndless(bounded(data.endless?.startDifficulty, 0, 5));
     appearance.mount($('s-selection-title'), "afterend");
@@ -580,12 +584,14 @@ export function initSintonia({ hideOtherGames }) {
   }
 
   // Localiza a fase da campanha e inicia sua sessão.
-  function startCampaign(next, dailyChallenge = false) {
+  function startCampaign(next, dailyChallenge = false, selectedDay = null) {
     if (!CAMPAIGN[next]) return;
     save();
     cancelGeneration();
     index = next;
     daily = dailyChallenge;
+    dailyDay = dailyChallenge && validDay(selectedDay) ? selectedDay : null;
+    if(dailyDay){start(CAMPAIGN[next],{mode:'campaign',saved:dailyCampaignSession('sintonia',dailyDay,CAMPAIGN[next].id)});return;}
     const attempt = resolveSintoniaCampaignAttempt(
       CAMPAIGN[next],
       data.campaign.sessions[CAMPAIGN[next].id],
@@ -600,6 +606,7 @@ export function initSintonia({ hideOtherGames }) {
         onConfirm: () => {
           index = next;
           daily = dailyChallenge;
+          dailyDay = dailyChallenge && validDay(selectedDay) ? selectedDay : null;
           start(CAMPAIGN[next], {
             mode: 'campaign',
             fresh: true,
@@ -653,7 +660,7 @@ export function initSintonia({ hideOtherGames }) {
         ...(level.mechanics ?? []).filter((id) => id in MECHANIC_TEXT),
       ]),
     ];
-    data.lastView = { active: true, screen, mode };
+    if(!daily || !dailyDay)data.lastView = { active: true, screen, mode };
     message =
       notice || (isWon(level, current()) ? 'Todos os animais estão nos seus destinos.' : '');
     log('level-start', { resumed: session.cursor > 0 });
@@ -868,6 +875,7 @@ export function initSintonia({ hideOtherGames }) {
   // Registra a conclusão da fase e atualiza o progresso.
   function recordWin() {
     if (!isWon(level, current())) return;
+    if (mode === 'campaign' && daily && dailyDay) {recordDailyCompletion('sintonia',dailyDay,level.id);return;}
     if (mode === 'campaign' || mode === 'archive') {
       const currentDefinition = CAMPAIGN.find((item) => item.id === level.id);
       const archived = !currentDefinition || isRetainedSintoniaAttempt(level, currentDefinition);
@@ -950,7 +958,7 @@ export function initSintonia({ hideOtherGames }) {
     observeMovement(missionAttempt, { cursor: session.cursor, human: !assisted && !silent, baton: sintoniaBatonPass(level, before, result.transition) });
     const certificate = CAMPAIGN.find((item) => item.id === level.id)?.certificate;
     const minimum = certificate?.optimal === true && certificate?.replayed === true && certificate?.rulesVersion === RULES_VERSION && certificate?.method === 'breadth-first-witness-and-engine-replay' ? certificate.commands : null;
-    recordMissionUnlocks(finishMovement(missionAttempt, { game: 'sintonia', won: result.transition.won, cursor: session.cursor, levelId: level.id, provenMinimum: minimum }));
+    if (!daily) recordMissionUnlocks(finishMovement(missionAttempt, { game: 'sintonia', won: result.transition.won, cursor: session.cursor, levelId: level.id, provenMinimum: minimum }));
     log('move', { direction, moves: session.cursor });
     if (result.transition.won) recordWin();
     else save();
@@ -1211,7 +1219,7 @@ export function initSintonia({ hideOtherGames }) {
       if (delta > 0) nextEndless();
       return;
     }
-    if (mode !== 'campaign') return;
+    if (mode !== 'campaign' || daily) return;
     const next = index + delta;
     if (next >= 0 && next < CAMPAIGN.length) startCampaign(next);
   }
@@ -1221,7 +1229,7 @@ export function initSintonia({ hideOtherGames }) {
     const won = isWon(level, current());
     const retryVisible = $('s-motion')?.dataset.outcome === 'loss';
     motion?.clear();
-    host.innerHTML = `<div class="collection-lab lab sintonia-lab"><button id="s-back" class="quiet">← Seleção de níveis</button><div class="lab-heading"><div><p id="s-kicker" class="eyebrow">${mode === 'endless' ? `Modo Sem Parar · DESAFIO ${data.endless.number} · ${data.endless.solved} CONCLUÍDOS` : mode === 'custom' ? 'EDITOR · FASE PERSONALIZADA' : mode === 'archive' ? 'ARQUIVO · TENTATIVA PRESERVADA' : 'EXPERIMENTO 04'}</p><h2 id="s-title" tabindex="-1">SINTONIA ·</h2><p class="s-level-name">${esc(mode === 'campaign' ? campaignLevelName('sintonia', level) : (level.name ?? 'Um comando, vários caminhos'))} <span>${esc(difficultyName(level.difficulty))} · ${level.boards.length} animais</span></p></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="s-mode-campaign" aria-pressed="${mode !== 'endless'}">Desafios</button><button id="s-mode-endless" aria-pressed="${mode === 'endless'}">Modo Sem Parar</button></div></div>${mode === 'endless' ? endlessControls() : ''}<div class="collection-workspace s-workspace ${rulesOpen ? 'rules-open' : ''} ${advanced ? '' : 'closed'}"><div class="collection-surface experiment s-surface"><div class="stage-top">${mode === 'campaign' ? `<div class="level-stepper"><span id="s-stage-label" data-campaign-level-name="${esc(campaignLevelName('sintonia', level))}">${daily ? 'DESAFIO DO DIA' : 'DESAFIO'} ${shortNumber(index + 1)} / 80</span></div>` : ''}<div class="stage-tools"><button id="s-undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶</button><button id="s-redo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">↷</button><button id="s-reset" class="action-reset">↺ Reiniciar</button><details id="s-rules-panel" class="rules-card" ${rulesOpen ? 'open' : ''}><summary aria-controls="s-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details><button id="s-advanced-toggle" aria-expanded="${advanced}" aria-controls="s-advanced">${advanced ? 'Ocultar' : 'Mostrar'} opções avançadas</button></div></div><p class="s-mission">${esc(lessonText(level))}</p>${unknown.length ? `<details class="s-new-rule" open><summary>Uma ideia para experimentar: ${unknown.map((id) => esc(MECHANIC_TEXT[id][0])).join(' · ')}</summary>${unknown.map((id) => `<p>${esc(MECHANIC_TEXT[id][1])}</p>`).join('')}</details>` : ''}<div class="board-navigation s-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${mode === 'campaign' ? '<button type="button" id="s-level-prev" class="level-arrow" aria-controls="s-play-area" aria-label="Nível anterior" title="Nível anterior">←</button>' : ''}<div id="s-board-surface" class="s-board-surface">${boardCornerMarkup()}<div id="s-play-area" class="s-play-area" tabindex="0" role="group" aria-label="Comando compartilhado de SINTONIA" aria-describedby="s-keyboard-help"><div id="s-boards" class="s-boards" data-count="${level.boards.length}"></div></div><div class="s-command-row"><div class="s-dpad" role="group" aria-label="Mover todos os animais"><button type="button" data-s-direction="up" aria-label="Mover todos para cima" title="Cima · W">${sceneryIcon('up')}</button><button type="button" data-s-direction="left" aria-label="Mover todos para esquerda" title="Esquerda · A">${sceneryIcon('left')}</button><span aria-hidden="true">todos</span><button type="button" data-s-direction="right" aria-label="Mover todos para direita" title="Direita · D">${sceneryIcon('right')}</button><button type="button" data-s-direction="down" aria-label="Mover todos para baixo" title="Baixo · S">${sceneryIcon('down')}</button></div><div class="s-move-counter" role="group" aria-label="Movimentos feitos"><span class="s-move-label">MOVIMENTOS</span><strong id="s-moves" aria-live="polite" aria-atomic="true">${session.cursor}</strong></div><p id="s-keyboard-help">Um toque, um comando para todos.<br><span>Setas ou WASD com a área do jogo em foco. Ctrl+Z desfaz.</span></p></div><div id="s-motion" class="result-motion" aria-hidden="true"></div></div>${mode === 'campaign' ? '<button type="button" id="s-level-next" class="level-arrow" aria-controls="s-play-area" aria-label="Próximo nível" title="Próximo nível">→</button>' : ''}</div><div class="s-progress-row"><div class="level-actions"><button id="s-confirm" class="primary confirm" hidden>Confirmar resposta</button><div class="actions"><button id="s-answer" hidden>Ver gabarito</button><button id="s-hint" class="action-hint">✦ Dicas</button><button id="s-next" ${mode === 'custom' || mode === 'archive' ? 'hidden' : ''}>${mode === 'endless' ? 'Novo desafio' : 'Próximo nível'} →</button></div><button id="s-hint-apply" hidden>Aplicar este passo</button><button id="s-answer-apply" hidden>Aplicar sequência do gabarito</button><p id="s-hint-text" class="hint" role="status" aria-live="polite"></p></div>${model.relations.length ? '' : '<p class="s-goal-legend"><span aria-hidden="true">◎</span> Cada aro marca o destino daquele animal.</p>'}<div class="readout s-readout"><div><span class="metric-label">NOS DESTINOS</span><strong id="s-arrived">${statusCount()} / ${level.boards.length}</strong></div><p id="s-status" role="status" aria-live="polite" aria-atomic="true"></p></div></div></div><aside id="s-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? '' : 'hidden'}>${rulesMarkup()}</aside><aside id="s-advanced" class="controls" ${advanced ? '' : 'hidden'}>${advancedMarkup()}</aside></div></div>`;
+    host.innerHTML = `<div class="collection-lab lab sintonia-lab"><button id="s-back" class="quiet">← Seleção de níveis</button><div class="lab-heading"><div><p id="s-kicker" class="eyebrow">${mode === 'endless' ? `Modo Sem Parar · DESAFIO ${data.endless.number} · ${data.endless.solved} CONCLUÍDOS` : mode === 'custom' ? 'EDITOR · FASE PERSONALIZADA' : mode === 'archive' ? 'ARQUIVO · TENTATIVA PRESERVADA' : 'EXPERIMENTO 04'}</p><h2 id="s-title" tabindex="-1">SINTONIA ·</h2><p class="s-level-name">${esc(mode === 'campaign' ? campaignLevelName('sintonia', level) : (level.name ?? 'Um comando, vários caminhos'))} <span>${esc(difficultyName(level.difficulty))} · ${level.boards.length} animais</span></p></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="s-mode-campaign" aria-pressed="${mode !== 'endless'}">Desafios</button><button id="s-mode-endless" aria-pressed="${mode === 'endless'}">Modo Sem Parar</button></div></div>${mode === 'endless' ? endlessControls() : ''}<div class="collection-workspace s-workspace ${rulesOpen ? 'rules-open' : ''} ${advanced ? '' : 'closed'}"><div class="collection-surface experiment s-surface"><div class="stage-top">${mode === 'campaign' ? `<div class="level-stepper"><span id="s-stage-label" data-campaign-level-name="${esc(campaignLevelName('sintonia', level))}">${daily ? 'DESAFIO DO DIA'+(dailyDay ? ' · '+dateLabel(dailyDay) : '') : 'DESAFIO'} ${shortNumber(index + 1)} / 80</span></div>` : ''}<div class="stage-tools"><button id="s-undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶</button><button id="s-redo" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">↷</button><button id="s-reset" class="action-reset">↺ Reiniciar</button><details id="s-rules-panel" class="rules-card" ${rulesOpen ? 'open' : ''}><summary aria-controls="s-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details><button id="s-advanced-toggle" aria-expanded="${advanced}" aria-controls="s-advanced">${advanced ? 'Ocultar' : 'Mostrar'} opções avançadas</button></div></div><p class="s-mission">${esc(lessonText(level))}</p>${unknown.length ? `<details class="s-new-rule" open><summary>Uma ideia para experimentar: ${unknown.map((id) => esc(MECHANIC_TEXT[id][0])).join(' · ')}</summary>${unknown.map((id) => `<p>${esc(MECHANIC_TEXT[id][1])}</p>`).join('')}</details>` : ''}<div class="board-navigation s-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${mode === 'campaign' ? '<button type="button" id="s-level-prev" class="level-arrow" aria-controls="s-play-area" aria-label="Nível anterior" title="Nível anterior">←</button>' : ''}<div id="s-board-surface" class="s-board-surface">${boardCornerMarkup()}<div id="s-play-area" class="s-play-area" tabindex="0" role="group" aria-label="Comando compartilhado de SINTONIA" aria-describedby="s-keyboard-help"><div id="s-boards" class="s-boards" data-count="${level.boards.length}"></div></div><div class="s-command-row"><div class="s-dpad" role="group" aria-label="Mover todos os animais"><button type="button" data-s-direction="up" aria-label="Mover todos para cima" title="Cima · W">${sceneryIcon('up')}</button><button type="button" data-s-direction="left" aria-label="Mover todos para esquerda" title="Esquerda · A">${sceneryIcon('left')}</button><span aria-hidden="true">todos</span><button type="button" data-s-direction="right" aria-label="Mover todos para direita" title="Direita · D">${sceneryIcon('right')}</button><button type="button" data-s-direction="down" aria-label="Mover todos para baixo" title="Baixo · S">${sceneryIcon('down')}</button></div><div class="s-move-counter" role="group" aria-label="Movimentos feitos"><span class="s-move-label">MOVIMENTOS</span><strong id="s-moves" aria-live="polite" aria-atomic="true">${session.cursor}</strong></div><p id="s-keyboard-help">Um toque, um comando para todos.<br><span>Setas ou WASD com a área do jogo em foco. Ctrl+Z desfaz.</span></p></div><div id="s-motion" class="result-motion" aria-hidden="true"></div></div>${mode === 'campaign' ? '<button type="button" id="s-level-next" class="level-arrow" aria-controls="s-play-area" aria-label="Próximo nível" title="Próximo nível">→</button>' : ''}</div><div class="s-progress-row"><div class="level-actions"><button id="s-confirm" class="primary confirm" hidden>Confirmar resposta</button><div class="actions"><button id="s-answer" hidden>Ver gabarito</button><button id="s-hint" class="action-hint">✦ Dicas</button><button id="s-next" ${mode === 'custom' || mode === 'archive' ? 'hidden' : ''}>${mode === 'endless' ? 'Novo desafio' : 'Próximo nível'} →</button></div><button id="s-hint-apply" hidden>Aplicar este passo</button><button id="s-answer-apply" hidden>Aplicar sequência do gabarito</button><p id="s-hint-text" class="hint" role="status" aria-live="polite"></p></div>${model.relations.length ? '' : '<p class="s-goal-legend"><span aria-hidden="true">◎</span> Cada aro marca o destino daquele animal.</p>'}<div class="readout s-readout"><div><span class="metric-label">NOS DESTINOS</span><strong id="s-arrived">${statusCount()} / ${level.boards.length}</strong></div><p id="s-status" role="status" aria-live="polite" aria-atomic="true"></p></div></div></div><aside id="s-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? '' : 'hidden'}>${rulesMarkup()}</aside><aside id="s-advanced" class="controls" ${advanced ? '' : 'hidden'}>${advancedMarkup()}</aside></div></div>`;
     appearance.mount(host.querySelector('.lab-heading > div'));
     motion = createResultMotion($('s-motion'), $('s-board-surface'), globalThis, {
       getVictoryState: current,
@@ -1666,9 +1674,16 @@ export function initSintonia({ hideOtherGames }) {
     $('s-answer-apply').hidden = !(
       answerPlan?.context === stateKey(current()) && answerPlan.solution.length
     );
-    if ($('s-level-prev')) $('s-level-prev').disabled = index === 0;
-    if ($('s-level-next')) $('s-level-next').disabled = index === CAMPAIGN.length - 1;
-    const canAdvance = mode === 'endless' || (mode === 'campaign' && isWon(level, current()) && index < CAMPAIGN.length - 1);
+    // O desafio datado não navega pela campanha, inclusive sem a camada visual.
+    if ($('s-level-prev')) {
+      $('s-level-prev').hidden = daily;
+      $('s-level-prev').disabled = daily || index === 0;
+    }
+    if ($('s-level-next')) {
+      $('s-level-next').hidden = daily;
+      $('s-level-next').disabled = daily || index === CAMPAIGN.length - 1;
+    }
+    const canAdvance = mode === 'endless' || (!daily && mode === 'campaign' && isWon(level, current()) && index < CAMPAIGN.length - 1);
     $('s-next').hidden = !canAdvance;
     $('s-next').disabled = !canAdvance || generationBusy;
     if (mode === 'endless')

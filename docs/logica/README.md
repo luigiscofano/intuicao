@@ -106,7 +106,7 @@ Depois de três checagens sem sucesso, **Ver gabarito** fica disponível. Sua ap
 <details>
 <summary>Expandir Desafio do dia e Surpreenda-me</summary>
 
-**Desafio do dia** escolhe deterministicamente uma fase do próprio catálogo para cada jogo e data no fuso `America/Sao_Paulo`. Não cria uma fase nova nem progresso paralelo. Pode apontar para uma fase que você já concluiu.
+**Desafio do dia** escolhe deterministicamente uma fase do próprio catálogo para cada jogo e data no fuso `America/Sao_Paulo`. Não cria uma fase nova. As novas conclusões diárias possuem registros próprios por data; não alteram a campanha. Pode apontar para uma fase que você já concluiu.
 
 **Surpreenda-me** sorteia uma fase ainda não concluída do catálogo ativo. Se todas estiverem concluídas, sorteia entre as 80 para permitir revisitar a campanha. Essas opções não são geradores infinitos e usam os mesmos IDs, regras e registros da seleção normal.
 

@@ -156,8 +156,12 @@ for (const game of ["elo", "prumo", "pacto"]) {
   const dailyKey = saved().lastSessions[game];
   assert.equal($("c-next").hidden, true);
   assert.equal($("c-next").disabled, true);
-  ($("c-level-next").disabled ? $("c-level-prev") : $("c-level-next")).click();
-  assert.notEqual(saved().lastSessions[game], dailyKey);
+  // Diário datado é independente da campanha e não expõe setas.
+  assert.equal($("c-level-prev"), undefined);
+  assert.equal($("c-level-next"), undefined);
+  assert.equal(saved().lastSessions[game], last);
+  assert.equal(dailyKey, last);
+  assert.deepEqual(saved().sessions[key].history.present, draft);
   $("c-mode-endless").click();
   for (let n = 0; n < 100; n++)
     await new Promise((resolve) => setImmediate(resolve));

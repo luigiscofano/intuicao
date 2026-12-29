@@ -12,6 +12,7 @@ import {
 
 const RECORD_NAMES = Object.freeze({
   "intuicao.missions.v1": "Registros históricos dos jogos",
+  "intuicao.daily-archive.v1": "Desafios diários · calendário e duelos",
   "intuicao.advanced-hidden": "Preferência de opções avançadas",
   "intuicao.answers.v1": "Dicas e respostas consultadas",
   "intuicao.versus.v1": "Novos versus · partidas e preferências",

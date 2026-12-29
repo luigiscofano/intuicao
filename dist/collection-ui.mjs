@@ -1,4 +1,5 @@
 import { boardCornerClasses } from "./board-corners.mjs";
+import { saveDailyCampaign, dailyCampaignSession, resolveCampaignDaily, requestedDailyDay, firstDailyDay, recordDailyCompletion, dateLabel, availableDailyDay, duelDailyMap, dailyDuelSession, saveDailyDuel } from './daily-archive.mjs';
 import { isRetiredGame } from "./retired-games.mjs";
 import { createGameAppearance } from "./game-appearance.mjs";
 import { boardCornerMarkup } from './logica/board-signature.mjs';
@@ -214,6 +215,8 @@ export function initCollection({ hideOriginal }) {
     evaluated = null,
     custom = false,
     daily = false,
+    dailyDay = null,
+    duelDaily = null,
     advanced = Boolean(data.advancedOpen),
     paint = false,
     paintUsed = new Set(),
@@ -280,7 +283,7 @@ export function initCollection({ hideOriginal }) {
   };
   const progress = () => (endless ? endlessProgress : answers);
   const answerKey = () =>
-    endless
+    daily && dailyDay && !custom && !endless ? `daily:${game}:${dailyDay}:${level.id}` : endless
       ? `${game}:endless:${endless.seed}`
       : game + ":" + (custom ? "custom:" + level.id : level.id);
   const current = () => history.present;
@@ -289,9 +292,20 @@ export function initCollection({ hideOriginal }) {
     recordEvent(data, type, { game, level: level?.id, ...extra });
   // Persiste os dados da partida no armazenamento do navegador.
   function persist(preserveOtherSessions = false) {
+    if (game === "desvio" && duelDaily && history && level) {
+      storageWarning=!saveDailyDuel("desvio",duelDaily.day,level.id,{history:clone(history)},current().winner!==null);
+      return;
+    }
     if (endless) {
       data.endless ??= {};
       data.endless[game] = { ...endless, duelMode, botDifficulty };
+    }
+    if (history && sessionKey && daily && dailyDay && !custom && !endless && game !== 'desvio') {
+      const snapshot={rulesVersion:2,missionConfirmations:missionRound.confirmations,missionAssisted:missionRound.assisted,
+        assistance:progress().get(answerKey()).assisted,
+        history:{present:clone(gestureBase??history.present),past:clone(history.past.slice(-50)),future:clone(history.future.slice(0,50))}};
+      saveDailyCampaign(game,dailyDay,level.id,snapshot,Boolean(evaluated?.complete&&evaluated.valid));
+      return;
     }
     if (history && sessionKey) {
       if (!custom) {
@@ -388,7 +402,20 @@ export function initCollection({ hideOriginal }) {
     selection();
   }
   // Apresenta as fases e as opções de início ou retomada.
+  function leaveDailyDuel(){
+    if(!duelDaily)return;
+    ({duelMode,botDifficulty,selectedDuelMap}=duelDaily.normal);
+    duelDaily=null;
+  }
+  host.addEventListener("intuicao:daily-duel",event=>{
+    const day=event.detail?.day;
+    if(game!=="desvio" || event.detail?.game!=="desvio" || host.hidden || level || !availableDailyDay("desvio",day))return;
+    const map=duelDailyMap("desvio",day,DESVIO_MAPS);
+    if(!map)return;
+    startDuel(DESVIO_MAPS.findIndex(item=>item.id===map.id),0,{day});
+  });
   function selection() {
+    leaveDailyDuel();
     cancelJSONImport();
     customReference = null;
     cancelEndlessAdvance();
@@ -409,6 +436,7 @@ export function initCollection({ hideOriginal }) {
     sessionKey = "";
     custom = false;
     daily = false;
+    dailyDay = null;
     host.innerHTML = `<div class="level-screen"><p class="eyebrow">COLEÇÃO LÓGICA · ${game === "desvio" ? "DUELO SEM NÍVEIS" : `CAMPANHA DE ${catalogue[game].length} NÍVEIS`}</p><h2 id="collection-title" tabindex="-1">${META[game].name} ·</h2><p>${META[game].rules}</p><div class="collection-toolbar selection-actions" role="group" aria-label="Ações do jogo"><button id="c-free" class="primary" ${game === "desvio" ? "hidden" : ""}>Explorar modo livre</button>${game === "desvio" ? '<button id="c-tactical">Desafio tático D-01</button>' : '<button id="c-daily" class="primary">Desafio de hoje</button>'}</div>${rulesPreviewMarkup(game)}${game === "desvio" ? duelSelection() : puzzleSelection()}${jsonImportPanel()}</div>`;
     mountPactoAppearance($("collection-title"), "afterend");
     host
@@ -422,15 +450,14 @@ export function initCollection({ hideOriginal }) {
       $("c-start-duel").onclick = () => startDuel(DESVIO_MAPS.findIndex(map => map.id === selectedDuelMap));
     }
     if (game !== "desvio") {
-      $("c-daily").onclick = () => {
+      $("c-daily").onclick = event => {
+        const day = firstDailyDay(game) ? requestedDailyDay(game,event) : new Date().toLocaleDateString("sv-SE");
+        if (!day) return;
+        const challenge = firstDailyDay(game) ? resolveCampaignDaily(game,day,catalogue[game],{pin:true}) : {index:dailyIndex(game,day,catalogue[game].length)};
+        if (!challenge) return;
         daily = true;
-        start(
-          dailyIndex(
-            game,
-            new Date().toLocaleDateString("sv-SE"),
-            catalogue[game].length,
-          ),
-        );
+        dailyDay = day;
+        start(challenge.index);
       };
     } else {
       $("c-tactical").onclick = () => startDuel(-1);
@@ -755,15 +782,16 @@ export function initCollection({ hideOriginal }) {
     hintPlan = null;
     replayAt = null;
     history = createHistory(initial(level));
-    const saved = fresh ? null : data.sessions[sessionKey]?.history;
+    const attempt = daily && dailyDay ? dailyCampaignSession(game,dailyDay,level.id) : data.sessions[sessionKey];
+    const saved = fresh ? null : attempt?.history;
     const restored = restoreHistory(saved);
     if (restored) history = restored;
     missionRound = createCollectionMissionRound({
       restored: !!restored,
-      assisted: restored ? data.sessions[sessionKey]?.missionAssisted : undefined,
-      confirmations: restored ? data.sessions[sessionKey]?.missionConfirmations : undefined,
+      assisted: restored ? attempt?.missionAssisted : undefined,
+      confirmations: restored ? attempt?.missionConfirmations : undefined,
     });
-    if (!fresh && data.sessions[sessionKey]?.assistance)
+    if (!fresh && attempt?.assistance)
       progress().assist(answerKey());
     if (game === "prumo") {
       history = {
@@ -870,7 +898,11 @@ export function initCollection({ hideOriginal }) {
       return null;
     }
   }
-  function startDuel(i, starter = 0, { fresh = false, provided = null } = {}) {
+  function startDuel(i, starter = 0, { fresh = false, provided = null, day = null } = {}) {
+    if(day) {
+      if(!duelDaily) duelDaily={day,normal:{duelMode,botDifficulty,selectedDuelMap}};
+      duelMode="local";
+    } else leaveDailyDuel();
     cancelJSONImport();
     customReference = null;
     rulesOpen = false;
@@ -895,7 +927,7 @@ export function initCollection({ hideOriginal }) {
       : `${custom ? "custom:" : ""}desvio:${level.id}:${duelMode}`;
     history = createHistory(createDesvio(level, starter));
     if (!fresh) {
-      const saved = data.sessions[sessionKey]?.history;
+      const saved = duelDaily ? dailyDuelSession("desvio",duelDaily.day,level.id)?.history : data.sessions[sessionKey]?.history;
       try {
         if (saved?.present) {
           const p = saved.present;
@@ -1521,7 +1553,7 @@ export function initCollection({ hideOriginal }) {
       return;
     }
     const next = index + delta;
-    if (game === "desvio" || next < 0 || next >= catalogue[game].length) return;
+    if (game === "desvio" || daily || next < 0 || next >= catalogue[game].length) return;
     persist();
     daily = false;
     start(next);
@@ -1571,7 +1603,7 @@ export function initCollection({ hideOriginal }) {
             : null;
     motion?.clear();
     const stageTools = `<div class="stage-tools"><button id="c-undo" type="button" aria-label="Desfazer" title="Desfazer">↶</button><button id="c-redo" type="button" aria-label="Refazer" title="Refazer">↷</button><button id="c-reset" class="action-reset">↺ Reiniciar</button><details id="c-rules-panel" class="rules-card" ${rulesOpen ? "open" : ""}><summary id="c-rules" aria-controls="c-rules-sidebar" aria-expanded="${rulesOpen}"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details><button id="c-advanced-toggle" aria-expanded="${advanced}">${advanced ? "Ocultar" : "Mostrar"} opções avançadas</button></div>`;
-    host.innerHTML = `<div class="collection-lab ${game === "elo" ? "elo-lab" : game === "desvio" ? "desvio-lab" : ""}"><button id="c-back" class="quiet">← ${game === "desvio" ? "Escolher mapa" : "Seleção de níveis"}</button><div class="lab-heading"><div><div class="level-stepper"><p class="eyebrow">${endless ? `Modo Sem Parar · DESAFIO ${endless.number} · ${endless.solved} CONCLUÍDOS` : daily ? "DESAFIO DO DIA" : game === "desvio" ? "DUELO LOCAL" : custom ? (level.tutorial ? "TUTORIAL DO PDF" : "EDITOR · FASE PERSONALIZADA") : "DESAFIOS"}${endless ? "" : ` · ${esc(level.id)}`}</p></div><h2 id="c-title" tabindex="-1">${META[game].name} ·</h2></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="c-mode-challenge" type="button" aria-pressed="${!endless}">${game === "desvio" ? "Mapas" : "Desafios"}</button><button id="c-mode-endless" type="button" ${game === "desvio" ? "hidden" : ""} aria-pressed="${!!endless}">Modo Sem Parar</button></div></div>${endless ? endlessControls() : ""}<div class="collection-workspace ${rulesOpen ? "rules-open" : ""} ${advanced ? "" : "closed"}"><div id="c-surface" class="collection-surface experiment">${game === "elo" ? '<div class="elo-tools-row">' : ""}<div id="c-tools" class="collection-toolbar">${toolbar()}</div>${game === "elo" ? stageTools + "</div>" : ""}${game === "elo" ? `${level.rows >= 10 || level.cols >= 10 ? '<p class="elo-viewport-help">O tabuleiro se ajusta à tela. As setas do teclado percorrem as casas; aproximar e deslocar continuam opcionais.</p>' : ""}` : ""}<div id="c-direct-controls"></div><div class="stage-top collection-stage-top"><div class="level-stepper">${!endless && !custom && game !== "desvio" ? `<span id="c-stage-label" data-campaign-level-name="${esc(campaignLevelName(game, level))}">DESAFIO ${String(index + 1).padStart(2, "0")} / ${catalogue[game].length}</span>` : ""}</div>${game === "elo" ? "" : stageTools}</div>${game === "desvio" ? '<div id="c-duel-players" class="desvio-player-strip" aria-label="Jogadores do duelo"></div>' : ""}<div class="board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-prev" class="level-arrow" aria-controls="c-board" aria-label="Nível anterior" title="Nível anterior">←</button>' : ""}<div id="c-board-surface" class="collection-board-wrap experiment ${game === "elo" ? `elo-board-surface ${Object.keys(level.constraints?.rowCounts ?? {}).length || Object.keys(level.constraints?.colCounts ?? {}).length || level.constraints?.cuts?.length ? "elo-has-gutter" : ""}` : ""}">${game === "elo" ? `<div class="board-options"><button id="c-mark-blocked" class="quiet" aria-pressed="${markBlocked}" aria-controls="c-board">Marcar células bloqueadas</button></div>` : ""}${game !== "desvio" ? boardCornerMarkup() : ""}<div id="c-board" class="collection-board" role="group" aria-label="Tabuleiro ${META[game].name}"></div><div id="c-brush-cursor" class="brush-cursor" aria-hidden="true" hidden></div><div id="c-motion" class="result-motion" aria-hidden="true"></div></div>${game !== "desvio" && !custom && !endless ? '<button type="button" id="c-level-next" class="level-arrow" aria-controls="c-board" aria-label="Próximo nível" title="Próximo nível">→</button>' : ""}</div><div class="board-check-controls pacto-check-controls" ${game === "desvio" ? "hidden" : ""}>${game !== "desvio" ? '<button id="c-confirm" class="primary confirm">Confirmar resposta</button>' : ""}${game !== "desvio" ? `<button id="c-check" aria-describedby="c-check-help">Checar</button>${game === "prumo" ? `<button id="c-moments" type="button" aria-pressed="${showMoments}"><svg class="moments-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M8 20h8M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></svg><span>Momentos exatos</span></button>` : ""}<span id="c-check-help" class="collection-small" hidden></span><p id="c-check-status" class="pacto-check-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>` : ""}</div><div class="level-actions"><div class="collection-toolbar">${game === "desvio" ? '<button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-rematch">Revanche · inverter início</button><button id="c-analysis">Analisar posição / prévia</button><button id="c-review">Revisar decisões</button>' : '<button id="c-answer" hidden aria-describedby="c-answer-help">Ver gabarito</button><button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-next">Próximo nível →</button>'}</div>${level.tutorial ? `<button id="c-guided">Explicar passo do tutorial · ${tutorialStep + 1}/3</button>` : ""}${game !== "desvio" ? '<p id="c-answer-help" class="collection-small" hidden>O gabarito monta uma solução padrão e preserva as pistas fixas. Depois, confirme para conferir. A resolução será identificada como assistida.</p>' : ""}<button id="c-hint-apply" hidden>Aplicar esta dedução</button><p id="c-hint-text" class="hint" role="status"></p></div><div id="c-local-palette" class="local-palette" hidden></div><div class="collection-feedback">${isSymbol() || game === "elo" ? '<p id="c-live-errors" class="live-errors" role="status" aria-live="polite" aria-atomic="true" hidden></p>' : ""}<p id="c-status" role="status" aria-live="polite"></p><div id="c-details"></div></div>${game === "desvio" ? '<div id="c-versus-result"></div><div id="c-replay" class="collection-replay"></div>' : ""}</div><aside id="c-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? "" : "hidden"}>${rulesPreviewMarkup(game)}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3 id="c-rules-context-title">${esc(rulesContext().title)}</h3><p id="c-rules-context-text" class="rules-context">${esc(rulesContext().text)}</p><div class="rules-body"><p>${META[game].rules}</p>${game === "elo" ? eloLegendMarkup(level, eloDisplayColors(level), eloExplanationsShown) + eloRulesMarkup(level) : ""}<div class="collection-notes">${notes()}${game === "elo" ? `<p><strong>${!custom ? `Etapa ${level.stage ?? Math.min(5, Math.floor(index / 15)) + 1} · ${esc(level.stageName ?? ELO_STAGES[Math.min(5, Math.floor(index / 15))]?.[0] ?? "")}` : "Mecânicas desta fase"}:</strong> ${esc(eloMechanicNames(level))}</p>` : level.lesson ? `<p><strong>Foco deste nível:</strong> ${esc(level.lesson)}</p>` : ""}${level.difficulty ? `<p>Dificuldade ${game === "elo" || game === "prumo" || game === "pacto" ? "editorial" : "técnica"}: ${esc(String(level.difficulty).replace(/\bendlesss?\b/gi, "Modo Sem Parar"))}. Você pode escolher qualquer nível.</p>` : ""}</div><details class="rules-more"><summary>Estratégias e acessibilidade</summary><div>${strategy()}<p>Tab percorre controles. No tabuleiro, as setas movem o foco; Enter ou espaço aplica a ferramenta selecionada. Pistas fixas têm um pequeno ponto e não podem ser apagadas. Erros explícitos em PACTO recebem hachuras vermelhas após 2 segundos, surgindo suavemente enquanto você edita; casas ainda incompletas não são erros. Vitória, derrota e contagem de tentativas só acontecem ao confirmar. Marcações a lápis não são respostas.</p></div></details></div></details></aside><aside id="c-advanced" class="controls" ${advanced ? "" : "hidden"}>${advancedTools()}</aside></div></div>`;
+    host.innerHTML = `<div class="collection-lab ${game === "elo" ? "elo-lab" : game === "desvio" ? "desvio-lab" : ""}"><button id="c-back" class="quiet">← ${game === "desvio" ? "Escolher mapa" : "Seleção de níveis"}</button><div class="lab-heading"><div><div class="level-stepper"><p class="eyebrow">${endless ? `Modo Sem Parar · DESAFIO ${endless.number} · ${endless.solved} CONCLUÍDOS` : daily ? `DESAFIO DO DIA${dailyDay ? " · "+dateLabel(dailyDay) : ""}` : game === "desvio" ? (duelDaily ? `DESAFIO DIÁRIO · ${dateLabel(duelDaily.day)}` : "DUELO LOCAL") : custom ? (level.tutorial ? "TUTORIAL DO PDF" : "EDITOR · FASE PERSONALIZADA") : "DESAFIOS"}${endless ? "" : ` · ${esc(level.id)}`}</p></div><h2 id="c-title" tabindex="-1">${META[game].name} ·</h2></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="c-mode-challenge" type="button" aria-pressed="${!endless}">${game === "desvio" ? "Mapas" : "Desafios"}</button><button id="c-mode-endless" type="button" ${game === "desvio" ? "hidden" : ""} aria-pressed="${!!endless}">Modo Sem Parar</button></div></div>${endless ? endlessControls() : ""}<div class="collection-workspace ${rulesOpen ? "rules-open" : ""} ${advanced ? "" : "closed"}"><div id="c-surface" class="collection-surface experiment">${game === "elo" ? '<div class="elo-tools-row">' : ""}<div id="c-tools" class="collection-toolbar">${toolbar()}</div>${game === "elo" ? stageTools + "</div>" : ""}${game === "elo" ? `${level.rows >= 10 || level.cols >= 10 ? '<p class="elo-viewport-help">O tabuleiro se ajusta à tela. As setas do teclado percorrem as casas; aproximar e deslocar continuam opcionais.</p>' : ""}` : ""}<div id="c-direct-controls"></div><div class="stage-top collection-stage-top"><div class="level-stepper">${!endless && !custom && game !== "desvio" ? `<span id="c-stage-label" data-campaign-level-name="${esc(campaignLevelName(game, level))}">${daily && dailyDay ? `Diário · ${dateLabel(dailyDay)} · ` : ""}DESAFIO ${String(index + 1).padStart(2, "0")} / ${catalogue[game].length}</span>` : duelDaily ? `<span id="c-stage-label" data-campaign-level-name="Partida local">Diário · ${dateLabel(duelDaily.day)}</span>` : ""}</div>${game === "elo" ? "" : stageTools}</div>${game === "desvio" ? '<div id="c-duel-players" class="desvio-player-strip" aria-label="Jogadores do duelo"></div>' : ""}<div class="board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">${game !== "desvio" && !custom && !endless && !daily ? '<button type="button" id="c-level-prev" class="level-arrow" aria-controls="c-board" aria-label="Nível anterior" title="Nível anterior">←</button>' : ""}<div id="c-board-surface" class="collection-board-wrap experiment ${game === "elo" ? `elo-board-surface ${Object.keys(level.constraints?.rowCounts ?? {}).length || Object.keys(level.constraints?.colCounts ?? {}).length || level.constraints?.cuts?.length ? "elo-has-gutter" : ""}` : ""}">${game === "elo" ? `<div class="board-options"><button id="c-mark-blocked" class="quiet" aria-pressed="${markBlocked}" aria-controls="c-board">Marcar células bloqueadas</button></div>` : ""}${game !== "desvio" ? boardCornerMarkup() : ""}<div id="c-board" class="collection-board" role="group" aria-label="Tabuleiro ${META[game].name}"></div><div id="c-brush-cursor" class="brush-cursor" aria-hidden="true" hidden></div><div id="c-motion" class="result-motion" aria-hidden="true"></div></div>${game !== "desvio" && !custom && !endless && !daily ? '<button type="button" id="c-level-next" class="level-arrow" aria-controls="c-board" aria-label="Próximo nível" title="Próximo nível">→</button>' : ""}</div><div class="board-check-controls pacto-check-controls" ${game === "desvio" ? "hidden" : ""}>${game !== "desvio" ? '<button id="c-confirm" class="primary confirm">Confirmar resposta</button>' : ""}${game !== "desvio" ? `<button id="c-check" aria-describedby="c-check-help">Checar</button>${game === "prumo" ? `<button id="c-moments" type="button" aria-pressed="${showMoments}"><svg class="moments-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M8 20h8M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></svg><span>Momentos exatos</span></button>` : ""}<span id="c-check-help" class="collection-small" hidden></span><p id="c-check-status" class="pacto-check-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>` : ""}</div><div class="level-actions"><div class="collection-toolbar">${game === "desvio" ? '<button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-rematch">Revanche · inverter início</button><button id="c-analysis">Analisar posição / prévia</button><button id="c-review">Revisar decisões</button>' : '<button id="c-answer" hidden aria-describedby="c-answer-help">Ver gabarito</button><button id="c-hint" class="action-hint">✦ Dicas</button><button id="c-next">Próximo nível →</button>'}</div>${level.tutorial ? `<button id="c-guided">Explicar passo do tutorial · ${tutorialStep + 1}/3</button>` : ""}${game !== "desvio" ? '<p id="c-answer-help" class="collection-small" hidden>O gabarito monta uma solução padrão e preserva as pistas fixas. Depois, confirme para conferir. A resolução será identificada como assistida.</p>' : ""}<button id="c-hint-apply" hidden>Aplicar esta dedução</button><p id="c-hint-text" class="hint" role="status"></p></div><div id="c-local-palette" class="local-palette" hidden></div><div class="collection-feedback">${isSymbol() || game === "elo" ? '<p id="c-live-errors" class="live-errors" role="status" aria-live="polite" aria-atomic="true" hidden></p>' : ""}<p id="c-status" role="status" aria-live="polite"></p><div id="c-details"></div></div>${game === "desvio" ? '<div id="c-versus-result"></div><div id="c-replay" class="collection-replay"></div>' : ""}</div><aside id="c-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ${rulesOpen ? "" : "hidden"}>${rulesPreviewMarkup(game)}<details class="rules-more"><summary>Pistas desta fase e controles</summary><h3 id="c-rules-context-title">${esc(rulesContext().title)}</h3><p id="c-rules-context-text" class="rules-context">${esc(rulesContext().text)}</p><div class="rules-body"><p>${META[game].rules}</p>${game === "elo" ? eloLegendMarkup(level, eloDisplayColors(level), eloExplanationsShown) + eloRulesMarkup(level) : ""}<div class="collection-notes">${notes()}${game === "elo" ? `<p><strong>${!custom ? `Etapa ${level.stage ?? Math.min(5, Math.floor(index / 15)) + 1} · ${esc(level.stageName ?? ELO_STAGES[Math.min(5, Math.floor(index / 15))]?.[0] ?? "")}` : "Mecânicas desta fase"}:</strong> ${esc(eloMechanicNames(level))}</p>` : level.lesson ? `<p><strong>Foco deste nível:</strong> ${esc(level.lesson)}</p>` : ""}${level.difficulty ? `<p>Dificuldade ${game === "elo" || game === "prumo" || game === "pacto" ? "editorial" : "técnica"}: ${esc(String(level.difficulty).replace(/\bendlesss?\b/gi, "Modo Sem Parar"))}. Você pode escolher qualquer nível.</p>` : ""}</div><details class="rules-more"><summary>Estratégias e acessibilidade</summary><div>${strategy()}<p>Tab percorre controles. No tabuleiro, as setas movem o foco; Enter ou espaço aplica a ferramenta selecionada. Pistas fixas têm um pequeno ponto e não podem ser apagadas. Erros explícitos em PACTO recebem hachuras vermelhas após 2 segundos, surgindo suavemente enquanto você edita; casas ainda incompletas não são erros. Vitória, derrota e contagem de tentativas só acontecem ao confirmar. Marcações a lápis não são respostas.</p></div></details></div></details></aside><aside id="c-advanced" class="controls" ${advanced ? "" : "hidden"}>${advancedTools()}</aside></div></div>`;
     mountPactoAppearance(host.querySelector(".lab-heading > div"));
     bindEndlessControls();
     const eloExplanationToggle = $("c-elo-explanations-toggle");
@@ -1693,7 +1725,8 @@ export function initCollection({ hideOriginal }) {
       $("c-rematch").onclick = () => {
         if (duelMode === "competitive" && current().winner === null) return;
         log("rematch");
-        startDuel(index, 1 - current().starter, {
+        startDuel(index, duelDaily ? 0 : 1-current().starter, {
+          day:duelDaily?.day ?? null,
           fresh: true,
           provided: custom ? level : null,
         });
@@ -2196,6 +2229,7 @@ export function initCollection({ hideOriginal }) {
     log("restart");
     game === "desvio"
       ? startDuel(index, current().starter, {
+          day:duelDaily?.day ?? null,
           fresh: true,
           provided: custom ? level : null,
         })
@@ -2255,7 +2289,8 @@ export function initCollection({ hideOriginal }) {
       "Correto! Todas as regras foram satisfeitas." +
       (progress().get(answerKey()).assisted ? " Resolução assistida." : "");
     if (record && level.tutorial) log("tutorial-complete");
-    if (!custom && !data.completed.includes(level.id)) {
+    if (daily && dailyDay && !custom && !endless) recordDailyCompletion(game,dailyDay,level.id);
+    if (!custom && !daily && !data.completed.includes(level.id)) {
       data.completed.push(level.id);
       log("level-complete", { assisted: progress().get(answerKey()).assisted });
     }
@@ -2356,7 +2391,7 @@ export function initCollection({ hideOriginal }) {
     renderStatus();
   }
   function recordApprovedPuzzleWin(firstConfirmation) {
-    const official = !custom && !endless && catalogue[game]?.some(item => item.id === level.id);
+    const official = !custom && !endless && !daily && catalogue[game]?.some(item => item.id === level.id);
     if (!official || missionRound.assisted) return;
     if (game === "elo" || game === "prumo")
       recordApprovedAttemptWin({ gameId: game, levelId: level.id, firstConfirmation });

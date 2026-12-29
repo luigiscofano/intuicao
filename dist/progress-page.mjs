@@ -1,3 +1,4 @@
+import { readDailyProgress } from "./daily-archive.mjs";
 import { readCampaignProgress } from "./achievements.mjs";
 import { DIFFICULTY_PALETTE } from "./difficulty-palette.mjs";
 
@@ -52,7 +53,8 @@ export function createProgressPage(main, win = main?.ownerDocument?.defaultView)
   let prior = "";
   function render() {
     const data = readCampaignProgress();
-    const signature = JSON.stringify(data);
+    const daily=readDailyProgress();
+    const signature = JSON.stringify({data,daily});
     if (signature === prior) return;
     prior = signature;
     const share = percentage(data.completed,data.total);
@@ -60,6 +62,7 @@ export function createProgressPage(main, win = main?.ownerDocument?.defaultView)
     page.querySelector("[data-journey-summary]").innerHTML =
       '<section class="journey-overview" aria-label="Visão geral"><div class="journey-overview-main"><div><p class="journey-eyebrow">VISÃO GERAL</p><p class="journey-number">'+data.completed+'<span> / '+data.total+'</span></p><p class="journey-caption">fases concluídas</p>'+bar(data,"Campanhas concluídas")+'</div><div class="journey-ring" aria-hidden="true" style="--progress:'+share+'%"><span>'+share+'<small>%</small></span></div></div><div class="journey-metrics"><p><strong>'+data.explored+' / '+data.games.length+'</strong> jogos explorados</p><p><strong>'+data.finished+'</strong> '+plural(data.finished,"campanha completa","campanhas completas")+'</p></div></section><ul class="journey-legend" aria-label="Detalhes das conclusões">'+legend+'</ul><p class="journey-detail-note">O histórico disponível varia entre os jogos. “Sem detalhe” significa que há conclusão salva, mas não prova ausência de dicas.</p>'+
       (data.warnings.length ? '<p class="journey-warning" role="status">Alguns registros locais não puderam ser lidos; foram preservados.</p>' : "");
+    page.querySelector("[data-journey-summary]").insertAdjacentHTML("beforeend",'<div class="journey-daily" aria-label="Progresso de desafios diários"><div><strong>Desafios diários</strong><p>Contagem separada da campanha · ' + daily.games + ' de 15 jogos</p></div><b>' + daily.total + ' <small>concluídos</small></b></div>');
     page.querySelector("[data-journey-games]").innerHTML = data.games.map(game=>gameCard(game,win,expanded)).join("");
   }
   page.addEventListener("click",event=>{

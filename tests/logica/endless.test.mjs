@@ -116,7 +116,7 @@ test('UI oferece geração e dificuldade, preservando cancelamento ao mudar de c
   assert.doesNotMatch(ui, /Sem parar · ciclo/);
   assert.doesNotMatch(ui, /80 fases existentes e repete o ciclo/);
   assert.match(ui, /onCancel: \(\) => \{\s+if \(mode !== 'endless' \|\| outcome !== 'win'\) return;\s+const result = adapter.checkState\(level, currentState\(session\)\);\s+if \(result.valid\) complete\(result, \{ animate: false \}\);/);
-  assert.match(ui, /if \(mode !== 'endless'\) recordCompletion/);
+  assert.match(ui, /if \(mode !== 'endless'\) \{\s+if \(dailyDay && result.valid\) recordDailyCompletion[^\n]+\n\s+else recordCompletion/);
   for (const name of ['showSelection', 'start', 'edit', 'travel', 'restartNow', 'requestRestart', 'showAnswer']) {
     const body = ui.slice(ui.indexOf(`function ${name}(`)).split(/\n  function /)[0];
     assert.match(body, /advancement.cancel\(\)/, name);

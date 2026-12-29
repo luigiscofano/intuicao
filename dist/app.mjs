@@ -1,3 +1,4 @@
+import { saveDailyCampaign, dailyCampaignSession, requestedDailyDay, recordDailyCompletion, resolveCampaignDaily, civilDay, availableDailyDay } from './daily-archive.mjs';
 import { prefersReducedUIMotion } from "./ui-motion.mjs";
 import { shotAudio } from "./shot-audio.mjs";
 import { levelCompletionState } from "./level-completion-state.mjs";
@@ -7,7 +8,7 @@ import { recordApprovedAttemptWin } from "./achievements/approved-store.mjs";
 import { recordMissionUnlocks } from "./achievements/mission-store.mjs";
 import { createVersusRoute } from "./versus/route.mjs";
 import { createLogicRoute } from "./logica/route.mjs";
-import { dailyChallenge, dailyChallengeForDay } from "./daily-challenge.mjs";
+import { dailyChallengeForDay } from "./daily-challenge.mjs";
 import { campaignLevelName } from "./campaign-level-names.mjs";
 import { writeProgress } from "./progress-write-guard.mjs";
 // Integração de Reflexos e Corte certo: seleção, edição, histórico e apresentação.
@@ -305,12 +306,19 @@ try {
 function saveCampaign() {
   if (!campaignActive || customLevel || free) return;
   const key = `${campaignActive.game}:${campaignActive.id}`;
-  campaignSaved[key] = {
+  const snapshot = {
     missionRound: { ...missionRound },
     state: structuredClone(historyGesture?.before.state ?? state),
     cutMode: historyGesture?.before.cutMode ?? cutMode,
     cutDrafts: structuredClone(historyGesture?.before.cutDrafts ?? cutDrafts),
   };
+  if(campaignActive.day){
+    const won=phase==='result' && evaluation && (campaignActive.game==='light'
+      ? evaluation.ray?.status==='target' : cutSuccess(evaluation.cut?.ratio*100,evaluation.snapshot.target));
+    saveDailyCampaign(campaignActive.game,campaignActive.day,campaignActive.id,snapshot,Boolean(won));
+    return;
+  }
+  campaignSaved[key]=snapshot;
   try {
     writeProgress(
       globalThis.localStorage,
@@ -526,6 +534,7 @@ answerButton.setAttribute(
 );
 document.querySelector(".level-actions .actions").appendChild(answerButton);
 function answerKey() {
+  if(dailyEntry && !free && !customLevel)return `daily:${game}:${dailyEntry.day}:${currentLevel().id}`;
   return customLevel
     ? `custom:${game}:${customId}`
     : free
@@ -684,7 +693,9 @@ function refreshLightFeature(feature) {
 function refreshLightDailyLink(feature = $("library-feature")) {
   const link = feature?.querySelector("#light-daily-link");
   if (!link) return;
-  const today = dailyChallenge("light", new Date(), catalogue.light.length);
+  const day=civilDay("light");
+  const today = resolveCampaignDaily("light",day,catalogue.light);
+  if(!today){ link.hidden=true; return; }
   link.setAttribute("href", lightPhaseHref(catalogue.light[today.index].id, today.day));
   link.hidden = false;
 }
@@ -696,7 +707,8 @@ function restoreLightPhase(id, day = null) {
     return;
   }
   level = index;
-  const challenge = dailyChallengeForDay("light", day, catalogue.light.length);
+  const challenge = day && (availableDailyDay("light",day) ? resolveCampaignDaily("light",day,catalogue.light) : dailyChallengeForDay("light",day,catalogue.light.length));
+  if(challenge?.index===index && availableDailyDay("light",day)) resolveCampaignDaily("light",day,catalogue.light,{pin:true});
   dailyEntry = challenge?.index === index ? challenge : null;
   if (day !== null && !dailyEntry) setLightPhaseLocation(globalThis.window, id);
   start();
@@ -821,8 +833,10 @@ function showSelection() {
 }
 
 // O diário é uma entrada para a campanha: preserva a tentativa e seus registros.
-function enterDaily() {
-  const challenge = dailyChallenge(game, new Date(), catalogue[game].length);
+function enterDaily(event) {
+  const day = requestedDailyDay(game,event);
+  const challenge = day && resolveCampaignDaily(game,day,catalogue[game],{pin:true});
+  if (!challenge) return;
   showSelection();
   level = challenge.index;
   dailyEntry = challenge;
@@ -874,7 +888,7 @@ function finishResult() {
   // Esta função só recebe resultados de confirmações humanas, nunca de render/histórico.
   if (!evaluation.missionsCounted) {
     evaluation.missionsCounted = true;
-    const official = !free && !customLevel && !!campaignActive;
+    const official = !free && !customLevel && !!campaignActive && !campaignActive.day;
     const firstConfirmation = confirmOriginalMissionRound(missionRound);
     saveCampaign();
     if (official && success && !missionRound.assisted) {
@@ -1031,6 +1045,7 @@ function commitOriginalEdit(before) {
     historyPast.push(before);
     if (historyPast.length > ORIGINAL_HISTORY_LIMIT) historyPast.shift();
     historyFuture = [];
+    if (campaignActive?.day) saveCampaign();
   }
   updateOriginalHistoryButtons();
 }
@@ -1085,6 +1100,7 @@ function travelOriginalHistory(direction) {
   resetOriginalHint();
   editor();
   draw();
+  if (campaignActive?.day) saveCampaign();
 }
 
 const allowed = (key) =>
@@ -1226,10 +1242,10 @@ function start(resumeCustom = false, fresh = false) {
   document.querySelector(".lab").hidden = false;
   selected = 0;
   const l = currentLevel();
-  const missionSaved = !free && !customLevel ? campaignSaved[`${game}:${l.id ?? level}`] : null;
+  const missionSaved = !free && !customLevel ? (dailyEntry ? dailyCampaignSession(game,dailyEntry.day,l.id) : campaignSaved[`${game}:${l.id ?? level}`]) : null;
   missionRound = originalMissionRound(missionSaved?.missionRound, { fresh, resumed: !!missionSaved });
-  campaignActive = !free && !customLevel ? { game, id: l.id ?? level } : null;
-  if (campaignActive)
+  campaignActive = !free && !customLevel ? { game, id: l.id ?? level, day:dailyEntry?.day ?? null } : null;
+  if (campaignActive && !campaignActive.day)
     (game === "light" ? lightCampaignProgress : cutCampaignProgress).visit(
       l.id,
     );
@@ -1281,7 +1297,7 @@ function start(resumeCustom = false, fresh = false) {
     if (free) state.holes = [];
   }
   if (!free && !customLevel && !fresh) {
-    const saved = campaignSaved[`${game}:${l.id ?? level}`],
+    const saved = missionSaved,
       definition = { ...l, game };
     if (
       saved &&
@@ -1325,7 +1341,7 @@ function start(resumeCustom = false, fresh = false) {
     if (game === "light")
       selected = state.objects.findIndex((o) => o.type === "mirror");
   }
-  if (fresh) saveCampaign();
+  if (fresh || dailyEntry) saveCampaign();
   configureOriginalRules();
   $("hint-text").textContent = answerProgress.get(answerKey()).assisted
     ? "Este desafio está marcado como assistido por gabarito."
@@ -1430,8 +1446,8 @@ function render() {
     .join("");
   $("level").value = level;
   $("level").disabled = free || !!customLevel;
-  $("level-prev").hidden = free || !!customLevel;
-  $("level-next").hidden = free || !!customLevel;
+  $("level-prev").hidden = free || !!customLevel || !!dailyEntry;
+  $("level-next").hidden = free || !!customLevel || !!dailyEntry;
   $("level-prev").disabled = level === 0;
   $("level-next").disabled = level === catalogue[game].length - 1;
   $("confirm").title =
@@ -1665,7 +1681,8 @@ function status(label, value, message, success) {
     phase === "result" && !success && !placementMessage,
   );
   if (success && !free && !customLevel) {
-    (game === "light" ? lightCampaignProgress : cutCampaignProgress).complete(
+    if (dailyEntry && dailyEntry.index === level) recordDailyCompletion(game,dailyEntry.day,currentLevel().id);
+    else (game === "light" ? lightCampaignProgress : cutCampaignProgress).complete(
       currentLevel().id,
     );
   }
@@ -2200,7 +2217,7 @@ $("confirm").onclick = confirmAnswer;
 // Abre a fase anterior ou seguinte dentro dos limites da campanha.
 function navigateLevel(delta) {
   const next = level + delta;
-  if (free || customLevel || next < 0 || next >= catalogue[game].length) return;
+  if (free || customLevel || dailyEntry || next < 0 || next >= catalogue[game].length) return;
   finishOriginalGesture(false);
   endDrag();
   saveCampaign();

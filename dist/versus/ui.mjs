@@ -1,3 +1,4 @@
+import { availableDailyDay, duelDailyMap, dailyDuelSession, saveDailyDuel, dateLabel } from '../daily-archive.mjs';
 import { renderMapSelection, bindMapSelection } from "./map-selection.mjs";
 import { estaloMapPreview } from "./games/estalo/map-selection.mjs";
 import { rulesPreviewMarkup } from '../rules-preview.mjs';
@@ -96,6 +97,7 @@ export function initVersusGames() {
   let invalidSave = false;
   let freshResult = null;
   let renderedResult = null;
+  let dailyRun = null;
 
   const playerName = (player) => gamePlayerName(game?.id, player);
   const state = () => currentState(session);
@@ -125,6 +127,12 @@ export function initVersusGames() {
 
   function save() {
     if (!game || !session || invalidSave) return;
+    if (dailyRun) {
+      const saved=saveDailyDuel(game.id,dailyRun.day,dailyRun.mapId,serializeSession(session,playConfig),Boolean(state().result));
+      storage.warning=saved?'':'Não foi possível salvar este desafio diário neste navegador.';
+      renderStorageWarning();
+      return;
+    }
     storage.save(game.id, serializeSession(session, playConfig));
     renderStorageWarning();
   }
@@ -153,8 +161,37 @@ export function initVersusGames() {
       .join("");
   }
 
+  function leaveDaily() {
+    if (!dailyRun) return;
+    save();
+    ({session, playConfig, draftConfig, invalidSave}=dailyRun.normal);
+    dailyRun=null;
+  }
+
+  function startDaily(day) {
+    if (!game?.maps?.length || !availableDailyDay(game.id,day) || screen!=="selection") return;
+    leaveDaily();
+    const map=duelDailyMap(game.id,day,game.maps);
+    if(!map)return;
+    const normal={session,playConfig,draftConfig,invalidSave};
+    const config={...defaultConfig(), mapId:map.id};
+    dailyRun={day,mapId:map.id,normal};
+    draftConfig=structuredClone(config);
+    const saved=dailyDuelSession(game.id,day,map.id);
+    try {
+      session=saved && saved.config?.mapId===map.id && saved.config?.mode==="local" ? restoreSession(game.engine,saved) : createSession(game.engine,config);
+    } catch { session=createSession(game.engine,config); }
+    playConfig=structuredClone(config);
+    invalidSave=false;
+    showPlay();
+  }
+  host.addEventListener("intuicao:daily-duel",event=>{
+    if(event.detail?.game===game?.id) startDaily(event.detail.day);
+  });
+
   function renderSelection() {
     if (!game || !active) return;
+    leaveDaily();
     stopWork();
     confirmation.dismiss();
     clearPreview();
@@ -212,7 +249,7 @@ export function initVersusGames() {
     message = "";
     host.innerHTML = `
       <section class="collection-lab nv-lab" aria-label="${esc(game.name)}">
-        <div class="lab-heading" hidden><h2 id="nv-title">${esc(game.name)}</h2><p id="nv-stage-label">${esc(MODES[playConfig.mode])}</p></div>
+        <div class="lab-heading" hidden><h2 id="nv-title">${esc(game.name)}</h2><p id="nv-stage-label">${dailyRun ? `Desafio diário · ${dateLabel(dailyRun.day)} · ` : ""}${esc(MODES[playConfig.mode])}</p></div>
         <div class="collection-workspace nv-workspace">
           <div class="collection-surface nv-surface">
             <div class="stage-tools"><button type="button" data-shell-action="preparation">← Preparar partida</button></div>
@@ -662,6 +699,7 @@ export function initVersusGames() {
     game = loaded;
     metadata = VERSUS_GAMES.find((entry) => entry.id === id);
     loadStyles(id);
+    dailyRun = null;
     session = null;
     invalidSave = false;
     draftConfig = defaultConfig();
@@ -683,6 +721,7 @@ export function initVersusGames() {
 
   function hide() {
     if (active) save();
+    leaveDaily();
     active = false;
     stopWork();
     confirmation.dismiss();
