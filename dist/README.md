@@ -138,3 +138,7 @@ A entrada dos jogos usa cabeçalho compacto, título e missão únicos, pictogra
 
 ### Desafios diários e calendário
 `daily-archive.mjs` preserva o sorteio existente das campanhas e define mapas determinísticos por data nos duelos. `daily-calendar.mjs` e `daily-calendar.css` montam o calendário no mesmo cartão, com status de conclusão, navegação por mês e dias futuros indisponíveis. O arquivo de progresso separado `intuicao.daily-archive.v1` entra no backup; sessões comuns de todos os jogos continuam nos mesmos stores. Uma vitória diária não altera os 640 níveis da campanha; progresso por data aparece separadamente em Progresso. Histórico reconstruído a partir de 11/11/2026 nas campanhas; os duelos iniciam em 29/12/2026.
+
+### Divisão de responsabilidades da interface
+
+Os controladores de Reflexos, Corte certo e coleção orquestram os eventos, enquanto os módulos `original-*-view.mjs`, `collection-*-view.mjs` e `collection-view-primitives.mjs` produzem os fragmentos HTML/SVG. Sintonia e Repasse delegam normalização e transições de sessão a `session-state.mjs`, preservando as exportações anteriores. Repasse também separa caixas, setas e nomes em `board-view.mjs`. Consulte [a arquitetura e os limites da modularização](../docs/qualidade/MODULARIZACAO.md).

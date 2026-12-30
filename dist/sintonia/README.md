@@ -70,3 +70,7 @@ Preserve a separação entre regra, animação e armazenamento. Não mova um mó
 
 </details>
 
+
+### Estado de sessão
+
+`session-state.mjs` normaliza os dados, mantendo as exportações históricas por `ui.mjs`; o controlador mantém eventos, armazenamento do navegador e renderização. Nenhuma versão de regras, chave de armazenamento, revisão de campanha ou migração foi alterada. Veja [os testes de equivalência](../../docs/qualidade/MODULARIZACAO.md).
