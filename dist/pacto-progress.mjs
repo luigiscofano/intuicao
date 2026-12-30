@@ -7,14 +7,14 @@ export function migratePactoProgress(data, levels, storage = globalThis.localSto
   const oldId = data.lastSessions?.pacto;
   let answers = {};
   try {
-    answers = JSON.parse(storage?.getItem('intuicao.answers.v1') || '{}') ?? {};
+    answers = JSON.parse(storage?.getItem("intuicao.answers.v1") || "{}") ?? {};
   } catch {}
   const retired = [
     ...new Set([
       ...Object.keys(data.sessions ?? {}),
       ...(data.completed ?? []),
       ...Object.keys(answers)
-        .filter((k) => k.startsWith('pacto:'))
+        .filter((k) => k.startsWith("pacto:"))
         .map((k) => k.slice(6)),
       ...(oldId ? [oldId] : []),
     ]),
@@ -27,7 +27,7 @@ export function migratePactoProgress(data, levels, storage = globalThis.localSto
       version: 1,
       records: {},
       policy:
-        'Original IDs retained; no conclusions, attempts, assistance or undo transferred by position.',
+        "Original IDs retained; no conclusions, attempts, assistance or undo transferred by position.",
     };
     const archive = data.pactoLegacy.campaign80.records;
     for (const id of retired)
@@ -36,7 +36,7 @@ export function migratePactoProgress(data, levels, storage = globalThis.localSto
           id,
           completed: (data.completed ?? []).includes(id),
           ...(data.sessions?.[id] ? { session: structuredClone(data.sessions[id]) } : {}),
-          ...(answers['pacto:' + id] ? { answer: structuredClone(answers['pacto:' + id]) } : {}),
+          ...(answers["pacto:" + id] ? { answer: structuredClone(answers["pacto:" + id]) } : {}),
         };
         changed = true;
       }

@@ -30,7 +30,7 @@ export function bindDirectInput(options) {
     disposed = false,
     lastContext = -Infinity;
   const priorTouchAction = board.style.touchAction;
-  board.style.touchAction = 'none';
+  board.style.touchAction = "none";
   function listen(el, type, fn, opts) {
     el?.addEventListener?.(type, fn, opts);
     removers.push(() => el?.removeEventListener?.(type, fn, opts));
@@ -42,11 +42,11 @@ export function bindDirectInput(options) {
     }
   }
   function supportAt(target) {
-    const el = target?.closest?.('[data-support]');
+    const el = target?.closest?.("[data-support]");
     return el && board.contains(el) ? el : null;
   }
   function targetCell(target) {
-    const el = target?.closest?.('[data-cell]');
+    const el = target?.closest?.("[data-cell]");
     return el && board.contains(el) ? Number(el.dataset.cell) : null;
   }
   function cellAt(x, y) {
@@ -148,11 +148,11 @@ export function bindDirectInput(options) {
     } catch {}
     if (pointers.size > 1) {
       e.preventDefault();
-      cancel('multitouch');
+      cancel("multitouch");
       if (!navigation) {
         const g = geometry();
         navigation = { start: g, last: g };
-        navEvent('start', e);
+        navEvent("start", e);
       }
       return;
     }
@@ -179,8 +179,8 @@ export function bindDirectInput(options) {
       support: support?.dataset.support,
     };
     if (i !== null) focus(i);
-    if (e.pointerType === 'touch' || e.button === 2) e.preventDefault();
-    if (e.button === 0 && !support && e.pointerType !== 'mouse') {
+    if (e.pointerType === "touch" || e.button === 2) e.preventDefault();
+    if (e.button === 0 && !support && e.pointerType !== "mouse") {
       const a = active;
       timer = setTimeout(() => {
         timer = null;
@@ -197,13 +197,13 @@ export function bindDirectInput(options) {
     if (navigation) {
       if (pointers.has(e.pointerId)) {
         e.preventDefault();
-        if (!navigation.ended) navEvent('move', e);
+        if (!navigation.ended) navEvent("move", e);
       }
       return;
     }
     const a = active;
     if (!a || e.pointerId !== a.pointerId) {
-      if (e.pointerType === 'mouse' || !e.pointerType) onHover?.(cellAt(e.clientX, e.clientY), e);
+      if (e.pointerType === "mouse" || !e.pointerType) onHover?.(cellAt(e.clientX, e.clientY), e);
       return;
     }
     if (a.longPressed) return;
@@ -224,7 +224,7 @@ export function bindDirectInput(options) {
   function release(e, canceled = false) {
     if (!pointers.has(e.pointerId)) return;
     if (navigation) {
-      if (pointers.size <= 2 && !navigation.ended) navEvent('end', e);
+      if (pointers.size <= 2 && !navigation.ended) navEvent("end", e);
       pointers.delete(e.pointerId);
       if (pointers.size === 0) navigation = null;
       else navigation.ended = true;
@@ -236,7 +236,7 @@ export function bindDirectInput(options) {
     stopTimer();
     if (a.button === 2 || a.longPressed) lastContext = Date.now();
     if (canceled) {
-      cancel('pointercancel');
+      cancel("pointercancel");
       return;
     }
     const i = cellAt(e.clientX, e.clientY);
@@ -257,24 +257,24 @@ export function bindDirectInput(options) {
     } else onClick?.(i, e, a);
   }
   function key(e) {
-    if (e.altKey || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() !== 'z')) return;
+    if (e.altKey || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() !== "z")) return;
     if (
       e.target?.isContentEditable ||
       e.target?.closest?.('input,textarea,select,[contenteditable="true"]')
     )
       return;
-    if (e.key === 'Escape') {
+    if (e.key === "Escape") {
       if (active || navigation) {
-        cancel('escape');
+        cancel("escape");
         navigation = null;
         pointers.clear();
       }
-      onCancel?.('escape', e);
+      onCancel?.("escape", e);
       e.preventDefault();
       return;
     }
     const support = supportAt(e.target);
-    if (support && (e.key === 'Enter' || e.key === ' ')) {
+    if (support && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
       onSupport?.(support.dataset.support, e, null);
       return;
@@ -283,31 +283,31 @@ export function bindDirectInput(options) {
     if (i === null) return;
     const { rows, cols } = getContext();
     let next = i;
-    if (e.key === 'ArrowLeft' && i % cols > 0) next--;
-    else if (e.key === 'ArrowRight' && i % cols < cols - 1) next++;
-    else if (e.key === 'ArrowUp' && i >= cols) next -= cols;
-    else if (e.key === 'ArrowDown' && i < (rows - 1) * cols) next += cols;
-    if (e.key.startsWith('Arrow')) {
+    if (e.key === "ArrowLeft" && i % cols > 0) next--;
+    else if (e.key === "ArrowRight" && i % cols < cols - 1) next++;
+    else if (e.key === "ArrowUp" && i >= cols) next -= cols;
+    else if (e.key === "ArrowDown" && i < (rows - 1) * cols) next += cols;
+    if (e.key.startsWith("Arrow")) {
       e.preventDefault();
       focus(next);
       return;
     }
     if (onKey?.(i, e) === true) e.preventDefault();
   }
-  listen(board, 'pointerdown', down);
-  listen(board, 'pointermove', move);
-  listen(board, 'pointerup', (e) => release(e));
-  listen(board, 'pointercancel', (e) => release(e, true));
-  listen(board, 'lostpointercapture', (e) => {
+  listen(board, "pointerdown", down);
+  listen(board, "pointermove", move);
+  listen(board, "pointerup", (e) => release(e));
+  listen(board, "pointercancel", (e) => release(e, true));
+  listen(board, "lostpointercapture", (e) => {
     if (active?.pointerId === e.pointerId) {
       pointers.delete(e.pointerId);
-      cancel('lostcapture');
+      cancel("lostcapture");
     }
   });
-  listen(board, 'pointerleave', (e) => {
+  listen(board, "pointerleave", (e) => {
     if (!active && !navigation) onHover?.(null, e);
   });
-  listen(board, 'contextmenu', (e) => {
+  listen(board, "contextmenu", (e) => {
     e.preventDefault();
     if (active?.button === 2 || active?.longPressed || Date.now() - lastContext < 700) return;
     const i = targetCell(e.target);
@@ -316,7 +316,7 @@ export function bindDirectInput(options) {
       onContext?.(i, e, null);
     }
   });
-  listen(board, 'click', (e) => {
+  listen(board, "click", (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (e.detail === 0 && !active && !navigation) {
@@ -326,36 +326,36 @@ export function bindDirectInput(options) {
       else if (i !== null) onClick?.(i, e, null);
     }
   });
-  listen(board, 'keydown', key);
-  listen(board, 'focusin', (e) => {
+  listen(board, "keydown", key);
+  listen(board, "focusin", (e) => {
     const i = targetCell(e.target);
     if (i !== null) onFocus?.(i, e);
   });
-  listen(doc, 'keydown', (e) => {
-    if (e.key === 'Escape' && !board.contains(e.target) && (active || navigation)) {
-      cancel('escape');
+  listen(doc, "keydown", (e) => {
+    if (e.key === "Escape" && !board.contains(e.target) && (active || navigation)) {
+      cancel("escape");
       navigation = null;
       pointers.clear();
-      onCancel?.('escape', e);
+      onCancel?.("escape", e);
     }
   });
   listen(
     doc,
-    'pointerdown',
+    "pointerdown",
     (e) => {
-      if (!board.contains(e.target)) onCancel?.('outside', e);
+      if (!board.contains(e.target)) onCancel?.("outside", e);
     },
     true,
   );
-  listen(win, 'blur', () => {
-    cancel('blur');
+  listen(win, "blur", () => {
+    cancel("blur");
     navigation = null;
     pointers.clear();
   });
   return function cleanup() {
     if (disposed) return;
     disposed = true;
-    cancel('cleanup');
+    cancel("cleanup");
     removers.forEach((fn) => fn());
     pointers.clear();
     navigation = null;
@@ -371,7 +371,7 @@ export function createBoardViewport({ board, minScale = 1, maxScale = 3, onChang
     transform: board.style.transform,
     transformOrigin: board.style.transformOrigin,
   };
-  board.style.transformOrigin = '0 0';
+  board.style.transformOrigin = "0 0";
   function apply() {
     board.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.scale})`;
     onChange?.({ ...state });
@@ -401,7 +401,7 @@ export function createBoardViewport({ board, minScale = 1, maxScale = 3, onChang
       return apply();
     },
     handleNavigation(e) {
-      if (e.phase === 'start') {
+      if (e.phase === "start") {
         start = { ...state, rect: board.getBoundingClientRect() };
         return;
       }
@@ -414,7 +414,7 @@ export function createBoardViewport({ board, minScale = 1, maxScale = 3, onChang
         y: start.y + e.dy + (e.startY - start.rect.top) * (1 - ratio),
       };
       apply();
-      if (e.phase === 'end') start = null;
+      if (e.phase === "end") start = null;
     },
     destroy() {
       board.style.transform = original.transform;

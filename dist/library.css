@@ -33,8 +33,7 @@ body:not(.approved-game-view) > main {
   border-radius: 12px;
   padding: 14px 20px;
   min-height: 48px;
-  font:
-    700 18px/1.4 var(--font-ui);
+  font: 700 18px/1.4 var(--font-ui);
 }
 .library-navigation button[aria-current="page"] {
   background: #30412f;
@@ -68,8 +67,7 @@ body:not(.approved-game-view) > main {
   margin: 0 0 4px;
 }
 #main > .category-choices > button {
-  font:
-    600 14px/1.4 var(--font-ui);
+  font: 600 14px/1.4 var(--font-ui);
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 30px;

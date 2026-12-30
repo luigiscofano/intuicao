@@ -1,11 +1,6 @@
 import { gamePlayerName } from "../../player-identities.mjs";
 const playerName = (player) => gamePlayerName("dobra", player);
-import {
-  actionAttributes,
-  coordinate,
-  escapeHTML,
-  playerMark,
-} from "../../shared/markup.mjs";
+import { actionAttributes, coordinate, escapeHTML, playerMark } from "../../shared/markup.mjs";
 import { getAvailableEdges, getOwner, getScores } from "./engine.mjs";
 
 const EDGES = [
@@ -16,8 +11,7 @@ const EDGES = [
 ];
 
 function sealsMarkup(tile) {
-  if (tile.seals[0] + tile.seals[1] === 0)
-    return '<span class="dobra-no-seal">sem selo</span>';
+  if (tile.seals[0] + tile.seals[1] === 0) return '<span class="dobra-no-seal">sem selo</span>';
   return `<span class="dobra-seals"><span class="dobra-player-0">● <b>${tile.seals[0]}</b></span><span class="dobra-player-1">◆ <b>${tile.seals[1]}</b></span></span>`;
 }
 
@@ -35,21 +29,16 @@ function foldedCell(state, cell, edge) {
 function edgeControls(state, selection, pending, disabled) {
   const chosenCell = pending?.type === "fold" ? pending.cell : selection?.cell;
   const available = getAvailableEdges(state);
-  const hasCell =
-    Number.isInteger(chosenCell) && Boolean(state.tiles[chosenCell]);
-  return `<div class="dobra-edge-controls" aria-label="Bordas do atlas">${EDGES.map(
-    (edge) => {
-      const allowed = available.includes(edge.id);
-      const rows =
-        state.rows - Number(edge.id === "north" || edge.id === "south");
-      const columns =
-        state.columns - Number(edge.id === "west" || edge.id === "east");
-      const label = allowed
-        ? `Dobrar ${edge.phrase} para dentro: mapa ${rows} por ${columns}`
-        : `${edge.name}: a dimensão já chegou ao mínimo`;
-      return `<button type="button" class="dobra-edge${pending?.edge === edge.id ? " is-selected" : ""}" ${actionAttributes({ type: "edge", edge: edge.id })} ${disabled || !allowed || !hasCell ? "disabled" : ""} aria-label="${escapeHTML(label)}"><span class="dobra-edge-arrow" aria-hidden="true">${edge.direction}</span><strong>${edge.name}</strong><small>${allowed ? `${rows} × ${columns}` : "mínimo atingido"}</small></button>`;
-    },
-  ).join("")}</div>`;
+  const hasCell = Number.isInteger(chosenCell) && Boolean(state.tiles[chosenCell]);
+  return `<div class="dobra-edge-controls" aria-label="Bordas do atlas">${EDGES.map((edge) => {
+    const allowed = available.includes(edge.id);
+    const rows = state.rows - Number(edge.id === "north" || edge.id === "south");
+    const columns = state.columns - Number(edge.id === "west" || edge.id === "east");
+    const label = allowed
+      ? `Dobrar ${edge.phrase} para dentro: mapa ${rows} por ${columns}`
+      : `${edge.name}: a dimensão já chegou ao mínimo`;
+    return `<button type="button" class="dobra-edge${pending?.edge === edge.id ? " is-selected" : ""}" ${actionAttributes({ type: "edge", edge: edge.id })} ${disabled || !allowed || !hasCell ? "disabled" : ""} aria-label="${escapeHTML(label)}"><span class="dobra-edge-arrow" aria-hidden="true">${edge.direction}</span><strong>${edge.name}</strong><small>${allowed ? `${rows} × ${columns}` : "mínimo atingido"}</small></button>`;
+  }).join("")}</div>`;
 }
 
 export function renderBoard(state, context = {}) {
@@ -59,9 +48,7 @@ export function renderBoard(state, context = {}) {
   const disabled = Boolean(context.disabled || state.result);
   const selectedCell = pending?.cell ?? context.selection?.cell;
   const destination =
-    pending?.type === "fold"
-      ? foldedCell(state, pending.cell, pending.edge)
-      : null;
+    pending?.type === "fold" ? foldedCell(state, pending.cell, pending.edge) : null;
   const cells = display.tiles
     .map((tile, cell) => {
       const owner = getOwner(tile);
@@ -117,11 +104,7 @@ export function interact(state, selection, action) {
 // A seleção usa o painel anterior à dobra, mesmo quando a prévia já reindexou o mapa.
 export function selectionForMove(state, move) {
   if (move?.type !== "fold") return null;
-  const decision = interact(
-    state,
-    { cell: move.cell },
-    { type: "edge", edge: move.edge },
-  );
+  const decision = interact(state, { cell: move.cell }, { type: "edge", edge: move.edge });
   return decision.move ? decision.selection : null;
 }
 

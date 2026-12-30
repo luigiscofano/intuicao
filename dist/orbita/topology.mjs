@@ -4,16 +4,16 @@ const TAU = Math.PI * 2;
 const round = (value) => Math.round(value * 1000) / 1000;
 const angle = (x, y) => (Math.atan2(y, x) + TAU) % TAU;
 export const FAMILIES = Object.freeze({
-  single: 'Um primeiro anel',
-  pair: 'Uma conexão',
-  lens: 'Dois encontros',
-  chain: 'Anéis em corrente',
-  satellites: 'Centro e satélites',
-  circuit: 'Caminhos em circuito',
-  reserve: 'Um lugar de reserva',
-  unequal: 'Percursos diferentes',
-  compact: 'Conexões reunidas',
-  nested: 'Caminhos por dentro',
+  single: "Um primeiro anel",
+  pair: "Uma conexão",
+  lens: "Dois encontros",
+  chain: "Anéis em corrente",
+  satellites: "Centro e satélites",
+  circuit: "Caminhos em circuito",
+  reserve: "Um lugar de reserva",
+  unequal: "Percursos diferentes",
+  compact: "Conexões reunidas",
+  nested: "Caminhos por dentro",
 });
 
 function intersections(a, b) {
@@ -39,37 +39,37 @@ function recipes(family, variant) {
     a = 96 + (v % 3) * 9,
     b = 86 + Math.floor(v / 3) * 9;
   switch (family) {
-    case 'single':
+    case "single":
       return [{ cx: 0, cy: 0, r: 110 }];
-    case 'pair':
+    case "pair":
       return [
         { cx: 0, cy: 0, r: a },
         { cx: a + b, cy: 0, r: b },
       ];
-    case 'unequal':
+    case "unequal":
       return [
         { cx: 0, cy: 0, r: 120 },
         { cx: 190, cy: 0, r: 70 },
       ];
-    case 'lens':
+    case "lens":
       return [
         { cx: 0, cy: 0, r: 110 },
         { cx: 150 + (v % 3) * 7, cy: 0, r: 110 },
       ];
-    case 'chain':
+    case "chain":
       return [
         { cx: 0, cy: 0, r: a },
         { cx: a + b, cy: 0, r: b },
         { cx: a + 2 * b + a, cy: 0, r: a },
       ];
-    case 'satellites':
+    case "satellites":
       return [
         { cx: 0, cy: 0, r: 110 },
         { cx: -190, cy: 0, r: 80 },
         { cx: 190, cy: 0, r: 80 },
         { cx: 0, cy: 190, r: 80 },
       ];
-    case 'circuit':
+    case "circuit":
       return v % 2 === 0
         ? [
             { cx: 0, cy: 0, r: 100 },
@@ -82,13 +82,13 @@ function recipes(family, variant) {
             { cx: 200, cy: 200, r: 100 },
             { cx: 0, cy: 200, r: 100 },
           ];
-    case 'reserve':
+    case "reserve":
       return [
         { cx: 0, cy: 0, r: 110 },
         { cx: 220, cy: 0, r: 110 },
         { cx: -175, cy: 0, r: 65 },
       ];
-    case 'compact':
+    case "compact":
       return [
         { cx: 0, cy: 0, r: 105 },
         { cx: -180, cy: 0, r: 75 },
@@ -96,7 +96,7 @@ function recipes(family, variant) {
         { cx: 0, cy: -180, r: 75 },
         ...(v % 3 === 0 ? [{ cx: 0, cy: 180, r: 75 }] : []),
       ];
-    case 'nested':
+    case "nested":
       return [
         { cx: 0, cy: 0, r: 200 },
         { cx: 45, cy: 0, r: 155 },
@@ -105,12 +105,12 @@ function recipes(family, variant) {
         { cx: 5, cy: 0, r: 45 },
       ].slice(0, 2 + (v % 4));
     default:
-      throw new Error('Família de anéis desconhecida.');
+      throw new Error("Família de anéis desconhecida.");
   }
 }
 
 /** Build circles together; every actual intersection becomes one shared physical cell. */
-export function makeTopology(family = 'pair', variant = 0, lengths = null) {
+export function makeTopology(family = "pair", variant = 0, lengths = null) {
   const circles = recipes(family, variant).map((c, i) => ({
     ...c,
     id: String.fromCharCode(65 + i),
@@ -120,12 +120,12 @@ export function makeTopology(family = 'pair', variant = 0, lengths = null) {
   const add = (p, rings) => {
     let found = points.find((x) => Math.hypot(x.x - p.x, x.y - p.y) < 0.001);
     if (!found) {
-      found = { id: 'c' + points.length, x: p.x, y: p.y };
+      found = { id: "c" + points.length, x: p.x, y: p.y };
       points.push(found);
       memberships.set(found.id, new Set());
     }
     for (const id of rings) memberships.get(found.id).add(id);
-    if (memberships.get(found.id).size > 2) throw new Error('Três anéis na mesma casa.');
+    if (memberships.get(found.id).size > 2) throw new Error("Três anéis na mesma casa.");
     return found;
   };
   for (let i = 0; i < circles.length; i++)
@@ -135,9 +135,9 @@ export function makeTopology(family = 'pair', variant = 0, lengths = null) {
     const shared = points.filter((p) => memberships.get(p.id).has(circle.id));
     const wanted =
       lengths?.[i] ??
-      (family === 'single'
+      (family === "single"
         ? 4
-        : family === 'lens'
+        : family === "lens"
           ? 5 + ((variant + i) % 3)
           : 4 + ((Math.floor(variant / (i + 1)) + i) % 3));
     const count = Math.max(wanted, shared.length * 2, 3);
@@ -182,7 +182,7 @@ export function makeTopology(family = 'pair', variant = 0, lengths = null) {
       cells,
       step: 1,
       geometry: {
-        type: 'circle',
+        type: "circle",
         cx: circle.cx,
         cy: circle.cy,
         r: circle.r,
@@ -229,28 +229,28 @@ export function makeTopology(family = 'pair', variant = 0, lengths = null) {
 /** Mandatory seven-house topology, with the names and clockwise orders of the brief. */
 export function exampleTopology() {
   return {
-    family: 'pair',
+    family: "pair",
     cells: [
-      { id: 'J', x: 272, y: 152 },
-      { id: 'Abaixo', x: 162, y: 262 },
-      { id: 'Aesquerda', x: 52, y: 152 },
-      { id: 'Atopo', x: 162, y: 42 },
-      { id: 'Btopo', x: 382, y: 42 },
-      { id: 'Bdireita', x: 492, y: 152 },
-      { id: 'Bbaixo', x: 382, y: 262 },
+      { id: "J", x: 272, y: 152 },
+      { id: "Abaixo", x: 162, y: 262 },
+      { id: "Aesquerda", x: 52, y: 152 },
+      { id: "Atopo", x: 162, y: 42 },
+      { id: "Btopo", x: 382, y: 42 },
+      { id: "Bdireita", x: 492, y: 152 },
+      { id: "Bbaixo", x: 382, y: 262 },
     ],
     rings: [
       {
-        id: 'A',
-        cells: ['J', 'Abaixo', 'Aesquerda', 'Atopo'],
+        id: "A",
+        cells: ["J", "Abaixo", "Aesquerda", "Atopo"],
         step: 1,
-        geometry: { type: 'circle', cx: 162, cy: 152, r: 110, rx: 110, ry: 110 },
+        geometry: { type: "circle", cx: 162, cy: 152, r: 110, rx: 110, ry: 110 },
       },
       {
-        id: 'B',
-        cells: ['J', 'Btopo', 'Bdireita', 'Bbaixo'],
+        id: "B",
+        cells: ["J", "Btopo", "Bdireita", "Bbaixo"],
         step: 1,
-        geometry: { type: 'circle', cx: 382, cy: 152, r: 110, rx: 110, ry: 110 },
+        geometry: { type: "circle", cx: 382, cy: 152, r: 110, rx: 110, ry: 110 },
       },
     ],
     layout: { width: 544, height: 314, padding: 52, pieceRadius: 19 },

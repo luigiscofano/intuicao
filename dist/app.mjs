@@ -1,9 +1,21 @@
-import { saveDailyCampaign, dailyCampaignSession, requestedDailyDay, recordDailyCompletion, resolveCampaignDaily, civilDay, availableDailyDay } from './daily-archive.mjs';
+import {
+  saveDailyCampaign,
+  dailyCampaignSession,
+  requestedDailyDay,
+  recordDailyCompletion,
+  resolveCampaignDaily,
+  civilDay,
+  availableDailyDay,
+} from "./daily-archive.mjs";
 import { prefersReducedUIMotion } from "./ui-motion.mjs";
 import { shotAudio } from "./shot-audio.mjs";
 import { levelCompletionState } from "./level-completion-state.mjs";
-import {generateFreshChallenge} from './endless-variety.mjs';
-import { originalMissionRound, confirmOriginalMissionRound, evaluateApprovedOriginal } from "./achievements/approved-original.mjs";
+import { generateFreshChallenge } from "./endless-variety.mjs";
+import {
+  originalMissionRound,
+  confirmOriginalMissionRound,
+  evaluateApprovedOriginal,
+} from "./achievements/approved-original.mjs";
 import { recordApprovedAttemptWin } from "./achievements/approved-store.mjs";
 import { recordMissionUnlocks } from "./achievements/mission-store.mjs";
 import { createVersusRoute } from "./versus/route.mjs";
@@ -16,7 +28,12 @@ import { legacyCutSelectionIds } from "./cut-campaign.mjs";
 import { isFaunaShape, getFaunaGeometry } from "./cut-fauna-geometry.mjs";
 import { rulesPreviewMarkup } from "./rules-preview.mjs";
 import { initCategoryNavigation } from "./category-navigation.mjs";
-import { getLightPhaseIndex, lightPhaseHref, lightPhaseShareUrl, setLightPhaseLocation } from "./light-phase-route.mjs";
+import {
+  getLightPhaseIndex,
+  lightPhaseHref,
+  lightPhaseShareUrl,
+  setLightPhaseLocation,
+} from "./light-phase-route.mjs";
 import { parseLevelJSON } from "./level-json-common.mjs";
 import {
   validateOriginalLevel,
@@ -29,10 +46,7 @@ import {
   originalJSONHelp,
 } from "./original-json.mjs";
 import { getRulesContext } from "./rules-context.mjs";
-import {
-  generateOriginalEndless,
-  normalizeOriginalOptions,
-} from "./endless-original.mjs";
+import { generateOriginalEndless, normalizeOriginalOptions } from "./endless-original.mjs";
 import { bindMiddleConfirm } from "./middle-confirm.mjs";
 import { createRestartConfirmation } from "./restart-confirmation.mjs";
 import { initCollection } from "./collection-ui.mjs";
@@ -47,29 +61,12 @@ import {
   lightAttemptFrame,
   lightScene,
 } from "./light-world.mjs";
-import {
-  worldRaysSVG,
-  portalSVG,
-  lightEndpointsSVG,
-  beamName,
-} from "./light-world-render.mjs";
+import { worldRaysSVG, portalSVG, lightEndpointsSVG, beamName } from "./light-world-render.mjs";
 import { createResultMotion } from "./result-motion.mjs";
 import { lightRaysSVG } from "./light-render.mjs";
-import {
-  curvedCut,
-  shapePolygon,
-  shapes,
-  families,
-  basicCutState,
-} from "./curves.mjs";
+import { curvedCut, shapePolygon, shapes, families, basicCutState } from "./curves.mjs";
 // Implementação de referência gerada com OpenAI/Codex. Comentários explicam decisões, não autoria do aluno.
-import {
-  clamp,
-  segment,
-  cutSuccess,
-  mirrorAngle,
-  wallPolygon,
-} from "./math.mjs";
+import { clamp, segment, cutSuccess, mirrorAngle, wallPolygon } from "./math.mjs";
 import { lightLevels, cutLevels } from "./levels.mjs";
 import { createAnswerProgress } from "./answer-progress.mjs";
 import { createLightCampaignProgress } from "./light-campaign-progress.mjs";
@@ -89,14 +86,9 @@ let endlessTimer = null,
 const endlessStoreKey = "intuicao.endless.original.v1";
 let endlessSaved = {};
 try {
-  endlessSaved =
-    JSON.parse(globalThis.localStorage?.getItem(endlessStoreKey) ?? "{}") ?? {};
+  endlessSaved = JSON.parse(globalThis.localStorage?.getItem(endlessStoreKey) ?? "{}") ?? {};
 } catch {}
-if (
-  !endlessSaved ||
-  typeof endlessSaved !== "object" ||
-  Array.isArray(endlessSaved)
-)
+if (!endlessSaved || typeof endlessSaved !== "object" || Array.isArray(endlessSaved))
   endlessSaved = {};
 const endlessPanel = document.createElement("section");
 endlessPanel.id = "original-endless";
@@ -123,8 +115,7 @@ function saveEndless() {
   } catch {
     endlessStorageWarning = true;
   }
-  if ($("original-endless-storage"))
-    $("original-endless-storage").hidden = !endlessStorageWarning;
+  if ($("original-endless-storage")) $("original-endless-storage").hidden = !endlessStorageWarning;
 }
 function newSeed() {
   return (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0;
@@ -153,7 +144,9 @@ function enterEndless() {
       ? Math.max(0, Math.min(1000, saved.failures))
       : 0,
     assisted: saved?.assisted === true,
-    recentSignatures: Array.isArray(saved?.recentSignatures) ? saved.recentSignatures.filter(x=>typeof x==="string").slice(-24) : [],
+    recentSignatures: Array.isArray(saved?.recentSignatures)
+      ? saved.recentSignatures.filter((x) => typeof x === "string").slice(-24)
+      : [],
     generatedSeed: saved?.generatedSeed,
   };
   if (endlessRun.solved) {
@@ -176,31 +169,19 @@ function validEndlessSnapshot(s) {
   if (!s || typeof s !== "object") return false;
   const a = endlessGenerated.initial;
   if (game === "light") {
-    if (!Array.isArray(s.objects) || s.objects.length !== a.objects.length)
-      return false;
+    if (!Array.isArray(s.objects) || s.objects.length !== a.objects.length) return false;
     const normalized = structuredClone(s);
     for (let i = 0; i < a.objects.length; i++) {
       if (!s.objects[i] || typeof s.objects[i] !== "object") return false;
       if (a.objects[i].type === "mirror") {
-        if (
-          !Number.isFinite(s.objects[i].angle) ||
-          Math.abs(s.objects[i].angle) > 90
-        )
-          return false;
+        if (!Number.isFinite(s.objects[i].angle) || Math.abs(s.objects[i].angle) > 90) return false;
         normalized.objects[i].angle = a.objects[i].angle;
       }
     }
     return JSON.stringify(normalized) === JSON.stringify(a);
   }
   const normalized = structuredClone(s);
-  for (const key of [
-    "centerX",
-    "centerY",
-    "angle",
-    "offset",
-    "amplitude",
-    "frequency",
-  ]) {
+  for (const key of ["centerX", "centerY", "angle", "offset", "amplitude", "frequency"]) {
     if (!Number.isFinite(s[key])) return false;
     normalized[key] = a[key];
   }
@@ -246,7 +227,34 @@ function renderEndlessPanel() {
   if (!free) return;
   const o = endlessRun.options;
   const checked = (v) => (v ? "checked" : "");
-  endlessPanel.innerHTML = `<div class="endless-banner"><strong>Modo Sem Parar · ${endlessRun.count} desafios concluídos</strong><span>Acertou? Um novo desafio aparece automaticamente.</span></div><p id="original-endless-storage" role="status" hidden>Não foi possível salvar neste navegador. Você pode continuar jogando, mas esta sessão pode não voltar após recarregar.</p><details><summary>Personalizar o Modo Sem Parar</summary><form id="original-endless-form"><div class="endless-options">${game === "light" ? `<label>Raios de luz<select id="endless-sources">${[1, 2, 3].map((n) => `<option value="${n}" ${o.sources === n ? "selected" : ""}>${n}</option>`).join("")}</select></label><label>Espelhos por raio<select id="endless-mirrors">${[1, 2, 3].map((n) => `<option value="${n}" ${o.mirrors === n ? "selected" : ""}>${n}</option>`).join("")}</select></label><label><input id="endless-walls" type="checkbox" ${checked(o.walls)}> Paredes</label><label><input id="endless-portals" type="checkbox" ${checked(o.portals)}> Portais</label><label><input id="endless-selective" type="checkbox" ${checked(o.selective)} ${o.portals ? "" : "disabled"}> Portais seletivos por cor (quando houver portais)</label>` : `<label>Forma<select id="endless-shape"><option value="random">Aleatória</option>${shapes.map((n) => `<option ${o.shape === n ? "selected" : ""}>${n}</option>`).join("")}</select></label><label><input id="endless-curves" type="checkbox" ${checked(o.curves)}> Incluir curvas além de retas</label><label><input id="endless-holes" type="checkbox" ${checked(o.holes)}> Espaços vazios</label>`}</div><p>As opções só mudam o Modo Sem Parar. Aplicar gera um novo desafio; reiniciar mantém o mesmo.</p><div class="endless-actions"><button type="submit" class="primary">Aplicar e gerar desafio</button><button type="button" id="original-endless-new">Gerar outro desafio</button></div></form></details>`;
+  endlessPanel.innerHTML =
+    `<div class="endless-banner"><strong>Modo Sem Parar · ${endlessRun.count} desafios concluídos</strong><span>Acertou? Um novo desafio aparece automaticamente.</span></div><p id="original-endless-storage"` +
+    ` role="status" hidden>Não foi possível salvar neste navegador. Você pode continuar jogando, mas esta` +
+    ` sessão pode não voltar após recarregar.</p><details><summary>Personalizar o Modo Sem Parar</summary>` +
+    (`<form id="original-endless-form">` +
+      `<div class="endless-options">${
+        game === "light"
+            ? `<label>Raios de luz<select id="endless-sources">${[1, 2, 3].map((n) => `<option value="${n}" ${o.sources === n ? "selected" : ""}>${n}</option>`).join("")}</select>` +
+              `</label>` +
+              `<label>Espelhos por raio<select id="endless-mirrors">${[1, 2, 3].map((n) => `<option value="${n}" ${o.mirrors === n ? "selected" : ""}>${n}</option>`).join("")}</select>` +
+              `</label>` +
+              `<label>` +
+              `<input id="endless-walls" type="checkbox" ${checked(o.walls)}> Paredes</label>` +
+              `<label>` +
+              `<input id="endless-portals" type="checkbox" ${checked(o.portals)}> Portais</label>` +
+              `<label>` +
+              `<input id="endless-selective" type="checkbox" ${checked(o.selective)} ${o.portals ? "" : "disabled"}> Portais seletivos por cor (quando houver portais)</label>`
+            : `<label>Forma<select id="endless-shape">` +
+              `<option value="random">Aleatória</option>${shapes.map((n) => `<option ${o.shape === n ? "selected" : ""}>${n}</option>`).join("")}</select>` +
+              `</label>` +
+              `<label>` +
+              `<input id="endless-curves" type="checkbox" ${checked(o.curves)}> Incluir curvas além de retas</label>` +
+              `<label>` +
+              `<input id="endless-holes" type="checkbox" ${checked(o.holes)}> Espaços vazios</label>`
+      }</div>` +
+      `<p>As opções só mudam o Modo Sem Parar. Aplicar gera um novo desafio; reiniciar mantém o mesmo.</p>`) +
+    `<div class="endless-actions"><button type="submit" class="primary">Aplicar e gerar desafio</button><button` +
+    ` type="button" id="original-endless-new">Gerar outro desafio</button></div></form></details>`;
   $("original-endless-storage").hidden = !endlessStorageWarning;
   $("original-endless-form").onsubmit = (e) => {
     e.preventDefault();
@@ -298,8 +306,7 @@ try {
   const raw = globalThis.localStorage?.getItem(campaignStoreKey);
   if (raw && raw.length <= 2000000) {
     const saved = JSON.parse(raw);
-    if (saved && typeof saved === "object" && !Array.isArray(saved))
-      campaignSaved = saved;
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) campaignSaved = saved;
   }
 } catch {}
 // Registra o progresso da campanha sem substituir os demais modos.
@@ -312,19 +319,25 @@ function saveCampaign() {
     cutMode: historyGesture?.before.cutMode ?? cutMode,
     cutDrafts: structuredClone(historyGesture?.before.cutDrafts ?? cutDrafts),
   };
-  if(campaignActive.day){
-    const won=phase==='result' && evaluation && (campaignActive.game==='light'
-      ? evaluation.ray?.status==='target' : cutSuccess(evaluation.cut?.ratio*100,evaluation.snapshot.target));
-    saveDailyCampaign(campaignActive.game,campaignActive.day,campaignActive.id,snapshot,Boolean(won));
+  if (campaignActive.day) {
+    const won =
+      phase === "result" &&
+      evaluation &&
+      (campaignActive.game === "light"
+        ? evaluation.ray?.status === "target"
+        : cutSuccess(evaluation.cut?.ratio * 100, evaluation.snapshot.target));
+    saveDailyCampaign(
+      campaignActive.game,
+      campaignActive.day,
+      campaignActive.id,
+      snapshot,
+      Boolean(won),
+    );
     return;
   }
-  campaignSaved[key]=snapshot;
+  campaignSaved[key] = snapshot;
   try {
-    writeProgress(
-      globalThis.localStorage,
-      campaignStoreKey,
-      JSON.stringify(campaignSaved),
-    );
+    writeProgress(globalThis.localStorage, campaignStoreKey, JSON.stringify(campaignSaved));
   } catch {}
 }
 
@@ -334,8 +347,7 @@ try {
   const raw = globalThis.localStorage?.getItem(customStoreKey);
   if (raw && raw.length <= 2000000) {
     const saved = JSON.parse(raw);
-    if (saved && typeof saved === "object" && !Array.isArray(saved))
-      customSaved = saved;
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) customSaved = saved;
   }
 } catch {}
 // Guarda as fases próprias e seu estado de edição.
@@ -354,17 +366,12 @@ function saveCustom() {
   while (keys.length > 20) delete customSaved[keys.shift()];
   try {
     if (!globalThis.localStorage) throw Error("storage");
-    writeProgress(
-      globalThis.localStorage,
-      customStoreKey,
-      JSON.stringify(customSaved),
-    );
+    writeProgress(globalThis.localStorage, customStoreKey, JSON.stringify(customSaved));
     customStorageWarning = false;
   } catch {
     customStorageWarning = true;
   }
-  if ($("original-custom-storage"))
-    $("original-custom-storage").hidden = !customStorageWarning;
+  if ($("original-custom-storage")) $("original-custom-storage").hidden = !customStorageWarning;
 }
 const customPanel = document.createElement("details");
 customPanel.id = "original-json-import";
@@ -399,10 +406,7 @@ function downloadOriginalJSON(value, name) {
 }
 customExport.onclick = () => {
   if (customLevel)
-    downloadOriginalJSON(
-      exportOriginalLevel(customLevel),
-      `${game}-personalizado.json`,
-    );
+    downloadOriginalJSON(exportOriginalLevel(customLevel), `${game}-personalizado.json`);
 };
 function originalImportMessage(message, error = false) {
   const node = $("original-json-status");
@@ -414,10 +418,7 @@ function originalImportMessage(message, error = false) {
 // Valida os dados importados antes de abrir uma fase própria.
 function loadOriginalJSON(raw, expectedGame = game) {
   // Leitura, limites e certificação matemática são validados antes de alterar o jogo.
-  const prepared = validateOriginalLevel(
-      parseLevelJSON(raw, expectedGame),
-      expectedGame,
-    ),
+  const prepared = validateOriginalLevel(parseLevelJSON(raw, expectedGame), expectedGame),
     identity = originalLevelIdentity(prepared);
   finishOriginalGesture(false);
   endDrag();
@@ -442,8 +443,7 @@ async function importOriginalFile(event) {
   const expectedGame = game,
     revision = ++customImportRevision;
   try {
-    if (file.size > 200000)
-      throw Error("Arquivo muito grande. O limite é 200.000 bytes.");
+    if (file.size > 200000) throw Error("Arquivo muito grande. O limite é 200.000 bytes.");
     const raw = await file.text();
     if (revision !== customImportRevision || game !== expectedGame) return;
     loadOriginalJSON(raw, expectedGame);
@@ -457,15 +457,29 @@ async function importOriginalFile(event) {
 function renderOriginalImport() {
   customPanel.open = false;
   customPanel.innerHTML =
-    '<summary>Adicionar seu próprio nível em JSON</summary><p>Importe um arquivo ou cole os dados abaixo. Tudo é verificado e salvo somente neste navegador, sem upload. Limite: 200.000 bytes. Os 20 níveis próprios mais recentes guardam seus ajustes: reimporte os mesmos dados para retomá-los. Fases próprias não alteram a campanha.</p><div class="collection-toolbar"><label class="file-button">Importar fase JSON<input id="original-json-file" type="file" accept="application/json,.json"></label><button id="original-json-example" type="button">Usar exemplo</button><button id="original-json-download" type="button">Baixar exemplo JSON</button></div><details><summary>Formato e limites do JSON</summary><p id="original-json-help"></p></details><label for="original-json-text">Dados da fase</label><textarea id="original-json-text" rows="12" spellcheck="false" placeholder="Cole o JSON do seu nível aqui"></textarea><button id="original-json-play" class="primary" type="button">Verificar e jogar fase JSON</button><p id="original-json-status" role="status" aria-live="polite"></p>';
+    "<summary>Adicionar seu próprio nível em JSON</summary>" +
+    "<p>Importe um arquivo ou cole os dados abaixo. Tudo é verificado e salvo somente neste navegador, sem upload. Limite: 200.000 bytes. Os 20 níveis próprios mais recentes guardam seus ajustes: reimporte os mesmos dados para retomá-los. Fases próprias não alteram a campanha.</p>" +
+    '<div class="collection-toolbar">' +
+    '<label class="file-button">Importar fase JSON<input id="original-json-file" type="file" accept="application/json,.json">' +
+    "</label>" +
+    '<button id="original-json-example" type="button">Usar exemplo</button>' +
+    '<button id="original-json-download" type="button">Baixar exemplo JSON</button>' +
+    "</div>" +
+    "<details>" +
+    "<summary>Formato e limites do JSON</summary>" +
+    '<p id="original-json-help">' +
+    "</p>" +
+    "</details>" +
+    '<label for="original-json-text">Dados da fase</label>' +
+    '<textarea id="original-json-text" rows="12" spellcheck="false" placeholder="Cole o JSON do seu nível aqui">' +
+    "</textarea>" +
+    '<button id="original-json-play" class="primary" type="button">Verificar e jogar fase JSON</button>' +
+    '<p id="original-json-status" role="status" aria-live="polite">' +
+    "</p>";
   $("original-json-help").textContent = originalJSONHelp(game);
   $("original-json-file").onchange = importOriginalFile;
   $("original-json-example").onclick = () => {
-    $("original-json-text").value = JSON.stringify(
-      originalJSONExample(game),
-      null,
-      2,
-    );
+    $("original-json-text").value = JSON.stringify(originalJSONExample(game), null, 2);
     originalImportMessage(
       "Exemplo carregado. Você pode editar os dados e clicar em Verificar e jogar fase JSON.",
     );
@@ -483,8 +497,7 @@ function renderOriginalImport() {
 }
 
 const campaignAnswerProgress = createAnswerProgress();
-const endlessAnswerKey = (key) =>
-  free && endlessRun && String(key).startsWith("endless-");
+const endlessAnswerKey = (key) => free && endlessRun && String(key).startsWith("endless-");
 const answerProgress = {
   get: (key) =>
     customLevel
@@ -534,7 +547,8 @@ answerButton.setAttribute(
 );
 document.querySelector(".level-actions .actions").appendChild(answerButton);
 function answerKey() {
-  if(dailyEntry && !free && !customLevel)return `daily:${game}:${dailyEntry.day}:${currentLevel().id}`;
+  if (dailyEntry && !free && !customLevel)
+    return `daily:${game}:${dailyEntry.day}:${currentLevel().id}`;
   return customLevel
     ? `custom:${game}:${customId}`
     : free
@@ -545,9 +559,7 @@ function updateAnswerButton() {
   const progress = answerProgress.get(answerKey());
   answerButton.hidden = !answerProgress.unlocked(answerKey());
   answerButton.dataset.assisted = String(progress.assisted);
-  answerButton.textContent = progress.assisted
-    ? "Reaplicar gabarito"
-    : "Ver gabarito";
+  answerButton.textContent = progress.assisted ? "Reaplicar gabarito" : "Ver gabarito";
   answerButton.setAttribute(
     "aria-label",
     `${answerButton.textContent}: aplicar a configuração correta padrão e marcar como assistido, sem confirmar automaticamente.`,
@@ -555,8 +567,7 @@ function updateAnswerButton() {
 }
 // Aplica o gabarito autorizado e atualiza a tentativa atual.
 function applyAnswerKey() {
-  if (restartConfirmation.isOpen || !answerProgress.unlocked(answerKey()))
-    return;
+  if (restartConfirmation.isOpen || !answerProgress.unlocked(answerKey())) return;
   finishOriginalGesture(true);
   const before = historySnapshot();
   resetOriginalHint();
@@ -575,8 +586,7 @@ function applyAnswerKey() {
     cutMode = free ? "advanced" : "basic";
     cutDrafts = { basic: null, advanced: null };
   }
-  selected =
-    game === "light" ? state.objects.findIndex((o) => o.type === "mirror") : 0;
+  selected = game === "light" ? state.objects.findIndex((o) => o.type === "mirror") : 0;
   commitOriginalEdit(before);
   missionRound.assisted = true;
   saveCampaign();
@@ -588,14 +598,11 @@ answerButton.onclick = applyAnswerKey;
 // Preferência visual independente do progresso. Falhas de armazenamento não bloqueiam o jogo.
 let controlsHidden = false;
 try {
-  controlsHidden =
-    globalThis.localStorage?.getItem("intuicao.advanced-hidden") === "true";
+  controlsHidden = globalThis.localStorage?.getItem("intuicao.advanced-hidden") === "true";
 } catch {}
 function applyControlsVisibility() {
   $("advanced-controls").hidden = controlsHidden;
-  document
-    .querySelector(".workspace")
-    .classList.toggle("controls-hidden", controlsHidden);
+  document.querySelector(".workspace").classList.toggle("controls-hidden", controlsHidden);
   $("toggle-controls").setAttribute("aria-expanded", String(!controlsHidden));
   $("toggle-controls").textContent = controlsHidden
     ? "Mostrar opções avançadas"
@@ -605,11 +612,7 @@ function toggleControls() {
   controlsHidden = !controlsHidden;
   applyControlsVisibility();
   try {
-    writeProgress(
-      globalThis.localStorage,
-      "intuicao.advanced-hidden",
-      String(controlsHidden),
-    );
+    writeProgress(globalThis.localStorage, "intuicao.advanced-hidden", String(controlsHidden));
   } catch {}
 }
 let placementMessage = "",
@@ -654,9 +657,7 @@ function showOriginalHint() {
   }
   originalHintTier = Math.min(3, originalHintTier + 1);
   $("hint-text").textContent =
-    originalHintPlan[
-      ["focusText", "explanation", "nextStep"][originalHintTier - 1]
-    ];
+    originalHintPlan[["focusText", "explanation", "nextStep"][originalHintTier - 1]];
 }
 const cutCampaignProgress = createCutCampaignProgress();
 const lightCampaignProgress = createLightCampaignProgress();
@@ -693,9 +694,12 @@ function refreshLightFeature(feature) {
 function refreshLightDailyLink(feature = $("library-feature")) {
   const link = feature?.querySelector("#light-daily-link");
   if (!link) return;
-  const day=civilDay("light");
-  const today = resolveCampaignDaily("light",day,catalogue.light);
-  if(!today){ link.hidden=true; return; }
+  const day = civilDay("light");
+  const today = resolveCampaignDaily("light", day, catalogue.light);
+  if (!today) {
+    link.hidden = true;
+    return;
+  }
   link.setAttribute("href", lightPhaseHref(catalogue.light[today.index].id, today.day));
   link.hidden = false;
 }
@@ -707,8 +711,13 @@ function restoreLightPhase(id, day = null) {
     return;
   }
   level = index;
-  const challenge = day && (availableDailyDay("light",day) ? resolveCampaignDaily("light",day,catalogue.light) : dailyChallengeForDay("light",day,catalogue.light.length));
-  if(challenge?.index===index && availableDailyDay("light",day)) resolveCampaignDaily("light",day,catalogue.light,{pin:true});
+  const challenge =
+    day &&
+    (availableDailyDay("light", day)
+      ? resolveCampaignDaily("light", day, catalogue.light)
+      : dailyChallengeForDay("light", day, catalogue.light.length));
+  if (challenge?.index === index && availableDailyDay("light", day))
+    resolveCampaignDaily("light", day, catalogue.light, { pin: true });
   dailyEntry = challenge?.index === index ? challenge : null;
   if (day !== null && !dailyEntry) setLightPhaseLocation(globalThis.window, id);
   start();
@@ -725,9 +734,7 @@ function lightCampaignSelection() {
     const levels = entries.filter(
       ({ l, number }) =>
         (l.campaignBand ??
-          lightCampaignBands.find(
-            ([, , a, b]) => number >= a && number <= b,
-          )?.[0]) === band,
+          lightCampaignBands.find(([, , a, b]) => number >= a && number <= b)?.[0]) === band,
     );
     if (!levels.length) continue;
     html += `<h3 class="stage-heading" data-campaign-band="${band}">${name} · ${first}–${last}</h3>`;
@@ -745,7 +752,11 @@ function lightCampaignSelection() {
       const done = progress.completedIds.has(l.id),
         assisted = answerProgress.get(`light:${l.id ?? i}`).assisted,
         current = progress.lastLevelId === l.id;
-      html += `<button class="level-tile ${done ? "done" : ""}" data-completion-state="${levelCompletionState(done, assisted)}" data-level="${i}" aria-current="${current}" aria-label="Nível ${number}${done ? ", concluído" : ""}${assisted ? ", assistido por gabarito" : ""}${current ? ", atual" : ""}"><span>${number}</span><small>${done ? (assisted ? "✓ com gabarito" : "✓ concluído") : assisted ? "com gabarito" : current ? "atual" : "explorar"}</small></button>`;
+      html +=
+        `<button class="level-tile ${done ? "done" : ""}" data-completion-state="${levelCompletionState(done, assisted)}" data-level="${i}" aria-current="${current}" aria-label="Nível ${number}${done ? ", concluído" : ""}${assisted ? ", assistido por gabarito" : ""}${current ? ", atual" : ""}">` +
+        `<span>${number}</span>` +
+        `<small>${done ? (assisted ? "✓ com gabarito" : "✓ concluído") : assisted ? "com gabarito" : current ? "atual" : "explorar"}</small>` +
+        `</button>`;
     }
     if (groupOpen) html += "</div>";
   }
@@ -760,10 +771,12 @@ function cutCampaignSelection() {
       const l = catalogue.cut[i],
         done = progress.completedIds.has(l.id),
         assisted = answerProgress.get(`cut:${l.id}`).assisted,
-        current =
-          (legacyCutSelectionIds[progress.lastLevelId] ??
-            progress.lastLevelId) === l.id;
-      html += `<button class="level-tile ${done ? "done" : ""}" data-completion-state="${levelCompletionState(done, assisted)}" data-level="${i}" aria-current="${current}" aria-label="Nível ${i + 1}${done ? ", concluído" : ""}${assisted ? ", assistido por gabarito" : ""}${current ? ", atual" : ""}"><span>${i + 1}</span><small>${done ? (assisted ? "✓ com gabarito" : "✓ concluído") : assisted ? "com gabarito" : current ? "atual" : "explorar"}</small></button>`;
+        current = (legacyCutSelectionIds[progress.lastLevelId] ?? progress.lastLevelId) === l.id;
+      html +=
+        `<button class="level-tile ${done ? "done" : ""}" data-completion-state="${levelCompletionState(done, assisted)}" data-level="${i}" aria-current="${current}" aria-label="Nível ${i + 1}${done ? ", concluído" : ""}${assisted ? ", assistido por gabarito" : ""}${current ? ", atual" : ""}">` +
+        `<span>${i + 1}</span>` +
+        `<small>${done ? (assisted ? "✓ com gabarito" : "✓ concluído") : assisted ? "com gabarito" : current ? "atual" : "explorar"}</small>` +
+        `</button>`;
     }
     html += "</div>";
   }
@@ -775,8 +788,7 @@ function startSelectedCampaignLevel(index) {
   level = index;
   free = false;
   start();
-  if (game === "light")
-    setLightPhaseLocation(globalThis.window, currentLevel().id, true);
+  if (game === "light") setLightPhaseLocation(globalThis.window, currentLevel().id, true);
 }
 
 // Abre a seleção de desafios e atualiza os controles de navegação.
@@ -806,24 +818,24 @@ function showSelection() {
   $("selection").hidden = false;
   document
     .querySelectorAll("[data-game]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.game === game)),
-    );
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.game === game)));
   $("selection-title").textContent = {
     light: "Reflexos ·",
     cut: "Corte certo ·",
   }[game];
-  const html =
-    game === "light" ? lightCampaignSelection() : cutCampaignSelection();
+  const html = game === "light" ? lightCampaignSelection() : cutCampaignSelection();
   $("selection-rules").innerHTML = rulesPreviewMarkup(game);
   $("level-grid").innerHTML = html;
-  $("level-grid").querySelectorAll("[data-level]").forEach((button) => {
-    button.onclick = () => startSelectedCampaignLevel(Number(button.dataset.level));
-  });
+  $("level-grid")
+    .querySelectorAll("[data-level]")
+    .forEach((button) => {
+      button.onclick = () => startSelectedCampaignLevel(Number(button.dataset.level));
+    });
   const firstPhase = $("light-first-phase");
-  const firstIndex = game === "light"
-    ? catalogue.light.findIndex((item, index) => lightCampaignNumber(item, index) === 1)
-    : -1;
+  const firstIndex =
+    game === "light"
+      ? catalogue.light.findIndex((item, index) => lightCampaignNumber(item, index) === 1)
+      : -1;
   if (firstPhase) {
     firstPhase.hidden = firstIndex < 0;
     firstPhase.onclick = firstIndex < 0 ? null : () => startSelectedCampaignLevel(firstIndex);
@@ -834,8 +846,8 @@ function showSelection() {
 
 // O diário é uma entrada para a campanha: preserva a tentativa e seus registros.
 function enterDaily(event) {
-  const day = requestedDailyDay(game,event);
-  const challenge = day && resolveCampaignDaily(game,day,catalogue[game],{pin:true});
+  const day = requestedDailyDay(game, event);
+  const challenge = day && resolveCampaignDaily(game, day, catalogue[game], { pin: true });
   if (!challenge) return;
   showSelection();
   level = challenge.index;
@@ -892,14 +904,25 @@ function finishResult() {
     const firstConfirmation = confirmOriginalMissionRound(missionRound);
     saveCampaign();
     if (official && success && !missionRound.assisted) {
-      if (game === "cut") recordApprovedAttemptWin({
-        gameId: "cut", levelId: currentLevel().id, firstConfirmation,
-      });
-      recordMissionUnlocks(evaluateApprovedOriginal({
-        gameId: game, official, humanConfirmed: true, assisted: missionRound.assisted,
-        success, firstConfirmation, ray: evaluation.ray,
-        ratio: evaluation.cut?.ratio, target: evaluation.snapshot.target,
-      }));
+      if (game === "cut")
+        recordApprovedAttemptWin({
+          gameId: "cut",
+          levelId: currentLevel().id,
+          firstConfirmation,
+        });
+      recordMissionUnlocks(
+        evaluateApprovedOriginal({
+          gameId: game,
+          official,
+          humanConfirmed: true,
+          assisted: missionRound.assisted,
+          success,
+          firstConfirmation,
+          ray: evaluation.ray,
+          ratio: evaluation.cut?.ratio,
+          target: evaluation.snapshot.target,
+        }),
+      );
     }
   }
   phase = "result";
@@ -1028,16 +1051,13 @@ function historySnapshot() {
     selected,
   };
 }
-const sameHistoryState = (a, b) =>
-  JSON.stringify(a.state) === JSON.stringify(b.state);
+const sameHistoryState = (a, b) => JSON.stringify(a.state) === JSON.stringify(b.state);
 function updateOriginalHistoryButtons() {
-  const blocked =
-    restartConfirmation.isOpen || document.querySelector(".lab").hidden;
+  const blocked = restartConfirmation.isOpen || document.querySelector(".lab").hidden;
   $("undo").disabled =
     blocked ||
     (!historyPast.length &&
-      (!historyGesture ||
-        sameHistoryState(historyGesture.before, historySnapshot())));
+      (!historyGesture || sameHistoryState(historyGesture.before, historySnapshot())));
   $("redo").disabled = blocked || !!historyGesture || !historyFuture.length;
 }
 function commitOriginalEdit(before) {
@@ -1082,8 +1102,7 @@ function clearOriginalHistory() {
 }
 // Restaura um estado anterior ou posterior da tentativa.
 function travelOriginalHistory(direction) {
-  if (restartConfirmation.isOpen || document.querySelector(".lab").hidden)
-    return;
+  if (restartConfirmation.isOpen || document.querySelector(".lab").hidden) return;
   finishOriginalGesture(true);
   endDrag();
   const from = direction < 0 ? historyPast : historyFuture,
@@ -1106,8 +1125,7 @@ function travelOriginalHistory(direction) {
 const allowed = (key) =>
   free ||
   (cutMode === "advanced" &&
-    (["x", "y", "rotate", "offset"].includes(key) ||
-      Boolean(currentLevel().permissions?.[key])));
+    (["x", "y", "rotate", "offset"].includes(key) || Boolean(currentLevel().permissions?.[key])));
 const cutDirection = () => {
   const a = (currentLevel().basicDirection * Math.PI) / 180;
   return { x: Math.cos(a), y: Math.sin(a) };
@@ -1145,7 +1163,17 @@ function cutHandle(id, x, y, label, detail, kind, angle = 0) {
       : `<path transform="rotate(${angle})" d="M-9 0 H9 M-9 0 L-5-4 M-9 0 L-5 4 M9 0 L5-4 M9 0 L5 4"/>`;
   const tooltipX = Math.max(-x + 8, Math.min(-54, 800 - x - 116)),
     tooltipY = y < 62 ? 29 : -47;
-  return `<g data-item="${id}" class="handle cut-grip cut-grip-${kind}" tabindex="0" role="button" aria-label="${label}. ${detail}" transform="translate(${x} ${y})"><title>${label} · ${detail}</title><circle class="cut-grip-hit" r="24"/>${shell}<g class="cut-grip-icon">${glyph}</g><g class="cut-grip-tip" transform="translate(${tooltipX} ${tooltipY})" aria-hidden="true"><rect width="108" height="23" rx="7"/><text x="54" y="15" text-anchor="middle">${label}</text></g></g>`;
+  return (
+    `<g data-item="${id}" class="handle cut-grip cut-grip-${kind}" tabindex="0" role="button" aria-label="${label}. ${detail}" transform="translate(${x} ${y})">` +
+    `<title>${label} · ${detail}</title>` +
+    `<circle class="cut-grip-hit" r="24"/>${shell}` +
+    `<g class="cut-grip-icon">${glyph}</g>` +
+    `<g class="cut-grip-tip" transform="translate(${tooltipX} ${tooltipY})" aria-hidden="true">` +
+    `<rect width="108" height="23" rx="7"/>` +
+    `<text x="54" y="15" text-anchor="middle">${label}</text>` +
+    `</g>` +
+    `</g>`
+  );
 }
 function advancedCutHandles(c, p) {
   const clampPoint = (q) => ({
@@ -1170,44 +1198,70 @@ function advancedCutHandles(c, p) {
       { x: 480, y: 40 },
     ];
   const [slide, move, rotate] = positions;
-  return `${crowded ? '<text x="400" y="78" text-anchor="middle" font-size="11" fill="#686270">Alças reposicionadas para não se sobrepor</text>' : ""}${cutHandle("cut", slide.x, slide.y, "Deslizar curva", "Arraste na direção das setas ou use as teclas de seta.", "offset", state.angle)}${cutHandle("move-curve", move.x, move.y, "Mover curva", "Arraste para mover livremente ou use as teclas de seta.", "move")}${cutHandle("rotate-curve", rotate.x, rotate.y, "Girar curva", "Arraste ao redor do centro ou use as teclas de seta.", "rotate")}`;
+  return `${
+    crowded
+      ? '<text x="400" y="78" text-anchor="middle" font-size="11" fill="#686270">Alças reposicionadas para não se sobrepor</text>'
+      : ""
+  }${
+    cutHandle(
+      "cut",
+      slide.x,
+      slide.y,
+      "Deslizar curva",
+      "Arraste na direção das setas ou use as teclas de seta.",
+      "offset",
+      state.angle,
+    )
+  }${cutHandle("move-curve", move.x, move.y, "Mover curva", "Arraste para mover livremente ou use as teclas de seta.", "move")}${cutHandle("rotate-curve", rotate.x, rotate.y, "Girar curva", "Arraste ao redor do centro ou use as teclas de seta.", "rotate")}`;
 }
 function cutControlGuide() {
   const l = currentLevel();
   const tabs = free
     ? ""
-    : `<div class="cut-mode-tabs" role="tablist" aria-label="Modo de controle da curva"><button id="cut-mode-basic" role="tab" aria-selected="${cutMode === "basic"}" aria-controls="cut-control-panel">Desafio básico</button><button id="cut-mode-advanced" role="tab" aria-selected="${cutMode === "advanced"}" aria-controls="cut-control-panel">Controles da curva</button></div>`;
+    : `<div class="cut-mode-tabs" role="tablist" aria-label="Modo de controle da curva">` +
+      `<button id="cut-mode-basic" role="tab" aria-selected="${cutMode === "basic"}" aria-controls="cut-control-panel">Desafio básico</button>` +
+      `<button id="cut-mode-advanced" role="tab" aria-selected="${cutMode === "advanced"}" aria-controls="cut-control-panel">Controles da curva</button>` +
+      `</div>`;
   if (!free && cutMode === "basic")
-    return `${tabs}<div id="cut-control-panel" role="tabpanel" aria-labelledby="cut-mode-basic" class="cut-basic-panel"><strong>Uma direção, um movimento</strong><p>A seta indica o único eixo desta fase: ${l.basicDirection}°. Arraste a alça ou ajuste o deslocamento abaixo. A curva não gira neste modo.</p>${field("basicTravel", "Deslocamento na direção indicada", l.basicMin, l.basicMax, 0.1, state.basicTravel ?? l.initialTravel)}<small>Trocar de aba guarda seu ajuste; voltar ao básico recupera a tentativa anterior.</small></div>`;
+    return (
+      `${tabs}<div id="cut-control-panel" role="tabpanel" aria-labelledby="cut-mode-basic" class="cut-basic-panel">` +
+      (`<strong>Uma direção, um movimento</strong>` +
+        `<p>A seta indica o único eixo desta fase: ${l.basicDirection}°. Arraste a alça ou ajuste o deslocamento abaixo. A curva não gira neste modo.</p>${field("basicTravel", "Deslocamento na direção indicada", l.basicMin, l.basicMax, 0.1, state.basicTravel ?? l.initialTravel)}` +
+        `<small>Trocar de aba guarda seu ajuste; voltar ao básico recupera a tentativa anterior.</small>` +
+        `</div>`)
+    );
   const entries = [
     ["move", "↔", "Mover curva", "Arraste o quadrado para mover livremente."],
-    [
-      "rotate",
-      "↻",
-      "Girar curva",
-      "Arraste a alça dourada ao redor do centro.",
-    ],
-    [
-      "offset",
-      "↔",
-      "Deslizar curva",
-      "Arraste o círculo na direção das setas.",
-    ],
+    ["rotate", "↻", "Girar curva", "Arraste a alça dourada ao redor do centro."],
+    ["offset", "↔", "Deslizar curva", "Arraste o círculo na direção das setas."],
   ];
-  return `${tabs}<div id="cut-control-panel" role="tabpanel" ${free ? "" : 'aria-labelledby="cut-mode-advanced"'} class="cut-control-guide"><strong>Controles da curva · exploração avançada</strong>${entries.map(([kind, icon, label, detail]) => `<div class="cut-guide-row"><span class="cut-guide-icon cut-guide-${kind}" aria-hidden="true">${icon}</span><span><b>${label}</b><small>${detail}</small></span></div>`).join("")}<p>Tab seleciona uma alça; as setas ajustam. ${free ? "" : "Voltar ao básico restaura seu último ajuste nessa aba."}</p></div>`;
+  return (
+    `${tabs}` +
+    `<div id="cut-control-panel" role="tabpanel" ${free ? "" : 'aria-labelledby="cut-mode-advanced"'} class="cut-control-guide">` +
+    `<strong>Controles da curva · exploração avançada</strong>${
+      entries
+        .map(
+          ([kind, icon, label, detail]) =>
+            `<div class="cut-guide-row"><span class="cut-guide-icon cut-guide-${kind}" aria-hidden="true">${icon}</span><span><b>${label}</b><small>${detail}</small></span></div>`,
+        )
+        .join("")
+    }` +
+    `<p>Tab seleciona uma alça; as setas ajustam. ${free ? "" : "Voltar ao básico restaura seu último ajuste nessa aba."}</p>` +
+    `</div>`
+  );
 }
 
-const field = (
-  key,
-  label,
-  min,
-  max,
-  step,
-  value,
-  unit = "",
-  disabled = false,
-) =>
-  `<div class="field"><header><label for="${key}">${label}</label><output id="${key}-out" for="${key}">${fmt(value, step < 0.1 ? 2 : 1)}${unit}</output></header><div class="precision"><input id="${key}" data-bind="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}" ${disabled ? "disabled" : ""}><input id="${key}-number" data-bind="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label} (valor)" ${disabled ? "disabled" : ""}></div></div>`;
+const field = (key, label, min, max, step, value, unit = "", disabled = false) =>
+  `<div class="field">` +
+  `<header>` +
+  `<label for="${key}">${label}</label>` +
+  `<output id="${key}-out" for="${key}">${fmt(value, step < 0.1 ? 2 : 1)}${unit}</output>` +
+  `</header>` +
+  `<div class="precision">` +
+  `<input id="${key}" data-bind="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}" ${disabled ? "disabled" : ""}>` +
+  `<input id="${key}-number" data-bind="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label} (valor)" ${disabled ? "disabled" : ""}>` +
+  `</div>` +
+  `</div>`;
 // Reinicia a tentativa atual após a confirmação do jogador.
 function restartOriginalNow() {
   if (document.querySelector(".lab").hidden) return;
@@ -1228,9 +1282,7 @@ function start(resumeCustom = false, fresh = false) {
   clearOriginalHistory();
   customImportRevision++;
   const resume =
-    customLevel && resumeCustom
-      ? structuredClone(customSaved[customId] ?? null)
-      : null;
+    customLevel && resumeCustom ? structuredClone(customSaved[customId] ?? null) : null;
   resetOriginalHint();
   restartConfirmation.dismiss();
   restartRevision++;
@@ -1242,25 +1294,37 @@ function start(resumeCustom = false, fresh = false) {
   document.querySelector(".lab").hidden = false;
   selected = 0;
   const l = currentLevel();
-  const missionSaved = !free && !customLevel ? (dailyEntry ? dailyCampaignSession(game,dailyEntry.day,l.id) : campaignSaved[`${game}:${l.id ?? level}`]) : null;
-  missionRound = originalMissionRound(missionSaved?.missionRound, { fresh, resumed: !!missionSaved });
-  campaignActive = !free && !customLevel ? { game, id: l.id ?? level, day:dailyEntry?.day ?? null } : null;
+  const missionSaved =
+    !free && !customLevel
+      ? dailyEntry
+        ? dailyCampaignSession(game, dailyEntry.day, l.id)
+        : campaignSaved[`${game}:${l.id ?? level}`]
+      : null;
+  missionRound = originalMissionRound(missionSaved?.missionRound, {
+    fresh,
+    resumed: !!missionSaved,
+  });
+  campaignActive =
+    !free && !customLevel ? { game, id: l.id ?? level, day: dailyEntry?.day ?? null } : null;
   if (campaignActive && !campaignActive.day)
-    (game === "light" ? lightCampaignProgress : cutCampaignProgress).visit(
-      l.id,
-    );
+    (game === "light" ? lightCampaignProgress : cutCampaignProgress).visit(l.id);
   if (free) {
     try {
       const fresh = generateFreshChallenge(
-        (seed,options)=>generateOriginalEndless(game,seed,options), endlessRun.seed,
-        endlessRun.options, endlessRun.generatedSeed===endlessRun.seed?[]:endlessRun.recentSignatures,
+        (seed, options) => generateOriginalEndless(game, seed, options),
+        endlessRun.seed,
+        endlessRun.options,
+        endlessRun.generatedSeed === endlessRun.seed ? [] : endlessRun.recentSignatures,
       );
-      endlessGenerated=fresh.result;
-      if(endlessRun.generatedSeed!==fresh.seed){
-        endlessRun.recentSignatures=[...(endlessRun.recentSignatures??[]),fresh.signature].slice(-24);
-        endlessRun.generatedSeed=fresh.seed;
+      endlessGenerated = fresh.result;
+      if (endlessRun.generatedSeed !== fresh.seed) {
+        endlessRun.recentSignatures = [
+          ...(endlessRun.recentSignatures ?? []),
+          fresh.signature,
+        ].slice(-24);
+        endlessRun.generatedSeed = fresh.seed;
       }
-      endlessRun.seed=fresh.seed;
+      endlessRun.seed = fresh.seed;
     } catch (error) {
       free = false;
       showSelection();
@@ -1272,8 +1336,7 @@ function start(resumeCustom = false, fresh = false) {
     endlessRun.solved = false;
     cutMode = "advanced";
     cutDrafts = { basic: null, advanced: null };
-    if (game === "light")
-      selected = state.objects.findIndex((o) => o.type === "mirror");
+    if (game === "light") selected = state.objects.findIndex((o) => o.type === "mirror");
   }
   if (game === "light" && !free) {
     state = {
@@ -1332,14 +1395,11 @@ function start(resumeCustom = false, fresh = false) {
       if (game === "cut") {
         cutMode = resume.cutMode === "advanced" ? "advanced" : "basic";
         for (const mode of ["basic", "advanced"])
-          if (
-            validOriginalSnapshot(customLevel, resume.cutDrafts?.[mode], mode)
-          )
+          if (validOriginalSnapshot(customLevel, resume.cutDrafts?.[mode], mode))
             cutDrafts[mode] = structuredClone(resume.cutDrafts[mode]);
       }
     }
-    if (game === "light")
-      selected = state.objects.findIndex((o) => o.type === "mirror");
+    if (game === "light") selected = state.objects.findIndex((o) => o.type === "mirror");
   }
   if (fresh || dailyEntry) saveCampaign();
   configureOriginalRules();
@@ -1354,21 +1414,15 @@ function syncOriginalRules() {
   const panel = $("original-rules-panel"),
     sidebar = $("original-rules-sidebar");
   sidebar.hidden = !panel.open;
-  document
-    .querySelector(".workspace")
-    .classList.toggle("rules-open", panel.open);
-  panel
-    .querySelector("summary")
-    .setAttribute("aria-expanded", String(panel.open));
+  document.querySelector(".workspace").classList.toggle("rules-open", panel.open);
+  panel.querySelector("summary").setAttribute("aria-expanded", String(panel.open));
 }
 const originalRuleMechanicsSeen = new Map();
 function configureOriginalRules() {
   $("original-rules-preview").innerHTML = rulesPreviewMarkup(game);
   const context = getRulesContext(
     game,
-    free
-      ? { ...endlessGenerated.level, ...endlessGenerated.initial }
-      : currentLevel(),
+    free ? { ...endlessGenerated.level, ...endlessGenerated.initial } : currentLevel(),
     {
       catalogue: catalogue[game],
       index: level,
@@ -1378,10 +1432,7 @@ function configureOriginalRules() {
   $("original-rules-context-title").textContent = context.title;
   $("original-rules-context-text").textContent =
     context.text +
-    (game === "cut" &&
-    !free &&
-    !customLevel &&
-    (currentLevel().discovery ?? currentLevel().lesson)
+    (game === "cut" && !free && !customLevel && (currentLevel().discovery ?? currentLevel().lesson)
       ? " " + (currentLevel().discovery ?? currentLevel().lesson)
       : "");
   let autoOpen = context.autoOpen;
@@ -1399,9 +1450,10 @@ $("original-rules-panel").ontoggle = syncOriginalRules;
 function syncLightPhaseShare() {
   const share = $("light-phase-share");
   const field = $("light-phase-address");
-  const address = game === "light" && !free && !customLevel
-    ? lightPhaseShareUrl(window.location?.href, currentLevel().id, dailyEntry?.day)
-    : null;
+  const address =
+    game === "light" && !free && !customLevel
+      ? lightPhaseShareUrl(window.location?.href, currentLevel().id, dailyEntry?.day)
+      : null;
   share.hidden = !address;
   if (field.value === (address ?? "")) return;
   field.value = address ?? "";
@@ -1411,8 +1463,7 @@ function syncLightPhaseShare() {
 
 function render() {
   // A leitura do corte acompanha a meta no palco; Reflexos mantém seu lugar original.
-  const metricHost =
-    game === "cut" ? $("cut-board-summary") : $("feedback").parentElement;
+  const metricHost = game === "cut" ? $("cut-board-summary") : $("feedback").parentElement;
   if ($("original-metric").parentElement !== metricHost) {
     if (game === "cut") metricHost.append($("original-metric"));
     else metricHost.insertBefore($("original-metric"), $("feedback"));
@@ -1424,15 +1475,11 @@ function render() {
   customStorage.hidden = !customLevel || !customStorageWarning;
   document
     .querySelectorAll("[data-game]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.game === game)),
-    );
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.game === game)));
   $("challenge").setAttribute("aria-pressed", String(!free));
   $("free").setAttribute("aria-pressed", String(free));
   $("game-kicker").textContent = "EXPERIMENTO " + titles[game][0];
-  $("game-title").textContent = customLevel
-    ? customLevel.name
-    : titles[game][1];
+  $("game-title").textContent = customLevel ? customLevel.name : titles[game][1];
   $("scene-title").textContent = titles[game][1];
   $("scene-desc").textContent =
     game === "light"
@@ -1451,9 +1498,7 @@ function render() {
   $("level-prev").disabled = level === 0;
   $("level-next").disabled = level === catalogue[game].length - 1;
   $("confirm").title =
-    game === "cut"
-      ? "Também pode avaliar clicando na rodinha do mouse sobre o tabuleiro."
-      : "";
+    game === "cut" ? "Também pode avaliar clicando na rodinha do mouse sobre o tabuleiro." : "";
   syncLightPhaseShare();
   $("stage-label").textContent = customLevel
     ? "FASE PERSONALIZADA"
@@ -1465,7 +1510,8 @@ function render() {
     ? ""
     : campaignLevelName(game, currentLevel());
   if (dailyEntry && !free && !customLevel)
-    $("stage-label").textContent = `Desafio diário · ${dailyEntry.day.split("-").reverse().join("/")} · ${$("stage-label").textContent}`;
+    $("stage-label").textContent =
+      `Desafio diário · ${dailyEntry.day.split("-").reverse().join("/")} · ${$("stage-label").textContent}`;
   $("mission").textContent =
     game === "light"
       ? free
@@ -1475,8 +1521,7 @@ function render() {
         ? `Deixe ${state.target}% da área preenchida no lado roxo. Tolerância: ±3 pontos percentuais. Acertar gera o próximo desafio.`
         : `Deixe ${state.target}% da área no lado roxo. Tolerância: ±3 pontos percentuais, incluindo o limite.`;
   if (game === "light" && !free)
-    $("mission").textContent +=
-      " " + (currentLevel().wallPurpose ?? []).join(" ");
+    $("mission").textContent += " " + (currentLevel().wallPurpose ?? []).join(" ");
   if (game === "cut" && !free)
     $("mission").textContent +=
       ` Mova a alça na direção indicada; use Tab e as setas para ajustar.`;
@@ -1510,10 +1555,13 @@ function renderLevelNotes() {
         notes += `<div class="light-note" role="note"><strong>Nova ideia</strong>${l.tutorial}</div>`;
       if (state.portals?.length)
         notes +=
-          '<div class="light-note"><strong>Como usar os portais</strong>Portais com a mesma letra formam um par. A luz entra em um e sai do outro mantendo a direção. Branco aceita todas as cores; os símbolos coloridos indicam as cores permitidas. Uma cor não permitida é bloqueada. O salto entre portais não cruza outros raios.</div>';
+          '<div class="light-note">' +
+          "<strong>Como usar os portais</strong>Portais com a mesma letra formam um par. A luz entra em um e sai do outro mantendo a direção. Branco aceita todas as cores; os símbolos coloridos indicam as cores permitidas. Uma cor não permitida é bloqueada. O salto entre portais não cruza outros raios.</div>";
       if (state.sources?.length > 1)
         notes +=
-          '<div class="light-note"><strong>Disparo individual</strong>Clique na fonte de cada cor, ou use Tab e Enter/Espaço. O anel e o ✓ mostram quais já dispararam. Clicar novamente em uma fonte já usada não repete a tentativa; após o resultado, inicia outra. Só disparar todas as fontes conclui a tentativa. Disparar raios dispara o conjunto de uma vez. Editar qualquer ajuste ou recomeçar limpa todos os raios.<br><strong>Caminhos separados</strong>Cada raio deve chegar ao alvo da mesma cor e símbolo. Cruzar ou encostar na trajetória de outra cor é colisão, mesmo em disparos separados. Raios parados não voltam a avançar.</div>';
+          '<div class="light-note">' +
+          "<strong>Disparo individual</strong>Clique na fonte de cada cor, ou use Tab e Enter/Espaço. O anel e o ✓ mostram quais já dispararam. Clicar novamente em uma fonte já usada não repete a tentativa; após o resultado, inicia outra. Só disparar todas as fontes conclui a tentativa. Disparar raios dispara o conjunto de uma vez. Editar qualquer ajuste ou recomeçar limpa todos os raios.<br>" +
+          "<strong>Caminhos separados</strong>Cada raio deve chegar ao alvo da mesma cor e símbolo. Cruzar ou encostar na trajetória de outra cor é colisão, mesmo em disparos separados. Raios parados não voltam a avançar.</div>";
     }
   }
   if (game === "cut") notes = cutControlGuide();
@@ -1528,7 +1576,15 @@ function editor() {
   renderLevelNotes();
   let html = "";
   if (game === "light") {
-    html = `<label for="selected">Elemento selecionado</label><select id="selected">${state.objects.map((o, i) => (o.type === "mirror" ? `<option value="${i}">${o.type === "mirror" ? "Espelho" : "Parede"} ${i + 1}</option>` : "")).join("")}</select>`;
+    html = `<label for="selected">Elemento selecionado</label><select id="selected">${
+      state.objects
+        .map((o, i) =>
+          o.type === "mirror"
+            ? `<option value="${i}">${o.type === "mirror" ? "Espelho" : "Parede"} ${i + 1}</option>`
+            : "",
+        )
+        .join("")
+    }</select>`;
     const o = selected === "target" ? state.target : state.objects[selected];
     html += field("angle", "Ângulo do elemento", -90, 90, 0.1, o.angle, "°");
   }
@@ -1543,35 +1599,18 @@ function editor() {
         field("cutAngle", "Girar curva", 0, 360, 0.1, state.angle, "°") +
         field("offset", "Deslizar curva", -600, 600, 0.1, state.offset);
       if (allowed("amplitude"))
-        html += field(
-          "amplitude",
-          "Amplitude da curva",
-          -120,
-          120,
-          1,
-          state.amplitude,
-        );
+        html += field("amplitude", "Amplitude da curva", -120, 120, 1, state.amplitude);
       if (allowed("frequency") && ["Seno", "Cosseno"].includes(state.family))
-        html += field(
-          "frequency",
-          "Frequência da onda",
-          0.5,
-          2,
-          0.5,
-          state.frequency,
-        );
+        html += field("frequency", "Frequência da onda", 0.5, 2, 0.5, state.frequency);
     }
   }
   $("editor").innerHTML = html;
-  if ($("cut-mode-basic"))
-    $("cut-mode-basic").onclick = () => setCutMode("basic");
-  if ($("cut-mode-advanced"))
-    $("cut-mode-advanced").onclick = () => setCutMode("advanced");
+  if ($("cut-mode-basic")) $("cut-mode-basic").onclick = () => setCutMode("basic");
+  if ($("cut-mode-advanced")) $("cut-mode-advanced").onclick = () => setCutMode("advanced");
   if ($("selected")) {
     $("selected").value = selected;
     $("selected").onchange = (e) => {
-      selected =
-        e.target.value === "target" ? "target" : Number(e.target.value);
+      selected = e.target.value === "target" ? "target" : Number(e.target.value);
       editor();
       draw();
     };
@@ -1590,11 +1629,7 @@ function editor() {
       }
     };
     el.addEventListener("input", () => {
-      if (
-        el.value !== "" &&
-        el.validity?.valid !== false &&
-        Number.isFinite(Number(el.value))
-      ) {
+      if (el.value !== "" && el.validity?.valid !== false && Number.isFinite(Number(el.value))) {
         beginOriginalGesture("field", el.id);
         change(el.dataset.bind, Number(el.value));
       }
@@ -1626,15 +1661,13 @@ function change(key, v) {
   }
   const units = { angle: "°", cutAngle: "°", sourceAngle: "°", target: "%" };
   if ($(key + "-out"))
-    $(key + "-out").textContent =
-      fmt(v, key === "position" ? 2 : 1) + (units[key] ?? "");
+    $(key + "-out").textContent = fmt(v, key === "position" ? 2 : 1) + (units[key] ?? "");
   if (before) commitOriginalEdit(before);
   draw();
 }
 function status(label, value, message, success) {
   updateAnswerButton();
-  if (success && answerProgress.get(answerKey()).assisted)
-    message += " Concluído com gabarito.";
+  if (success && answerProgress.get(answerKey()).assisted) message += " Concluído com gabarito.";
   const partial = game === "light" && phase === "partial";
   $("confirm").disabled = phase === "animating";
   $("confirm").textContent =
@@ -1650,15 +1683,10 @@ function status(label, value, message, success) {
       label = "Disparo parcial";
       message = `${lightFired.length} de ${lightScene(state).sources.length} fontes disparadas. ${evaluation.ray.outcome === "collision" ? "Houve colisão; os raios pararam no impacto. " : ""}Clique em outra fonte ou em Disparar raios. Editar limpa os rastros. Ainda não conta como tentativa completa.`;
     } else {
-      label =
-        phase === "animating"
-          ? "Experimento em andamento"
-          : "Prepare sua resposta";
+      label = phase === "animating" ? "Experimento em andamento" : "Prepare sua resposta";
       value = "—";
       message =
-        phase === "animating"
-          ? "Aguarde a luz percorrer o caminho. Editar cancela o disparo."
-          : "";
+        phase === "animating" ? "Aguarde a luz percorrer o caminho. Editar cancela o disparo." : "";
     }
   }
   $("metric-label").textContent = label;
@@ -1666,25 +1694,23 @@ function status(label, value, message, success) {
   const feedback = $("feedback");
   const announcement =
     placementMessage ||
-    (phase === "result"
-      ? (success ? "Vitória! " : "Ainda não. ") + message
-      : message);
+    (phase === "result" ? (success ? "Vitória! " : "Ainda não. ") + message : message);
   // O raio redesenha o palco a cada quadro; o leitor de tela só precisa de mudanças de estado.
   if (feedback.textContent !== announcement) feedback.textContent = announcement;
   // Só a indicação vazia, antes de disparar, sai da mesa; não escondemos o resultado real.
   const readout = $("original-metric")?.closest(".readout");
-  if (readout) readout.dataset.v7Placeholder = String(game === "light" && label === "Prepare sua resposta" && !announcement);
+  if (readout)
+    readout.dataset.v7Placeholder = String(
+      game === "light" && label === "Prepare sua resposta" && !announcement,
+    );
 
   feedback.classList.toggle("success", success);
-  feedback.classList.toggle(
-    "sr-only",
-    phase === "result" && !success && !placementMessage,
-  );
+  feedback.classList.toggle("sr-only", phase === "result" && !success && !placementMessage);
   if (success && !free && !customLevel) {
-    if (dailyEntry && dailyEntry.index === level) recordDailyCompletion(game,dailyEntry.day,currentLevel().id);
-    else (game === "light" ? lightCampaignProgress : cutCampaignProgress).complete(
-      currentLevel().id,
-    );
+    if (dailyEntry && dailyEntry.index === level)
+      recordDailyCompletion(game, dailyEntry.day, currentLevel().id);
+    else
+      (game === "light" ? lightCampaignProgress : cutCampaignProgress).complete(currentLevel().id);
   }
   const lightCampaign = game === "light" && !free && !customLevel && !dailyEntry;
   const victory = lightCampaign && phase === "result" && success;
@@ -1702,8 +1728,14 @@ function status(label, value, message, success) {
         $("light-victory-detail").textContent = detail;
     }
   }
-  const canAdvance = !free && !customLevel && !lightCampaign && !dailyEntry
-    && phase === "result" && success && hasNext;
+  const canAdvance =
+    !free &&
+    !customLevel &&
+    !lightCampaign &&
+    !dailyEntry &&
+    phase === "result" &&
+    success &&
+    hasNext;
   $("next").hidden = !canAdvance;
   $("next").disabled = !canAdvance;
   $("next").textContent = "Próximo nível →";
@@ -1711,15 +1743,20 @@ function status(label, value, message, success) {
 function syncLightFirstPhaseGuide() {
   const guide = $("light-first-phase-guide");
   if (!guide) return;
-  const active = game === "light" && !free && !customLevel && !dailyEntry
-    && lightCampaignNumber(currentLevel(), level) === 1;
+  const active =
+    game === "light" &&
+    !free &&
+    !customLevel &&
+    !dailyEntry &&
+    lightCampaignNumber(currentLevel(), level) === 1;
   guide.hidden = !active;
   if (!active) return;
 
   // Derive a instrução da cena atual: retomar e desfazer não precisam de outro save.
   const initial = currentLevel().objects;
-  const rotated = state.objects.some((piece, i) => piece.type === "mirror"
-    && piece.angle !== initial[i]?.angle);
+  const rotated = state.objects.some(
+    (piece, i) => piece.type === "mirror" && piece.angle !== initial[i]?.angle,
+  );
   let step = rotated ? "fire" : "rotate";
   let text = rotated
     ? "Agora use Disparar raios e observe o caminho da luz."
@@ -1735,8 +1772,11 @@ function syncLightFirstPhaseGuide() {
       const firstRay = ray.rays[0];
       const endpoint = firstRay?.segments.at(-1)?.b;
       const { width, height } = lightScene(state);
-      const atBorder = endpoint && [endpoint.x, endpoint.y, width - endpoint.x, height - endpoint.y]
-        .some((distance) => Math.abs(distance) < 0.001);
+      const atBorder =
+        endpoint &&
+        [endpoint.x, endpoint.y, width - endpoint.x, height - endpoint.y].some(
+          (distance) => Math.abs(distance) < 0.001,
+        );
       if (atBorder || firstRay?.status === "escape")
         text = "O raio parou na borda. Gire o espelho para mudar seu caminho.";
       else if (firstRay?.status === "wall")
@@ -1751,10 +1791,9 @@ function syncLightFirstPhaseGuide() {
 function draw() {
   // Só descarta a orientação quando a configuração ou o disparo observado muda.
   // Selecionar uma alça ou abrir controles não consome nem reinicia as dicas.
-  if (originalHintPlan && originalHintKey !== originalHintPosition())
-    resetOriginalHint();
-  const focusedSource = document.activeElement?.closest?.("[data-light-source]")
-    ?.dataset.lightSource;
+  if (originalHintPlan && originalHintKey !== originalHintPosition()) resetOriginalHint();
+  const focusedSource =
+    document.activeElement?.closest?.("[data-light-source]")?.dataset.lightSource;
   let svg =
     '<defs><pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d8ded0"/></pattern></defs><rect width="800" height="460" fill="url(#dots)"/>';
   if (game === "light") {
@@ -1776,21 +1815,23 @@ function draw() {
     });
     state.objects
       .map((o, i) => ({ o, i }))
-      .sort(
-        (a, b) => (a.o.type === "wall" ? 0 : 1) - (b.o.type === "wall" ? 0 : 1),
-      )
+      .sort((a, b) => (a.o.type === "wall" ? 0 : 1) - (b.o.type === "wall" ? 0 : 1))
       .forEach(({ o, i }) => {
         const s = segment(o);
         // A alça fica sobre o vidro, na posição confortável anterior; a superfície usa o comprimento inteiro.
         const grip =
-          o.type === "mirror"
-            ? segment({ ...o, length: Math.min(o.length, 104) }).b
-            : s.b;
+          o.type === "mirror" ? segment({ ...o, length: Math.min(o.length, 104) }).b : s.b;
         if (o.type === "wall") {
           svg += `<g aria-label="Parede sólida"><polygon points="${points(wallPolygon(o))}" class="light-wall-body"/><path d="M${s.a.x},${s.a.y} L${s.b.x},${s.b.y}" class="light-wall-inset"/></g>`;
           return;
         }
-        svg += `<g data-item="${i}" tabindex="0" role="button" class="handle" aria-label="Espelho ${i + 1}, ${o.angle} graus">${line(s.a, s.b, 'stroke="transparent" stroke-width="30"')}${line(s.a, s.b, 'class="mirror-frame"')}${line(s.a, s.b, 'class="mirror-glass"')}${line(s.a, s.b, 'stroke="#ffffff" stroke-width="1" stroke-dasharray="18 9"')}<circle cx="${o.x}" cy="${o.y}" r="${selected === i ? 6 : 3}" fill="${selected === i ? "#c76b42" : "#fffefa"}"/><text x="${o.x + 10}" y="${o.y - 10}" font-size="11">${i + 1}</text><circle data-rotate="${i}" cx="${grip.x}" cy="${grip.y}" r="14" fill="#fffefa" stroke="#c76b42" stroke-width="1.5"/><text x="${grip.x}" y="${grip.y + 4}" text-anchor="middle" pointer-events="none" font-size="14">↻</text></g>`;
+        svg +=
+          `<g data-item="${i}" tabindex="0" role="button" class="handle" aria-label="Espelho ${i + 1}, ${o.angle} graus">${line(s.a, s.b, 'stroke="transparent" stroke-width="30"')}${line(s.a, s.b, 'class="mirror-frame"')}${line(s.a, s.b, 'class="mirror-glass"')}${line(s.a, s.b, 'stroke="#ffffff" stroke-width="1" stroke-dasharray="18 9"')}` +
+          `<circle cx="${o.x}" cy="${o.y}" r="${selected === i ? 6 : 3}" fill="${selected === i ? "#c76b42" : "#fffefa"}"/>` +
+          `<text x="${o.x + 10}" y="${o.y - 10}" font-size="11">${i + 1}</text>` +
+          `<circle data-rotate="${i}" cx="${grip.x}" cy="${grip.y}" r="14" fill="#fffefa" stroke="#c76b42" stroke-width="1.5"/>` +
+          `<text x="${grip.x}" y="${grip.y + 4}" text-anchor="middle" pointer-events="none" font-size="14">↻</text>` +
+          `</g>`;
       });
     const message =
       r.status === "target"
@@ -1804,8 +1845,7 @@ function draw() {
       message,
       r.status === "target",
     );
-    if (phase === "result" && r.status === "collision")
-      $("feedback").classList.remove("sr-only");
+    if (phase === "result" && r.status === "collision") $("feedback").classList.remove("sr-only");
   }
   if (game === "cut") {
     const poly = shapePolygon(state.shape),
@@ -1814,19 +1854,58 @@ function draw() {
         x: state.centerX + c.n.x * state.offset,
         y: state.centerY + c.n.y * state.offset,
       };
-    const holes = state.holes
-      .map((r) => `<polygon points="${points(r)}" fill="black"/>`)
-      .join("");
+    const holes = state.holes.map((r) => `<polygon points="${points(r)}" fill="black"/>`).join("");
     if (isFaunaShape(state.shape)) {
       const path = getFaunaGeometry(state.shape).path;
-      svg += `<defs><mask id="shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="460"><rect width="800" height="460" fill="black"/><path d="${path}" fill="white" fill-rule="evenodd"/></mask><clipPath id="outer-clip"><path d="${path}" clip-rule="evenodd"/></clipPath></defs><g mask="url(#shape-mask)"><path data-shape="cut-region" d="${path}" fill="#e5e8df" fill-rule="evenodd"/><polygon points="${points(c.region)}" fill="#a89bc9"/></g><polyline points="${points(c.curve)}" fill="none" stroke="#584976" stroke-width="3" stroke-dasharray="9 6"/>`;
+      svg +=
+        `<defs>` +
+        `<mask id="shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="460">` +
+        `<rect width="800" height="460" fill="black"/>` +
+        `<path d="${path}" fill="white" fill-rule="evenodd"/>` +
+        `</mask>` +
+        `<clipPath id="outer-clip">` +
+        `<path d="${path}" clip-rule="evenodd"/>` +
+        `</clipPath>` +
+        `</defs>` +
+        `<g mask="url(#shape-mask)">` +
+        `<path data-shape="cut-region" d="${path}" fill="#e5e8df" fill-rule="evenodd"/>` +
+        `<polygon points="${points(c.region)}" fill="#a89bc9"/>` +
+        `</g>` +
+        `<polyline points="${points(c.curve)}" fill="none" stroke="#584976" stroke-width="3" stroke-dasharray="9 6"/>`;
     } else {
-      svg += `<defs><mask id="shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="460"><rect width="800" height="460" fill="black"/><polygon points="${points(poly)}" fill="white"/>${holes}</mask><clipPath id="outer-clip"><polygon points="${points(poly)}"/></clipPath></defs><g mask="url(#shape-mask)"><polygon data-shape="cut-region" points="${points(poly)}" fill="#e5e8df"/><polygon points="${points(c.region)}" fill="#a89bc9"/></g><polyline points="${points(c.curve)}" fill="none" stroke="#584976" stroke-width="3" stroke-dasharray="9 6"/>`;
+      svg +=
+        `<defs>` +
+        `<mask id="shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="460">` +
+        `<rect width="800" height="460" fill="black"/>` +
+        `<polygon points="${points(poly)}" fill="white"/>${holes}</mask>` +
+        `<clipPath id="outer-clip">` +
+        `<polygon points="${points(poly)}"/>` +
+        `</clipPath>` +
+        `</defs>` +
+        `<g mask="url(#shape-mask)">` +
+        `<polygon data-shape="cut-region" points="${points(poly)}" fill="#e5e8df"/>` +
+        `<polygon points="${points(c.region)}" fill="#a89bc9"/>` +
+        `</g>` +
+        `<polyline points="${points(c.curve)}" fill="none" stroke="#584976" stroke-width="3" stroke-dasharray="9 6"/>`;
     }
     if (!free && cutMode === "basic") {
       const d = cutDirection(),
         h = { x: clamp(p.x, 48, 752), y: clamp(p.y, 48, 398) };
-      svg += `<g class="cut-direction" aria-hidden="true"><line x1="${h.x - d.x * 48}" y1="${h.y - d.y * 48}" x2="${h.x + d.x * 48}" y2="${h.y + d.y * 48}" stroke="#75618d" stroke-width="2" stroke-dasharray="3 5"/><path transform="translate(${h.x} ${h.y}) rotate(${currentLevel().basicDirection})" d="M-48 0 l8-5 m-8 5 l8 5 M48 0 l-8-5 m8 5 l-8 5" fill="none" stroke="#75618d" stroke-width="2"/></g>${cutHandle("basic-cut", h.x, h.y, "Mover no eixo", `Única direção liberada: ${currentLevel().basicDirection} graus. Arraste ou use as setas; Shift com setas ajusta em décimos.`, "offset", currentLevel().basicDirection)}`;
+      svg +=
+        `<g class="cut-direction" aria-hidden="true">` +
+        `<line x1="${h.x - d.x * 48}" y1="${h.y - d.y * 48}" x2="${h.x + d.x * 48}" y2="${h.y + d.y * 48}" stroke="#75618d" stroke-width="2" stroke-dasharray="3 5"/>` +
+        `<path transform="translate(${h.x} ${h.y}) rotate(${currentLevel().basicDirection})" d="M-48 0 l8-5 m-8 5 l8 5 M48 0 l-8-5 m8 5 l-8 5" fill="none" stroke="#75618d" stroke-width="2"/>` +
+        `</g>${
+          cutHandle(
+            "basic-cut",
+            h.x,
+            h.y,
+            "Mover no eixo",
+            `Única direção liberada: ${currentLevel().basicDirection} graus. Arraste ou use as setas; Shift com setas ajusta em décimos.`,
+            "offset",
+            currentLevel().basicDirection,
+          )
+        }`;
     } else svg += advancedCutHandles(c, p);
     $("cut-goal-caption").innerHTML =
       `<span>Lado roxo · meta <strong>${state.target}%</strong></span>${!free && cutMode === "basic" ? ' <span class="cut-axis-note">Um único eixo</span>' : ""}`;
@@ -1848,9 +1927,7 @@ function draw() {
   // Durante um arraste por toque, mantenha o nó que recebeu touchstart
   // conectado. Substituí-lo no meio da captura faria o navegador perder
   // touchend e poderia suprimir o primeiro clique seguinte em Desfazer.
-  const held = game === "cut" && cutTouchHandle?.parentNode === drawing
-    ? cutTouchHandle
-    : null;
+  const held = game === "cut" && cutTouchHandle?.parentNode === drawing ? cutTouchHandle : null;
   if (held) {
     const fresh = document.createElementNS("http://www.w3.org/2000/svg", "g");
     fresh.innerHTML = svg;
@@ -1858,7 +1935,11 @@ function draw() {
     if (matching) {
       held.setAttribute("transform", matching.getAttribute("transform"));
       const tip = held.querySelector(".cut-grip-tip");
-      if (tip) tip.setAttribute("transform", matching.querySelector(".cut-grip-tip").getAttribute("transform"));
+      if (tip)
+        tip.setAttribute(
+          "transform",
+          matching.querySelector(".cut-grip-tip").getAttribute("transform"),
+        );
       for (const child of [...drawing.children]) if (child !== held) child.remove();
       let beforeHeld = true;
       for (const child of [...fresh.children]) {
@@ -1869,9 +1950,7 @@ function draw() {
     } else drawing.innerHTML = svg;
   } else drawing.innerHTML = svg;
   if (focusedSource !== undefined)
-    drawing
-      .querySelector(`[data-light-source="${focusedSource}"]`)
-      ?.focus({ preventScroll: true });
+    drawing.querySelector(`[data-light-source="${focusedSource}"]`)?.focus({ preventScroll: true });
 }
 // O SVG mantém a captura do ponteiro enquanto o desenho interno é atualizado.
 function localPoint(e) {
@@ -1924,21 +2003,14 @@ scene.addEventListener("pointerdown", (e) => {
   e.preventDefault();
 });
 scene.addEventListener("pointermove", (e) => {
-  if (
-    drag === null ||
-    historyGesture?.kind !== "scene" ||
-    historyGesture.owner !== e.pointerId
-  )
+  if (drag === null || historyGesture?.kind !== "scene" || historyGesture.owner !== e.pointerId)
     return;
   const p = localPoint(e);
   if (game === "light") {
     const o = selected === "target" ? state.target : state.objects[selected];
     if (drag === "rotate") {
       if (Math.hypot(p.x - o.x, p.y - o.y) > 10)
-        change(
-          "angle",
-          Math.round(mirrorAngle(p.x - o.x, p.y - o.y) * 10) / 10,
-        );
+        change("angle", Math.round(mirrorAngle(p.x - o.x, p.y - o.y) * 10) / 10);
     }
   }
   if (game === "cut") {
@@ -1951,21 +2023,15 @@ scene.addEventListener("pointermove", (e) => {
           (p.y - cutDragOrigin.point.y) * d.y,
       );
     } else if (drag === "move-curve") {
-      if (allowed("x"))
-        change("centerX", cutDragOrigin.centerX + p.x - cutDragOrigin.point.x);
-      if (allowed("y"))
-        change("centerY", cutDragOrigin.centerY + p.y - cutDragOrigin.point.y);
+      if (allowed("x")) change("centerX", cutDragOrigin.centerX + p.x - cutDragOrigin.point.x);
+      if (allowed("y")) change("centerY", cutDragOrigin.centerY + p.y - cutDragOrigin.point.y);
     } else if (drag === "rotate-curve" && allowed("rotate")) {
       const originAngle = Math.atan2(
           cutDragOrigin.point.y - state.centerY,
           cutDragOrigin.point.x - state.centerX,
         ),
         nowAngle = Math.atan2(p.y - state.centerY, p.x - state.centerX);
-      const a =
-        (cutDragOrigin.angle +
-          ((nowAngle - originAngle) * 180) / Math.PI +
-          720) %
-        360;
+      const a = (cutDragOrigin.angle + ((nowAngle - originAngle) * 180) / Math.PI + 720) % 360;
       change("cutAngle", Math.round(a * 10) / 10);
     } else if (allowed("offset")) {
       const a = (state.angle * Math.PI) / 180,
@@ -1984,54 +2050,103 @@ const endDrag = () => {
 };
 scene.addEventListener("pointerup", (e) => {
   if (drag === null || historyGesture?.owner !== e.pointerId) return;
-  if (game === "cut" && e.pointerType === "touch" &&
-      !sameHistoryState(historyGesture.before, historySnapshot()))
+  if (
+    game === "cut" &&
+    e.pointerType === "touch" &&
+    !sameHistoryState(historyGesture.before, historySnapshot())
+  )
     cutNextTouch = true;
   finishOriginalGesture(true);
   endDrag();
   draw();
 });
-scene.addEventListener("touchend", () => { cutTouchHandle = null; }, { passive: true });
-scene.addEventListener("touchcancel", () => { cutTouchHandle = null; }, { passive: true });
+scene.addEventListener(
+  "touchend",
+  () => {
+    cutTouchHandle = null;
+  },
+  { passive: true },
+);
+scene.addEventListener(
+  "touchcancel",
+  () => {
+    cutTouchHandle = null;
+  },
+  { passive: true },
+);
 // Após o arraste capturado, alguns navegadores não emitem click no primeiro
 // toque seguinte. Só nesse toque, encaminhe uma ativação nativa do botão ou
 // disclosure da partida, sem duplicar o click de compatibilidade nem aceitar
 // rolagem, cancelamento ou outro gesto. Teclado e mouse seguem o caminho normal.
-const cutControl = target => target.closest?.("button,summary");
-document.addEventListener("pointerdown", e => {
-  cutSyntheticClick = null;
-  cutControlTap = null;
-  if (!cutNextTouch) return;
-  cutNextTouch = false;
-  if (game !== "cut" || e.pointerType !== "touch" || e.button !== 0) return;
-  const node = cutControl(e.target);
-  if (!node || !node.closest(".lab:not([hidden])") || node.disabled) return;
-  cutControlTap = { node, id: e.pointerId, x: e.clientX, y: e.clientY, scroll: window.scrollY };
-}, true);
-document.addEventListener("pointermove", e => {
-  const tap = cutControlTap;
-  if (tap?.id === e.pointerId && Math.hypot(e.clientX-tap.x,e.clientY-tap.y) > 8)
+const cutControl = (target) => target.closest?.("button,summary");
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    cutSyntheticClick = null;
     cutControlTap = null;
-}, true);
-document.addEventListener("pointercancel", () => { cutControlTap = null; }, true);
-document.addEventListener("pointerup", e => {
-  const tap = cutControlTap;
-  cutControlTap = null;
-  if (!tap || tap.id !== e.pointerId || cutControl(e.target) !== tap.node ||
-      !tap.node.isConnected || tap.node.disabled ||
-      Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8 ||
-      Math.abs(window.scrollY-tap.scroll)>4) return;
-  cutSyntheticClick = { node:tap.node, time:performance.now() };
-  tap.node.click();
-}, true);
-document.addEventListener("click", e => {
-  const fired = cutSyntheticClick;
-  if (!fired || !e.isTrusted || e.detail === 0 || cutControl(e.target) !== fired.node ||
-      performance.now()-fired.time>500) return;
-  cutSyntheticClick = null;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-}, true);
+    if (!cutNextTouch) return;
+    cutNextTouch = false;
+    if (game !== "cut" || e.pointerType !== "touch" || e.button !== 0) return;
+    const node = cutControl(e.target);
+    if (!node || !node.closest(".lab:not([hidden])") || node.disabled) return;
+    cutControlTap = { node, id: e.pointerId, x: e.clientX, y: e.clientY, scroll: window.scrollY };
+  },
+  true,
+);
+document.addEventListener(
+  "pointermove",
+  (e) => {
+    const tap = cutControlTap;
+    if (tap?.id === e.pointerId && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8)
+      cutControlTap = null;
+  },
+  true,
+);
+document.addEventListener(
+  "pointercancel",
+  () => {
+    cutControlTap = null;
+  },
+  true,
+);
+document.addEventListener(
+  "pointerup",
+  (e) => {
+    const tap = cutControlTap;
+    cutControlTap = null;
+    if (
+      !tap ||
+      tap.id !== e.pointerId ||
+      cutControl(e.target) !== tap.node ||
+      !tap.node.isConnected ||
+      tap.node.disabled ||
+      Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8 ||
+      Math.abs(window.scrollY - tap.scroll) > 4
+    )
+      return;
+    cutSyntheticClick = { node: tap.node, time: performance.now() };
+    tap.node.click();
+  },
+  true,
+);
+document.addEventListener(
+  "click",
+  (e) => {
+    const fired = cutSyntheticClick;
+    if (
+      !fired ||
+      !e.isTrusted ||
+      e.detail === 0 ||
+      cutControl(e.target) !== fired.node ||
+      performance.now() - fired.time > 500
+    )
+      return;
+    cutSyntheticClick = null;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  },
+  true,
+);
 
 const cancelSceneGesture = (e) => {
   if (
@@ -2075,16 +2190,13 @@ scene.addEventListener("keydown", (e) => {
   const before = historySnapshot();
   invalidate();
   const id = el.dataset.item,
-    step = (e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 1) *
+    step =
+      (e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 1) *
       (game === "cut" && e.shiftKey ? 0.1 : 1);
   if (game === "light") {
     if (id === "target" || state.objects[Number(id)].type === "wall") return;
     selected = Number(id);
-    state.objects[selected].angle = clamp(
-      state.objects[selected].angle + step,
-      -90,
-      90,
-    );
+    state.objects[selected].angle = clamp(state.objects[selected].angle + step, -90, 90);
   }
   if (game === "cut") {
     if (id === "basic-cut" && !free && cutMode === "basic")
@@ -2100,8 +2212,7 @@ scene.addEventListener("keydown", (e) => {
           -400,
           860,
         );
-    } else if (allowed("offset"))
-      state.offset = clamp(state.offset + step, -600, 600);
+    } else if (allowed("offset")) state.offset = clamp(state.offset + step, -600, 600);
   }
   commitOriginalEdit(before);
   editor();
@@ -2150,8 +2261,7 @@ $("reset").onclick = () => {
   const revision = restartRevision;
   restartConfirmation.open({
     trigger: $("reset"),
-    isCurrent: () =>
-      revision === restartRevision && !document.querySelector(".lab").hidden,
+    isCurrent: () => revision === restartRevision && !document.querySelector(".lab").hidden,
     onConfirm: restartOriginalNow,
     onCancel: () => {
       updateOriginalHistoryButtons();
@@ -2192,8 +2302,7 @@ $("toggle-controls").onclick = toggleControls;
 $("undo").onclick = () => travelOriginalHistory(-1);
 $("redo").onclick = () => travelOriginalHistory(1);
 document.addEventListener("keydown", (e) => {
-  if (document.querySelector(".lab").hidden || restartConfirmation.isOpen)
-    return;
+  if (document.querySelector(".lab").hidden || restartConfirmation.isOpen) return;
   if (e.key === "Escape" && historyGesture) {
     e.preventDefault();
     finishOriginalGesture(false);

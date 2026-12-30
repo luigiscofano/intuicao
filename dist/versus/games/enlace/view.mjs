@@ -5,13 +5,7 @@ import {
   playerMark,
   playerName,
 } from "../../shared/markup.mjs";
-import {
-  EDGES,
-  getEdgeIndex,
-  getLegalMoves,
-  getLitNodes,
-  getScores,
-} from "./engine.mjs";
+import { EDGES, getEdgeIndex, getLegalMoves, getLitNodes, getScores } from "./engine.mjs";
 
 const position = (cell) => ({
   x: 90 + (cell % 5) * 130,
@@ -25,9 +19,7 @@ const mark = (player, x, y, radius = 5) =>
 
 function selectedPlacement(state, selection) {
   if (!selection || !Number.isInteger(selection.center)) return null;
-  return getLegalMoves(state).some((move) => move.center === selection.center)
-    ? selection
-    : null;
+  return getLegalMoves(state).some((move) => move.center === selection.center) ? selection : null;
 }
 
 /** Uma sugestão usa a mesma seleção editável dos três toques manuais. */
@@ -39,9 +31,7 @@ export function selectionForMove(state, move) {
       candidate.green === move.green &&
       candidate.amber === move.amber,
   );
-  return legal
-    ? { center: legal.center, green: legal.green, amber: legal.amber }
-    : null;
+  return legal ? { center: legal.center, green: legal.green, amber: legal.amber } : null;
 }
 
 export function interact(state, selection, action) {
@@ -61,8 +51,7 @@ export function interact(state, selection, action) {
       move,
     };
   }
-  if (action?.type !== "pin" || !Number.isInteger(action.cell))
-    return { selection, move: null };
+  if (action?.type !== "pin" || !Number.isInteger(action.cell)) return { selection, move: null };
   const cell = action.cell;
   if (!selected) {
     return legal.some((move) => move.center === cell)
@@ -71,11 +60,7 @@ export function interact(state, selection, action) {
   }
   if (cell === selected.center) return { selection: null, move: null };
   if (!Number.isInteger(selected.green)) {
-    if (
-      legal.some(
-        (move) => move.center === selected.center && move.green === cell,
-      )
-    ) {
+    if (legal.some((move) => move.center === selected.center && move.green === cell)) {
       return {
         selection: { center: selected.center, green: cell, amber: null },
         move: null,
@@ -120,14 +105,10 @@ function stageText(selection, pendingMove) {
 export function renderBoard(state, context = {}) {
   const { pendingMove = null, previewState = null, disabled = false } = context;
   const selection =
-    selectedPlacement(state, context.selection) ??
-    selectionForMove(state, pendingMove);
+    selectedPlacement(state, context.selection) ?? selectionForMove(state, pendingMove);
   const legalMoves = context.legalMoves ?? getLegalMoves(state);
   const visible = previewState ?? state;
-  const networks = [
-    new Set(getLitNodes(visible, 0)),
-    new Set(getLitNodes(visible, 1)),
-  ];
+  const networks = [new Set(getLitNodes(visible, 0)), new Set(getLitNodes(visible, 1))];
   const pendingEdges =
     pendingMove?.type === "place"
       ? [
@@ -141,15 +122,10 @@ export function renderBoard(state, context = {}) {
         (move) =>
           !selection ||
           (move.center === selection.center &&
-            (!Number.isInteger(selection.green) ||
-              move.green === selection.green)),
+            (!Number.isInteger(selection.green) || move.green === selection.green)),
       )
       .map((move) =>
-        !selection
-          ? move.center
-          : !Number.isInteger(selection.green)
-            ? move.green
-            : move.amber,
+        !selection ? move.center : !Number.isInteger(selection.green) ? move.green : move.amber,
       ),
   );
   const labels = Array.from(
@@ -185,13 +161,7 @@ export function renderBoard(state, context = {}) {
     const label = `${coord(cell)}. ${selected ? "Encontro selecionado." : candidates.has(cell) ? "Escolha disponível." : "Pino do tear."} ${networks[0].has(cell) ? "Aceso para Verde." : ""} ${networks[1].has(cell) ? "Aceso para Âmbar." : ""}`;
     return `<button type="button" class="enlace-pin${selected ? " enlace-selected" : ""}${used ? " enlace-endpoint" : ""}${candidates.has(cell) ? " enlace-candidate" : ""}" style="left:${x / 7}%;top:${y / 7}%" ${actionAttributes({ type: "pin", cell })} aria-label="${escapeHTML(label)}" aria-pressed="${selected}" ${disabled || state.result ? "disabled" : ""}></button>`;
   }).join("");
-  const phase = pendingMove
-    ? 3
-    : !selection
-      ? 0
-      : !Number.isInteger(selection.green)
-        ? 1
-        : 2;
+  const phase = pendingMove ? 3 : !selection ? 0 : !Number.isInteger(selection.green) ? 1 : 2;
   return `<div class="enlace-layout">
     <ol class="enlace-steps" aria-label="Como preparar a presilha">
       ${["Escolha o pino", "Fio verde ●", "Fio âmbar ◆"].map((text, index) => `<li class="${phase === index ? "enlace-step-active" : phase > index ? "enlace-step-done" : ""}"><span>${index + 1}</span>${text}</li>`).join("")}

@@ -1,8 +1,8 @@
 // Geração de desafios livres de Reflexos e Corte certo a partir de uma semente.
 // Seeded, bounded generators. Every returned answer is checked by the same engines as play.
-import { traceLightWorld } from './light-world.mjs';
-import { curvedCut, shapePolygon, shapes, families } from './curves.mjs';
-import { cutSuccess } from './math.mjs';
+import { traceLightWorld } from "./light-world.mjs";
+import { curvedCut, shapePolygon, shapes, families } from "./curves.mjs";
+import { cutSuccess } from "./math.mjs";
 const clone = (x) => structuredClone(x);
 export function originalRandom(seed) {
   let s = Number(seed) >>> 0;
@@ -15,8 +15,8 @@ export function originalRandom(seed) {
   };
 }
 export function normalizeOriginalOptions(game, o = {}) {
-  o = o && typeof o === 'object' && !Array.isArray(o) ? o : {};
-  return game === 'light'
+  o = o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  return game === "light"
     ? {
         sources: Math.max(1, Math.min(3, Math.round(Number(o.sources) || 1))),
         mirrors: Math.max(1, Math.min(3, Math.round(Number(o.mirrors) || 2))),
@@ -25,7 +25,7 @@ export function normalizeOriginalOptions(game, o = {}) {
         selective: o.selective === true,
       }
     : {
-        shape: shapes.includes(o.shape) ? o.shape : 'random',
+        shape: shapes.includes(o.shape) ? o.shape : "random",
         curves: o.curves !== false,
         holes: o.holes === true,
       };
@@ -35,9 +35,9 @@ export function generateOriginalEndless(game, seed, options = {}) {
     random = originalRandom(seed),
     between = (a, b) => a + (b - a) * random();
   let answer, initial;
-  if (game === 'light') {
+  if (game === "light") {
     answer = { objects: [], sources: [], targets: [], portals: [], sourceAngle: 0 };
-    const colors = ['gold', 'blue', 'pink'],
+    const colors = ["gold", "blue", "pink"],
       lane = 380 / o.sources;
     for (let i = 0; i < o.sources; i++) {
       const color = colors[i],
@@ -63,7 +63,7 @@ export function generateOriginalEndless(game, seed, options = {}) {
           incoming = Math.atan2(p.y - a.y, p.x - a.x),
           outgoing = Math.atan2(b.y - p.y, b.x - p.x);
         answer.objects.push({
-          type: 'mirror',
+          type: "mirror",
           x: p.x,
           y: p.y,
           length: 48,
@@ -96,7 +96,7 @@ export function generateOriginalEndless(game, seed, options = {}) {
       }
       if (o.walls)
         answer.objects.push({
-          type: 'wall',
+          type: "wall",
           x: o.portals ? 175 : 150,
           y: o.portals ? source.y : base + lane * 0.38,
           length: o.portals ? Math.min(70, lane * 0.65) : 54,
@@ -121,19 +121,19 @@ export function generateOriginalEndless(game, seed, options = {}) {
       if (Object.is(p.angle, -0)) p.angle = 0;
     }
     answer.target = clone(answer.targets[0]);
-    if (traceLightWorld(answer).status !== 'target')
+    if (traceLightWorld(answer).status !== "target")
       throw Error(
-        'O gerador de Reflexos não encontrou um caminho válido. Tente outra configuração.',
+        "O gerador de Reflexos não encontrou um caminho válido. Tente outra configuração.",
       );
     initial = clone(answer);
-    for (const mirror of initial.objects.filter((x) => x.type === 'mirror'))
+    for (const mirror of initial.objects.filter((x) => x.type === "mirror"))
       mirror.angle = between(-80, 80);
     // A partida começa como desafio, nunca já concluída.
-    if (traceLightWorld(initial).status === 'target')
-      initial.objects.find((x) => x.type === 'mirror').angle = 90;
-  } else if (game === 'cut') {
-    const shape = o.shape === 'random' ? shapes[Math.floor(random() * shapes.length)] : o.shape,
-      family = o.curves ? families[Math.floor(random() * families.length)] : 'Reta';
+    if (traceLightWorld(initial).status === "target")
+      initial.objects.find((x) => x.type === "mirror").angle = 90;
+  } else if (game === "cut") {
+    const shape = o.shape === "random" ? shapes[Math.floor(random() * shapes.length)] : o.shape,
+      family = o.curves ? families[Math.floor(random() * families.length)] : "Reta";
     const holes = [];
     if (o.holes) {
       const x = between(350, 410),
@@ -161,23 +161,23 @@ export function generateOriginalEndless(game, seed, options = {}) {
     const result = curvedCut(shapePolygon(shape), answer);
     answer.target = Math.round(result.ratio * 100);
     if (answer.target < 10 || answer.target > 90) {
-      answer.family = 'Reta';
+      answer.family = "Reta";
       answer.offset = 0;
       answer.target = Math.round(curvedCut(shapePolygon(shape), answer).ratio * 100);
     }
     if (!cutSuccess(curvedCut(shapePolygon(shape), answer).ratio * 100, answer.target))
-      throw Error('Não foi possível validar o corte gerado.');
+      throw Error("Não foi possível validar o corte gerado.");
     initial = clone(answer);
     initial.offset = answer.offset + (random() < 0.5 ? -130 : 130);
-  } else throw Error('Jogo desconhecido');
+  } else throw Error("Jogo desconhecido");
   return {
     level: {
       id: `endless-${game}-${Number(seed) >>> 0}-${JSON.stringify(o)}`,
-      name: 'Modo Sem Parar',
+      name: "Modo Sem Parar",
       hint:
-        game === 'light'
-          ? 'Os caminhos de cores diferentes não podem se tocar. Use os portais para atravessar paredes e ajuste um espelho por vez.'
-          : 'A meta usa só a área preenchida. Deslize a curva; buracos não contam na proporção.',
+        game === "light"
+          ? "Os caminhos de cores diferentes não podem se tocar. Use os portais para atravessar paredes e ajuste um espelho por vez."
+          : "A meta usa só a área preenchida. Deslize a curva; buracos não contam na proporção.",
     },
     initial,
     answer,

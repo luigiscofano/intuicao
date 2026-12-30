@@ -2,15 +2,15 @@
 // Display only: numeric type IDs and saved level definitions remain unchanged.
 const SHAPES = Object.freeze(
   [
-    { symbol: '★', name: 'estrela' },
-    { symbol: '▲', name: 'triângulo' },
-    { symbol: '■', name: 'quadrado' },
-    { symbol: '◆', name: 'losango' },
-    { symbol: '✚', name: 'cruz' },
-    { symbol: '♥', name: 'coração' },
+    { symbol: "★", name: "estrela" },
+    { symbol: "▲", name: "triângulo" },
+    { symbol: "■", name: "quadrado" },
+    { symbol: "◆", name: "losango" },
+    { symbol: "✚", name: "cruz" },
+    { symbol: "♥", name: "coração" },
   ].map(Object.freeze),
 );
-const numeric = (type) => /^[1-6]$/.test(type?.symbol ?? '');
+const numeric = (type) => /^[1-6]$/.test(type?.symbol ?? "");
 
 export function orbitaAppearance(level, typeId) {
   const types = level.pieceTypes ?? [],
@@ -37,6 +37,6 @@ export const orbitaTypeName = (level, type) => orbitaAppearance(level, type).nam
 export function orbitaLesson(level, text) {
   return String(text).replace(/\b(peça|símbolo)\s+([1-6])\b/gi, (match, label, id) => {
     const type = level.pieceTypes.find((item) => item.symbol === id);
-    return type ? label + ' ' + orbitaSymbol(level, type.id) : match;
+    return type ? label + " " + orbitaSymbol(level, type.id) : match;
   });
 }

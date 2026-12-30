@@ -2,6 +2,11 @@
 
 Os arquivos desta pasta surgiram em várias revisões. Há testes atuais, verificações de entregas específicas, scripts de geração, relatórios e snapshots. Não execute todo arquivo `.mjs` como se fosse um teste sem efeitos colaterais.
 
+## Verificação de qualidade interna
+
+`npm ci --ignore-scripts` prepara ferramentas de desenvolvimento opcionais. `npm run check:code` valida sintaxe e formatação no escopo definido; `node --test tests/code-equivalence.test.mjs` demonstra que o comparador rejeita mudanças de comportamento, ordem de avaliação, conteúdo de templates e cascata CSS. Para uma refatoração sem alteração de produto, execute `npm run compare:code -- <commit-base>` e a CI existente. Os testes históricos anteriores continuam intactos; não se relaxam as asserções para acomodar apenas espaços ou aspas.
+
+
 ## Requisito usado nesta preparação
 
 <details>

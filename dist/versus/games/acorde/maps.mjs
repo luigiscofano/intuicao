@@ -30,8 +30,8 @@ const definitions = [
       "sol",
       "folha",
       "gota",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-4x4-1",
@@ -56,8 +56,8 @@ const definitions = [
       "folha",
       "folha",
       "gota",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x4-2",
@@ -82,8 +82,8 @@ const definitions = [
       "onda",
       "onda",
       "gota",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x4-3",
@@ -108,8 +108,8 @@ const definitions = [
       "gota",
       "onda",
       "gota",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x4-4",
@@ -134,8 +134,8 @@ const definitions = [
       "gota",
       "sol",
       "folha",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-4x4-5",
@@ -160,8 +160,8 @@ const definitions = [
       "folha",
       "folha",
       "onda",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x4-6",
@@ -186,8 +186,8 @@ const definitions = [
       "gota",
       "gota",
       "onda",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-4x5-0",
@@ -216,8 +216,8 @@ const definitions = [
       "onda",
       "onda",
       "sol",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x5-1",
@@ -246,8 +246,8 @@ const definitions = [
       "folha",
       "onda",
       "sol",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x5-2",
@@ -276,8 +276,8 @@ const definitions = [
       "sol",
       "onda",
       "folha",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-4x5-3",
@@ -306,8 +306,8 @@ const definitions = [
       "sol",
       "gota",
       "gota",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x5-4",
@@ -336,8 +336,8 @@ const definitions = [
       "folha",
       "sol",
       "sol",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x5-5",
@@ -366,8 +366,8 @@ const definitions = [
       "onda",
       "onda",
       "sol",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-4x5-6",
@@ -396,8 +396,8 @@ const definitions = [
       "folha",
       "gota",
       "gota",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-5x4-0",
@@ -426,8 +426,8 @@ const definitions = [
       "gota",
       "onda",
       "onda",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-5x4-1",
@@ -456,8 +456,8 @@ const definitions = [
       "onda",
       "folha",
       "onda",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-5x4-2",
@@ -486,8 +486,8 @@ const definitions = [
       "folha",
       "onda",
       "sol",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-5x4-3",
@@ -516,8 +516,8 @@ const definitions = [
       "sol",
       "folha",
       "gota",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-5x4-4",
@@ -546,8 +546,8 @@ const definitions = [
       "gota",
       "folha",
       "sol",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-5x4-5",
@@ -576,8 +576,8 @@ const definitions = [
       "gota",
       "onda",
       "folha",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-5x4-6",
@@ -606,8 +606,8 @@ const definitions = [
       "onda",
       "onda",
       "sol",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x6-0",
@@ -640,8 +640,8 @@ const definitions = [
       "sol",
       "sol",
       "folha",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x6-1",
@@ -674,8 +674,8 @@ const definitions = [
       "folha",
       "gota",
       "folha",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-4x6-2",
@@ -708,8 +708,8 @@ const definitions = [
       "sol",
       "folha",
       "onda",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-4x6-3",
@@ -742,8 +742,8 @@ const definitions = [
       "onda",
       "onda",
       "sol",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x6-4",
@@ -776,8 +776,8 @@ const definitions = [
       "folha",
       "gota",
       "gota",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-4x6-5",
@@ -810,8 +810,8 @@ const definitions = [
       "onda",
       "gota",
       "folha",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-4x6-6",
@@ -844,8 +844,8 @@ const definitions = [
       "sol",
       "onda",
       "sol",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x4-0",
@@ -878,8 +878,8 @@ const definitions = [
       "folha",
       "onda",
       "onda",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-6x4-1",
@@ -912,8 +912,8 @@ const definitions = [
       "folha",
       "sol",
       "onda",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-6x4-2",
@@ -946,8 +946,8 @@ const definitions = [
       "onda",
       "gota",
       "onda",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-6x4-3",
@@ -980,8 +980,8 @@ const definitions = [
       "sol",
       "folha",
       "gota",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x4-4",
@@ -1014,8 +1014,8 @@ const definitions = [
       "folha",
       "folha",
       "sol",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-6x4-5",
@@ -1048,8 +1048,8 @@ const definitions = [
       "gota",
       "gota",
       "sol",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x4-6",
@@ -1082,8 +1082,8 @@ const definitions = [
       "onda",
       "gota",
       "onda",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-6x6-0",
@@ -1128,8 +1128,8 @@ const definitions = [
       "folha",
       "gota",
       "onda",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x6-1",
@@ -1174,8 +1174,8 @@ const definitions = [
       "onda",
       "onda",
       "gota",
-      "gota"
-    ]
+      "gota",
+    ],
   },
   {
     "id": "arranjo-6x6-2",
@@ -1220,8 +1220,8 @@ const definitions = [
       "onda",
       "onda",
       "sol",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x6-3",
@@ -1266,8 +1266,8 @@ const definitions = [
       "gota",
       "folha",
       "onda",
-      "onda"
-    ]
+      "onda",
+    ],
   },
   {
     "id": "arranjo-6x6-4",
@@ -1312,8 +1312,8 @@ const definitions = [
       "sol",
       "folha",
       "onda",
-      "sol"
-    ]
+      "sol",
+    ],
   },
   {
     "id": "arranjo-6x6-5",
@@ -1358,8 +1358,8 @@ const definitions = [
       "sol",
       "onda",
       "gota",
-      "folha"
-    ]
+      "folha",
+    ],
   },
   {
     "id": "arranjo-6x6-6",
@@ -1404,15 +1404,18 @@ const definitions = [
       "onda",
       "folha",
       "onda",
-      "folha"
-    ]
-  }
+      "folha",
+    ],
+  },
 ];
-export const ACORDE_MAPS = freeze(definitions.map(map => ({ ...map, columns: map.cols, group: `${map.rows}x${map.cols}` })));
-const byId = new Map(ACORDE_MAPS.map(map => [map.id, map]));
+export const ACORDE_MAPS = freeze(
+  definitions.map((map) => ({ ...map, columns: map.cols, group: `${map.rows}x${map.cols}` })),
+);
+const byId = new Map(ACORDE_MAPS.map((map) => [map.id, map]));
 export function getAcordeMap(value = "classic") {
-  const id = typeof value === "string" ? value : value?.mapId ?? "classic";
+  const id = typeof value === "string" ? value : (value?.mapId ?? "classic");
   const map = byId.get(id);
-  if (!map || (value?.mapVersion !== undefined && value.mapVersion !== map.version)) throw new Error("Arranjo de ACORDE desconhecido ou incompatível.");
+  if (!map || (value?.mapVersion !== undefined && value.mapVersion !== map.version))
+    throw new Error("Arranjo de ACORDE desconhecido ou incompatível.");
   return map;
 }

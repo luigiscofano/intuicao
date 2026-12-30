@@ -2,20 +2,14 @@ import { VERSUS_GAMES } from "./metadata.mjs";
 
 /** Resumos da biblioteca não carregam motores, bots ou estados de partida. */
 export const VERSUS_GUIDANCE = Object.freeze({
-  enlace:
-    "Coloque dois fios em L. Ligue sua cor de uma margem à outra.",
+  enlace: "Coloque dois fios em L. Ligue sua cor de uma margem à outra.",
   vazante:
     "Selecione seu barco e uma casa vizinha vazia. Todos os barcos alinhados atrás dele serão rebocados, inclusive os do rival.",
-  mosaico:
-    "Gire e coloque azulejos para formar encontros com mais cantos da sua cor.",
-  quinhao:
-    "Ofereça três cestos. O rival fica com um, e você recebe os outros dois.",
-  estalo:
-    "Abra todas as suas vagens antes do rival, planejando a sequência das setas.",
-  dobra:
-    "Coloque seus selos e dobre o mapa para terminar com a maior área.",
-  acorde:
-    "Recolha sinos até formar um par de cada um de três símbolos diferentes.",
+  mosaico: "Gire e coloque azulejos para formar encontros com mais cantos da sua cor.",
+  quinhao: "Ofereça três cestos. O rival fica com um, e você recebe os outros dois.",
+  estalo: "Abra todas as suas vagens antes do rival, planejando a sequência das setas.",
+  dobra: "Coloque seus selos e dobre o mapa para terminar com a maior área.",
+  acorde: "Recolha sinos até formar um par de cada um de três símbolos diferentes.",
   lastro:
     "Escolha qualquer contrapeso e avance uma ou duas marcas. O desvio final precisa permanecer entre −4 e +4.",
 });
@@ -72,20 +66,14 @@ const summaries = {
 };
 
 const purposes = {
-  enlace:
-    "Planejar conexões e avaliar consequências simultâneas para os dois jogadores.",
-  vazante:
-    "Antecipar deslocamentos coletivos e a ordem das embarcações em um comboio.",
-  mosaico:
-    "Relacionar orientação espacial com maiorias em encontros compartilhados.",
+  enlace: "Planejar conexões e avaliar consequências simultâneas para os dois jogadores.",
+  vazante: "Antecipar deslocamentos coletivos e a ordem das embarcações em um comboio.",
+  mosaico: "Relacionar orientação espacial com maiorias em encontros compartilhados.",
   quinhao: "Comparar ofertas, escolhas adversariais e combinações de recursos.",
-  estalo:
-    "Seguir percursos dirigidos e prever as interrupções criadas por uma cadeia.",
+  estalo: "Seguir percursos dirigidos e prever as interrupções criadas por uma cadeia.",
   dobra: "Antecipar transformações do mapa, somas de área e maiorias de selos.",
-  acorde:
-    "Relacionar uma coleta imediata às opções que ela oferece ao adversário.",
-  lastro:
-    "Comparar variações aritméticas e a disponibilidade dos movimentos seguintes.",
+  acorde: "Relacionar uma coleta imediata às opções que ela oferece ao adversário.",
+  lastro: "Comparar variações aritméticas e a disponibilidade dos movimentos seguintes.",
 };
 
 export const VERSUS_GAME_INFO = Object.freeze(

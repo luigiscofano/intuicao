@@ -18,10 +18,8 @@ export const GAME_GUIDANCE = Object.freeze({
     "A ordem dos repasses faz diferença. Experimente uma ação de cada vez e acompanhe quem recebe.",
   orbita:
     "Escolha o anel e o sentido do giro. Observe como cada movimento aproxima as peças dos alvos.",
-  desvio:
-    "Toque numa casa disponível para prever o próximo destino; repita o toque para jogar.",
-  broto:
-    "Toque uma casa vazia para prever o plantio; toque de novo nela para plantar.",
+  desvio: "Toque numa casa disponível para prever o próximo destino; repita o toque para jogar.",
+  broto: "Toque uma casa vazia para prever o plantio; toque de novo nela para plantar.",
   cerco:
     "Selecione sua peça e toque duas vezes no destino vizinho livre. A primeira escolha mostra a barreira futura.",
 });
@@ -43,14 +41,12 @@ export function initContextualGuidance(doc = document, win = window) {
     const message = guidanceForGame(game);
     if (!message) return;
     // Apenas a superfície visível recebe ajuda; biblioteca e seleções ficam livres.
-    const surfaces = main.querySelectorAll(
-      ".collection-surface, .workspace > .experiment",
-    );
+    const surfaces = main.querySelectorAll(".collection-surface, .workspace > .experiment");
     const surface = [...surfaces].find((node) => !node.closest("[hidden]"));
     if (!surface) return;
-    const existing = (
-      surface.closest(".approved-workspace") || surface
-    ).querySelector(".contextual-guidance");
+    const existing = (surface.closest(".approved-workspace") || surface).querySelector(
+      ".contextual-guidance",
+    );
     if (existing?.dataset.game === game) return;
     existing?.remove();
 

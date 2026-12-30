@@ -18,7 +18,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "12 vizinhanças iguais; 0 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2],
-    "metrics": {"equalNeighbors": 12, "diverseOffers": 0, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 12, "diverseOffers": 0, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-1",
@@ -28,7 +28,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "2 vizinhanças iguais; 16 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 0, 2, 1, 0, 1, 0, 2, 1, 0, 1, 2, 2, 0, 1, 2, 2, 0, 1, 2, 0, 1, 0, 2],
-    "metrics": {"equalNeighbors": 2, "diverseOffers": 16, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 2, "diverseOffers": 16, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-2",
@@ -38,7 +38,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "3 vizinhanças iguais; 10 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 2, 1, 0, 1, 1, 2, 1, 0, 2, 0, 0, 1, 2, 1, 0, 2, 1, 2, 0, 1, 0, 2, 0],
-    "metrics": {"equalNeighbors": 3, "diverseOffers": 10, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 3, "diverseOffers": 10, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-3",
@@ -48,7 +48,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "2 vizinhanças iguais; 8 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 2, 1, 2, 1, 0, 0, 2, 1, 2, 1, 2, 0, 1, 0, 2, 0, 1, 0, 1, 1, 2, 0, 2],
-    "metrics": {"equalNeighbors": 2, "diverseOffers": 8, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 2, "diverseOffers": 8, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-4",
@@ -58,7 +58,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "2 vizinhanças iguais; 12 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 2, 0, 1, 0, 0, 2, 1, 0, 2, 0, 1, 0, 1, 2, 1, 2, 1, 0, 2, 1, 0, 2, 2],
-    "metrics": {"equalNeighbors": 2, "diverseOffers": 12, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 2, "diverseOffers": 12, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-5",
@@ -68,7 +68,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "2 vizinhanças iguais; 8 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 2, 1, 2, 0, 2, 1, 2, 1, 0, 0, 2, 1, 0, 1, 0, 0, 2, 0, 2, 1, 0, 1, 2],
-    "metrics": {"equalNeighbors": 2, "diverseOffers": 8, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 2, "diverseOffers": 8, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-6",
@@ -78,7 +78,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "3 vizinhanças iguais; 10 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 0, 2, 0, 0, 1, 0, 2, 1, 2, 0, 1, 2, 0, 1, 1, 0, 1, 2, 2, 1, 2, 1, 0],
-    "metrics": {"equalNeighbors": 3, "diverseOffers": 10, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 3, "diverseOffers": 10, "homogeneousOffers": 0 },
   },
   {
     "id": "intercalados-7",
@@ -88,7 +88,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Intercalados",
     "description": "2 vizinhanças iguais; 9 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 0, 2, 1, 1, 0, 1, 2, 1, 2, 0, 2, 0, 2, 0, 2, 1, 0, 1, 1, 0, 2, 0],
-    "metrics": {"equalNeighbors": 2, "diverseOffers": 9, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 2, "diverseOffers": 9, "homogeneousOffers": 0 },
   },
   {
     "id": "entrelacados-1",
@@ -98,7 +98,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "5 vizinhanças iguais; 8 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 0, 1, 1, 2, 2, 0, 2, 2, 0, 2, 0, 1, 1, 1, 2, 0, 1, 2, 0, 1, 0, 2, 0],
-    "metrics": {"equalNeighbors": 5, "diverseOffers": 8, "homogeneousOffers": 1},
+    "metrics": { "equalNeighbors": 5, "diverseOffers": 8, "homogeneousOffers": 1 },
   },
   {
     "id": "entrelacados-2",
@@ -108,7 +108,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "6 vizinhanças iguais; 5 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 2, 0, 1, 0, 1, 2, 1, 2, 0, 0, 2, 0, 2, 0, 1, 0, 1, 1, 1, 0, 1, 2, 2],
-    "metrics": {"equalNeighbors": 6, "diverseOffers": 5, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 6, "diverseOffers": 5, "homogeneousOffers": 3 },
   },
   {
     "id": "entrelacados-3",
@@ -118,7 +118,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "6 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 1, 0, 1, 1, 2, 2, 0, 0, 2, 2, 1, 2, 1, 1, 0, 2, 1, 2, 0, 2, 0, 1],
-    "metrics": {"equalNeighbors": 6, "diverseOffers": 4, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 6, "diverseOffers": 4, "homogeneousOffers": 0 },
   },
   {
     "id": "entrelacados-4",
@@ -128,7 +128,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "5 vizinhanças iguais; 9 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 2, 0, 1, 0, 0, 2, 1, 0, 1, 0, 2, 1, 0, 0, 2, 2, 1, 2, 0, 1, 1, 2, 2],
-    "metrics": {"equalNeighbors": 5, "diverseOffers": 9, "homogeneousOffers": 0},
+    "metrics": { "equalNeighbors": 5, "diverseOffers": 9, "homogeneousOffers": 0 },
   },
   {
     "id": "entrelacados-5",
@@ -138,7 +138,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "6 vizinhanças iguais; 7 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 1, 0, 2, 0, 1, 0, 1, 1, 0, 1, 2, 0, 1, 2, 2, 2, 0, 2, 1, 1, 2, 2],
-    "metrics": {"equalNeighbors": 6, "diverseOffers": 7, "homogeneousOffers": 1},
+    "metrics": { "equalNeighbors": 6, "diverseOffers": 7, "homogeneousOffers": 1 },
   },
   {
     "id": "entrelacados-6",
@@ -148,7 +148,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "4 vizinhanças iguais; 10 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 1, 0, 1, 2, 2, 2, 0, 1, 2, 2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0, 0, 2, 1],
-    "metrics": {"equalNeighbors": 4, "diverseOffers": 10, "homogeneousOffers": 1},
+    "metrics": { "equalNeighbors": 4, "diverseOffers": 10, "homogeneousOffers": 1 },
   },
   {
     "id": "entrelacados-7",
@@ -158,7 +158,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Entrelaçados",
     "description": "4 vizinhanças iguais; 8 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 2, 1, 1, 1, 0, 2, 0, 2, 0, 1, 2, 2, 1, 2, 0, 1, 0, 2, 0, 0, 1, 0, 2],
-    "metrics": {"equalNeighbors": 4, "diverseOffers": 8, "homogeneousOffers": 1},
+    "metrics": { "equalNeighbors": 4, "diverseOffers": 8, "homogeneousOffers": 1 },
   },
   {
     "id": "misto-1",
@@ -168,7 +168,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "7 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 2, 2, 0, 2, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 2, 2, 0, 1, 1, 0, 2, 0, 2],
-    "metrics": {"equalNeighbors": 7, "diverseOffers": 4, "homogeneousOffers": 2},
+    "metrics": { "equalNeighbors": 7, "diverseOffers": 4, "homogeneousOffers": 2 },
   },
   {
     "id": "misto-2",
@@ -178,7 +178,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "8 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 2, 2, 1, 2, 2, 0, 1, 0, 0, 2, 0, 2, 1, 1, 0, 0, 0, 1, 1, 2, 0, 2],
-    "metrics": {"equalNeighbors": 8, "diverseOffers": 4, "homogeneousOffers": 1},
+    "metrics": { "equalNeighbors": 8, "diverseOffers": 4, "homogeneousOffers": 1 },
   },
   {
     "id": "misto-3",
@@ -188,7 +188,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "8 vizinhanças iguais; 5 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 1, 1, 2, 2, 1, 1, 0, 1, 0, 2, 0, 1, 0, 2, 0, 0, 0, 2, 2, 2, 0, 1],
-    "metrics": {"equalNeighbors": 8, "diverseOffers": 5, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 8, "diverseOffers": 5, "homogeneousOffers": 3 },
   },
   {
     "id": "misto-4",
@@ -198,7 +198,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "8 vizinhanças iguais; 7 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 0, 0, 2, 2, 1, 2, 1, 2, 2, 1, 0, 0, 1, 2, 0, 1, 1, 1, 2, 0, 0, 0, 1],
-    "metrics": {"equalNeighbors": 8, "diverseOffers": 7, "homogeneousOffers": 2},
+    "metrics": { "equalNeighbors": 8, "diverseOffers": 7, "homogeneousOffers": 2 },
   },
   {
     "id": "misto-5",
@@ -208,7 +208,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "9 vizinhanças iguais; 5 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 2, 1, 1, 1, 2, 2, 1, 0, 1, 2, 2, 0, 2, 1, 1, 1, 0, 2, 0, 0, 2, 0],
-    "metrics": {"equalNeighbors": 9, "diverseOffers": 5, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 9, "diverseOffers": 5, "homogeneousOffers": 3 },
   },
   {
     "id": "misto-6",
@@ -218,7 +218,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "8 vizinhanças iguais; 5 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 1, 1, 2, 2, 0, 0, 1, 2, 0, 0, 0, 0, 1, 2, 1, 2, 1, 1, 2, 2, 0, 2, 1],
-    "metrics": {"equalNeighbors": 8, "diverseOffers": 5, "homogeneousOffers": 2},
+    "metrics": { "equalNeighbors": 8, "diverseOffers": 5, "homogeneousOffers": 2 },
   },
   {
     "id": "misto-7",
@@ -228,7 +228,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Pomar misto",
     "description": "8 vizinhanças iguais; 7 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 1, 2, 0, 0, 2, 1, 2, 0, 1, 1, 0, 1, 0, 2, 2, 2, 2, 1, 0, 2, 0, 0],
-    "metrics": {"equalNeighbors": 8, "diverseOffers": 7, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 8, "diverseOffers": 7, "homogeneousOffers": 3 },
   },
   {
     "id": "duplas-2",
@@ -238,7 +238,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "10 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 0, 1, 2, 0, 0, 2, 2, 2, 1, 1, 0, 1, 1, 1, 0, 1, 2, 2, 0, 0, 0, 2, 2],
-    "metrics": {"equalNeighbors": 10, "diverseOffers": 4, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 10, "diverseOffers": 4, "homogeneousOffers": 3 },
   },
   {
     "id": "duplas-3",
@@ -248,7 +248,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "10 vizinhanças iguais; 3 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 2, 1, 1, 2, 2, 1, 1, 1, 2, 2, 0, 2, 0, 0, 1, 0, 0, 0, 2, 1, 1, 2],
-    "metrics": {"equalNeighbors": 10, "diverseOffers": 3, "homogeneousOffers": 2},
+    "metrics": { "equalNeighbors": 10, "diverseOffers": 3, "homogeneousOffers": 2 },
   },
   {
     "id": "duplas-4",
@@ -258,7 +258,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "11 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 1, 2, 2, 2, 2, 1, 0, 0, 2, 0, 1, 2, 1, 1, 1, 1, 2, 2, 0, 0, 0, 1],
-    "metrics": {"equalNeighbors": 11, "diverseOffers": 4, "homogeneousOffers": 5},
+    "metrics": { "equalNeighbors": 11, "diverseOffers": 4, "homogeneousOffers": 5 },
   },
   {
     "id": "duplas-5",
@@ -268,7 +268,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "11 vizinhanças iguais; 3 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 1, 1, 0, 0, 0, 0, 2, 0, 0, 1, 2, 0, 2, 2, 2, 0, 1, 1, 2, 2, 1, 2],
-    "metrics": {"equalNeighbors": 11, "diverseOffers": 3, "homogeneousOffers": 5},
+    "metrics": { "equalNeighbors": 11, "diverseOffers": 3, "homogeneousOffers": 5 },
   },
   {
     "id": "duplas-6",
@@ -278,7 +278,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "12 vizinhanças iguais; 2 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 1, 1, 0, 0, 2, 2, 0, 0, 1, 2, 2, 0, 0, 2, 0, 0, 2, 1, 1, 1, 1, 2],
-    "metrics": {"equalNeighbors": 12, "diverseOffers": 2, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 12, "diverseOffers": 2, "homogeneousOffers": 3 },
   },
   {
     "id": "duplas-7",
@@ -288,7 +288,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Duplas",
     "description": "10 vizinhanças iguais; 3 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 1, 2, 2, 0, 0, 0, 1, 1, 1, 0, 2, 2, 1, 2, 0, 1, 0, 0, 0, 2, 2, 1],
-    "metrics": {"equalNeighbors": 10, "diverseOffers": 3, "homogeneousOffers": 3},
+    "metrics": { "equalNeighbors": 10, "diverseOffers": 3, "homogeneousOffers": 3 },
   },
   {
     "id": "bosques-1",
@@ -298,7 +298,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 1 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 1, 1, 0, 1, 1, 1, 2, 1, 1, 2, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 1, "homogeneousOffers": 7},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 1, "homogeneousOffers": 7 },
   },
   {
     "id": "bosques-2",
@@ -308,7 +308,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 2 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 0, 0, 0, 2, 2, 2, 0, 0, 1, 2, 2, 1, 1, 1, 1, 2, 2, 0, 0, 0, 2, 1, 1],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 6},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 6 },
   },
   {
     "id": "bosques-3",
@@ -318,7 +318,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 2 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 2, 2, 0, 1, 2, 2, 2, 2, 0, 2, 2, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 7},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 7 },
   },
   {
     "id": "bosques-4",
@@ -328,7 +328,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "15 vizinhanças iguais; 0 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 0, 2, 2, 2, 2, 0, 0, 0, 2, 2, 2, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0],
-    "metrics": {"equalNeighbors": 15, "diverseOffers": 0, "homogeneousOffers": 8},
+    "metrics": { "equalNeighbors": 15, "diverseOffers": 0, "homogeneousOffers": 8 },
   },
   {
     "id": "bosques-5",
@@ -338,7 +338,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 1 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 2, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 0, 0, 0],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 1, "homogeneousOffers": 6},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 1, "homogeneousOffers": 6 },
   },
   {
     "id": "bosques-6",
@@ -348,7 +348,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 2 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 2, 0, 0, 2, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 1, 1, 2, 0, 0],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 6},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 2, "homogeneousOffers": 6 },
   },
   {
     "id": "bosques-7",
@@ -358,7 +358,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Bosques",
     "description": "14 vizinhanças iguais; 4 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 0, 2, 1, 1, 1, 1, 2, 0, 0, 0, 0, 2, 2, 1],
-    "metrics": {"equalNeighbors": 14, "diverseOffers": 4, "homogeneousOffers": 8},
+    "metrics": { "equalNeighbors": 14, "diverseOffers": 4, "homogeneousOffers": 8 },
   },
   {
     "id": "ilhas-1",
@@ -368,7 +368,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 1 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 2, 2, 2, 2, 0, 0, 1, 1, 1, 0, 0, 0, 0],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 9},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 9 },
   },
   {
     "id": "ilhas-2",
@@ -378,7 +378,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 0 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 0, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 1],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 9},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 9 },
   },
   {
     "id": "ilhas-3",
@@ -388,7 +388,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 1 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 1, 1, 0, 0, 0, 0, 2, 1, 1, 1, 1, 0, 0, 0, 2, 2, 2, 2, 0, 2, 2, 2],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 10},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 10 },
   },
   {
     "id": "ilhas-4",
@@ -398,7 +398,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 1 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 2, 2, 2, 0, 1, 1, 1, 1, 0, 0, 0, 2, 2, 2],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 9},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 1, "homogeneousOffers": 9 },
   },
   {
     "id": "ilhas-5",
@@ -408,7 +408,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 0 ofertas iniciais com três frutos diferentes.",
     "fruits": [2, 1, 1, 1, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 1, 1, 1],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 9},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 9 },
   },
   {
     "id": "ilhas-6",
@@ -418,7 +418,7 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 2 ofertas iniciais com três frutos diferentes.",
     "fruits": [1, 1, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 1, 1, 1, 1, 0, 2],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 2, "homogeneousOffers": 10},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 2, "homogeneousOffers": 10 },
   },
   {
     "id": "ilhas-7",
@@ -428,14 +428,19 @@ export const QUINHAO_MAPS = freeze([
     "groupLabel": "Ilhas",
     "description": "16 vizinhanças iguais; 0 ofertas iniciais com três frutos diferentes.",
     "fruits": [0, 0, 1, 1, 1, 0, 0, 2, 2, 2, 2, 1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2],
-    "metrics": {"equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 8},
+    "metrics": { "equalNeighbors": 16, "diverseOffers": 0, "homogeneousOffers": 8 },
   },
 ]);
 
 export function getQuinhaoMap(config = {}) {
-  const id = typeof config === "string" ? config : config.mapId ?? "classic";
+  const id = typeof config === "string" ? config : (config.mapId ?? "classic");
   const map = QUINHAO_MAPS.find((entry) => entry.id === id);
-  if (!map || (typeof config === "object" && config.mapVersion !== undefined && config.mapVersion !== map.version)) {
+  if (
+    !map ||
+    (typeof config === "object" &&
+      config.mapVersion !== undefined &&
+      config.mapVersion !== map.version)
+  ) {
     throw new Error("Mapa de QUINHÃO desconhecido ou incompatível.");
   }
   return map;

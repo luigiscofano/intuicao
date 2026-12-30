@@ -5,10 +5,8 @@ import * as view from "./view.mjs";
 export const game = {
   id: "mosaico",
   name: "MOSAICO",
-  tagline:
-    "Cada azulejo traz duas cores. A orientação decide quem assina o painel.",
-  objective:
-    "Preencha o painel e conquiste mais selos nas junções entre quatro azulejos.",
+  tagline: "Cada azulejo traz duas cores. A orientação decide quem assina o painel.",
+  objective: "Preencha o painel e conquiste mais selos nas junções entre quatro azulejos.",
   duration: "8–12 min · estimativa",
   rules: [
     "Escolha o tamanho do painel e sua abertura. O clássico 5×5 começa vazio, com 25 azulejos. As aberturas indicadas começam com dois azulejos comuns já colocados e nenhum selo completo; restam as casas vazias para preencher. O Verde ● começa; o Âmbar ◆ joga em seguida, alternando turnos. As pessoas podem trocar de cor na revanche.",

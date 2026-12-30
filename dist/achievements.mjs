@@ -6,14 +6,8 @@ import { normalizeLogicData, LOGIC_STORAGE_KEY } from "./logica/storage.mjs";
 import { lightLevels, cutLevels } from "./levels.mjs";
 import { GEOMETRY_LEVELS } from "./geometry-levels.mjs";
 import { SYMBOL_LEVELS } from "./symbol-levels.mjs";
-import {
-  CAMPAIGN as sintonia,
-  DIFFICULTIES as sintoniaTiers,
-} from "./sintonia/campaign.mjs";
-import {
-  CAMPAIGN as repasse,
-  DIFFICULTIES as repasseTiers,
-} from "./repasse/campaign.mjs";
+import { CAMPAIGN as sintonia, DIFFICULTIES as sintoniaTiers } from "./sintonia/campaign.mjs";
+import { CAMPAIGN as repasse, DIFFICULTIES as repasseTiers } from "./repasse/campaign.mjs";
 import { normalizeSintoniaData } from "./sintonia/ui.mjs";
 import { normalizeRepasseData } from "./repasse/ui.mjs";
 import { readApprovedAttempts } from "./achievements/approved-store.mjs";
@@ -22,67 +16,55 @@ import { campaignMissionUnlocks } from "./achievements/campaign-missions.mjs";
 import { readMissionLedger } from "./achievements/mission-store.mjs";
 import { renderAchievementView } from "./achievements/view.mjs";
 const record = (x) => !!x && typeof x === "object" && !Array.isArray(x);
-const tiers = [
-  "Básico",
-  "Aprendiz",
-  "Intermediário",
-  "Avançado",
-  "Mestre",
-  "Modo Sábio",
-];
-const lightBands = [
-  "basic",
-  "apprentice",
-  "intermediate",
-  "advanced",
-  "master",
-  "sage",
-];
-export const ACHIEVEMENT_GAMES = Object.freeze([
-  ...LOGIC_CAMPAIGNS.filter((game) => !isRetiredGame(game.id)).map((game) => ({
-    ...game,
-    tier: (level) => tiers[level.difficulty],
-  })),
-  {
-    id: "light",
-    name: "Reflexos",
-    levels: lightLevels,
-    tier: (l, i) =>
-      tiers[lightBands.indexOf(l.campaignBand)] ??
-      tiers[Math.min(5, Math.floor(((l.campaignNumber ?? i + 1) - 1) / 15))],
-  },
-  { id: "cut", name: "Corte certo", levels: cutLevels, tier: (l) => l.tier },
-  {
-    id: "elo",
-    name: "ELO",
-    levels: GEOMETRY_LEVELS.elo,
-    tier: (l) => l.difficulty,
-  },
-  {
-    id: "prumo",
-    name: "PRUMO",
-    levels: GEOMETRY_LEVELS.prumo,
-    tier: (l) => l.difficulty,
-  },
-  {
-    id: "pacto",
-    name: "PACTO",
-    levels: SYMBOL_LEVELS.pacto,
-    tier: (l) => l.difficulty,
-  },
-  {
-    id: "sintonia",
-    name: "SINTONIA",
-    levels: sintonia,
-    tier: (l) => sintoniaTiers[l.difficulty],
-  },
-  {
-    id: "repasse",
-    name: "REPASSE",
-    levels: repasse,
-    tier: (l) => repasseTiers[l.difficulty],
-  },
-].filter((game) => !isRetiredGame(game.id)));
+const tiers = ["Básico", "Aprendiz", "Intermediário", "Avançado", "Mestre", "Modo Sábio"];
+const lightBands = ["basic", "apprentice", "intermediate", "advanced", "master", "sage"];
+export const ACHIEVEMENT_GAMES = Object.freeze(
+  [
+    ...LOGIC_CAMPAIGNS.filter((game) => !isRetiredGame(game.id)).map((game) => ({
+      ...game,
+      tier: (level) => tiers[level.difficulty],
+    })),
+    {
+      id: "light",
+      name: "Reflexos",
+      levels: lightLevels,
+      tier: (l, i) =>
+        tiers[lightBands.indexOf(l.campaignBand)] ??
+        tiers[Math.min(5, Math.floor(((l.campaignNumber ?? i + 1) - 1) / 15))],
+    },
+    { id: "cut", name: "Corte certo", levels: cutLevels, tier: (l) => l.tier },
+    {
+      id: "elo",
+      name: "ELO",
+      levels: GEOMETRY_LEVELS.elo,
+      tier: (l) => l.difficulty,
+    },
+    {
+      id: "prumo",
+      name: "PRUMO",
+      levels: GEOMETRY_LEVELS.prumo,
+      tier: (l) => l.difficulty,
+    },
+    {
+      id: "pacto",
+      name: "PACTO",
+      levels: SYMBOL_LEVELS.pacto,
+      tier: (l) => l.difficulty,
+    },
+    {
+      id: "sintonia",
+      name: "SINTONIA",
+      levels: sintonia,
+      tier: (l) => sintoniaTiers[l.difficulty],
+    },
+    {
+      id: "repasse",
+      name: "REPASSE",
+      levels: repasse,
+      tier: (l) => repasseTiers[l.difficulty],
+    },
+  ].filter((game) => !isRetiredGame(game.id)),
+);
 const campaignCount = ACHIEVEMENT_GAMES.length;
 const totalCampaignLevels = ACHIEVEMENT_GAMES.reduce(
   (total, game) => total + game.levels.length,
@@ -91,34 +73,10 @@ const totalCampaignLevels = ACHIEVEMENT_GAMES.reduce(
 const halfwayTarget = Math.ceil(totalCampaignLevels / 2);
 const definitions = [
   ["first", "Primeira descoberta", "Conclua 1 nível de campanha.", 1, "total"],
-  [
-    "ten",
-    "Dez descobertas",
-    "Conclua 10 níveis diferentes de campanha.",
-    10,
-    "total",
-  ],
-  [
-    "fifty",
-    "Caminho de descobertas",
-    "Conclua 50 níveis diferentes de campanha.",
-    50,
-    "total",
-  ],
-  [
-    "hundred",
-    "Cem possibilidades",
-    "Conclua 100 níveis diferentes de campanha.",
-    100,
-    "total",
-  ],
-  [
-    "hard",
-    "Além do primeiro olhar",
-    "Conclua 1 nível Avançado, Mestre ou Modo Sábio.",
-    1,
-    "hard",
-  ],
+  ["ten", "Dez descobertas", "Conclua 10 níveis diferentes de campanha.", 10, "total"],
+  ["fifty", "Caminho de descobertas", "Conclua 50 níveis diferentes de campanha.", 50, "total"],
+  ["hundred", "Cem possibilidades", "Conclua 100 níveis diferentes de campanha.", 100, "total"],
+  ["hard", "Além do primeiro olhar", "Conclua 1 nível Avançado, Mestre ou Modo Sábio.", 1, "hard"],
   [
     "all-games",
     "Muitas formas de pensar",
@@ -193,18 +151,14 @@ function readCampaignCompletion(storage, withAssistance, warnings) {
       // Itens inválidos não comprovam conclusão. Normaliza apenas a cópia desserializada.
       if (record(data?.campaign?.completed))
         data.campaign.completed = Object.fromEntries(
-          Object.entries(data.campaign.completed).filter(([, value]) =>
-            record(value),
-          ),
+          Object.entries(data.campaign.completed).filter(([, value]) => record(value)),
         );
       const normalized = normalize(data);
       completed[game] = new Set(Object.keys(normalized.campaign.completed));
       if (withAssistance) assistance[game] = normalized.campaign.completed;
     } catch {
       completed[game] = new Set();
-      warnings.push(
-        "Um registro de campanha não pôde ser interpretado. Ele foi preservado.",
-      );
+      warnings.push("Um registro de campanha não pôde ser interpretado. Ele foi preservado.");
     }
   }
   const rawLogic = read(LOGIC_STORAGE_KEY);
@@ -225,8 +179,9 @@ function readCampaignCompletion(storage, withAssistance, warnings) {
 }
 
 function browserStorage(warnings) {
-  try { return globalThis.localStorage; }
-  catch {
+  try {
+    return globalThis.localStorage;
+  } catch {
     warnings.push("Não foi possível acessar o armazenamento deste navegador.");
     return undefined;
   }
@@ -237,32 +192,64 @@ export function readCampaignProgress(storage) {
   const warnings = [];
   if (arguments.length === 0) storage = browserStorage(warnings);
   const { completed, assistance, answers } = readCampaignCompletion(storage, true, warnings);
-  const games = ACTIVE_GAME_IDS.map(id => ACHIEVEMENT_GAMES.find(game => game.id === id)).filter(Boolean).map(game => {
-    const bands = tiers.map(name => ({ name, states: [] }));
-    for (const [index, level] of game.levels.entries()) {
-      const id = String(level.id);
-      const band = bands.find(item => item.name === game.tier(level, index)) ?? bands[Math.min(5, Math.floor(index / 15))];
-      const done = completed[game.id].has(id);
-      let state = "available";
-      if (done) {
-        const saved = assistance[game.id]?.[id]?.assisted;
-        // Reflexos, Corte certo e Pacto registram o uso do gabarito ou da aplicação de
-        // uma dica em separado, mas não garantem histórico de toda dica consultada.
-        if (["light", "cut", "pacto"].includes(game.id)) {
-          state = answers?.[game.id + ":" + id]?.assisted === true ? "assisted" : "recorded";
-        } else {
-          state = saved === true ? "assisted" : saved === false ? "independent" : "recorded";
+  const games = ACTIVE_GAME_IDS.map((id) => ACHIEVEMENT_GAMES.find((game) => game.id === id))
+    .filter(Boolean)
+    .map((game) => {
+      const bands = tiers.map((name) => ({ name, states: [] }));
+      for (const [index, level] of game.levels.entries()) {
+        const id = String(level.id);
+        const band =
+          bands.find((item) => item.name === game.tier(level, index)) ??
+          bands[Math.min(5, Math.floor(index / 15))];
+        const done = completed[game.id].has(id);
+        let state = "available";
+        if (done) {
+          const saved = assistance[game.id]?.[id]?.assisted;
+          // Reflexos, Corte certo e Pacto registram o uso do gabarito ou da aplicação de
+          // uma dica em separado, mas não garantem histórico de toda dica consultada.
+          if (["light", "cut", "pacto"].includes(game.id)) {
+            state = answers?.[game.id + ":" + id]?.assisted === true ? "assisted" : "recorded";
+          } else {
+            state = saved === true ? "assisted" : saved === false ? "independent" : "recorded";
+          }
         }
+        band.states.push(state);
       }
-      band.states.push(state);
-    }
-    const counts = states => Object.fromEntries(["available", "assisted", "independent", "recorded"].map(state => [state, states.filter(item => item === state).length]));
-    const summaries = bands.map(band => ({ ...band, total: band.states.length, completed: band.states.filter(state => state !== "available").length, ...counts(band.states) }));
-    const states = bands.flatMap(band => band.states);
-    return { id: game.id, name: game.name, total: states.length, completed: states.filter(state => state !== "available").length, bands: summaries, ...counts(states) };
-  });
-  const sum = key => games.reduce((total, game) => total + game[key], 0);
-  return { games, completed: sum("completed"), total: sum("total"), independent: sum("independent"), assisted: sum("assisted"), recorded: sum("recorded"), finished: games.filter(game => game.total > 0 && game.completed === game.total).length, explored: games.filter(game => game.completed > 0).length, warnings: [...new Set(warnings)] };
+      const counts = (states) =>
+        Object.fromEntries(
+          ["available", "assisted", "independent", "recorded"].map((state) => [
+            state,
+            states.filter((item) => item === state).length,
+          ]),
+        );
+      const summaries = bands.map((band) => ({
+        ...band,
+        total: band.states.length,
+        completed: band.states.filter((state) => state !== "available").length,
+        ...counts(band.states),
+      }));
+      const states = bands.flatMap((band) => band.states);
+      return {
+        id: game.id,
+        name: game.name,
+        total: states.length,
+        completed: states.filter((state) => state !== "available").length,
+        bands: summaries,
+        ...counts(states),
+      };
+    });
+  const sum = (key) => games.reduce((total, game) => total + game[key], 0);
+  return {
+    games,
+    completed: sum("completed"),
+    total: sum("total"),
+    independent: sum("independent"),
+    assisted: sum("assisted"),
+    recorded: sum("recorded"),
+    finished: games.filter((game) => game.total > 0 && game.completed === game.total).length,
+    explored: games.filter((game) => game.completed > 0).length,
+    warnings: [...new Set(warnings)],
+  };
 }
 
 export function readAchievements(storage) {
@@ -277,9 +264,7 @@ export function readAchievements(storage) {
   const completedMissionIds = new Set();
   const games = ACHIEVEMENT_GAMES.map((game) => {
     const levels = game.levels.filter((level) =>
-      completed[game.id].has(
-        typeof level.id === "number" ? String(level.id) : level.id,
-      ),
+      completed[game.id].has(typeof level.id === "number" ? String(level.id) : level.id),
     );
     const count = levels.length;
     const completedLevels = new Set(levels);
@@ -316,11 +301,11 @@ export function readAchievements(storage) {
   const missions = MISSION_CATALOG.filter((mission) =>
     (mission.gameIds ?? [mission.gameId]).some((id) => !isRetiredGame(id)),
   ).map((mission) => {
-    const activeGames = (mission.games ?? [{ id: mission.gameId, name: mission.gameName }])
-      .filter((game) => !isRetiredGame(game.id));
+    const activeGames = (mission.games ?? [{ id: mission.gameId, name: mission.gameName }]).filter(
+      (game) => !isRetiredGame(game.id),
+    );
     const unlocked =
-      completedMissionIds.has(mission.id) ||
-      Object.hasOwn(ledger.unlocked, mission.id);
+      completedMissionIds.has(mission.id) || Object.hasOwn(ledger.unlocked, mission.id);
     return {
       id: mission.id,
       kind: "mission",
@@ -332,12 +317,21 @@ export function readAchievements(storage) {
       description: mission.description,
       icon: mission.icon,
       target: mission.id === "precision-three-first-tries" ? 3 : 1,
-      current: mission.id === "precision-three-first-tries" ? (unlocked ? 3 : attempts.firstWins.length) : Number(unlocked),
+      current:
+        mission.id === "precision-three-first-tries"
+          ? unlocked
+            ? 3
+            : attempts.firstWins.length
+          : Number(unlocked),
       unlocked,
       unlockedAt: ledger.unlocked[mission.id]?.unlockedAt ?? null,
     };
   });
-  const missionGames = [...new Map(missions.flatMap(mission => mission.games).map(game => [game.id, game])).values()];
+  const missionGames = [
+    ...new Map(
+      missions.flatMap((mission) => mission.games).map((game) => [game.id, game]),
+    ).values(),
+  ];
   return {
     ...stats,
     available: games.reduce((sum, g) => sum + g.total, 0),
@@ -345,24 +339,21 @@ export function readAchievements(storage) {
     missions,
     missionGames,
     warnings: [...new Set(warnings)],
-    achievements: definitions.map(
-      ([id, name, description, target, metric]) => ({
-        id,
-        kind: "general",
-        name,
-        description,
-        target,
-        icon: id,
-        current: Math.min(target, stats[metric]),
-        unlocked: stats[metric] >= target,
-      }),
-    ),
+    achievements: definitions.map(([id, name, description, target, metric]) => ({
+      id,
+      kind: "general",
+      name,
+      description,
+      target,
+      icon: id,
+      current: Math.min(target, stats[metric]),
+      unlocked: stats[metric] >= target,
+    })),
   };
 }
 // A consulta continua somente de leitura; a view cuida dos filtros e da apresentação.
 export function renderAchievements(container, storage) {
-  const data =
-    arguments.length > 1 ? readAchievements(storage) : readAchievements();
+  const data = arguments.length > 1 ? readAchievements(storage) : readAchievements();
   renderAchievementView(container, data);
   return data;
 }

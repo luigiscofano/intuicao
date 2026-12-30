@@ -5,7 +5,9 @@
 #main > .games > button.is-favorite:not(.game-info-nav)::after {
   content: none; /* A estrela clicável já anuncia o estado; não mostre outra. */
 }
-#main > .games > button.game-info-nav[hidden] { display: none; }
+#main > .games > button.game-info-nav[hidden] {
+  display: none;
+}
 #main > .games > button.game-card-favorite {
   width: 44px;
   height: 44px;
@@ -20,7 +22,11 @@
   color: #694e14;
 }
 @media (max-width: 760px) {
-  #main > .games { --card-star-above-center: 22px; }
+  #main > .games {
+    --card-star-above-center: 22px;
+  }
   /* O atalho de informações continua dentro do jogo, inclusive no celular. */
-  #main > .games > button.game-info-trigger.game-info-nav { display: none; }
+  #main > .games > button.game-info-trigger.game-info-nav {
+    display: none;
+  }
 }

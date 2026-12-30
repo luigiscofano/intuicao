@@ -1,11 +1,6 @@
 import { gamePlayerName } from "../../player-identities.mjs";
 const playerName = (player) => gamePlayerName("estalo", player);
-import {
-  actionAttributes,
-  coordinate,
-  escapeHTML,
-  playerMark,
-} from "../../shared/markup.mjs";
+import { actionAttributes, coordinate, escapeHTML, playerMark } from "../../shared/markup.mjs";
 import { DIRECTIONS } from "./engine.mjs";
 
 function podArt(pod) {
@@ -18,7 +13,11 @@ function podArt(pod) {
     pod.owner === 0
       ? '<circle cx="83" cy="84" r="7" fill="#39674A"/>'
       : '<path d="M83 76L91 84L83 92L75 84Z" fill="#B99B46"/>';
-  return `<svg class="estalo-pod-art" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${(pod.direction - 1) * 90} 50 48)"><path d="M9 48C11 12 67 11 94 48C67 85 11 84 9 48Z" fill="${pale}" stroke="${color}" stroke-width="4"/><path d="M22 34Q48 20 74 36" fill="none" stroke="#FFFCF3" stroke-width="5" stroke-linecap="round"/><path d="M29 48H70M59 35L72 48L59 61" fill="none" stroke="#30412F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>${marker}</svg>`;
+  return (
+    `<svg class="estalo-pod-art" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${(pod.direction - 1) * 90} 50 48)"><path d="M9 48C11 12 67 11 94 48C67 85 11 84 9 48Z" fill="${pale}" stroke="${color}" stroke-width="4"/><path d="M22 34Q48 20 74 36" fill="none" stroke="#FFFCF3" stroke-width="5" stroke-linecap="round"/>` +
+    `<path d="M29 48H70M59 35L72 48L59 61" fill="none" stroke="#30412F" stroke-width="7" stroke-linecap="round"` +
+    ` stroke-linejoin="round"/></g>${marker}</svg>`
+  );
 }
 
 function aimControls(state, selection, pending, disabled) {
@@ -52,9 +51,7 @@ export function renderBoard(state, context = {}) {
   const selectedCell = pending?.cell ?? context.selection?.cell;
   const chain = preview?.lastChain ?? state.lastChain;
   const points = chain
-    .map(
-      (cell) => `${(cell % columns) * 100 + 50},${Math.floor(cell / columns) * 100 + 50}`,
-    )
+    .map((cell) => `${(cell % columns) * 100 + 50},${Math.floor(cell / columns) * 100 + 50}`)
     .join(" ");
   const cells = state.board
     .map((original, cell) => {
@@ -74,15 +71,28 @@ export function renderBoard(state, context = {}) {
     ? preview.scores.map((score, player) => score - state.scores[player])
     : null;
   return `<section class="estalo-area" aria-label="Canteiro de vagens" style="--estalo-columns:${columns};--estalo-rows:${rows}">
-    <div class="estalo-workspace"><div class="estalo-coordinates"><div class="estalo-column-labels" aria-hidden="true">${Array.from({ length: columns }, (_, index) => String.fromCharCode(65 + index)).map((letter) => `<span>${letter}</span>`).join("")}</div><div class="estalo-board-row"><div class="estalo-row-labels" aria-hidden="true">${Array.from({ length: rows }, (_, index) => index + 1).map((row) => `<span>${row}</span>`).join("")}</div><div class="estalo-playfield"><svg class="estalo-pulse-path${preview ? " estalo-pulse-path--preview" : ""}" viewBox="0 0 ${columns * 100} ${rows * 100}" aria-hidden="true"><polyline points="${points}" fill="none" stroke="#73965E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${cells}</div></div></div>
+    <div class="estalo-workspace"><div class="estalo-coordinates"><div class="estalo-column-labels" aria-hidden="true">${Array.from(
+      { length: columns },
+      (_, index) => String.fromCharCode(65 + index),
+    )
+      .map((letter) => `<span>${letter}</span>`)
+      .join(
+        "",
+      )}</div><div class="estalo-board-row"><div class="estalo-row-labels" aria-hidden="true">${Array.from(
+      { length: rows },
+      (_, index) => index + 1,
+    )
+      .map((row) => `<span>${row}</span>`)
+      .join(
+        "",
+      )}</div><div class="estalo-playfield"><svg class="estalo-pulse-path${preview ? " estalo-pulse-path--preview" : ""}" viewBox="0 0 ${columns * 100} ${rows * 100}" aria-hidden="true"><polyline points="${points}" fill="none" stroke="#73965E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${cells}</div></div></div>
     <aside class="estalo-tools" aria-label="Direção da abertura">${aimControls(state, context.selection, pending, disabled)}</aside></div>
     ${preview ? `<p class="estalo-preview-note">Prévia da cadeia: <strong>● Jogador 1 +${gains[0]}</strong> <strong>◆ Jogador 2 +${gains[1]}</strong>. A ordem aparece nas casas.</p>` : '<p class="estalo-tip">A seta conduz o pulso. Uma casca aberta interrompe o caminho.</p>'}
   </section>`;
 }
 
 export function interact(state, selection, action) {
-  if (state.result || !action || !Number.isInteger(action.cell))
-    return { selection, move: null };
+  if (state.result || !action || !Number.isInteger(action.cell)) return { selection, move: null };
   const pod = state.board[action.cell];
   if (!pod || pod.owner !== state.player) return { selection, move: null };
   if (action.type === "cell") {
@@ -115,15 +125,9 @@ export function selectionForMove(state, move) {
 
 export function describeMove(state, move, nextState) {
   const adjustment =
-    move.turn === 0
-      ? "mantém a seta"
-      : `gira 90° à ${move.turn < 0 ? "esquerda" : "direita"}`;
-  const gains = nextState.scores.map(
-    (score, player) => score - state.scores[player],
-  );
-  const path = nextState.lastChain
-    .map((cell) => coordinate(cell, state.columns ?? 4))
-    .join(" → ");
+    move.turn === 0 ? "mantém a seta" : `gira 90° à ${move.turn < 0 ? "esquerda" : "direita"}`;
+  const gains = nextState.scores.map((score, player) => score - state.scores[player]);
+  const path = nextState.lastChain.map((cell) => coordinate(cell, state.columns ?? 4)).join(" → ");
   return `${coordinate(move.cell, state.columns ?? 4)} ${adjustment}. Caminho: ${path}. Jogador 1 abre mais ${gains[0]}; Jogador 2 abre mais ${gains[1]}. A cadeia para em uma casca ou na borda.`;
 }
 

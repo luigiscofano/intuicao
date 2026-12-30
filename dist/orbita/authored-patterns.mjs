@@ -1,7 +1,7 @@
 // Construção de padrões de fases de ÓRBITA a partir dos encontros entre anéis.
-import { createEngine } from './engine.mjs';
-import { encounterMatrix } from './diversity.mjs';
-import { graphRouteEvidence } from './design-evidence.mjs';
+import { createEngine } from "./engine.mjs";
+import { encounterMatrix } from "./diversity.mjs";
+import { graphRouteEvidence } from "./design-evidence.mjs";
 const identity = (level) => Object.fromEntries(level.cells.map((c) => [c.id, c.id]));
 const advance = (tokens, movements) => {
   const next = { ...tokens };
@@ -117,7 +117,7 @@ export function bottleneckEvidence(level) {
     corridors,
     multipleBottleneckWitness: corridors.find((c) => c.bothTraversed) ?? null,
     interpretation:
-      'Graph cuts and observed reference traversals; no claim that every solution must use these corridors.',
+      "Graph cuts and observed reference traversals; no claim that every solution must use these corridors.",
   };
 }
 /** Two doors plus an actual outside token held in exclusive storage during >=2 other moves. */
@@ -135,7 +135,7 @@ export function reserveMemoryEvidence(level) {
       ),
       doors = ring.cells.filter((c) => !exclusive.includes(c));
     for (const token of level.cells.map((c) => c.id)) {
-      if (ring.cells.includes(token) || level.initial[token] === 'n') continue;
+      if (ring.cells.includes(token) || level.initial[token] === "n") continue;
       const position = (frame) => Object.keys(frame.tokens).find((c) => frame.tokens[c] === token);
       for (let entry = 1; entry < trace.frames.length; entry++) {
         if (
@@ -177,7 +177,7 @@ export function reserveMemoryEvidence(level) {
     valid: true,
     witnesses,
     interpretation:
-      'Observed two-door temporary storage, not proof of necessary storage or minimum solution.',
+      "Observed two-door temporary storage, not proof of necessary storage or minimum solution.",
   };
 }
 /** Find a legal A B A^-1 B^-1 with only 2–4 positional changes, from a replayed prefix. */
@@ -220,7 +220,7 @@ export function findLocalizedCommutator(level, { maxReferenceStates = 8 } = {}) 
                 restoredCells: level.cells.length - support.length,
                 fromReferenceIndex: prefix,
                 verifiedLegal: true,
-                interpretation: 'A legal localized sequence; not claimed to solve the puzzle.',
+                interpretation: "A legal localized sequence; not claimed to solve the puzzle.",
               };
           }
   return null;
@@ -233,8 +233,8 @@ export function semanticFamilyEvidence(level, { commutator = false } = {}) {
     bottlenecks,
     ...(commutator ? { localizedCommutator: findLocalizedCommutator(level) } : {}),
     certifiedRoles: [
-      ...(reserve.witnesses.length ? ['two-door-reserve'] : []),
-      ...(bottlenecks.multipleBottleneckWitness ? ['multiple-bottlenecks'] : []),
+      ...(reserve.witnesses.length ? ["two-door-reserve"] : []),
+      ...(bottlenecks.multipleBottleneckWitness ? ["multiple-bottlenecks"] : []),
     ],
   };
 }

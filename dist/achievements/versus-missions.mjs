@@ -6,24 +6,21 @@ export const VERSUS_MISSIONS = Object.freeze(
       gameId: "enlace",
       gameName: "ENLACE",
       name: "Corrente acesa",
-      description:
-        "Acenda pelo menos 3 novos pinos da sua cor com a mesma presilha.",
+      description: "Acenda pelo menos 3 novos pinos da sua cor com a mesma presilha.",
     },
     {
       id: "enlace-travessia",
       gameId: "enlace",
       gameName: "ENLACE",
       name: "De margem a margem",
-      description:
-        "Vença conectando sua entrada à margem oposta na jogada que você confirmou.",
+      description: "Vença conectando sua entrada à margem oposta na jogada que você confirmou.",
     },
     {
       id: "vazante-comboio-misto",
       gameId: "vazante",
       gameName: "VAZANTE",
       name: "Comboio misto",
-      description:
-        "Reboque pelo menos um barco adversário na esteira de uma remada sua.",
+      description: "Reboque pelo menos um barco adversário na esteira de uma remada sua.",
     },
     {
       id: "vazante-tres-barcos",
@@ -38,8 +35,7 @@ export const VERSUS_MISSIONS = Object.freeze(
       gameId: "mosaico",
       gameName: "MOSAICO",
       name: "Dupla assinatura",
-      description:
-        "Complete pelo menos 2 selos da sua cor ao colocar um único azulejo.",
+      description: "Complete pelo menos 2 selos da sua cor ao colocar um único azulejo.",
     },
     {
       id: "mosaico-unanimidade",
@@ -61,8 +57,7 @@ export const VERSUS_MISSIONS = Object.freeze(
       gameId: "quinhao",
       gameName: "QUINHÃO",
       name: "Três sabores",
-      description:
-        "Ofereça 3 cestos vizinhos que contenham os 3 tipos de fruta.",
+      description: "Ofereça 3 cestos vizinhos que contenham os 3 tipos de fruta.",
     },
     {
       id: "estalo-cadeia-longa",
@@ -109,8 +104,7 @@ export const VERSUS_MISSIONS = Object.freeze(
       gameId: "acorde",
       gameName: "ACORDE",
       name: "Três vozes",
-      description:
-        "Vença recolhendo o sino que completa pares de 3 símbolos diferentes.",
+      description: "Vença recolhendo o sino que completa pares de 3 símbolos diferentes.",
     },
     {
       id: "lastro-volta-ao-centro",
@@ -135,9 +129,7 @@ function hasCrossing(engine, state, player) {
   return engine
     .getLitNodes(state, player)
     .some((cell) =>
-      player === 0
-        ? cell % size === size - 1
-        : Math.floor(cell / size) === size - 1,
+      player === 0 ? cell % size === size - 1 : Math.floor(cell / size) === size - 1,
     );
 }
 
@@ -155,32 +147,24 @@ function mergedDistricts(state, edge) {
 
 const evaluators = Object.freeze({
   enlace({ before, after, actor, engine }) {
-    const gains =
-      engine.getScores(after)[actor] - engine.getScores(before)[actor];
+    const gains = engine.getScores(after)[actor] - engine.getScores(before)[actor];
     return [
       gains >= 3 && "enlace-corrente-acesa",
-      after.result?.winner === actor &&
-        hasCrossing(engine, after, actor) &&
-        "enlace-travessia",
+      after.result?.winner === actor && hasCrossing(engine, after, actor) && "enlace-travessia",
     ];
   },
   vazante({ after, move, actor, engine }) {
     if (move.type !== "move") return [];
     const convoy = after.lastMove.convoy;
     const rowChange =
-      Math.floor(move.to / engine.BOARD_SIZE) -
-      Math.floor(move.from / engine.BOARD_SIZE);
+      Math.floor(move.to / engine.BOARD_SIZE) - Math.floor(move.from / engine.BOARD_SIZE);
     return [
       convoy.some((boat) => boat.player !== actor) && "vazante-comboio-misto",
-      convoy.length >= 3 &&
-        rowChange === (actor === 0 ? 1 : -1) &&
-        "vazante-tres-barcos",
+      convoy.length >= 3 && rowChange === (actor === 0 ? 1 : -1) && "vazante-tres-barcos",
     ];
   },
   mosaico({ after, actor }) {
-    const ownSeals = after.lastMove.completed.filter(
-      (seal) => seal.owner === actor,
-    );
+    const ownSeals = after.lastMove.completed.filter((seal) => seal.owner === actor);
     return [
       ownSeals.length >= 2 && "mosaico-dupla-assinatura",
       ownSeals.some((seal) => seal.colors.every((color) => color === actor)) &&
@@ -190,22 +174,17 @@ const evaluators = Object.freeze({
   quinhao({ before, after, move, actor }) {
     if (move.type === "choose") {
       const completedTrio =
-        Math.min(...after.inventories[actor]) >
-        Math.min(...before.inventories[actor]);
+        Math.min(...after.inventories[actor]) > Math.min(...before.inventories[actor]);
       return [completedTrio && "quinhao-fruto-que-faltava"];
     }
-    const fruits = after.offer.map(
-      (id) => after.baskets.find((basket) => basket.id === id).fruit,
-    );
+    const fruits = after.offer.map((id) => after.baskets.find((basket) => basket.id === id).fruit);
     return [new Set(fruits).size === 3 && "quinhao-oferta-diversa"];
   },
   estalo({ before, after, actor }) {
     const ownGain = after.scores[actor] - before.scores[actor];
     const rivalGain = after.scores[1 - actor] - before.scores[1 - actor];
     return [
-      after.lastChain.length >= 5 &&
-        ownGain > rivalGain &&
-        "estalo-cadeia-longa",
+      after.lastChain.length >= 5 && ownGain > rivalGain && "estalo-cadeia-longa",
       ownGain >= 3 && rivalGain === 0 && "estalo-cadeia-limpa",
     ];
   },
@@ -226,8 +205,7 @@ const evaluators = Object.freeze({
     const pairCount = engine.getScores(after)[actor];
     const newPair = pairCount > engine.getScores(before)[actor];
     const forcedPass =
-      !after.result &&
-      engine.getLegalMoves(after).every((option) => option.type === "pass");
+      !after.result && engine.getLegalMoves(after).every((option) => option.type === "pass");
     return [
       newPair && forcedPass && "acorde-par-e-silencio",
       after.result?.winner === actor && pairCount === 3 && "acorde-tres-vozes",

@@ -14,7 +14,7 @@ export function createCercoSearch() {
     if (rejectPending) {
       const reject = rejectPending;
       rejectPending = null;
-      reject(new DOMException('Busca cancelada', 'AbortError'));
+      reject(new DOMException("Busca cancelada", "AbortError"));
     }
   }
   function search(state, options = {}) {
@@ -35,7 +35,7 @@ export function createCercoSearch() {
         if (id !== serial || signal.aborted) return;
         worker?.terminate();
         worker = null;
-        import('./bot.mjs')
+        import("./bot.mjs")
           .then(({ chooseCercoMoveAsync }) => chooseCercoMoveAsync(state, { ...options, signal }))
           .then(
             (result) => done(result),
@@ -43,11 +43,11 @@ export function createCercoSearch() {
           );
       };
       try {
-        if (typeof Worker === 'undefined') {
+        if (typeof Worker === "undefined") {
           fallback();
           return;
         }
-        worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
+        worker = new Worker(new URL("./worker.mjs", import.meta.url), { type: "module" });
         worker.onmessage = (e) => {
           if (e.data?.id !== id) return;
           if (e.data.error) done(null, new Error(e.data.error));

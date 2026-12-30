@@ -1,18 +1,18 @@
 // Coordenação da checagem manual, do cancelamento e do retorno da análise.
-import { validateGeometry, supportCells } from './geometry-games.mjs';
-import { comparePactoReference, createPactoCheck } from './pacto-check.mjs';
-import { validateSymbols } from './symbol-games.mjs';
+import { validateGeometry, supportCells } from "./geometry-games.mjs";
+import { comparePactoReference, createPactoCheck } from "./pacto-check.mjs";
+import { validateSymbols } from "./symbol-games.mjs";
 
 export const CHECK_SEARCH_DEADLINE = 1200;
-const correct = () => ({ kind: 'correct', cells: [], text: 'Tudo certo até aqui!' });
+const correct = () => ({ kind: "correct", cells: [], text: "Tudo certo até aqui!" });
 const inconclusive = () => ({
-  kind: 'inconclusive',
+  kind: "inconclusive",
   cells: [],
-  text: 'Não foi possível concluir a checagem agora. Suas escolhas foram preservadas.',
+  text: "Não foi possível concluir a checagem agora. Suas escolhas foram preservadas.",
 });
 export function checkReferenceAvailable(level, reference) {
-  if (level.game === 'pacto')
-    return comparePactoReference(level, level.clues, reference).kind !== 'unavailable';
+  if (level.game === "pacto")
+    return comparePactoReference(level, level.clues, reference).kind !== "unavailable";
   try {
     return (
       Array.isArray(reference) &&
@@ -24,7 +24,7 @@ export function checkReferenceAvailable(level, reference) {
   }
 }
 export function playerCells(level, state) {
-  if (level.game === 'elo')
+  if (level.game === "elo")
     return state.positions.flatMap((cell, r) =>
       cell >= 0 && level.fixed?.[r] === undefined ? [cell] : [],
     );
@@ -38,13 +38,13 @@ export function playerCells(level, state) {
 export function prepareManualCheck(level, state, reference) {
   if (!checkReferenceAvailable(level, reference))
     return {
-      kind: 'unavailable',
+      kind: "unavailable",
       cells: [],
-      text: 'Checagem indisponível: este mapa não tem gabarito de referência válido.',
+      text: "Checagem indisponível: este mapa não tem gabarito de referência válido.",
     };
-  if (level.game === 'pacto') {
+  if (level.game === "pacto") {
     const comparison = comparePactoReference(level, state.values, reference);
-    if (comparison.kind === 'empty') return comparison;
+    if (comparison.kind === "empty") return comparison;
     if (state.values.every((v) => v >= 0)) {
       const check = validateSymbols(level, state.values);
       if (check.complete && check.valid) return correct();
@@ -53,10 +53,10 @@ export function prepareManualCheck(level, state, reference) {
   }
   const filled = playerCells(level, state);
   if (!filled.length)
-    return { kind: 'empty', cells: [], text: 'Preencha algumas casas para checar.' };
+    return { kind: "empty", cells: [], text: "Preencha algumas casas para checar." };
   const check = validateGeometry(level, state);
   if (check.complete && check.valid) return correct();
-  const values = state[level.game === 'elo' ? 'positions' : 'assignments'];
+  const values = state[level.game === "elo" ? "positions" : "assignments"];
   if (values.every((v, i) => v < 0 || v === reference[i])) return correct();
   if (check.violations.length) {
     const placed = new Set(filled);
@@ -64,20 +64,20 @@ export function prepareManualCheck(level, state, reference) {
       placed.has(c),
     );
     return {
-      kind: 'error',
+      kind: "error",
       cells,
-      text: 'Há escolhas que não atendem às regras. ' + check.violations[0].message,
+      text: "Há escolhas que não atendem às regras. " + check.violations[0].message,
     };
   }
-  return { kind: 'pending', cells: [], text: 'Checando se suas escolhas permitem uma solução…' };
+  return { kind: "pending", cells: [], text: "Checando se suas escolhas permitem uma solução…" };
 }
 export function finishGeometryCheck(result) {
   if (result?.count > 0) return correct();
   if (result?.count === 0 && result.exhaustive === true)
     return {
-      kind: 'error',
+      kind: "error",
       cells: [],
-      text: 'As escolhas atuais não permitem concluir uma solução pelas regras. Revise as peças preenchidas.',
+      text: "As escolhas atuais não permitem concluir uma solução pelas regras. Revise as peças preenchidas.",
     };
   return inconclusive();
 }
@@ -85,7 +85,7 @@ export function createManualCheck(
   onChange,
   clock = globalThis,
   makeWorker = () =>
-    new Worker(new URL('./geometry-check-worker.mjs', import.meta.url), { type: 'module' }),
+    new Worker(new URL("./geometry-check-worker.mjs", import.meta.url), { type: "module" }),
 ) {
   const feedback = createPactoCheck(onChange, clock);
   let worker = null,
@@ -113,7 +113,7 @@ export function createManualCheck(
       } catch {
         result = inconclusive();
       }
-      if (result.kind !== 'pending') {
+      if (result.kind !== "pending") {
         feedback.show(result);
         return;
       }

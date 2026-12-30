@@ -26,7 +26,7 @@ export function createState(options = {}) {
     columns: map.columns,
     targets: [...map.targets],
     blocked: [...map.blocked],
-    board: map.board.map((pod) => pod ? { ...pod } : null),
+    board: map.board.map((pod) => (pod ? { ...pod } : null)),
   };
 }
 
@@ -42,9 +42,7 @@ export function getTargets(state) {
 export function getLegalMoves(state) {
   if (state.result) return [];
   return state.board.flatMap((pod, cell) =>
-    pod?.owner === state.player
-      ? [0, -1, 1].map((turn) => ({ type: "burst", cell, turn }))
-      : [],
+    pod?.owner === state.player ? [0, -1, 1].map((turn) => ({ type: "burst", cell, turn })) : [],
   );
 }
 
@@ -55,9 +53,7 @@ function validateMove(state, move) {
   }
   const pod = state.board[move.cell];
   if (!pod || pod.owner !== state.player || ![0, -1, 1].includes(move.turn)) {
-    throw new Error(
-      "A origem deve ser sua; mantenha a seta ou gire apenas 90°.",
-    );
+    throw new Error("A origem deve ser sua; mantenha a seta ou gire apenas 90°.");
   }
 }
 
@@ -76,8 +72,7 @@ export function traceMove(state, move) {
   let cell = move.cell;
   while (cell >= 0 && state.board[cell] && !visited.has(cell)) {
     const pod = state.board[cell];
-    const direction =
-      cell === move.cell ? (pod.direction + move.turn + 4) % 4 : pod.direction;
+    const direction = cell === move.cell ? (pod.direction + move.turn + 4) % 4 : pod.direction;
     path.push(cell);
     visited.add(cell);
     cell = nextCell(state, cell, direction);
@@ -104,7 +99,10 @@ export function applyMove(state, move) {
   } else if (scores[0] === targets[0] || scores[1] === targets[1]) {
     result = {
       winner: scores[0] === targets[0] ? 0 : 1,
-      reason: targets[0] === 8 ? "As oito vagens da equipe foram abertas." : "Todas as vagens da equipe foram abertas.",
+      reason:
+        targets[0] === 8
+          ? "As oito vagens da equipe foram abertas."
+          : "Todas as vagens da equipe foram abertas.",
     };
   }
   return {

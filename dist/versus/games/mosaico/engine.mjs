@@ -30,17 +30,10 @@ export function getSeals(state) {
   for (let row = 0; row < rows - 1; row += 1) {
     for (let column = 0; column < cols - 1; column += 1) {
       const topLeft = row * cols + column;
-      const cells = [
-        topLeft,
-        topLeft + 1,
-        topLeft + cols,
-        topLeft + cols + 1,
-      ];
+      const cells = [topLeft, topLeft + 1, topLeft + cols, topLeft + cols + 1];
       const inwardCorners = [2, 3, 1, 0];
       const colors = cells.map((cell, index) =>
-        state.tiles[cell] === null
-          ? null
-          : CORNER_COLORS[state.tiles[cell]][inwardCorners[index]],
+        state.tiles[cell] === null ? null : CORNER_COLORS[state.tiles[cell]][inwardCorners[index]],
       );
       const complete = colors.every((color) => color !== null);
       const greenCount = colors.filter((color) => color === 0).length;
@@ -51,13 +44,7 @@ export function getSeals(state) {
         cells,
         colors,
         complete,
-        owner: complete
-          ? greenCount >= 3
-            ? 0
-            : greenCount <= 1
-              ? 1
-              : -1
-          : null,
+        owner: complete ? (greenCount >= 3 ? 0 : greenCount <= 1 ? 1 : -1) : null,
       });
     }
   }
@@ -77,11 +64,7 @@ export function getLegalMoves(state) {
   const moves = [];
   state.tiles.forEach((tile, cell) => {
     if (tile !== null) return;
-    for (
-      let orientation = 0;
-      orientation < CORNER_COLORS.length;
-      orientation += 1
-    ) {
+    for (let orientation = 0; orientation < CORNER_COLORS.length; orientation += 1) {
       moves.push({ type: "place", cell, orientation });
     }
   });
@@ -100,9 +83,7 @@ export function applyMove(state, move) {
     move.orientation > 3 ||
     state.tiles[move.cell] !== null
   ) {
-    throw new Error(
-      "Escolha uma casa vazia e uma das quatro orientações do azulejo.",
-    );
+    throw new Error("Escolha uma casa vazia e uma das quatro orientações do azulejo.");
   }
 
   const tiles = [...state.tiles];
@@ -142,11 +123,7 @@ export function applyMove(state, move) {
 
 export function evaluate(state, player) {
   if (state.result) {
-    return state.result.winner === null
-      ? 0
-      : state.result.winner === player
-        ? 100000
-        : -100000;
+    return state.result.winner === null ? 0 : state.result.winner === player ? 100000 : -100000;
   }
   const scores = getScores(state);
   let value = (scores[player] - scores[1 - player]) * 24;

@@ -5,11 +5,11 @@ export function createCercoRoute({ hideOthers }) {
     loading = null,
     revision = 0,
     visible = false;
-  const host = document.getElementById('cerco'),
-    nav = document.querySelector('[data-cerco]');
-  const setActive = (value) => nav?.setAttribute('aria-pressed', String(value));
+  const host = document.getElementById("cerco"),
+    nav = document.querySelector("[data-cerco]");
+  const setActive = (value) => nav?.setAttribute("aria-pressed", String(value));
   const load = () =>
-    (loading ??= import('./ui.mjs')
+    (loading ??= import("./ui.mjs")
       .then(({ initCerco }) => (ui = initCerco()))
       .catch((error) => {
         loading = null;
@@ -21,9 +21,9 @@ export function createCercoRoute({ hideOthers }) {
     hideOthers();
     document
       .querySelectorAll(
-        '[data-game],[data-collection],[data-sintonia],[data-repasse],[data-orbita],[data-broto]',
+        "[data-game],[data-collection],[data-sintonia],[data-repasse],[data-orbita],[data-broto]",
       )
-      .forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      .forEach((b) => b.setAttribute("aria-pressed", "false"));
     setActive(true);
     host.hidden = false;
     if (!ui)
@@ -37,7 +37,7 @@ export function createCercoRoute({ hideOthers }) {
       if (token !== revision || !visible) return;
       host.innerHTML =
         '<div class="level-screen"><h2 id="ce-selection-title" tabindex="-1">CERCO ·</h2><p role="status">Não foi possível abrir CERCO. O registro salvo permanece guardado.</p><button id="ce-load-retry" class="primary">Tentar novamente</button></div>';
-      host.querySelector('#ce-load-retry').onclick = open;
+      host.querySelector("#ce-load-retry").onclick = open;
     }
   }
   function hide() {
@@ -49,7 +49,7 @@ export function createCercoRoute({ hideOthers }) {
   }
   function restoreOnLoad() {
     try {
-      const raw = JSON.parse(localStorage.getItem('intuicao.cerco.v1') || 'null');
+      const raw = JSON.parse(localStorage.getItem("intuicao.cerco.v1") || "null");
       if (raw?.lastView?.active === true) {
         void open();
         return true;

@@ -1,5 +1,5 @@
 // Geração determinística de ÓRBITA e validação das soluções pelo próprio motor.
-import { selectCertifiedV2 } from './endless-v2.mjs';
+import { selectCertifiedV2 } from "./endless-v2.mjs";
 import {
   RULES_VERSION,
   createEngine,
@@ -10,115 +10,115 @@ import {
   evaluateState,
   isWon,
   stateKey,
-} from './engine.mjs';
-import { makeTopology, exampleTopology, FAMILIES } from './topology.mjs';
+} from "./engine.mjs";
+import { makeTopology, exampleTopology, FAMILIES } from "./topology.mjs";
 
 export const GENERATOR_VERSION = 3;
 export const DIFFICULTIES = Object.freeze([
-  'Muito fácil',
-  'Básico',
-  'Intermediário',
-  'Avançado',
-  'Mestre',
+  "Muito fácil",
+  "Básico",
+  "Intermediário",
+  "Avançado",
+  "Mestre",
 ]);
 export const CHAPTERS = Object.freeze([
-  'Primeiras voltas',
-  'Encontros e chegadas',
-  'Preparar o receptor',
-  'Reparar e continuar',
-  'Um lugar provisório',
-  'A ordem das entregas',
-  'Duas tarefas juntas',
-  'Pequenas cadeias',
-  'Dois encontros',
-  'Anéis deslocados',
-  'Correntes de três',
-  'Circuitos triangulares',
-  'Passo 2 em rede',
-  'Rotas e restaurações',
-  'Engrenagens distantes',
-  'Restauração cruzada',
-  'Sensores em rede',
-  'Condições e retornos',
-  'Encontros entre círculos',
-  'Malhas de quatro',
-  'Centro e satélites',
-  'Portas entre regiões',
-  'Circuitos redundantes',
-  'Reservas com entradas',
-  'Escadas e gargalos',
-  'Trevos e cata-ventos',
-  'Malhas e periodicidades',
-  'Múltiplos encontros',
-  'Cinco anéis em rede',
-  'Estrelas e rotas cruzadas',
-  'Preparações paralelas',
-  'Efeitos localizados',
-  'Sensores e engrenagens',
-  'Restauração inversa',
-  'Mestres compactos',
-  'Circuitos longos',
-  'Restauração global',
-  'Cinco encontros decisivos',
-  'Síntese livre',
-  'Domínio orbital',
+  "Primeiras voltas",
+  "Encontros e chegadas",
+  "Preparar o receptor",
+  "Reparar e continuar",
+  "Um lugar provisório",
+  "A ordem das entregas",
+  "Duas tarefas juntas",
+  "Pequenas cadeias",
+  "Dois encontros",
+  "Anéis deslocados",
+  "Correntes de três",
+  "Circuitos triangulares",
+  "Passo 2 em rede",
+  "Rotas e restaurações",
+  "Engrenagens distantes",
+  "Restauração cruzada",
+  "Sensores em rede",
+  "Condições e retornos",
+  "Encontros entre círculos",
+  "Malhas de quatro",
+  "Centro e satélites",
+  "Portas entre regiões",
+  "Circuitos redundantes",
+  "Reservas com entradas",
+  "Escadas e gargalos",
+  "Trevos e cata-ventos",
+  "Malhas e periodicidades",
+  "Múltiplos encontros",
+  "Cinco anéis em rede",
+  "Estrelas e rotas cruzadas",
+  "Preparações paralelas",
+  "Efeitos localizados",
+  "Sensores e engrenagens",
+  "Restauração inversa",
+  "Mestres compactos",
+  "Circuitos longos",
+  "Restauração global",
+  "Cinco encontros decisivos",
+  "Síntese livre",
+  "Domínio orbital",
 ]);
 export const CONCEPTS = Object.freeze({
-  arrival: 'Preparar a chegada',
-  storage: 'Guardar temporariamente',
-  deliveries: 'Duas entregas',
-  restore: 'Desfazer e recuperar um acerto',
-  intermediate: 'Transportar por um intermediário',
-  encounters: 'Cuidar de dois encontros',
-  detour: 'Escolher um desvio',
-  localized: 'Alterar pouco e restaurar o restante',
-  last: 'Pensar na última jogada',
-  groups: 'Organizar por grupos',
-  equivalent: 'Aproveitar peças equivalentes',
-  together: 'Resolver duas tarefas juntas',
-  step: 'Passos de duas casas',
-  gear: 'Engrenagens',
-  sensor: 'Preparar um sensor',
+  arrival: "Preparar a chegada",
+  storage: "Guardar temporariamente",
+  deliveries: "Duas entregas",
+  restore: "Desfazer e recuperar um acerto",
+  intermediate: "Transportar por um intermediário",
+  encounters: "Cuidar de dois encontros",
+  detour: "Escolher um desvio",
+  localized: "Alterar pouco e restaurar o restante",
+  last: "Pensar na última jogada",
+  groups: "Organizar por grupos",
+  equivalent: "Aproveitar peças equivalentes",
+  together: "Resolver duas tarefas juntas",
+  step: "Passos de duas casas",
+  gear: "Engrenagens",
+  sensor: "Preparar um sensor",
 });
 const LESSONS = {
   arrival:
-    'Prepare a chegada antes de trazer a peça: o giro do receptor também muda quem fica na conexão.',
+    "Prepare a chegada antes de trazer a peça: o giro do receptor também muda quem fica na conexão.",
   storage:
-    'Uma região pode guardar uma peça enquanto você prepara o lugar ao qual ela deve voltar.',
-  deliveries: 'Duas peças usam a mesma passagem. Observe qual delas precisa atravessar primeiro.',
-  restore: 'Uma peça correta pode precisar sair do alvo. Prepare também o caminho de volta.',
+    "Uma região pode guardar uma peça enquanto você prepara o lugar ao qual ela deve voltar.",
+  deliveries: "Duas peças usam a mesma passagem. Observe qual delas precisa atravessar primeiro.",
+  restore: "Uma peça correta pode precisar sair do alvo. Prepare também o caminho de volta.",
   intermediate:
-    'O anel do meio é um caminho de passagem e também tem posições que precisam ser cuidadas.',
-  encounters: 'Os dois encontros mudam juntos. Observe o que entra em um e o que sai do outro.',
-  detour: 'Há mais de um caminho entre as regiões. Compare o que cada rota desloca.',
+    "O anel do meio é um caminho de passagem e também tem posições que precisam ser cuidadas.",
+  encounters: "Os dois encontros mudam juntos. Observe o que entra em um e o que sai do outro.",
+  detour: "Há mais de um caminho entre as regiões. Compare o que cada rota desloca.",
   localized:
-    'Experimente uma pequena sequência de ida e volta: ela pode mudar poucas casas e restaurar as demais.',
-  last: 'Imagine o último giro: quais peças precisariam estar prontas imediatamente antes dele?',
-  groups: 'Distribua os símbolos entre as regiões antes de ajustar todas as posições.',
+    "Experimente uma pequena sequência de ida e volta: ela pode mudar poucas casas e restaurar as demais.",
+  last: "Imagine o último giro: quais peças precisariam estar prontas imediatamente antes dele?",
+  groups: "Distribua os símbolos entre as regiões antes de ajustar todas as posições.",
   equivalent:
-    'Peças com o mesmo símbolo podem trocar de papel. Qual exemplar está mais bem posicionado?',
-  together: 'Um giro pode completar um destino e preparar a próxima transferência.',
-  step: 'Este anel avança duas casas por giro. Uma passagem pelo outro anel ajuda a alcançar outra posição.',
-  gear: 'Os anéis ligados giram juntos, em sentidos indicados. Prepare as duas regiões antes de acioná-los.',
+    "Peças com o mesmo símbolo podem trocar de papel. Qual exemplar está mais bem posicionado?",
+  together: "Um giro pode completar um destino e preparar a próxima transferência.",
+  step: "Este anel avança duas casas por giro. Uma passagem pelo outro anel ajuda a alcançar outra posição.",
+  gear: "Os anéis ligados giram juntos, em sentidos indicados. Prepare as duas regiões antes de acioná-los.",
   sensor:
-    'A casa marcada precisa receber o símbolo indicado para liberar o comando. O próprio comando não muda essa casa.',
+    "A casa marcada precisa receber o símbolo indicado para liberar o comando. O próprio comando não muda essa casa.",
 };
 const NAMES = {
-  arrival: ['A chegada preparada', 'Antes de atravessar', 'O lugar de receber'],
-  storage: ['Um pouso provisório', 'Guardar para depois', 'Uma pequena reserva'],
-  deliveries: ['A vez de cada peça', 'Duas passagens', 'Entregas em ordem'],
-  restore: ['Um acerto emprestado', 'Sair para voltar', 'Recuperar o lugar'],
-  intermediate: ['O caminho do meio', 'Uma peça de passagem', 'Entre duas regiões'],
-  encounters: ['Dois encontros', 'As duas entradas', 'Um entra, outro sai'],
-  detour: ['Uma volta útil', 'O outro caminho', 'Duas rotas'],
-  localized: ['Só o necessário', 'Uma troca discreta', 'Voltar quase tudo'],
-  last: ['O último giro', 'Preparar o final', 'Um passo antes'],
-  groups: ['Cada símbolo na região', 'Organizar primeiro', 'Reunir e ajustar'],
-  equivalent: ['Outro exemplar', 'Papéis trocados', 'O símbolo é o mesmo'],
-  together: ['Dois preparos', 'Uma volta, duas tarefas', 'Chegar e preparar'],
-  step: ['De dois em dois', 'A posição entre os passos', 'Dois lugares adiante'],
-  gear: ['Duas voltas ligadas', 'Preparar em conjunto', 'Sentidos parceiros'],
-  sensor: ['A condição da passagem', 'Preparar para liberar', 'O símbolo que abre'],
+  arrival: ["A chegada preparada", "Antes de atravessar", "O lugar de receber"],
+  storage: ["Um pouso provisório", "Guardar para depois", "Uma pequena reserva"],
+  deliveries: ["A vez de cada peça", "Duas passagens", "Entregas em ordem"],
+  restore: ["Um acerto emprestado", "Sair para voltar", "Recuperar o lugar"],
+  intermediate: ["O caminho do meio", "Uma peça de passagem", "Entre duas regiões"],
+  encounters: ["Dois encontros", "As duas entradas", "Um entra, outro sai"],
+  detour: ["Uma volta útil", "O outro caminho", "Duas rotas"],
+  localized: ["Só o necessário", "Uma troca discreta", "Voltar quase tudo"],
+  last: ["O último giro", "Preparar o final", "Um passo antes"],
+  groups: ["Cada símbolo na região", "Organizar primeiro", "Reunir e ajustar"],
+  equivalent: ["Outro exemplar", "Papéis trocados", "O símbolo é o mesmo"],
+  together: ["Dois preparos", "Uma volta, duas tarefas", "Chegar e preparar"],
+  step: ["De dois em dois", "A posição entre os passos", "Dois lugares adiante"],
+  gear: ["Duas voltas ligadas", "Preparar em conjunto", "Sentidos parceiros"],
+  sensor: ["A condição da passagem", "Preparar para liberar", "O símbolo que abre"],
 };
 const clone = (x) => structuredClone(x);
 const pick = (rng, list) => list[Math.floor(rng() * list.length)];
@@ -161,16 +161,16 @@ export function invertMoves(moves) {
 const basicCommands = (rings) =>
   rings.map((r) => ({
     id: r.id,
-    label: 'Anel ' + r.id,
+    label: "Anel " + r.id,
     turns: [{ ring: r.id, delta: 1 }],
     requires: [],
   }));
 const types = (count) => [
-  { id: 'n', symbol: '·', name: 'Peça neutra' },
+  { id: "n", symbol: "·", name: "Peça neutra" },
   ...Array.from({ length: count }, (_, i) => ({
     id: String(i + 1),
     symbol: String(i + 1),
-    name: 'Símbolo ' + (i + 1),
+    name: "Símbolo " + (i + 1),
   })),
 ];
 const move = (command, direction = 1) => ({ command, direction });
@@ -181,104 +181,104 @@ export function designForNumber(number) {
   const difficulty = n <= 50 ? 0 : n <= 200 ? 1 : n <= 300 ? 2 : n <= 400 ? 3 : 4;
   // A rotating ten-stage rhythm; reviews and short discoveries do not stay in fixed slots.
   const rhythm = [
-    'review',
-    'combine',
-    'reframe',
-    'combine',
-    'challenge',
-    'review',
-    'combine',
-    'short',
-    'reframe',
-    'combine',
+    "review",
+    "combine",
+    "reframe",
+    "combine",
+    "challenge",
+    "review",
+    "combine",
+    "short",
+    "reframe",
+    "combine",
   ];
   const role = rhythm[(n - 1 + Math.floor((n - 1) / 10) * 3) % 10];
   let pool =
     band === 0
-      ? ['pair', 'unequal']
+      ? ["pair", "unequal"]
       : band < 3
-        ? ['pair', 'unequal', 'reserve']
+        ? ["pair", "unequal", "reserve"]
         : band === 3
-          ? ['pair', 'chain', 'reserve', 'unequal']
+          ? ["pair", "chain", "reserve", "unequal"]
           : band === 4
-            ? ['lens', 'lens', 'pair', 'chain', 'unequal']
+            ? ["lens", "lens", "pair", "chain", "unequal"]
             : band === 5
-              ? ['chain', 'circuit', 'satellites', 'pair', 'reserve']
+              ? ["chain", "circuit", "satellites", "pair", "reserve"]
               : [
-                  'pair',
-                  'lens',
-                  'chain',
-                  'satellites',
-                  'circuit',
-                  'reserve',
-                  'unequal',
-                  'compact',
-                  'nested',
+                  "pair",
+                  "lens",
+                  "chain",
+                  "satellites",
+                  "circuit",
+                  "reserve",
+                  "unequal",
+                  "compact",
+                  "nested",
                 ];
   let family = pool[(n * 7 + Math.floor(n / 10)) % pool.length];
-  if (role === 'review') family = ['pair', 'unequal', 'chain'][(n + band) % 3];
-  if (role === 'short') family = 'pair';
-  if (n > 450 && n % 17 === 0) family = 'nested';
+  if (role === "review") family = ["pair", "unequal", "chain"][(n + band) % 3];
+  if (role === "short") family = "pair";
+  if (n > 450 && n % 17 === 0) family = "nested";
   let special =
     n >= 401 && n % 5 === 1
-      ? 'sensor'
+      ? "sensor"
       : n >= 351 && n % 5 === 2
-        ? 'gear'
+        ? "gear"
         : n >= 301 && n % 6 === 1
-          ? 'step'
+          ? "step"
           : null;
-  if (role === 'review' || role === 'short') special = null;
-  if (special === 'gear') family = n % 2 ? 'chain' : 'reserve';
-  if (special === 'sensor') family = n % 3 === 0 ? 'chain' : 'pair';
+  if (role === "review" || role === "short") special = null;
+  if (special === "gear") family = n % 2 ? "chain" : "reserve";
+  if (special === "sensor") family = n % 3 === 0 ? "chain" : "pair";
   const concepts = [
-    'arrival',
-    'storage',
-    'deliveries',
-    'restore',
-    'intermediate',
-    'encounters',
-    'detour',
-    'localized',
-    'last',
-    'groups',
-    'equivalent',
-    'together',
+    "arrival",
+    "storage",
+    "deliveries",
+    "restore",
+    "intermediate",
+    "encounters",
+    "detour",
+    "localized",
+    "last",
+    "groups",
+    "equivalent",
+    "together",
   ];
   let concept = special ?? concepts[(n * 5 + band) % concepts.length];
-  if (family === 'lens' && !special) concept = 'encounters';
-  if (family === 'circuit' && !special) concept = role === 'challenge' ? 'detour' : 'intermediate';
-  if (family === 'chain' && !special) concept = ['intermediate', 'deliveries', 'storage'][n % 3];
-  if (family === 'reserve' && !special) concept = 'storage';
-  if (family === 'pair' && difficulty >= 3 && !special)
-    concept = role === 'short' ? 'localized' : ['localized', 'restore', 'deliveries'][n % 3];
+  if (family === "lens" && !special) concept = "encounters";
+  if (family === "circuit" && !special) concept = role === "challenge" ? "detour" : "intermediate";
+  if (family === "chain" && !special) concept = ["intermediate", "deliveries", "storage"][n % 3];
+  if (family === "reserve" && !special) concept = "storage";
+  if (family === "pair" && difficulty >= 3 && !special)
+    concept = role === "short" ? "localized" : ["localized", "restore", "deliveries"][n % 3];
   if (difficulty === 0)
-    concept = ['arrival', 'restore', 'together', 'deliveries', 'equivalent'][(n + band) % 5];
-  if (concept === 'encounters' && family !== 'lens') concept = 'arrival';
-  if (concept === 'detour' && family !== 'circuit') concept = 'storage';
-  if (concept === 'intermediate' && ['pair', 'unequal'].includes(family)) concept = 'arrival';
+    concept = ["arrival", "restore", "together", "deliveries", "equivalent"][(n + band) % 5];
+  if (concept === "encounters" && family !== "lens") concept = "arrival";
+  if (concept === "detour" && family !== "circuit") concept = "storage";
+  if (concept === "intermediate" && ["pair", "unequal"].includes(family)) concept = "arrival";
   let mechanics = special ? [special] : [];
-  if (n >= 451 && !['review', 'short'].includes(role)) {
+  if (n >= 451 && !["review", "short"].includes(role)) {
     if (n % 17 === 0) {
-      mechanics = ['gear', 'sensor'];
-      family = 'chain';
-      concept = special = 'sensor';
+      mechanics = ["gear", "sensor"];
+      family = "chain";
+      concept = special = "sensor";
     } else if (n % 19 === 0) {
-      mechanics = ['step', 'gear'];
-      family = 'chain';
-      concept = special = 'gear';
+      mechanics = ["step", "gear"];
+      family = "chain";
+      concept = special = "gear";
     } else if (n % 23 === 0) {
-      mechanics = ['step', 'sensor'];
-      family = 'pair';
-      concept = special = 'sensor';
+      mechanics = ["step", "sensor"];
+      family = "pair";
+      concept = special = "sensor";
     }
   }
   if (n === 500) {
-    mechanics = ['step', 'gear', 'sensor'];
-    family = 'chain';
-    concept = special = 'sensor';
+    mechanics = ["step", "gear", "sensor"];
+    family = "chain";
+    concept = special = "sensor";
   }
   const introduction = [307, 352, 411].includes(n);
-  if (introduction) family = n === 352 ? 'chain' : 'pair';
+  if (introduction) family = n === 352 ? "chain" : "pair";
   return {
     number: n,
     difficulty,
@@ -301,54 +301,54 @@ function shapesFor(rng, design) {
   const lengths = Array.from({ length: ringCount }, (_, i) =>
     Math.min(8, base + (difficulty === 0 ? integer(rng, 0, 1) : integer(rng, 0, 3))),
   );
-  if (family === 'lens') lengths.fill(6 + integer(rng, 0, 1));
-  if (family === 'reserve') lengths[lengths.length - 1] = 3 + integer(rng, 0, 1);
-  if (family === 'compact') lengths.fill(4 + integer(rng, 0, 1));
+  if (family === "lens") lengths.fill(6 + integer(rng, 0, 1));
+  if (family === "reserve") lengths[lengths.length - 1] = 3 + integer(rng, 0, 1);
+  if (family === "compact") lengths.fill(4 + integer(rng, 0, 1));
   // Nested rails already add visual relationships; extra cells crowd the small inner arcs.
-  if (family === 'nested') lengths.fill(4);
+  if (family === "nested") lengths.fill(4);
   return makeTopology(family, variant, lengths);
 }
 
 function configureRules(level, design, rng, goal) {
   level.commands = basicCommands(level.rings);
   const mechanics = new Set(design.mechanics ?? (design.special ? [design.special] : []));
-  if (mechanics.has('step')) {
+  if (mechanics.has("step")) {
     const ring = level.rings[integer(rng, 0, level.rings.length - 1)];
     ring.step = 2;
-    level.specialRules.push({ kind: 'step', ring: ring.id, text: LESSONS.step });
+    level.specialRules.push({ kind: "step", ring: ring.id, text: LESSONS.step });
   }
-  if (mechanics.has('gear')) {
+  if (mechanics.has("gear")) {
     let pair;
     for (let i = 0; i < level.rings.length; i++)
       for (let j = i + 1; j < level.rings.length; j++)
         if (!level.rings[i].cells.some((id) => level.rings[j].cells.includes(id)))
           pair = [level.rings[i], level.rings[j]];
-    if (!pair) throw new Error('A engrenagem precisa de anéis separados.');
+    if (!pair) throw new Error("A engrenagem precisa de anéis separados.");
     const ids = new Set(pair.map((r) => r.id));
     level.commands = level.commands.filter((c) => !ids.has(c.id));
     level.commands.push({
-      id: 'G',
-      label: 'Anéis ' + pair[0].id + ' + ' + pair[1].id,
+      id: "G",
+      label: "Anéis " + pair[0].id + " + " + pair[1].id,
       turns: [
         { ring: pair[0].id, delta: 1 },
         { ring: pair[1].id, delta: -1 },
       ],
       requires: [],
     });
-    level.specialRules.push({ kind: 'gear', rings: [...ids], text: LESSONS.gear });
+    level.specialRules.push({ kind: "gear", rings: [...ids], text: LESSONS.gear });
   }
-  if (mechanics.has('sensor')) {
-    const locked = level.commands.find((c) => c.id === 'G') ?? level.commands[0],
+  if (mechanics.has("sensor")) {
+    const locked = level.commands.find((c) => c.id === "G") ?? level.commands[0],
       affected = new Set(
         locked.turns.flatMap((t) => level.rings.find((r) => r.id === t.ring).cells),
       );
     const external = level.cells.filter((c) => !affected.has(c.id));
     const sensor = pick(rng, external),
-      symbol = goal[sensor.id] === 'n' ? '1' : goal[sensor.id];
+      symbol = goal[sensor.id] === "n" ? "1" : goal[sensor.id];
     goal[sensor.id] = symbol;
     locked.requires = [{ cell: sensor.id, type: symbol }];
     level.specialRules.push({
-      kind: 'sensor',
+      kind: "sensor",
       command: locked.id,
       cell: sensor.id,
       type: symbol,
@@ -369,50 +369,50 @@ function plannedScramble(level, design, rng) {
   const neg = (m) => move(m.command, -m.direction);
   let pattern;
   switch (design.concept) {
-    case 'restore':
-    case 'localized':
+    case "restore":
+    case "localized":
       pattern = [a, b, neg(a), neg(b)];
       break;
-    case 'storage':
+    case "storage":
       pattern = [b, a, a, neg(b), neg(a)];
       break;
-    case 'deliveries':
+    case "deliveries":
       pattern = [a, b, neg(a), b, a, neg(b)];
       break;
-    case 'intermediate':
+    case "intermediate":
       pattern = [a, b, c, neg(b), neg(a), c, b];
       break;
-    case 'detour':
+    case "detour":
       pattern = [a, b, c, neg(a), neg(b), c];
       break;
-    case 'encounters':
+    case "encounters":
       pattern = [a, b, neg(a), neg(b), a, b];
       break;
-    case 'groups':
+    case "groups":
       pattern = [a, b, a, c, b, neg(a)];
       break;
-    case 'gear':
+    case "gear":
       pattern = [
-        move('G', 1),
+        move("G", 1),
         move(
-          ids.find((id) => id !== 'G'),
+          ids.find((id) => id !== "G"),
           1,
         ),
-        move('G', -1),
+        move("G", -1),
         move(
-          ids.find((id) => id !== 'G'),
+          ids.find((id) => id !== "G"),
           -1,
         ),
-        move('G', 1),
+        move("G", 1),
       ];
       break;
-    case 'sensor':
+    case "sensor":
       pattern = [a, b, neg(a), b, a, neg(b)];
       break;
     default:
       pattern = [b, a, b, neg(a)];
   }
-  if (design.concept === 'intermediate') {
+  if (design.concept === "intermediate") {
     // Plan an actual end-to-end transfer through a distinct middle ring.
     let route = null;
     for (const from of level.rings)
@@ -423,7 +423,7 @@ function plannedScramble(level, design, rng) {
             exit = via.cells.find((id) => to.cells.includes(id) && id !== entry);
           const source = from.cells.find(
             (id) =>
-              level.initial[id] !== 'n' &&
+              level.initial[id] !== "n" &&
               level.targets[id] &&
               level.rings.filter((r) => r.cells.includes(id)).length === 1,
           );
@@ -451,7 +451,7 @@ function plannedScramble(level, design, rng) {
   const depth = design.difficulty,
     target = design.introduction
       ? 4
-      : design.role === 'short'
+      : design.role === "short"
         ? 4
         : depth === 0
           ? integer(rng, 2, 4)
@@ -462,7 +462,7 @@ function plannedScramble(level, design, rng) {
               : depth === 3
                 ? integer(rng, 7, 12)
                 : integer(rng, 9, 15);
-  if (design.role === 'challenge' && depth >= 2) pattern = [...pattern, ...[c, a, neg(c), neg(a)]];
+  if (design.role === "challenge" && depth >= 2) pattern = [...pattern, ...[c, a, neg(c), neg(a)]];
   if (pattern.length > target && (depth < 2 || design.introduction))
     pattern = pattern.slice(0, target);
   while (pattern.length < target) pattern.push(move(pick(rng, ids), s()));
@@ -520,21 +520,21 @@ function goalConfiguration(topology, design, rng) {
         : difficulty === 2
           ? integer(rng, 5, Math.min(9, count))
           : integer(rng, Math.max(5, Math.floor(count * 0.5)), count);
-  if (['restore', 'localized'].includes(design.concept) && difficulty >= 2) targetCount = count;
-  if (design.special === 'sensor') targetCount = Math.max(3, Math.min(count - 1, targetCount));
-  if (design.introduction) targetCount = design.special === 'sensor' ? 2 : 3;
-  if (design.concept === 'equivalent') targetCount = Math.max(3, targetCount);
-  if (design.concept === 'together') targetCount = Math.max(2, targetCount);
+  if (["restore", "localized"].includes(design.concept) && difficulty >= 2) targetCount = count;
+  if (design.special === "sensor") targetCount = Math.max(3, Math.min(count - 1, targetCount));
+  if (design.introduction) targetCount = design.special === "sensor" ? 2 : 3;
+  if (design.concept === "equivalent") targetCount = Math.max(3, targetCount);
+  if (design.concept === "together") targetCount = Math.max(2, targetCount);
   const symbolCount = Math.min(
       difficulty === 0 ? 3 : difficulty === 1 ? 4 : 6,
-      design.concept === 'equivalent' ? targetCount - 1 : targetCount,
+      design.concept === "equivalent" ? targetCount - 1 : targetCount,
     ),
     chosen = shuffle(rng, topology.cells).slice(0, targetCount),
-    goal = Object.fromEntries(topology.cells.map((cell) => [cell.id, 'n'])),
+    goal = Object.fromEntries(topology.cells.map((cell) => [cell.id, "n"])),
     targets = {};
   chosen.forEach((cell, i) => {
     const type = String(
-      design.concept === 'groups'
+      design.concept === "groups"
         ? 1 + (topology.rings.findIndex((r) => r.cells.includes(cell.id)) % symbolCount)
         : i < symbolCount
           ? i + 1
@@ -589,7 +589,7 @@ export function shortSolutionSearch(level, { maxDepth = 4, maxStates = 14000 } =
           optimal: false,
           visited: seen.size,
           completeDepth: Math.max(-1, item.path.length - 1),
-          status: 'inconclusive',
+          status: "inconclusive",
         };
       seen.add(key);
       queue.push({ state: next.state, path });
@@ -602,7 +602,7 @@ export function shortSolutionSearch(level, { maxDepth = 4, maxStates = 14000 } =
     optimal: false,
     visited: seen.size,
     completeDepth: maxDepth,
-    status: 'no-solution-within-depth',
+    status: "no-solution-within-depth",
   };
 }
 
@@ -624,7 +624,7 @@ export function describeReplay(level) {
     previousMatch = evaluateState(level, state).matched;
   for (const action of level.solution) {
     const tr = engine.transition(state, action);
-    if (!tr.allowed) throw new Error('Solução com comando bloqueado.');
+    if (!tr.allowed) throw new Error("Solução com comando bloqueado.");
     if (previousMove && previousMove.command !== action.command) ringSwitches++;
     const nextIdentity = { ...identities };
     for (const m of tr.movements) {
@@ -647,7 +647,7 @@ export function describeReplay(level) {
     previousMatch = match;
   }
   const routes = [...visitedRegions.entries()]
-    .filter(([id]) => level.initial[id] !== 'n')
+    .filter(([id]) => level.initial[id] !== "n")
     .map(([, s]) => s.size);
   return {
     solutionLength: level.solution.length,
@@ -711,7 +711,7 @@ export function levelSignature(level) {
           cycleLists.push([rings.get(ring.id), ring.step ?? 1, ids.map((id) => cells.get(id))]);
         }
         if (failed) continue;
-        const neutral = level.pieceTypes.find((type) => type.symbol === '·')?.id;
+        const neutral = level.pieceTypes.find((type) => type.symbol === "·")?.id;
         const symbols = new Map(neutral === undefined ? [] : [[neutral, 0]]),
           symbol = (id) => {
             if (!symbols.has(id)) symbols.set(id, symbols.size);
@@ -761,9 +761,9 @@ export function createCandidate(seed, design = {}) {
     difficulty = bounded(design.difficulty, 0, 4),
     spec = {
       number: design.number ?? null,
-      role: 'combine',
-      family: 'pair',
-      concept: 'arrival',
+      role: "combine",
+      family: "pair",
+      concept: "arrival",
       variant: seedNumber(seed) % 36,
       ...design,
       difficulty,
@@ -774,7 +774,7 @@ export function createCandidate(seed, design = {}) {
     version: 1,
     rulesVersion: RULES_VERSION,
     generatorVersion: 1,
-    id: spec.number ?? 'orbita-' + seedNumber(seed),
+    id: spec.number ?? "orbita-" + seedNumber(seed),
     name: pick(rng, NAMES[spec.concept] ?? NAMES.arrival),
     ...topology,
     pieceTypes: configured.pieceTypes,
@@ -794,7 +794,7 @@ export function createCandidate(seed, design = {}) {
   // Sensor symbols are real pieces in the solved arrangement, never hidden flags.
   level.initial = { ...configured.goal };
   const structural = validateLevel(level);
-  if (!structural.valid) throw new Error('Estrutura inválida: ' + structural.errors.join('; '));
+  if (!structural.valid) throw new Error("Estrutura inválida: " + structural.errors.join("; "));
   const scrambled = applyScramble(
     level,
     configured.goal,
@@ -813,7 +813,7 @@ export function createCandidate(seed, design = {}) {
   if (!level.solution.length || isWon(level, initialState(level))) return null;
   const minimum = spec.introduction
     ? 2
-    : spec.role === 'short'
+    : spec.role === "short"
       ? Math.min(3, difficulty + 1)
       : difficulty === 0
         ? 1
@@ -835,18 +835,18 @@ export function createCandidate(seed, design = {}) {
   if (!certified.valid || !certified.solved) return null;
   const trace = describeReplay(level);
   if (
-    ['restore', 'localized'].includes(spec.concept) &&
+    ["restore", "localized"].includes(spec.concept) &&
     difficulty >= 2 &&
     trace.restoredTargets === 0
   )
     return null;
-  if (spec.concept === 'intermediate' && trace.intermediateRoutes === 0) return null;
-  if (spec.concept === 'deliveries' && trace.transferredPieces < 2) return null;
-  if (spec.concept === 'together' && trace.jointImprovements === 0) return null;
+  if (spec.concept === "intermediate" && trace.intermediateRoutes === 0) return null;
+  if (spec.concept === "deliveries" && trace.transferredPieces < 2) return null;
+  if (spec.concept === "together" && trace.jointImprovements === 0) return null;
   const mechanics = new Set(level.specialRules.map((rule) => rule.kind));
-  if (mechanics.has('gear') && !level.solution.some((m) => m.command === 'G')) return null;
+  if (mechanics.has("gear") && !level.solution.some((m) => m.command === "G")) return null;
   if (
-    mechanics.has('step') &&
+    mechanics.has("step") &&
     !level.solution.some((m) =>
       level.commands
         .find((c) => c.id === m.command)
@@ -855,7 +855,7 @@ export function createCandidate(seed, design = {}) {
   )
     return null;
   if (
-    mechanics.has('sensor') &&
+    mechanics.has("sensor") &&
     (trace.sensorChanges === 0 ||
       !level.solution.some(
         (m) => (level.commands.find((c) => c.id === m.command).requires ?? []).length,
@@ -864,35 +864,35 @@ export function createCandidate(seed, design = {}) {
     return null;
   if (
     spec.introduction &&
-    mechanics.has('sensor') &&
+    mechanics.has("sensor") &&
     createEngine(level).commandStatus(
       initialState(level),
-      level.specialRules.find((rule) => rule.kind === 'sensor').command,
+      level.specialRules.find((rule) => rule.kind === "sensor").command,
     ).allowed
   )
     return null;
   level.concepts = [...new Set([...level.concepts, ...mechanics])];
-  if (trace.restoredTargets && !level.concepts.includes('restore')) level.concepts.push('restore');
-  if (trace.intermediateRoutes && !level.concepts.includes('intermediate'))
-    level.concepts.push('intermediate');
-  if (trace.jointImprovements && !level.concepts.includes('together'))
-    level.concepts.push('together');
+  if (trace.restoredTargets && !level.concepts.includes("restore")) level.concepts.push("restore");
+  if (trace.intermediateRoutes && !level.concepts.includes("intermediate"))
+    level.concepts.push("intermediate");
+  if (trace.jointImprovements && !level.concepts.includes("together"))
+    level.concepts.push("together");
   if (
-    Object.values(level.initial).filter((x) => x !== 'n').length >
-      new Set(Object.values(level.initial).filter((x) => x !== 'n')).size &&
-    !level.concepts.includes('equivalent')
+    Object.values(level.initial).filter((x) => x !== "n").length >
+      new Set(Object.values(level.initial).filter((x) => x !== "n")).size &&
+    !level.concepts.includes("equivalent")
   )
-    level.concepts.push('equivalent');
+    level.concepts.push("equivalent");
   level.hints.push(
     trace.restoredTargets
-      ? 'Alguns alvos já corretos fazem parte do caminho. Planeje como recuperá-los depois da transferência.'
+      ? "Alguns alvos já corretos fazem parte do caminho. Planeje como recuperá-los depois da transferência."
       : level.rings.length > 2
-        ? 'Observe qual anel precisa receber a peça antes que ela possa seguir até seu destino.'
-        : 'Observe o conteúdo da conexão antes e depois de cada giro.',
+        ? "Observe qual anel precisa receber a peça antes que ela possa seguir até seu destino."
+        : "Observe o conteúdo da conexão antes e depois de cada giro.",
   );
   level.validation = {
     verified: true,
-    method: 'same-engine-replay',
+    method: "same-engine-replay",
     rulesVersion: RULES_VERSION,
     generatorVersion: 1,
     solutionUpperBound: level.solution.length,
@@ -901,7 +901,7 @@ export function createCandidate(seed, design = {}) {
     shortSolutionSearch: {
       visited: search.visited,
       completeDepth: search.completeDepth,
-      status: search.found ? 'optimal-solution' : search.status,
+      status: search.found ? "optimal-solution" : search.status,
     },
     trace,
     topology: topologySignature(level),
@@ -912,8 +912,8 @@ export function createCandidate(seed, design = {}) {
 /** Finite deterministic work, used inside the worker. The service owns reservoir fallback. */
 export function generateEndless(seed, options = {}) {
   if (options.maxAttempts === 0) {
-    const error = new Error('O limite de criação desta rodada foi alcançado.');
-    error.code = 'GENERATION_BUDGET';
+    const error = new Error("O limite de criação desta rodada foi alcançado.");
+    error.code = "GENERATION_BUDGET";
     throw error;
   }
   return selectCertifiedV2(seed, options);
@@ -928,19 +928,19 @@ export function generateEndlessLegacy(seed, options = {}) {
     maxAttempts = bounded(options.maxAttempts, 0, 48, 14);
   const families =
     difficulty === 0
-      ? ['pair', 'unequal']
+      ? ["pair", "unequal"]
       : difficulty === 1
-        ? ['pair', 'reserve', 'unequal', 'chain']
+        ? ["pair", "reserve", "unequal", "chain"]
         : [
-            'pair',
-            'lens',
-            'chain',
-            'satellites',
-            'circuit',
-            'reserve',
-            'unequal',
-            'compact',
-            'nested',
+            "pair",
+            "lens",
+            "chain",
+            "satellites",
+            "circuit",
+            "reserve",
+            "unequal",
+            "compact",
+            "nested",
           ];
   const rng = randomFor(base),
     offset = integer(rng, 0, 499);
@@ -961,14 +961,14 @@ export function generateEndlessLegacy(seed, options = {}) {
           : families,
       );
     let design = { ...baseDesign, number: null, difficulty, family, variant: integer(rng, 0, 35) };
-    if (design.mechanics.includes('gear')) design.family = 'chain';
-    else if (design.special === 'sensor') design.family = 'pair';
-    if (design.concept === 'encounters' && design.family !== 'lens') design.concept = 'arrival';
+    if (design.mechanics.includes("gear")) design.family = "chain";
+    else if (design.special === "sensor") design.family = "pair";
+    if (design.concept === "encounters" && design.family !== "lens") design.concept = "arrival";
     const candidate = createCandidate((base + Math.imul(attempt + 1, 0x9e3779b9)) >>> 0, design);
     if (!candidate) continue;
     const signature = levelSignature(candidate);
     if (recent.has(signature)) continue;
-    candidate.id = 'endless-' + base.toString(16) + '-1';
+    candidate.id = "endless-" + base.toString(16) + "-1";
     candidate.seed = base;
     candidate.generation = { seed: base, version: 1, attempt: attempt + 1, difficulty };
     return {
@@ -976,13 +976,13 @@ export function generateEndlessLegacy(seed, options = {}) {
       signature,
       validation: candidate.validation,
       seed: base,
-      generatorVersion: 'orbita-generator-1',
-      source: 'generated',
+      generatorVersion: "orbita-generator-1",
+      source: "generated",
       attempts: attempt + 1,
     };
   }
-  const error = new Error('O limite de criação desta rodada foi alcançado.');
-  error.code = 'GENERATION_BUDGET';
+  const error = new Error("O limite de criação desta rodada foi alcançado.");
+  error.code = "GENERATION_BUDGET";
   throw error;
 }
 
@@ -996,7 +996,7 @@ export function tutorialLevels() {
     pieceTypes: types(
       Math.max(
         ...Object.values(initial)
-          .filter((x) => x !== 'n')
+          .filter((x) => x !== "n")
           .map(Number),
       ),
     ),
@@ -1006,18 +1006,18 @@ export function tutorialLevels() {
     solution,
     difficulty: 0,
     chapter: 1,
-    role: 'introduction',
-    concepts: [id < 5 ? 'together' : id < 8 ? 'arrival' : id === 9 ? 'restore' : 'arrival', 'last'],
+    role: "introduction",
+    concepts: [id < 5 ? "together" : id < 8 ? "arrival" : id === 9 ? "restore" : "arrival", "last"],
     discovery: lesson,
     hints: [
       lesson,
-      'As marcas de destino ficam na mesma casa. As peças continuam livres para circular.',
+      "As marcas de destino ficam na mesma casa. As peças continuam livres para circular.",
     ],
     specialRules: [],
   });
-  const single = makeTopology('single', 0, [4]),
+  const single = makeTopology("single", 0, [4]),
     [right, bottom, left, top] = single.rings[0].cells;
-  const empty = (t) => Object.fromEntries(t.cells.map((c) => [c.id, 'n'])),
+  const empty = (t) => Object.fromEntries(t.cells.map((c) => [c.id, "n"])),
     s = () => empty(single),
     p = exampleTopology(),
     e = () => empty(p);
@@ -1025,105 +1025,105 @@ export function tutorialLevels() {
     common(
       1,
       single,
-      { ...s(), [top]: '1' },
-      { [right]: '1' },
-      [move('A')],
-      'Uma primeira volta',
-      'Gire uma casa no sentido horário para levar a peça ao símbolo igual.',
+      { ...s(), [top]: "1" },
+      { [right]: "1" },
+      [move("A")],
+      "Uma primeira volta",
+      "Gire uma casa no sentido horário para levar a peça ao símbolo igual.",
     ),
     common(
       2,
       single,
-      { ...s(), [bottom]: '1' },
-      { [right]: '1' },
-      [move('A', -1)],
-      'O outro sentido',
-      'Os dois sentidos estão disponíveis. Observe qual chega ao alvo em uma casa.',
+      { ...s(), [bottom]: "1" },
+      { [right]: "1" },
+      [move("A", -1)],
+      "O outro sentido",
+      "Os dois sentidos estão disponíveis. Observe qual chega ao alvo em uma casa.",
     ),
     common(
       3,
       single,
-      { ...s(), [top]: '1', [right]: '2' },
-      { [right]: '1', [bottom]: '2' },
-      [move('A')],
-      'Todas juntas',
-      'Todas as peças do anel se movem juntas, inclusive a que está longe do alvo.',
+      { ...s(), [top]: "1", [right]: "2" },
+      { [right]: "1", [bottom]: "2" },
+      [move("A")],
+      "Todas juntas",
+      "Todas as peças do anel se movem juntas, inclusive a que está longe do alvo.",
     ),
     common(
       4,
       single,
-      { [right]: '1', [bottom]: '2', [left]: '3', [top]: 'n' },
-      { [left]: '1', [top]: '2', [right]: '3' },
-      [move('A'), move('A')],
-      'O destino fica',
-      'As marcas de destino não giram. Leve cada símbolo até sua marca fixa.',
+      { [right]: "1", [bottom]: "2", [left]: "3", [top]: "n" },
+      { [left]: "1", [top]: "2", [right]: "3" },
+      [move("A"), move("A")],
+      "O destino fica",
+      "As marcas de destino não giram. Leve cada símbolo até sua marca fixa.",
     ),
     common(
       5,
       p,
-      { ...e(), Atopo: '1', Btopo: '2' },
-      { J: '1', Btopo: '2' },
-      [move('A')],
-      'Dois anéis',
-      'Escolha o anel da peça. As casas exclusivas do outro anel ficam como estão.',
+      { ...e(), Atopo: "1", Btopo: "2" },
+      { J: "1", Btopo: "2" },
+      [move("A")],
+      "Dois anéis",
+      "Escolha o anel da peça. As casas exclusivas do outro anel ficam como estão.",
     ),
     common(
       6,
       p,
-      { ...e(), Aesquerda: '1', Bdireita: '2' },
-      { J: '1', Bbaixo: '2' },
-      [move('B'), move('A'), move('A')],
-      'Até o encontro',
-      'A casa do encontro pertence aos dois anéis. Primeiro leve a peça até ela.',
+      { ...e(), Aesquerda: "1", Bdireita: "2" },
+      { J: "1", Bbaixo: "2" },
+      [move("B"), move("A"), move("A")],
+      "Até o encontro",
+      "A casa do encontro pertence aos dois anéis. Primeiro leve a peça até ela.",
     ),
     common(
       7,
       p,
-      { ...e(), J: '1', Abaixo: '2' },
-      { Btopo: '1', Abaixo: '2' },
-      [move('B')],
-      'Pelo outro anel',
-      'Uma peça no encontro segue pelo anel que você girar agora.',
+      { ...e(), J: "1", Abaixo: "2" },
+      { Btopo: "1", Abaixo: "2" },
+      [move("B")],
+      "Pelo outro anel",
+      "Uma peça no encontro segue pelo anel que você girar agora.",
     ),
     common(
       8,
       p,
-      { ...e(), Atopo: '1', Btopo: '2' },
-      { Btopo: '1', Bbaixo: '2' },
-      [move('B'), move('A'), move('B')],
-      'Preparar para receber',
-      'Prepare o anel receptor antes da chegada. A primeira volta também posiciona outra peça.',
+      { ...e(), Atopo: "1", Btopo: "2" },
+      { Btopo: "1", Bbaixo: "2" },
+      [move("B"), move("A"), move("B")],
+      "Preparar para receber",
+      "Prepare o anel receptor antes da chegada. A primeira volta também posiciona outra peça.",
     ),
     common(
       9,
       p,
-      { ...e(), Atopo: '1', Abaixo: '2' },
-      { Btopo: '1', Abaixo: '2' },
-      [move('A'), move('B'), move('A', -1)],
-      'Um acerto pode sair',
-      'A peça 2 pode sair de seu destino enquanto você abre caminho. Depois traga-a de volta.',
+      { ...e(), Atopo: "1", Abaixo: "2" },
+      { Btopo: "1", Abaixo: "2" },
+      [move("A"), move("B"), move("A", -1)],
+      "Um acerto pode sair",
+      "A peça 2 pode sair de seu destino enquanto você abre caminho. Depois traga-a de volta.",
     ),
     common(
       10,
       p,
-      { ...e(), Abaixo: '2', Atopo: '1', Btopo: '3' },
-      { Btopo: '1', Abaixo: '2', Bbaixo: '3' },
-      [move('B'), move('A'), move('B'), move('A', -1)],
-      'Preparar, passar, restaurar',
-      'Prepare o anel da direita, transfira a peça 1 e recupere o destino da peça 2.',
+      { ...e(), Abaixo: "2", Atopo: "1", Btopo: "3" },
+      { Btopo: "1", Abaixo: "2", Bbaixo: "3" },
+      [move("B"), move("A"), move("B"), move("A", -1)],
+      "Preparar, passar, restaurar",
+      "Prepare o anel da direita, transfira a peça 1 e recupere o destino da peça 2.",
     ),
   ];
   for (const level of levels) {
     const validation = validateLevel(level);
     if (!validation.valid)
-      throw new Error('Tutorial ' + level.id + ': ' + validation.errors.join('; '));
+      throw new Error("Tutorial " + level.id + ": " + validation.errors.join("; "));
     const search = shortSolutionSearch(level, { maxDepth: 8, maxStates: 100000 });
     // The four specified moves of example ten are retained even if another shortest path is found.
     if (level.id !== 10 && search.found) level.solution = search.solution;
-    if (!replay(level, level.solution).solved) throw new Error('Tutorial sem solução ' + level.id);
+    if (!replay(level, level.solution).solved) throw new Error("Tutorial sem solução " + level.id);
     level.validation = {
       verified: true,
-      method: 'same-engine-replay-and-bfs',
+      method: "same-engine-replay-and-bfs",
       rulesVersion: RULES_VERSION,
       minimumProven: search.found,
       minimum: search.distance ?? null,

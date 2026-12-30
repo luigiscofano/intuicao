@@ -13,7 +13,6 @@ body > .platform-leaf-layer > .platform-leaf {
 body > .platform-leaf-layer > .platform-pile-surface {
   overflow: visible;
 }
-
 /* Camada visual opcional. Tabuleiros, peças e geometria não são selecionados. */
 html[data-ui-motion] {
   --ui-card-time: 160ms;
@@ -56,7 +55,9 @@ html[data-ui-motion] .achievement-card progress.ui-progress-native {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.ui-progress-track { display: none; }
+.ui-progress-track {
+  display: none;
+}
 html[data-ui-motion] .ui-progress-track {
   display: block;
   height: 6px;
@@ -72,17 +73,35 @@ html[data-ui-motion] .ui-progress-fill {
   transform-origin: left center;
 }
 @media (forced-colors: active) {
-  html[data-ui-motion] .ui-progress-track { background: Canvas; border: 1px solid CanvasText; }
-  html[data-ui-motion] .ui-progress-fill { background: Highlight; }
+  html[data-ui-motion] .ui-progress-track {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  html[data-ui-motion] .ui-progress-fill {
+    background: Highlight;
+  }
 }
 /* Use a classe OU animateUIMotion(notice, 'notice'), não os dois juntos. */
 html[data-ui-motion] .ui-motion-notice:not([hidden]) {
   animation: ui-notice-reveal var(--ui-notice-time) ease-out 1;
 }
-@keyframes ui-info-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-info-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @keyframes ui-notice-reveal {
-  from { opacity: 0; translate: 0 6px; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 html[data-ui-reduced-motion="true"] {
   --ui-card-time: 0ms;

@@ -6,7 +6,9 @@ body.approved-game-view > header {
   align-items: center;
   gap: 16px;
 }
-body.approved-game-view > header > .brand { grid-column: 1; }
+body.approved-game-view > header > .brand {
+  grid-column: 1;
+}
 body.approved-game-view > header > #about-open {
   grid-column: 2;
   margin: 0;

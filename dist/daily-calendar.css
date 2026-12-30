@@ -1,32 +1,208 @@
 /* Um único calendário por jogo, com contraste e toque de 44 px nas ações. */
-body #main .selection-mode .daily-archive-actions{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;gap:7px;margin:0}
-body #main .selection-mode .daily-archive-actions .selection-mode-button{margin:0}
-.daily-archive-trigger{display:grid;place-items:center;min-width:44px;min-height:44px;width:44px;padding:0;border:1px solid #99aa92;border-radius:11px;background:#f8f4e5;color:#34583e}
-.daily-archive-trigger:hover{background:#e6edda}
-.daily-archive-dialog{box-sizing:border-box;width:min(448px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:1px solid #c8d0bc;border-radius:22px;color:#2f4937;background:#fffdf5;box-shadow:0 16px 48px #162b1b44;font-family:var(--font-ui,system-ui,sans-serif)}
-.daily-archive-dialog::backdrop{background:#253a2f80}
-.daily-archive-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.daily-archive-eyebrow{margin:0;color:#576a51;font-size:11px;font-weight:750;letter-spacing:.06em}
-.daily-archive-top h2{margin:3px 0 0;color:#284b36;font:800 clamp(23px,5vw,29px)/1.15 var(--font-ui,system-ui,sans-serif)}
-.daily-archive-close,.daily-archive-nav button{border:1px solid #d4d9c9;background:#f4f0e2;color:#31563c;border-radius:12px;font-size:28px;line-height:1;width:44px;height:44px;min-width:44px;min-height:44px;padding:0}
-.daily-archive-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:8px}
-.daily-archive-nav h3{margin:0;text-align:center;font-size:18px;color:#31563c;font-weight:800}
-.daily-archive-nav h3::first-letter{text-transform:uppercase}
-.daily-archive-weekdays,.daily-archive-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.daily-archive-weekdays{margin:6px 0;text-align:center;font-weight:750;color:#62715e;font-size:12px}
-.daily-archive-day{position:relative;min-height:44px;margin:0;padding:3px 1px;border:1px solid #d8ddcf;border-radius:10px;background:#f4f3e9;color:#254a31;font-weight:650;line-height:1}
-.daily-archive-day[aria-current="date"]{border:2px solid #b49b45}
-.daily-archive-day[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #376746;background:#e4edda}
-.daily-archive-day.is-done{background:#dfe9d5;color:#2e5839}
-.daily-day-check{display:block;font-size:10px;line-height:1;margin-top:3px}
-.daily-archive-day:disabled,.daily-archive-nav button:disabled{opacity:.45;cursor:default}
-.daily-archive-legend{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 10px;font-size:12px;color:#56634f}
-.daily-archive-legend span{display:flex;align-items:center;gap:5px}
-.daily-dot{box-sizing:border-box;display:inline-grid;place-items:center;width:14px;height:14px;font-size:11px;border-radius:100%;line-height:1;font-style:normal;background:#f4f3e9;border:1px solid #d8ddcf}
-.daily-dot.today{border:2px solid #b49b45}.daily-dot.done{background:#dfe9d5;color:#2e5839}
-.daily-archive-choice{border-top:1px solid #dbddce;padding-top:12px}
-.daily-archive-choice p{margin:0 0 10px;font-size:14px;font-weight:750}
-.daily-archive-choice button{width:100%;min-height:46px}
-.daily-archive-note{font-size:12px;line-height:1.45;margin:12px 0 0;color:#60705b}
-.daily-archive-dialog button:focus-visible,.daily-archive-trigger:focus-visible{outline:3px solid #b4943c;outline-offset:1px}
-@media(max-width:550px){body #main .selection-mode .daily-archive-actions{grid-column:1;grid-row:auto;justify-self:start;flex-wrap:wrap;margin-top:4px}.daily-archive-dialog{padding:12px}.daily-archive-days{gap:2px}}
+body #main .selection-mode .daily-archive-actions {
+  grid-column: 2;
+  grid-row: 1/span 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+body #main .selection-mode .daily-archive-actions .selection-mode-button {
+  margin: 0;
+}
+.daily-archive-trigger {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  border: 1px solid #99aa92;
+  border-radius: 11px;
+  background: #f8f4e5;
+  color: #34583e;
+}
+.daily-archive-trigger:hover {
+  background: #e6edda;
+}
+.daily-archive-dialog {
+  box-sizing: border-box;
+  width: min(448px,calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #c8d0bc;
+  border-radius: 22px;
+  color: #2f4937;
+  background: #fffdf5;
+  box-shadow: 0 16px 48px #162b1b44;
+  font-family: var(--font-ui,system-ui,sans-serif);
+}
+.daily-archive-dialog::backdrop {
+  background: #253a2f80;
+}
+.daily-archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.daily-archive-eyebrow {
+  margin: 0;
+  color: #576a51;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .06em;
+}
+.daily-archive-top h2 {
+  margin: 3px 0 0;
+  color: #284b36;
+  font: 800 clamp(23px,5vw,29px)/1.15 var(--font-ui,system-ui,sans-serif);
+}
+.daily-archive-close,.daily-archive-nav button {
+  border: 1px solid #d4d9c9;
+  background: #f4f0e2;
+  color: #31563c;
+  border-radius: 12px;
+  font-size: 28px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.daily-archive-nav {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.daily-archive-nav h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  color: #31563c;
+  font-weight: 800;
+}
+.daily-archive-nav h3::first-letter {
+  text-transform: uppercase;
+}
+.daily-archive-weekdays,.daily-archive-days {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 3px;
+}
+.daily-archive-weekdays {
+  margin: 6px 0;
+  text-align: center;
+  font-weight: 750;
+  color: #62715e;
+  font-size: 12px;
+}
+.daily-archive-day {
+  position: relative;
+  min-height: 44px;
+  margin: 0;
+  padding: 3px 1px;
+  border: 1px solid #d8ddcf;
+  border-radius: 10px;
+  background: #f4f3e9;
+  color: #254a31;
+  font-weight: 650;
+  line-height: 1;
+}
+.daily-archive-day[aria-current="date"] {
+  border: 2px solid #b49b45;
+}
+.daily-archive-day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #376746;
+  background: #e4edda;
+}
+.daily-archive-day.is-done {
+  background: #dfe9d5;
+  color: #2e5839;
+}
+.daily-day-check {
+  display: block;
+  font-size: 10px;
+  line-height: 1;
+  margin-top: 3px;
+}
+.daily-archive-day:disabled,.daily-archive-nav button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.daily-archive-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 10px;
+  font-size: 12px;
+  color: #56634f;
+}
+.daily-archive-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.daily-dot {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  font-size: 11px;
+  border-radius: 100%;
+  line-height: 1;
+  font-style: normal;
+  background: #f4f3e9;
+  border: 1px solid #d8ddcf;
+}
+.daily-dot.today {
+  border: 2px solid #b49b45;
+}
+.daily-dot.done {
+  background: #dfe9d5;
+  color: #2e5839;
+}
+.daily-archive-choice {
+  border-top: 1px solid #dbddce;
+  padding-top: 12px;
+}
+.daily-archive-choice p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.daily-archive-choice button {
+  width: 100%;
+  min-height: 46px;
+}
+.daily-archive-note {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+  color: #60705b;
+}
+.daily-archive-dialog button:focus-visible,.daily-archive-trigger:focus-visible {
+  outline: 3px solid #b4943c;
+  outline-offset: 1px;
+}
+@media(max-width:550px) {
+  body #main .selection-mode .daily-archive-actions {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .daily-archive-dialog {
+    padding: 12px;
+  }
+  .daily-archive-days {
+    gap: 2px;
+  }
+}

@@ -1,21 +1,21 @@
-import { writeProgress } from './progress-write-guard.mjs';
+import { writeProgress } from "./progress-write-guard.mjs";
 // Contagem de tentativas e desbloqueio de respostas, separados do estado do tabuleiro.
 // Contadores independentes do tabuleiro. Recomeçar não apaga o desbloqueio.
-const STORE = 'intuicao.answers.v1';
+const STORE = "intuicao.answers.v1";
 export function createAnswerProgress(storage = globalThis.localStorage) {
   let records = {},
     lastRaw = null;
   try {
-    const saved = JSON.parse(storage?.getItem(STORE) || '{}');
-    if (saved && typeof saved === 'object' && !Array.isArray(saved)) records = saved;
+    const saved = JSON.parse(storage?.getItem(STORE) || "{}");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) records = saved;
   } catch {}
   const refresh = () => {
     try {
-      const raw = storage?.getItem(STORE) || '{}';
+      const raw = storage?.getItem(STORE) || "{}";
       if (raw === lastRaw) return;
       const saved = JSON.parse(raw);
       lastRaw = raw;
-      if (saved && typeof saved === 'object' && !Array.isArray(saved))
+      if (saved && typeof saved === "object" && !Array.isArray(saved))
         for (const [key, x] of Object.entries(saved)) {
           const own = records[key];
           records[key] = {

@@ -1,4 +1,4 @@
-export const SHOT_AUDIO_KEY = 'intuicao.shot-audio.v1';
+export const SHOT_AUDIO_KEY = "intuicao.shot-audio.v1";
 
 export function createShotAudio(win = globalThis.window) {
   let storage;
@@ -7,8 +7,10 @@ export function createShotAudio(win = globalThis.window) {
   let previousShot;
   try {
     storage = win?.localStorage;
-    enabled = storage?.getItem(SHOT_AUDIO_KEY) === 'on';
-  } catch { /* Sem armazenamento, a escolha vale só nesta visita. */ }
+    enabled = storage?.getItem(SHOT_AUDIO_KEY) === "on";
+  } catch {
+    /* Sem armazenamento, a escolha vale só nesta visita. */
+  }
 
   function stopPreviousShot() {
     previousShot?.stop();
@@ -23,13 +25,15 @@ export function createShotAudio(win = globalThis.window) {
 
   function bind(checkbox) {
     apply(enabled, checkbox);
-    checkbox.addEventListener('change', () => {
+    checkbox.addEventListener("change", () => {
       apply(checkbox.checked, checkbox);
-      try { storage?.setItem(SHOT_AUDIO_KEY, enabled ? 'on' : 'off'); } catch {}
+      try {
+        storage?.setItem(SHOT_AUDIO_KEY, enabled ? "on" : "off");
+      } catch {}
     });
-    win?.addEventListener('storage', event => {
+    win?.addEventListener("storage", (event) => {
       if (event.key === SHOT_AUDIO_KEY || event.key === null) {
-        apply(event.newValue === 'on', checkbox);
+        apply(event.newValue === "on", checkbox);
       }
     });
   }
@@ -39,14 +43,14 @@ export function createShotAudio(win = globalThis.window) {
     try {
       // Crie e libere o contexto só no gesto de disparo, nunca ao abrir a página.
       context ??= new win.AudioContext();
-      if (context.state === 'suspended') await context.resume();
-      if (!enabled || context.state !== 'running') return;
+      if (context.state === "suspended") await context.resume();
+      if (!enabled || context.state !== "running") return;
       stopPreviousShot();
       const start = context.currentTime;
       const oscillator = context.createOscillator();
       const gain = context.createGain();
       // Ataque e cauda curtos evitam estalos; disparos seguidos não empilham volume.
-      oscillator.type = 'sine';
+      oscillator.type = "sine";
       oscillator.frequency.setValueAtTime(520, start);
       oscillator.frequency.exponentialRampToValueAtTime(780, start + 0.075);
       gain.gain.setValueAtTime(0, start);
@@ -62,7 +66,9 @@ export function createShotAudio(win = globalThis.window) {
       oscillator.start(start);
       oscillator.stop(start + 0.095);
       previousShot = oscillator;
-    } catch { /* Áudio é opcional e nunca deve impedir a jogada. */ }
+    } catch {
+      /* Áudio é opcional e nunca deve impedir a jogada. */
+    }
   }
 
   return { bind, play };

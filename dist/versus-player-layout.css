@@ -1,37 +1,123 @@
-
 /* Os dados completos dos depósitos ficam nas laterais só em telas amplas. */
-.quinhao-side-deposits { display: none; }
-.desvio-player-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
-.desvio-player { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid #73965e; border-radius: 6px; background: #e1edce; color: #30412f; min-width: 0; }
-.desvio-player--1 { border-color: #b99b46; background: #f5e7b2; }
-.desvio-player strong, .desvio-player small { display: block; }
-.desvio-player strong { font-size: 12px; }
-.desvio-player.is-current { outline: 2px solid currentColor; outline-offset: -2px; }
+.quinhao-side-deposits {
+  display: none;
+}
+.desvio-player-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.desvio-player {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid #73965e;
+  border-radius: 6px;
+  background: #e1edce;
+  color: #30412f;
+  min-width: 0;
+}
+.desvio-player--1 {
+  border-color: #b99b46;
+  background: #f5e7b2;
+}
+.desvio-player strong, .desvio-player small {
+  display: block;
+}
+.desvio-player strong {
+  font-size: 12px;
+}
+.desvio-player.is-current {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
 @media (min-width: 1200px) {
   /* As coleções já contêm nomes, sprites e placares; não repetir cards acima. */
-  body.approved-game-view #main .approved-versus-surface:has(.acorde-game, .quinhao-area) > .nv-teams { display: none; }
-  body.approved-game-view #main .approved-versus-surface:has(.nv-team--computer) :is(.acorde-collection--1 h4, .quinhao-side-deposits .quinhao-player-1 .quinhao-deposit-heading)::after { content: 'Computador'; display: block; font-size: 11px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-area { display: grid; grid-template-columns: 112px minmax(0, 1fr) 112px; gap: 8px 12px; align-items: start; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-area > * { grid-column: 2; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits { display: contents; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-player-0 { grid-area: 1 / 1; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-player-1 { grid-area: 1 / 3; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-deposit { padding: 6px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-deposit-heading { flex-wrap: wrap; font-size: 12px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-counts { grid-template-columns: 1fr; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-count { display: flex; align-items: center; gap: 5px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-count-value { flex: 0 0 40px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-fruit { width: 22px; height: 28px; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-fruit-label { font-size: 11px; overflow-wrap: anywhere; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-plot { grid-area: 1 / 2; }
-  body.approved-game-view #main .approved-versus-surface .quinhao-center > .quinhao-deposit { display: none; }
+  body.approved-game-view #main .approved-versus-surface:has(.acorde-game, .quinhao-area) > .nv-teams {
+    display: none;
+  }
+  body.approved-game-view #main .approved-versus-surface:has(.nv-team--computer) :is(.acorde-collection--1 h4, .quinhao-side-deposits .quinhao-player-1 .quinhao-deposit-heading)::after {
+    content: 'Computador';
+    display: block;
+    font-size: 11px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-area {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) 112px;
+    gap: 8px 12px;
+    align-items: start;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-area > * {
+    grid-column: 2;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits {
+    display: contents;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-player-0 {
+    grid-area: 1 / 1;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-player-1 {
+    grid-area: 1 / 3;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-deposit {
+    padding: 6px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-deposit-heading {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-counts {
+    grid-template-columns: 1fr;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-count-value {
+    flex: 0 0 40px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-fruit {
+    width: 22px;
+    height: 28px;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-side-deposits .quinhao-fruit-label {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-plot {
+    grid-area: 1 / 2;
+  }
+  body.approved-game-view #main .approved-versus-surface .quinhao-center > .quinhao-deposit {
+    display: none;
+  }
   /* DESVIO usa o tabuleiro compartilhado, mas nunca recebe as regras de campanha. */
-  body.approved-game-view #main .desvio-lab .approved-versus-surface { display: grid; grid-template-columns: 112px minmax(0, 1fr) 112px; gap: 8px 12px; align-items: start; }
-  body.approved-game-view #main .desvio-lab .approved-versus-surface > * { grid-column: 2; }
-  body.approved-game-view #main .desvio-lab .desvio-player-strip { display: contents; }
-  body.approved-game-view #main .desvio-lab .desvio-player--0 { grid-area: 4 / 1; }
-  body.approved-game-view #main .desvio-lab .desvio-player--1 { grid-area: 4 / 3; }
-  body.approved-game-view #main .desvio-lab .board-navigation { grid-area: 4 / 2; min-width: 0; width: 100%; max-width: none; }
+  body.approved-game-view #main .desvio-lab .approved-versus-surface {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) 112px;
+    gap: 8px 12px;
+    align-items: start;
+  }
+  body.approved-game-view #main .desvio-lab .approved-versus-surface > * {
+    grid-column: 2;
+  }
+  body.approved-game-view #main .desvio-lab .desvio-player-strip {
+    display: contents;
+  }
+  body.approved-game-view #main .desvio-lab .desvio-player--0 {
+    grid-area: 4 / 1;
+  }
+  body.approved-game-view #main .desvio-lab .desvio-player--1 {
+    grid-area: 4 / 3;
+  }
+  body.approved-game-view #main .desvio-lab .board-navigation {
+    grid-area: 4 / 2;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
 }
 @media (min-width: 1200px) {
   body.approved-game-view #main .approved-versus-surface:is(.nv-surface, .b-surface, .ce-surface):not(:has(.acorde-game, .quinhao-area)) {
@@ -40,25 +126,55 @@
     gap: 8px 12px;
     align-items: start;
   }
-  body.approved-game-view #main .approved-versus-surface:is(.nv-surface, .b-surface, .ce-surface):not(:has(.acorde-game, .quinhao-area)) > * { grid-column: 2; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) > :is(.nv-teams, .b-score, .ce-teams) { display: contents; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card) { grid-row: 4; min-width: 0; overflow-wrap: anywhere; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card):first-child { grid-column: 1; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card):last-child { grid-column: 3; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) > :is(.nv-board, .b-duel-layout, .ce-duel-layout) { grid-row: 4; width: 100%; min-width: 0; }
-  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.b-player-name, .b-score-details, .nv-team, .ce-team-card) { flex-wrap: wrap; }
+  body.approved-game-view #main .approved-versus-surface:is(.nv-surface, .b-surface, .ce-surface):not(:has(.acorde-game, .quinhao-area)) > * {
+    grid-column: 2;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) > :is(.nv-teams, .b-score, .ce-teams) {
+    display: contents;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card) {
+    grid-row: 4;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card):first-child {
+    grid-column: 1;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.nv-team, .b-player, .ce-team-card):last-child {
+    grid-column: 3;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) > :is(.nv-board, .b-duel-layout, .ce-duel-layout) {
+    grid-row: 4;
+    width: 100%;
+    min-width: 0;
+  }
+  body.approved-game-view #main .approved-versus-surface:not(:has(.acorde-game, .quinhao-area)) :is(.b-player-name, .b-score-details, .nv-team, .ce-team-card) {
+    flex-wrap: wrap;
+  }
   /* Acorde: cada coleção acompanha o seu lado do instrumento. */
   body.approved-game-view #main .approved-versus-surface .acorde-game {
     grid-template-columns: 112px minmax(0, 1fr) 112px;
     max-width: none;
     gap: 8px 12px;
   }
-  body.approved-game-view #main .approved-versus-surface .acorde-instrument-heading { grid-area: 1 / 2; }
-  body.approved-game-view #main .approved-versus-surface .acorde-board { grid-area: 2 / 2; }
-  body.approved-game-view #main .approved-versus-surface .acorde-collections { display: contents; }
-  body.approved-game-view #main .approved-versus-surface .acorde-collection--0 { grid-area: 2 / 1; }
-  body.approved-game-view #main .approved-versus-surface .acorde-collection--1 { grid-area: 2 / 3; }
-  body.approved-game-view #main .approved-versus-surface .acorde-pass-slot { grid-area: 3 / 2; }
+  body.approved-game-view #main .approved-versus-surface .acorde-instrument-heading {
+    grid-area: 1 / 2;
+  }
+  body.approved-game-view #main .approved-versus-surface .acorde-board {
+    grid-area: 2 / 2;
+  }
+  body.approved-game-view #main .approved-versus-surface .acorde-collections {
+    display: contents;
+  }
+  body.approved-game-view #main .approved-versus-surface .acorde-collection--0 {
+    grid-area: 2 / 1;
+  }
+  body.approved-game-view #main .approved-versus-surface .acorde-collection--1 {
+    grid-area: 2 / 3;
+  }
+  body.approved-game-view #main .approved-versus-surface .acorde-pass-slot {
+    grid-area: 3 / 2;
+  }
 }
 /* Faixa móvel aprovada. Os jogadores ocupam os cantos opostos
    acima do tabuleiro: nenhuma coluna retira largura da área jogável. */
@@ -97,12 +213,23 @@
     justify-content: flex-end;
     text-align: right;
   }
-  body.approved-game-view #main .approved-versus-surface :is(.nv-team-name, .b-player-name) { font-size: 11px; }
-  body.approved-game-view #main .approved-versus-surface .nv-team > div { min-width: 0; }
-  body.approved-game-view #main .approved-versus-surface .b-score-main > strong { font-size: 20px; }
-  body.approved-game-view #main .approved-versus-surface .b-score-details { gap: 3px 6px; font-size: 10px; }
+  body.approved-game-view #main .approved-versus-surface :is(.nv-team-name, .b-player-name) {
+    font-size: 11px;
+  }
+  body.approved-game-view #main .approved-versus-surface .nv-team > div {
+    min-width: 0;
+  }
+  body.approved-game-view #main .approved-versus-surface .b-score-main > strong {
+    font-size: 20px;
+  }
+  body.approved-game-view #main .approved-versus-surface .b-score-details {
+    gap: 3px 6px;
+    font-size: 10px;
+  }
   /* O turno permanece textual e vivo: a cor não é a única indicação. */
-  body.approved-game-view #main .approved-versus-surface :is(.nv-turn, .b-turn, .ce-turn) { margin: 3px 0 6px; }
+  body.approved-game-view #main .approved-versus-surface :is(.nv-turn, .b-turn, .ce-turn) {
+    margin: 3px 0 6px;
+  }
 }
 /* Tablets também usam a faixa superior: duas colunas de jogadores não disputam
    a largura do tabuleiro com a barra de ações. */
@@ -111,8 +238,12 @@
     flex-direction: row-reverse;
     text-align: right;
   }
-  body.approved-game-view #main .approved-versus-surface .b-player:last-child .b-player-name { flex-direction: row-reverse; }
-  body.approved-game-view #main .approved-versus-surface .b-player:last-child :is(.b-score-main, .b-score-details) { justify-content: flex-end; }
+  body.approved-game-view #main .approved-versus-surface .b-player:last-child .b-player-name {
+    flex-direction: row-reverse;
+  }
+  body.approved-game-view #main .approved-versus-surface .b-player:last-child :is(.b-score-main, .b-score-details) {
+    justify-content: flex-end;
+  }
 }
 /* Duas linhas de ações preservam alvos de 44px e deixam mais altura livre.
    Ícones, nomes acessíveis, disabled e eventos continuam nos botões originais. */
@@ -130,17 +261,21 @@
   /* O status vivo já explica a seleção e a cadeia; as mesmas regras continuam
      no Como jogar. Não repetir a explicação decorativa abaixo das ferramentas. */
   body.approved-game-view #main .approved-versus-surface .estalo-tip,
-  body.approved-game-view #main .approved-versus-surface .estalo-preview-note { display: none; }
-  body.approved-game-view #main .approved-versus-surface .estalo-tools { min-height: 74px; }
-  body.approved-game-view #main .approved-versus-surface:has(.estalo-area) .nv-preview:not([hidden]) ~ .nv-feedback { display: none; }
+  body.approved-game-view #main .approved-versus-surface .estalo-preview-note {
+    display: none;
+  }
+  body.approved-game-view #main .approved-versus-surface .estalo-tools {
+    min-height: 74px;
+  }
+  body.approved-game-view #main .approved-versus-surface:has(.estalo-area) .nv-preview:not([hidden]) ~ .nv-feedback {
+    display: none;
+  }
 }
-
 /* O selo confirmado continua legível depois que a prévia deixa a tela. */
 body.approved-game-view .mosaico-last-score {
   box-shadow: 0 0 0 2px #fffaf0, 0 0 0 4px #30412f;
   z-index: 1;
 }
-
 /* Os três cestos compartilham a marca de oferta; o número mostra a ordem. */
 body.approved-game-view .quinhao-offer-position {
   position: absolute;
@@ -155,17 +290,26 @@ body.approved-game-view .quinhao-offer-position {
   color: #fffaf0;
   font: 700 0.68rem/1 system-ui, sans-serif;
 }
-
 /* A prévia pontilhada distingue o plano da cadeia efetivamente disparada. */
-body.approved-game-view .estalo-pulse-path polyline { stroke: #39674a; }
-body.approved-game-view .estalo-pulse-path--preview polyline { stroke-dasharray: 9 7; }
-
+body.approved-game-view .estalo-pulse-path polyline {
+  stroke: #39674a;
+}
+body.approved-game-view .estalo-pulse-path--preview polyline {
+  stroke-dasharray: 9 7;
+}
 /* Linha pontilhada só na prévia, em contraste com o eixo legal atual. */
-body.approved-game-view .acorde-cell--next-row { border-block-end: 2px dashed #23566a; }
-body.approved-game-view .acorde-cell--next-column { border-inline-end: 2px dashed #23566a; }
-body.approved-game-view .acorde-next-axis { color: #23566a; }
-body.approved-game-view .acorde-instrument-heading:has(.acorde-next-axis) { flex-wrap: wrap; }
-
+body.approved-game-view .acorde-cell--next-row {
+  border-block-end: 2px dashed #23566a;
+}
+body.approved-game-view .acorde-cell--next-column {
+  border-inline-end: 2px dashed #23566a;
+}
+body.approved-game-view .acorde-next-axis {
+  color: #23566a;
+}
+body.approved-game-view .acorde-instrument-heading:has(.acorde-next-axis) {
+  flex-wrap: wrap;
+}
 /* Os seis duelos de mesa usam o mesmo ritmo para turno e placar sem
    tirar largura do tabuleiro. Desvio conserva seus azulejos e painel. */
 body.approved-game-view #main .approved-versus-surface:is(.b-surface, .ce-surface, :has(.mosaico-layout, .quinhao-area, .estalo-area, .acorde-game)) :is(.b-player, .ce-team-card, .nv-team, .quinhao-deposit, .acorde-collection) {

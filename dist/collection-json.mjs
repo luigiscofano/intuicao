@@ -1,12 +1,12 @@
 // Leitura, validação e certificação de fases JSON de ELO, PRUMO, PACTO e DESVIO.
 /** Safe local JSON import for ELO, PRUMO, PACTO and DESVIO. No saved state. */
-import { assertJSONData, parseLevelJSON, customIdentity } from './level-json-common.mjs';
-import { solveGeometry, validateGeometry, supportCells, prumoDomains } from './geometry-games.mjs';
-import { solveSymbols, validateSymbols } from './symbol-games.mjs';
-import { createDesvio, analyzeDesvio } from './desvio.mjs';
+import { assertJSONData, parseLevelJSON, customIdentity } from "./level-json-common.mjs";
+import { solveGeometry, validateGeometry, supportCells, prumoDomains } from "./geometry-games.mjs";
+import { solveSymbols, validateSymbols } from "./symbol-games.mjs";
+import { createDesvio, analyzeDesvio } from "./desvio.mjs";
 export const COLLECTION_JSON_DEADLINE = 1500;
-const GAMES = new Set(['elo', 'prumo', 'pacto', 'desvio']);
-const object = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const GAMES = new Set(["elo", "prumo", "pacto", "desvio"]);
+const object = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const fail = (message) => {
   throw new Error(message);
 };
@@ -31,7 +31,7 @@ const unique = (values, label) => {
 function optionalText(value, label, max = 160) {
   if (value === undefined) return undefined;
   if (
-    typeof value !== 'string' ||
+    typeof value !== "string" ||
     value.length > max ||
     /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)
   )
@@ -52,14 +52,14 @@ const ordered = (a, b) => a - b;
 function normalizeElo(input, level) {
   const { rows, cols } = level,
     n = rows * cols;
-  if (rows > 7 || cols > 7) fail('ELO: use uma grade de até 7 × 7.');
-  level.regions = array(input.regions, n, 'ELO: regiões', n).map((value) =>
-    integer(value, 0, 15, 'ELO: região'),
+  if (rows > 7 || cols > 7) fail("ELO: use uma grade de até 7 × 7.");
+  level.regions = array(input.regions, n, "ELO: regiões", n).map((value) =>
+    integer(value, 0, 15, "ELO: região"),
   );
   const count = Math.max(...level.regions) + 1;
   for (let region = 0; region < count; region++) {
     const cells = level.regions.flatMap((value, cell) => (value === region ? [cell] : []));
-    if (!cells.length) fail('ELO: numere todas as regiões consecutivamente a partir de zero.');
+    if (!cells.length) fail("ELO: numere todas as regiões consecutivamente a partir de zero.");
     const set = new Set(cells),
       seen = new Set([cells[0]]),
       queue = [cells[0]];
@@ -77,10 +77,10 @@ function normalizeElo(input, level) {
           queue.push(next);
         }
     }
-    if (seen.size !== cells.length) fail('ELO: cada região deve ser conectada pelos lados.');
+    if (seen.size !== cells.length) fail("ELO: cada região deve ser conectada pelos lados.");
   }
-  const cell = (value) => integer(value, 0, n - 1, 'ELO: casa'),
-    region = (value) => integer(value, 0, count - 1, 'ELO: região');
+  const cell = (value) => integer(value, 0, n - 1, "ELO: casa"),
+    region = (value) => integer(value, 0, count - 1, "ELO: região");
   level.fixed =
     input.fixed === undefined
       ? {}
@@ -90,25 +90,25 @@ function normalizeElo(input, level) {
           (value, key) => {
             cell(value);
             if (level.regions[value] !== Number(key))
-              fail('ELO: a pista fixa deve pertencer à própria região.');
+              fail("ELO: a pista fixa deve pertencer à própria região.");
             return value;
           },
-          'ELO: pistas fixas',
+          "ELO: pistas fixas",
         );
   const raw =
-      input.constraints === undefined ? {} : requireObject(input.constraints, 'ELO: restrições'),
+      input.constraints === undefined ? {} : requireObject(input.constraints, "ELO: restrições"),
     constraints = {};
   const allowed = new Set([
-    'shapes',
-    'passages',
-    'forbiddenEdges',
-    'rowCounts',
-    'colCounts',
-    'distances',
-    'neighbors',
-    'order',
-    'cuts',
-    'exclusivePassages',
+    "shapes",
+    "passages",
+    "forbiddenEdges",
+    "rowCounts",
+    "colCounts",
+    "distances",
+    "neighbors",
+    "order",
+    "cuts",
+    "exclusivePassages",
   ]);
   for (const key of Object.keys(raw))
     if (!allowed.has(key)) fail(`ELO: restrição desconhecida (${key}).`);
@@ -117,39 +117,41 @@ function normalizeElo(input, level) {
       raw.shapes,
       count - 1,
       (value) => {
-        if (!['turn', 'straight'].includes(value)) fail('ELO: forma deve ser turn ou straight.');
+        if (!["turn", "straight"].includes(value)) fail("ELO: forma deve ser turn ou straight.");
         return value;
       },
-      'ELO: formas',
+      "ELO: formas",
     );
   if (raw.passages !== undefined)
     constraints.passages = unique(
-      array(raw.passages, n, 'ELO: passagens').map(cell),
-      'ELO: passagens',
+      array(raw.passages, n, "ELO: passagens").map(cell),
+      "ELO: passagens",
     ).sort(ordered);
   if (raw.forbiddenEdges !== undefined) {
     const seen = new Set();
-    constraints.forbiddenEdges = array(raw.forbiddenEdges, 2 * n, 'ELO: trechos vedados').map(
+    constraints.forbiddenEdges = array(raw.forbiddenEdges, 2 * n, "ELO: trechos vedados").map(
       (pair) => {
-        array(pair, 2, 'ELO: trecho vedado', 2);
+        array(pair, 2, "ELO: trecho vedado", 2);
         const a = cell(pair[0]),
           b = cell(pair[1]);
-        if (!(
-          (Math.abs(a - b) === 1 && Math.floor(a / cols) === Math.floor(b / cols)) ||
-          Math.abs(a - b) === cols
-        ))
-          fail('ELO: um trecho vedado deve unir casas vizinhas pelos lados.');
+        if (
+          !(
+            (Math.abs(a - b) === 1 && Math.floor(a / cols) === Math.floor(b / cols)) ||
+            Math.abs(a - b) === cols
+          )
+        )
+          fail("ELO: um trecho vedado deve unir casas vizinhas pelos lados.");
         const edge = [a, b].sort(ordered),
-          key = edge.join(',');
-        if (seen.has(key)) fail('ELO: trecho vedado repetido.');
+          key = edge.join(",");
+        if (seen.has(key)) fail("ELO: trecho vedado repetido.");
         seen.add(key);
         return edge;
       },
     );
   }
   for (const [key, size] of [
-    ['rowCounts', rows],
-    ['colCounts', cols],
+    ["rowCounts", rows],
+    ["colCounts", cols],
   ])
     if (raw[key] !== undefined)
       constraints[key] = numericMap(
@@ -162,60 +164,60 @@ function normalizeElo(input, level) {
     constraints.distances = numericMap(
       raw.distances,
       count - 1,
-      (value) => integer(value, 2, 2 * (rows + cols - 2), 'ELO: distância'),
-      'ELO: distâncias',
+      (value) => integer(value, 2, 2 * (rows + cols - 2), "ELO: distância"),
+      "ELO: distâncias",
     );
   if (raw.neighbors !== undefined) {
     const seen = new Set();
-    constraints.neighbors = array(raw.neighbors, (count * (count - 1)) / 2, 'ELO: vizinhanças').map(
+    constraints.neighbors = array(raw.neighbors, (count * (count - 1)) / 2, "ELO: vizinhanças").map(
       (pair) => {
-        array(pair, 2, 'ELO: vizinhança', 2);
-        const p = unique(pair.map(region), 'ELO: vizinhança').sort(ordered),
-          key = p.join(',');
-        if (seen.has(key)) fail('ELO: vizinhança repetida.');
+        array(pair, 2, "ELO: vizinhança", 2);
+        const p = unique(pair.map(region), "ELO: vizinhança").sort(ordered),
+          key = p.join(",");
+        if (seen.has(key)) fail("ELO: vizinhança repetida.");
         seen.add(key);
         return p;
       },
     );
   }
   if (raw.order !== undefined) {
-    constraints.order = unique(array(raw.order, count, 'ELO: ordem').map(region), 'ELO: ordem');
+    constraints.order = unique(array(raw.order, count, "ELO: ordem").map(region), "ELO: ordem");
     if (constraints.order.length > 0 && constraints.order.length < 4)
-      fail('ELO: a ordem precisa de pelo menos quatro regiões.');
+      fail("ELO: a ordem precisa de pelo menos quatro regiões.");
   }
   if (raw.cuts !== undefined) {
     const seen = new Set();
-    constraints.cuts = array(raw.cuts, rows + cols - 2, 'ELO: cortes').map((cut) => {
-      requireObject(cut, 'ELO: corte');
-      if (!['row', 'col'].includes(cut.axis)) fail('ELO: eixo do corte deve ser row ou col.');
+    constraints.cuts = array(raw.cuts, rows + cols - 2, "ELO: cortes").map((cut) => {
+      requireObject(cut, "ELO: corte");
+      if (!["row", "col"].includes(cut.axis)) fail("ELO: eixo do corte deve ser row ou col.");
       const index = integer(
           cut.index,
           0,
-          (cut.axis === 'row' ? rows : cols) - 2,
-          'ELO: índice do corte',
+          (cut.axis === "row" ? rows : cols) - 2,
+          "ELO: índice do corte",
         ),
-        value = integer(cut.count, 0, count, 'ELO: travessias');
-      if (value % 2) fail('ELO: a quantidade de travessias deve ser par.');
-      const key = cut.axis + ':' + index;
-      if (seen.has(key)) fail('ELO: corte repetido.');
+        value = integer(cut.count, 0, count, "ELO: travessias");
+      if (value % 2) fail("ELO: a quantidade de travessias deve ser par.");
+      const key = cut.axis + ":" + index;
+      if (seen.has(key)) fail("ELO: corte repetido.");
       seen.add(key);
       return { axis: cut.axis, index, count: value };
     });
   }
   if (raw.exclusivePassages !== undefined) {
     const ids = new Set();
-    constraints.exclusivePassages = array(raw.exclusivePassages, n, 'ELO: grupos exclusivos').map(
+    constraints.exclusivePassages = array(raw.exclusivePassages, n, "ELO: grupos exclusivos").map(
       (group) => {
-        requireObject(group, 'ELO: grupo exclusivo');
-        const id = optionalText(group.id, 'ELO: identificador de grupo', 32);
+        requireObject(group, "ELO: grupo exclusivo");
+        const id = optionalText(group.id, "ELO: identificador de grupo", 32);
         if (!id || !/^[\p{L}\p{N}_-]+$/u.test(id) || ids.has(id))
-          fail('ELO: use identificadores de grupo distintos, somente com letras, números, _ ou -.');
+          fail("ELO: use identificadores de grupo distintos, somente com letras, números, _ ou -.");
         ids.add(id);
         return {
           id,
           cells: unique(
-            array(group.cells, n, 'ELO: casas do grupo', 2).map(cell),
-            'ELO: casas do grupo',
+            array(group.cells, n, "ELO: casas do grupo", 2).map(cell),
+            "ELO: casas do grupo",
           ).sort(ordered),
         };
       },
@@ -226,21 +228,21 @@ function normalizeElo(input, level) {
     ...(constraints.exclusivePassages ?? []).flatMap((group) => group.cells),
   ]);
   for (const fixed of Object.values(level.fixed))
-    if (excluded.has(fixed)) fail('ELO: pistas fixas não podem ocupar passagens.');
+    if (excluded.has(fixed)) fail("ELO: pistas fixas não podem ocupar passagens.");
   if (Object.keys(constraints).length) level.constraints = constraints;
 }
 function normalizePrumo(input, level) {
   if (level.rows > 6 || level.cols > 6 || level.rows * level.cols > 36)
-    fail('PRUMO: use até 6 × 6, no máximo 36 casas.');
+    fail("PRUMO: use até 6 × 6, no máximo 36 casas.");
   const used = new Set();
-  level.supports = array(input.supports, 20, 'PRUMO: apoios', 1).map((support, index) => {
-    requireObject(support, 'PRUMO: apoio');
-    const x2 = integer(support.x2, 0, 2 * (level.cols - 1), 'PRUMO: x2'),
-      y2 = integer(support.y2, 0, 2 * (level.rows - 1), 'PRUMO: y2');
-    if (x2 % 2 && y2 % 2) fail('PRUMO: o apoio deve ficar num centro de casa ou meio de lado.');
+  level.supports = array(input.supports, 20, "PRUMO: apoios", 1).map((support, index) => {
+    requireObject(support, "PRUMO: apoio");
+    const x2 = integer(support.x2, 0, 2 * (level.cols - 1), "PRUMO: x2"),
+      y2 = integer(support.y2, 0, 2 * (level.rows - 1), "PRUMO: y2");
+    if (x2 % 2 && y2 % 2) fail("PRUMO: o apoio deve ficar num centro de casa ou meio de lado.");
     const result = { id: index, x2, y2 };
     for (const cell of supportCells(level, result)) {
-      if (used.has(cell)) fail('PRUMO: dois apoios não podem compartilhar uma casa incidente.');
+      if (used.has(cell)) fail("PRUMO: dois apoios não podem compartilhar uma casa incidente.");
       used.add(cell);
     }
     return result;
@@ -248,9 +250,9 @@ function normalizePrumo(input, level) {
 }
 function normalizeDesvio(input, level) {
   const n = level.rows * level.cols;
-  if (n > 16) fail('DESVIO: use até 16 casas.');
-  level.arrows = array(input.arrows, n, 'DESVIO: setas', n).map((arrow) => {
-    if (arrow !== 'H' && arrow !== 'V') fail('DESVIO: use somente setas H ou V.');
+  if (n > 16) fail("DESVIO: use até 16 casas.");
+  level.arrows = array(input.arrows, n, "DESVIO: setas", n).map((arrow) => {
+    if (arrow !== "H" && arrow !== "V") fail("DESVIO: use somente setas H ou V.");
     return arrow;
   });
   if (input.initialAvailable !== undefined)
@@ -258,56 +260,56 @@ function normalizeDesvio(input, level) {
       input.initialAvailable,
       0,
       2 ** n - 1,
-      'DESVIO: casas disponíveis',
+      "DESVIO: casas disponíveis",
     );
   if (input.initialRestriction !== undefined && input.initialRestriction !== null) {
-    const value = requireObject(input.initialRestriction, 'DESVIO: destino inicial');
-    if (!['row', 'col'].includes(value.axis)) fail('DESVIO: eixo inicial deve ser row ou col.');
+    const value = requireObject(input.initialRestriction, "DESVIO: destino inicial");
+    if (!["row", "col"].includes(value.axis)) fail("DESVIO: eixo inicial deve ser row ou col.");
     level.initialRestriction = {
       axis: value.axis,
       index: integer(
         value.index,
         0,
-        (value.axis === 'row' ? level.rows : level.cols) - 1,
-        'DESVIO: índice inicial',
+        (value.axis === "row" ? level.rows : level.cols) - 1,
+        "DESVIO: índice inicial",
       ),
     };
   }
 }
 export function normalizeCollectionLevel(input, game) {
   assertJSONData(input);
-  requireObject(input, 'Fase');
-  if (!GAMES.has(game)) fail('Jogo de coleção desconhecido.');
+  requireObject(input, "Fase");
+  if (!GAMES.has(game)) fail("Jogo de coleção desconhecido.");
   if (
     input.game !== game &&
-    !(game === 'desvio' && !Object.hasOwn(input, 'game') && Array.isArray(input.arrows))
+    !(game === "desvio" && !Object.hasOwn(input, "game") && Array.isArray(input.arrows))
   )
-    fail('Use dados do jogo selecionado.');
+    fail("Use dados do jogo selecionado.");
   const level = {
     game,
-    rows: integer(input.rows, 1, 64, 'Linhas'),
-    cols: integer(input.cols, 1, 64, 'Colunas'),
+    rows: integer(input.rows, 1, 64, "Linhas"),
+    cols: integer(input.cols, 1, 64, "Colunas"),
   };
-  if (level.rows * level.cols > 64) fail('O tabuleiro tem casas demais.');
-  if (game === 'elo') normalizeElo(input, level);
-  else if (game === 'prumo') normalizePrumo(input, level);
-  else if (game === 'pacto') {
+  if (level.rows * level.cols > 64) fail("O tabuleiro tem casas demais.");
+  if (game === "elo") normalizeElo(input, level);
+  else if (game === "prumo") normalizePrumo(input, level);
+  else if (game === "pacto") {
     if (level.rows !== 8 || level.cols !== 8)
-      fail('PACTO: a grade deve ter exatamente 8 × 8 casas.');
-    level.clues = array(input.clues, 64, 'PACTO: pistas', 64).map((value) =>
-      integer(value, -1, 3, 'PACTO: símbolo'),
+      fail("PACTO: a grade deve ter exatamente 8 × 8 casas.");
+    level.clues = array(input.clues, 64, "PACTO: pistas", 64).map((value) =>
+      integer(value, -1, 3, "PACTO: símbolo"),
     );
   } else normalizeDesvio(input, level);
   level.id = customIdentity(game, level);
-  const name = optionalText(input.name, 'Nome'),
-    description = optionalText(input.description, 'Descrição', 1000);
+  const name = optionalText(input.name, "Nome"),
+    description = optionalText(input.description, "Descrição", 1000);
   if (name !== undefined) level.name = name;
   if (description !== undefined) level.description = description;
   return level;
 }
 function inconclusive() {
   fail(
-    'Verificação não concluída dentro do limite seguro. Reduza as alternativas ou acrescente pistas e tente novamente.',
+    "Verificação não concluída dentro do limite seguro. Reduza as alternativas ou acrescente pistas e tente novamente.",
   );
 }
 function boundedOption(value, fallback, maximum) {
@@ -382,18 +384,18 @@ export function verifyCollectionLevel(
   input,
   { worker = false, maxNodes, maxMs, maxOperations } = {},
 ) {
-  const level = normalizeCollectionLevel(input, input?.game ?? 'desvio');
-  if (level.game === 'desvio') {
+  const level = normalizeCollectionLevel(input, input?.game ?? "desvio");
+  if (level.game === "desvio") {
     if (!worker && level.rows * level.cols > 12) inconclusive();
     const state = createDesvio(level),
       analysis = analyzeDesvio(level, state);
     return {
       level,
       solution: null,
-      text: `Mapa válido. ${analysis.winning ? 'Quem começa' : 'O segundo jogador'} tem vitória teórica com jogo perfeito.`,
+      text: `Mapa válido. ${analysis.winning ? "Quem começa" : "O segundo jogador"} tem vitória teórica com jogo perfeito.`,
     };
   }
-  if (!worker && level.game === 'prumo' && level.rows * level.cols > 16) inconclusive();
+  if (!worker && level.game === "prumo" && level.rows * level.cols > 16) inconclusive();
   let result;
   try {
     const budget = {
@@ -402,37 +404,37 @@ export function verifyCollectionLevel(
       maxOperations: boundedOption(maxOperations, 500000, 500000),
     };
     result =
-      level.game === 'pacto'
+      level.game === "pacto"
         ? solveSymbols(level, undefined, 2, {
             maxNodes: boundedOption(maxNodes, worker ? 20000 : 128, worker ? 20000 : 128),
           })
-        : level.game === 'prumo' && !worker
+        : level.game === "prumo" && !worker
           ? solvePrumoSmall(level, budget)
           : solveGeometry(level, undefined, 2, budget);
   } catch (error) {
-    if (error instanceof RangeError || /orçamento|budget/i.test(error?.message ?? ''))
+    if (error instanceof RangeError || /orçamento|budget/i.test(error?.message ?? ""))
       inconclusive();
     throw error;
   }
-  if (result.count >= 2) fail('Há mais de uma solução. Acrescente pistas.');
-  const complete = level.game === 'pacto' ? result.complete === true : result.exhaustive === true;
+  if (result.count >= 2) fail("Há mais de uma solução. Acrescente pistas.");
+  const complete = level.game === "pacto" ? result.complete === true : result.exhaustive === true;
   if (!complete) inconclusive();
-  if (result.count === 0) fail('Nenhuma solução atende às regras e pistas desta fase.');
+  if (result.count === 0) fail("Nenhuma solução atende às regras e pistas desta fase.");
   if (result.count !== 1 || !Array.isArray(result.solutions?.[0])) inconclusive();
   const solution = result.solutions[0].slice(),
     check =
-      level.game === 'pacto' ? validateSymbols(level, solution) : validateGeometry(level, solution);
+      level.game === "pacto" ? validateSymbols(level, solution) : validateGeometry(level, solution);
   if (!check.complete || !check.valid)
-    fail('A solução calculada não passou na conferência das regras.');
+    fail("A solução calculada não passou na conferência das regras.");
   return {
     level,
     solution,
-    text: 'Uma solução exata. Fase pronta para testar; dificuldade humana ainda não calibrada.',
+    text: "Uma solução exata. Fase pronta para testar; dificuldade humana ainda não calibrada.",
   };
 }
 const abortError = () => {
-  const error = new Error('Verificação cancelada.');
-  error.name = 'AbortError';
+  const error = new Error("Verificação cancelada.");
+  error.name = "AbortError";
   return error;
 };
 /** In browsers, expensive solving is isolated and terminated at the deadline. */
@@ -448,9 +450,9 @@ export function validateCollectionJSON(
   );
   const factory =
     makeWorker ??
-    (typeof Worker === 'function'
+    (typeof Worker === "function"
       ? () =>
-          new Worker(new URL('./collection-json-worker.mjs', import.meta.url), { type: 'module' })
+          new Worker(new URL("./collection-json-worker.mjs", import.meta.url), { type: "module" })
       : null);
   if (!factory) return verifyCollectionLevel(level);
   return new Promise((resolve, reject) => {
@@ -461,29 +463,29 @@ export function validateCollectionJSON(
       if (settled) return;
       settled = true;
       if (timer !== null) clearTimeout(timer);
-      signal?.removeEventListener('abort', onAbort);
+      signal?.removeEventListener("abort", onAbort);
       worker?.terminate();
       error ? reject(error) : resolve(result);
     };
     const onAbort = () => finish(abortError());
     try {
       worker = factory();
-      signal?.addEventListener('abort', onAbort, { once: true });
+      signal?.addEventListener("abort", onAbort, { once: true });
       if (signal?.aborted) {
         onAbort();
         return;
       }
       worker.onmessage = (event) => {
         if (event.data?.ok) finish(null, event.data.result);
-        else finish(new Error(event.data?.error ?? 'Não foi possível verificar a fase.'));
+        else finish(new Error(event.data?.error ?? "Não foi possível verificar a fase."));
       };
       worker.onerror = () =>
-        finish(new Error('Não foi possível verificar a fase. Seu tabuleiro foi preservado.'));
+        finish(new Error("Não foi possível verificar a fase. Seu tabuleiro foi preservado."));
       timer = setTimeout(
         () =>
           finish(
             new Error(
-              'Verificação não concluída dentro do limite seguro. Reduza as alternativas ou acrescente pistas e tente novamente.',
+              "Verificação não concluída dentro do limite seguro. Reduza as alternativas ou acrescente pistas e tente novamente.",
             ),
           ),
         Math.max(1, Math.min(deadline, COLLECTION_JSON_DEADLINE)),
@@ -491,17 +493,17 @@ export function validateCollectionJSON(
       worker.postMessage({ level });
     } catch {
       finish(
-        new Error('Não foi possível iniciar a verificação segura. Seu tabuleiro foi preservado.'),
+        new Error("Não foi possível iniciar a verificação segura. Seu tabuleiro foi preservado."),
       );
     }
   });
 }
 export const COLLECTION_JSON_EXAMPLES = Object.freeze({
-  elo: { game: 'elo', id: 'meu-elo', rows: 2, cols: 2, regions: [0, 1, 2, 3], fixed: {} },
-  prumo: { game: 'prumo', id: 'meu-prumo', rows: 1, cols: 3, supports: [{ id: 0, x2: 2, y2: 0 }] },
+  elo: { game: "elo", id: "meu-elo", rows: 2, cols: 2, regions: [0, 1, 2, 3], fixed: {} },
+  prumo: { game: "prumo", id: "meu-prumo", rows: 1, cols: 3, supports: [{ id: 0, x2: 2, y2: 0 }] },
   pacto: {
-    game: 'pacto',
-    id: 'meu-pacto',
+    game: "pacto",
+    id: "meu-pacto",
     rows: 8,
     cols: 8,
     clues: [
@@ -510,7 +512,7 @@ export const COLLECTION_JSON_EXAMPLES = Object.freeze({
       2, 2,
     ],
   },
-  desvio: { game: 'desvio', id: 'meu-desvio', rows: 2, cols: 2, arrows: ['H', 'V', 'V', 'H'] },
+  desvio: { game: "desvio", id: "meu-desvio", rows: 2, cols: 2, arrows: ["H", "V", "V", "H"] },
 });
 export const COLLECTION_JSON_HELP = Object.freeze({
   elo: 'ELO: game "elo", rows e cols até 7, regions com uma região numérica por casa, consecutivas a partir de 0, e fixed opcional ligando região à casa fixa. Casas são índices a partir de 0, por linha. constraints pode conter shapes, passages, forbiddenEdges, rowCounts, colCounts, distances, neighbors, order, cuts e exclusivePassages. A fase deve ter uma solução única.',

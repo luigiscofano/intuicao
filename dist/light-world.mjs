@@ -14,22 +14,22 @@ import {
   rayCircle,
   reflect,
   wallPolygon,
-} from './math.mjs';
+} from "./math.mjs";
 const NUDGE = 1e-6,
   CONTACT = 1e-6;
 export function lightScene(state) {
   const sources = state.sources?.length
     ? state.sources
-    : [{ x: 70, y: 350, angle: state.sourceAngle ?? 0, color: 'gold' }];
+    : [{ x: 70, y: 350, angle: state.sourceAngle ?? 0, color: "gold" }];
   const targets = state.targets?.length
     ? state.targets
     : state.target
-      ? [{ ...state.target, color: sources[0].color ?? 'gold' }]
+      ? [{ ...state.target, color: sources[0].color ?? "gold" }]
       : [];
   return {
     objects: state.objects ?? [],
-    sources: sources.map((s) => ({ ...s, angle: s.angle ?? 0, color: s.color ?? 'gold' })),
-    targets: targets.map((t) => ({ ...t, radius: t.radius ?? 22, color: t.color ?? 'gold' })),
+    sources: sources.map((s) => ({ ...s, angle: s.angle ?? 0, color: s.color ?? "gold" })),
+    targets: targets.map((t) => ({ ...t, radius: t.radius ?? 22, color: t.color ?? "gold" })),
     portals: state.portals ?? [],
     width: state.width ?? 800,
     height: state.height ?? 460,
@@ -75,9 +75,9 @@ function traceSource(source, scene, maxBounces, maxEvents) {
     status,
     totalDistance: distance,
   });
-  const walls = objects.filter((o) => o.type === 'wall');
-  if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) return finish('escape');
-  if (walls.some((o) => insideWall(p, o))) return finish('wall');
+  const walls = objects.filter((o) => o.type === "wall");
+  if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) return finish("escape");
+  if (walls.some((o) => insideWall(p, o))) return finish("wall");
   const corners = [
     { x: 0, y: 0 },
     { x: width, y: 0 },
@@ -85,15 +85,15 @@ function traceSource(source, scene, maxBounces, maxEvents) {
     { x: 0, y: height },
   ];
   const surfaces = [
-    ...corners.map((a, i) => ({ a, b: corners[(i + 1) % 4], type: 'wall' })),
+    ...corners.map((a, i) => ({ a, b: corners[(i + 1) % 4], type: "wall" })),
     ...walls.flatMap((o) => {
       const poly = wallPolygon(o);
-      return poly.map((a, i) => ({ a, b: poly[(i + 1) % 4], type: 'wall' }));
+      return poly.map((a, i) => ({ a, b: poly[(i + 1) % 4], type: "wall" }));
     }),
     ...objects
       .map((o, index) => ({ ...o, index }))
-      .filter((o) => o.type === 'mirror')
-      .map((o) => ({ ...segment(o), index: o.index, type: 'mirror' })),
+      .filter((o) => o.type === "mirror")
+      .map((o) => ({ ...segment(o), index: o.index, type: "mirror" })),
   ];
   const append = (q) => {
     const len = Math.hypot(q.x - p.x, q.y - p.y);
@@ -117,22 +117,22 @@ function traceSource(source, scene, maxBounces, maxEvents) {
     for (const portal of portals) {
       const t = rayCircle(p, d, portal, portal.radius ?? 16);
       if (t !== null && (!hit || t < hit.t - EPS))
-        hit = { type: 'portal', portal, t, point: add(p, scale(d, t)) };
+        hit = { type: "portal", portal, t, point: add(p, scale(d, t)) };
     }
     for (const target of targets.filter((t) => t.color === source.color)) {
       const t = rayCircle(p, d, target, target.radius);
       if (t !== null && (!hit || t < hit.t - EPS))
-        hit = { type: 'target', target, t, point: add(p, scale(d, t)) };
+        hit = { type: "target", target, t, point: add(p, scale(d, t)) };
     }
-    if (!hit) return finish('escape');
+    if (!hit) return finish("escape");
     append(hit.point);
-    if (hit.type === 'target') return finish('target');
-    if (hit.type === 'wall') return finish('wall');
-    if (hit.type === 'portal') {
+    if (hit.type === "target") return finish("target");
+    if (hit.type === "wall") return finish("wall");
+    if (hit.type === "portal") {
       const entrance = hit.portal,
         exit = portalPartner(entrance, portals);
       if (!accepts(entrance, source.color) || !exit || !accepts(exit, source.color))
-        return finish('portal-blocked');
+        return finish("portal-blocked");
       const out = add(exit, scale(d, (exit.radius ?? 16) + NUDGE));
       teleports.push({
         point: { ...hit.point },
@@ -145,11 +145,11 @@ function traceSource(source, scene, maxBounces, maxEvents) {
         direction: { ...d },
       });
       p = out;
-      if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) return finish('escape');
-      if (walls.some((o) => insideWall(p, o))) return finish('wall');
+      if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) return finish("escape");
+      if (walls.some((o) => insideWall(p, o))) return finish("wall");
       continue;
     }
-    if (bounces >= maxBounces) return finish('limit');
+    if (bounces >= maxBounces) return finish("limit");
     const tangent = unit(sub(hit.b, hit.a)),
       normal = { x: -tangent.y, y: tangent.x },
       outgoing = reflect(d, hit.a, hit.b);
@@ -165,7 +165,7 @@ function traceSource(source, scene, maxBounces, maxEvents) {
     d = outgoing;
     p = add(hit.point, scale(d, NUDGE));
   }
-  return finish('limit');
+  return finish("limit");
 }
 // Interseção fechada: contato e sobreposição também contam como cruzamento.
 export function lightSegmentIntersection(a, b, c, d) {
@@ -271,7 +271,7 @@ function resolveLightRays(rays, { existing = new Set(), previousCollisions = [] 
       a.distances[0] + a.distances[1] - b.distances[0] - b.distances[1],
   );
   const stops = rays.map((r) => r.totalDistance),
-    stopped = rays.map((r) => r.status === 'collision'),
+    stopped = rays.map((r) => r.status === "collision"),
     collisions = [...previousCollisions];
   for (const c of candidates) {
     const [i, j] = c.rayIndices;
@@ -296,16 +296,16 @@ function resolveLightRays(rays, { existing = new Set(), previousCollisions = [] 
     ray.teleports = ray.teleports.filter((h) => h.distance < stop - CONTACT);
     ray.bounces = ray.reflections.length;
     ray.totalDistance = stop;
-    ray.status = 'collision';
+    ray.status = "collision";
   });
   return {
     rays,
     collisions,
     status: collisions.length
-      ? 'collision'
-      : rays.length && rays.every((r) => r.status === 'target')
-        ? 'target'
-        : 'miss',
+      ? "collision"
+      : rays.length && rays.every((r) => r.status === "target")
+        ? "target"
+        : "miss",
     totalDistance: Math.max(
       0,
       ...rays.map((r) => r.totalDistance),
@@ -358,7 +358,7 @@ export function traceLightAttempt(
   return {
     ...world,
     outcome: world.status,
-    status: complete ? world.status : 'pending',
+    status: complete ? world.status : "pending",
     complete,
     firedSourceIndices,
     requiredSourceCount: scene.sources.length,

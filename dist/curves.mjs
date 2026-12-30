@@ -1,34 +1,34 @@
 // Construção de curvas e cálculo das regiões recortadas em Corte certo.
-import { isFaunaShape, getFaunaGeometry, cutFaunaArea } from './cut-fauna-geometry.mjs';
+import { isFaunaShape, getFaunaGeometry, cutFaunaArea } from "./cut-fauna-geometry.mjs";
 // Referência IA. Curvas como gráficos em uma base ortonormal, sem autointerseções.
-import { polygon, regularPolygon, clipHalfPlane, area, cut, dot } from './math.mjs';
-export const families = ['Reta', 'Parábola', 'Seno', 'Cúbica', 'Cosseno', 'Dupla curva'];
+import { polygon, regularPolygon, clipHalfPlane, area, cut, dot } from "./math.mjs";
+export const families = ["Reta", "Parábola", "Seno", "Cúbica", "Cosseno", "Dupla curva"];
 export const shapes = [
-  'Retângulo',
-  'Quadrado',
-  'Triângulo',
-  'Trapézio',
-  'Paralelogramo',
-  'Losango',
-  'Pentágono',
-  'Hexágono',
-  'Heptágono',
-  'Octógono',
-  'Decágono',
-  'Dodecágono',
-  'Hexágono irregular',
-  'Triângulo largo',
-  'Trapézio estreito',
-  'Pentágono alongado',
-  'Octógono achatado',
+  "Retângulo",
+  "Quadrado",
+  "Triângulo",
+  "Trapézio",
+  "Paralelogramo",
+  "Losango",
+  "Pentágono",
+  "Hexágono",
+  "Heptágono",
+  "Octógono",
+  "Decágono",
+  "Dodecágono",
+  "Hexágono irregular",
+  "Triângulo largo",
+  "Trapézio estreito",
+  "Pentágono alongado",
+  "Octógono achatado",
 ];
 export function shapePolygon(name) {
   if (isFaunaShape(name)) return getFaunaGeometry(name).envelope;
   const variants = {
-    'Triângulo largo': ['Triângulo', 1.35, 0.8],
-    'Trapézio estreito': ['Trapézio', 0.7, 1.2],
-    'Pentágono alongado': ['Pentágono', 0.8, 1.15],
-    'Octógono achatado': ['Octógono', 1.3, 0.7],
+    "Triângulo largo": ["Triângulo", 1.35, 0.8],
+    "Trapézio estreito": ["Trapézio", 0.7, 1.2],
+    "Pentágono alongado": ["Pentágono", 0.8, 1.15],
+    "Octógono achatado": ["Octógono", 1.3, 0.7],
   };
   if (variants[name]) {
     const [base, sx, sy] = variants[name];
@@ -56,7 +56,7 @@ export function shapePolygon(name) {
       [400, 395],
       [180, 230],
     ],
-    'Hexágono irregular': [
+    "Hexágono irregular": [
       [280, 75],
       [505, 90],
       [620, 210],
@@ -66,34 +66,34 @@ export function shapePolygon(name) {
     ],
   };
   if (custom[name]) return custom[name].map(([x, y]) => ({ x, y }));
-  const sides = { 'Heptágono': 7, 'Decágono': 10, 'Dodecágono': 12 };
+  const sides = { "Heptágono": 7, "Decágono": 10, "Dodecágono": 12 };
   return sides[name] ? regularPolygon(sides[name]) : polygon(name);
 }
 export function curveValue(u, family, amplitude = 60, frequency = 1) {
   const z = u / 160;
-  if (family === 'Parábola') return amplitude * z * z;
-  if (family === 'Seno') return amplitude * Math.sin(frequency * Math.PI * z);
-  if (family === 'Cúbica') return amplitude * z * z * z;
-  if (family === 'Cosseno') return amplitude * Math.cos(frequency * Math.PI * z);
-  if (family === 'Dupla curva') return amplitude * (z ** 4 - z * z);
+  if (family === "Parábola") return amplitude * z * z;
+  if (family === "Seno") return amplitude * Math.sin(frequency * Math.PI * z);
+  if (family === "Cúbica") return amplitude * z * z * z;
+  if (family === "Cosseno") return amplitude * Math.cos(frequency * Math.PI * z);
+  if (family === "Dupla curva") return amplitude * (z ** 4 - z * z);
   return 0;
 }
 // Limite superior de |f''|: certifica o erro da interpolação linear por segmento.
 export function secondBound(family, amplitude, frequency, maxU) {
   const a = Math.abs(amplitude);
-  return family === 'Parábola'
+  return family === "Parábola"
     ? (2 * a) / 160 ** 2
-    : family === 'Seno' || family === 'Cosseno'
+    : family === "Seno" || family === "Cosseno"
       ? a * ((frequency * Math.PI) / 160) ** 2
-      : family === 'Cúbica'
+      : family === "Cúbica"
         ? (6 * a * maxU) / 160 ** 3
-        : family === 'Dupla curva'
+        : family === "Dupla curva"
           ? (a * (12 * (maxU / 160) ** 2 + 2)) / 160 ** 2
           : 0;
 }
 function cutSolid(poly, config, step = 1) {
   const {
-    family = 'Reta',
+    family = "Reta",
     angle = 0,
     offset = 0,
     amplitude = 60,
@@ -116,7 +116,7 @@ function cutSolid(poly, config, step = 1) {
     hi = Math.max(...local.map((p) => p.x));
   const value = (u) => offset + curveValue(u, family, amplitude, frequency),
     total = area(poly);
-  if (family === 'Reta') {
+  if (family === "Reta") {
     const c = cut(poly, angle, offset + n.x * (centerX - 400) + n.y * (centerY - 230));
     return {
       ...c,
@@ -126,7 +126,7 @@ function cutSolid(poly, config, step = 1) {
       errorPP: 0,
     };
   }
-  if (!(step > 0 && Number.isFinite(step))) throw Error('Passo inválido');
+  if (!(step > 0 && Number.isFinite(step))) throw Error("Passo inválido");
   const maxU = Math.max(Math.abs(lo), Math.abs(hi)),
     M = secondBound(family, amplitude, frequency, maxU);
   // Escolhe passo suficiente para erro de interpolação de no máximo 0,01 pp.
@@ -226,7 +226,7 @@ function convexParts(poly) {
       found = true;
       break;
     }
-    if (!found) throw Error('Recorte inválido ou autointersectante');
+    if (!found) throw Error("Recorte inválido ou autointersectante");
   }
   if (ps.length === 3) result.push(ps);
   return result;
@@ -241,7 +241,7 @@ export function regionGeometry(poly, holes = []) {
       pieces = pieces.flatMap((p) => subtractConvex(p, convex));
   const totalArea = pieces.reduce((sum, p) => sum + area(p), 0),
     outerArea = area(poly);
-  if (!(totalArea > 1e-7)) throw Error('A figura precisa ter área útil positiva');
+  if (!(totalArea > 1e-7)) throw Error("A figura precisa ter área útil positiva");
   const result = { pieces, totalArea, outerArea, removedArea: outerArea - totalArea };
   if (geometryCache.size > 200) geometryCache.clear();
   geometryCache.set(key, result);
@@ -249,7 +249,7 @@ export function regionGeometry(poly, holes = []) {
 }
 export function basicCutState(level, travel = level.initialTravel ?? 0) {
   const angle =
-    typeof level.basicDirection === 'number'
+    typeof level.basicDirection === "number"
       ? level.basicDirection
       : (level.basicDirection?.angle ?? level.angle);
   const a = (angle * Math.PI) / 180,
@@ -279,7 +279,7 @@ export function curvedCut(poly, config, step = 1) {
       lo = Math.min(...u),
       hi = Math.max(...u);
     const M = secondBound(
-      config.family ?? 'Reta',
+      config.family ?? "Reta",
       config.amplitude ?? 60,
       config.frequency ?? 1,
       Math.max(Math.abs(lo), Math.abs(hi)),

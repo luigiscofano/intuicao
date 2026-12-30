@@ -1,7 +1,4 @@
-import {
-  freezeProgressWrites,
-  RESTORE_REVISION_KEY,
-} from "./progress-write-guard.mjs";
+import { freezeProgressWrites, RESTORE_REVISION_KEY } from "./progress-write-guard.mjs";
 
 export const BACKUP_FORMAT = "intuicao-progress-backup";
 export const MAX_BACKUP_BYTES = 16 * 1024 * 1024;
@@ -44,12 +41,10 @@ export const PROGRESS_KEYS = Object.freeze([
   "intuicao.sintonia.v1",
 ]);
 const bytes = (value) => new TextEncoder().encode(value).byteLength;
-const object = (value) =>
-  value !== null && typeof value === "object" && !Array.isArray(value);
+const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
 function validateTree(value, depth = 0) {
-  if (depth > 80)
-    throw new Error("O arquivo contém dados profundamente aninhados.");
+  if (depth > 80) throw new Error("O arquivo contém dados profundamente aninhados.");
   if (!value || typeof value !== "object") return;
   for (const [key, child] of Object.entries(value)) {
     if (["__proto__", "prototype", "constructor"].includes(key)) {
@@ -65,8 +60,7 @@ function validateRaw(key, raw) {
     throw new Error(`Registro inválido ou muito grande: ${key}.`);
   }
   if (key === "intuicao.advanced-hidden") {
-    if (!["true", "false"].includes(raw))
-      throw new Error("Preferência avançada inválida.");
+    if (!["true", "false"].includes(raw)) throw new Error("Preferência avançada inválida.");
     return;
   }
   let value;
@@ -79,20 +73,12 @@ function validateRaw(key, raw) {
   validateTree(value);
   // Versões de catálogo internas permanecem intactas; os jogos cuidam do legado.
   const supportedVersions = STORAGE_VERSIONS[key];
-  if (
-    supportedVersions &&
-    "version" in value &&
-    !supportedVersions.includes(value.version)
-  ) {
+  if (supportedVersions && "version" in value && !supportedVersions.includes(value.version)) {
     throw new Error(`Versão de armazenamento não suportada: ${key}.`);
   }
 }
 
-export function createProgressBackup(
-  storage,
-  date = new Date(),
-  includeAbsent = false,
-) {
+export function createProgressBackup(storage, date = new Date(), includeAbsent = false) {
   const records = PROGRESS_KEYS.flatMap((key) => {
     const raw = storage.getItem(key);
     return raw === null && !includeAbsent ? [] : [{ key, raw }];
@@ -121,9 +107,7 @@ export function parseProgressBackup(text) {
     backup.version !== 1 ||
     !Array.isArray(backup.records)
   ) {
-    throw new Error(
-      "Este arquivo não é um backup de progresso compatível do Intuição.",
-    );
+    throw new Error("Este arquivo não é um backup de progresso compatível do Intuição.");
   }
   if (!backup.records.length || backup.records.length > PROGRESS_KEYS.length) {
     throw new Error("O backup está vazio ou contém registros demais.");
@@ -131,11 +115,7 @@ export function parseProgressBackup(text) {
   validateTree(backup);
   const seen = new Set();
   for (const record of backup.records) {
-    if (
-      !object(record) ||
-      !PROGRESS_KEYS.includes(record.key) ||
-      seen.has(record.key)
-    ) {
+    if (!object(record) || !PROGRESS_KEYS.includes(record.key) || seen.has(record.key)) {
       throw new Error("O backup contém uma chave desconhecida ou repetida.");
     }
     seen.add(record.key);
@@ -174,9 +154,7 @@ export function applyProgressRestore(backup, preview, storage) {
     JSON.stringify(current) !== JSON.stringify(preview) ||
     JSON.stringify(current.baseline) !== JSON.stringify(preview.baseline)
   ) {
-    throw new Error(
-      "O progresso mudou desde a prévia. Abra uma nova prévia antes de restaurar.",
-    );
+    throw new Error("O progresso mudou desde a prévia. Abra uma nova prévia antes de restaurar.");
   }
   const recovery = createProgressBackup(storage, new Date(), true);
   // Só alteramos dados quando a cópia anterior também pode ser restaurada.
@@ -184,10 +162,7 @@ export function applyProgressRestore(backup, preview, storage) {
   const changed = current.filter((record) => record.action !== "igual");
   if (!changed.length) return { changed: 0, recovery };
   // A revisão bloqueia qualquer aba carregada antes desta transação.
-  storage.setItem(
-    RESTORE_REVISION_KEY,
-    `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-  );
+  storage.setItem(RESTORE_REVISION_KEY, `${Date.now()}-${Math.random().toString(36).slice(2)}`);
   freezeProgressWrites();
   const written = [];
   try {

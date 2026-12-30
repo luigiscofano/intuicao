@@ -1,5 +1,18 @@
 # Ferramentas de documentação
 
+## Formatação segura do JavaScript e CSS
+
+```bash
+npm ci --ignore-scripts
+npm run check:code
+npm run format:code
+python3 scripts/pages/cache_manifest.py
+npm run compare:code -- <commit-base>
+```
+
+A ferramenta [code-quality.mjs](code-quality.mjs) usa Prettier com formatação de linguagens embutidas desligada, e PostCSS conservador quando alterar uma representação de CSS mudaria os seletores ou os valores. [code-equivalence.mjs](code-equivalence.mjs) checa a árvore JavaScript, os fragmentos exatos de templates, a cascata CSS e os valores. O comparador por commit é destinado apenas a PRs que prometem preservar o comportamento, não a novas funcionalidades. [code-scope.json](code-scope.json) delimita dados gerados, contratos históricos e markup manual.
+
+
 ## Verificar links locais
 
 <details>

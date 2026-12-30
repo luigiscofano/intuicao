@@ -22,9 +22,9 @@ export function bindMiddleConfirm(board, { enabled = () => true, onConfirm } = {
     el?.addEventListener?.(type, fn);
     removers.push(() => el?.removeEventListener?.(type, fn));
   }
-  listen(board, 'pointerdown', (e) => {
+  listen(board, "pointerdown", (e) => {
     cancel();
-    if (e.button !== 1 || (e.pointerType && e.pointerType !== 'mouse') || !allowed(e)) return;
+    if (e.button !== 1 || (e.pointerType && e.pointerType !== "mouse") || !allowed(e)) return;
     consume(e);
     if (e.buttons !== undefined && e.buttons !== 4) return;
     press = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -33,17 +33,17 @@ export function bindMiddleConfirm(board, { enabled = () => true, onConfirm } = {
     } catch {}
   });
   // Mouse default autoscroll is associated with mousedown in some browsers.
-  listen(board, 'mousedown', (e) => {
+  listen(board, "mousedown", (e) => {
     if (e.button === 1 && allowed(e)) consume(e);
   });
-  listen(board, 'pointermove', (e) => {
+  listen(board, "pointermove", (e) => {
     if (
       press &&
       (e.pointerId !== press.id || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 7)
     )
       cancel();
   });
-  listen(board, 'pointerup', (e) => {
+  listen(board, "pointerup", (e) => {
     if (e.button !== 1) return;
     const previous = press;
     cancel();
@@ -60,15 +60,15 @@ export function bindMiddleConfirm(board, { enabled = () => true, onConfirm } = {
     )
       onConfirm?.();
   });
-  listen(board, 'auxclick', (e) => {
+  listen(board, "auxclick", (e) => {
     if (e.button === 1 && allowed(e)) consume(e);
   });
-  listen(board, 'pointercancel', cancel);
-  listen(board, 'lostpointercapture', cancel);
-  listen(board, 'keydown', (e) => {
-    if (e.key === 'Escape') cancel();
+  listen(board, "pointercancel", cancel);
+  listen(board, "lostpointercapture", cancel);
+  listen(board, "keydown", (e) => {
+    if (e.key === "Escape") cancel();
   });
-  listen(win, 'blur', cancel);
+  listen(win, "blur", cancel);
   return {
     cancel,
     destroy() {

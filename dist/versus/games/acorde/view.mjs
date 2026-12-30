@@ -2,12 +2,7 @@ import { getAcordeMap } from "./maps.mjs";
 import { gamePlayerName, playerAvatar } from "../../player-identities.mjs";
 const playerName = (player) => gamePlayerName("acorde", player);
 import { SYMBOLS, getActiveAxis, getLegalMoves, getScores } from "./engine.mjs";
-import {
-  actionAttributes,
-  coordinate,
-  escapeHTML,
-  playerMark,
-} from "../../shared/markup.mjs";
+import { actionAttributes, coordinate, escapeHTML, playerMark } from "../../shared/markup.mjs";
 
 const SYMBOL_NAMES = Object.freeze({
   folha: "folha",
@@ -92,12 +87,19 @@ function collectionPanel(state, player, previewState) {
 function compactCollections(state, preview) {
   const scores = getScores(state);
   return `<table class="acorde-compact-collections" aria-label="Coleções e pares dos jogadores">
-    <thead><tr><th scope="col">Pares</th>${SYMBOLS.map(symbol => `<th scope="col">${SYMBOL_NAMES[symbol]}</th>`).join("")}</tr></thead>
-    <tbody>${[0, 1].map(player => `<tr class="acorde-collection--${player}"><th scope="row" aria-label="${playerName(player)}: ${scores[player]} de 3 pares">J${player + 1} · ${scores[player]}/3</th>${SYMBOLS.map(symbol => {
-      const count = state.collections[player][symbol];
-      const projected = preview?.collections[player][symbol] ?? count;
-      return `<td>${count}${projected !== count ? `<span class="acorde-count-preview">→${projected}</span>` : ""}</td>`;
-    }).join("")}</tr>`).join("")}</tbody>
+    <thead><tr><th scope="col">Pares</th>${SYMBOLS.map((symbol) => `<th scope="col">${SYMBOL_NAMES[symbol]}</th>`).join("")}</tr></thead>
+    <tbody>${[0, 1]
+      .map(
+        (player) =>
+          `<tr class="acorde-collection--${player}"><th scope="row" aria-label="${playerName(player)}: ${scores[player]} de 3 pares">J${player + 1} · ${scores[player]}/3</th>${SYMBOLS.map(
+            (symbol) => {
+              const count = state.collections[player][symbol];
+              const projected = preview?.collections[player][symbol] ?? count;
+              return `<td>${count}${projected !== count ? `<span class="acorde-count-preview">→${projected}</span>` : ""}</td>`;
+            },
+          ).join("")}</tr>`,
+      )
+      .join("")}</tbody>
     <caption>2 sinos iguais = 1 par · vença com 3 pares diferentes</caption>
   </table>`;
 }
@@ -111,9 +113,11 @@ function renderCell(state, cell, legalCells, pendingMove, disabled, nextAxis) {
       : cell % getAcordeMap(state).cols === active.index;
   const selected = pendingMove?.type === "collect" && pendingMove.cell === cell;
   const map = getAcordeMap(state);
-  const onNextAxis = nextAxis && (nextAxis.kind === "row"
-    ? Math.floor(cell / map.cols) === nextAxis.index
-    : cell % map.cols === nextAxis.index);
+  const onNextAxis =
+    nextAxis &&
+    (nextAxis.kind === "row"
+      ? Math.floor(cell / map.cols) === nextAxis.index
+      : cell % map.cols === nextAxis.index);
   const classes = [
     "acorde-cell",
     onNextAxis ? `acorde-cell--next-${nextAxis.kind}` : "",
@@ -142,24 +146,18 @@ export function renderBoard(state, context = {}) {
   const map = getAcordeMap(state);
   const legalMoves = context.legalMoves ?? getLegalMoves(state);
   const legalCells = new Set(
-    legalMoves
-      .filter((move) => move.type === "collect")
-      .map((move) => move.cell),
+    legalMoves.filter((move) => move.type === "collect").map((move) => move.cell),
   );
   const pendingMove = context.pendingMove ?? null;
   const preview = context.previewState ?? null;
   // A prévia não muda os destinos válidos do turno atual.
-  const nextAxis = pendingMove?.type === "collect" && preview && !preview.result
-    ? getActiveAxis(preview)
-    : null;
+  const nextAxis =
+    pendingMove?.type === "collect" && preview && !preview.result ? getActiveAxis(preview) : null;
   const disabled = Boolean(context.disabled || state.result);
   const columns =
     '<span class="acorde-axis-corner" aria-hidden="true"></span>' +
     Array.from({ length: map.cols }, (_, column) => String.fromCharCode(65 + column))
-      .map(
-        (label) =>
-          `<span class="acorde-column-label" aria-hidden="true">${label}</span>`,
-      )
+      .map((label) => `<span class="acorde-column-label" aria-hidden="true">${label}</span>`)
       .join("");
   const rows = Array.from({ length: map.rows }, (_, row) => {
     const initialTrolley = row === 1 && state.cursor === null;
@@ -205,12 +203,10 @@ export function renderBoard(state, context = {}) {
 
 export function interact(state, selection, action) {
   if (!action || state.result) return { selection: null, move: null };
-  const move =
-    action.type === "cell" ? { type: "collect", cell: action.cell } : action;
+  const move = action.type === "cell" ? { type: "collect", cell: action.cell } : action;
   const legal = getLegalMoves(state).find(
     (candidate) =>
-      candidate.type === move.type &&
-      (candidate.type === "pass" || candidate.cell === move.cell),
+      candidate.type === move.type && (candidate.type === "pass" || candidate.cell === move.cell),
   );
   return { selection: null, move: legal ?? null };
 }
@@ -258,5 +254,5 @@ export function renderResult(state) {
 
 /** A miniatura reutiliza os quatro desenhos do instrumento, na distribuição real. */
 export function mapPreview(map) {
-  return `<svg viewBox="0 0 ${map.cols * 100} ${map.rows * 100}" aria-hidden="true" focusable="false">${map.board.map((symbol, cell) => `<g transform="translate(${cell % map.cols * 100} ${Math.floor(cell / map.cols) * 100})"><rect x="3" y="3" width="94" height="94" rx="5" fill="#f7f3e8" stroke="#c6c6b2"/><g style="color:${({ folha: '#356a4d', gota: '#315c7b', onda: '#506a94', sol: '#b38628' })[symbol]}">${symbolDrawing(symbol)}</g></g>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 ${map.cols * 100} ${map.rows * 100}" aria-hidden="true" focusable="false">${map.board.map((symbol, cell) => `<g transform="translate(${(cell % map.cols) * 100} ${Math.floor(cell / map.cols) * 100})"><rect x="3" y="3" width="94" height="94" rx="5" fill="#f7f3e8" stroke="#c6c6b2"/><g style="color:${{ folha: "#356a4d", gota: "#315c7b", onda: "#506a94", sol: "#b38628" }[symbol]}">${symbolDrawing(symbol)}</g></g>`).join("")}</svg>`;
 }

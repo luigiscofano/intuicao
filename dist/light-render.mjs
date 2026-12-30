@@ -1,8 +1,8 @@
 // Construção dos elementos SVG que representam os raios de luz.
 // Desenho puro: permite testar ausência de spoilers e chegada de cada normal sem DOM.
 export function lightRaysSVG(ray, visible) {
-  const points = (p) => p.map((v) => `${v.x},${v.y}`).join(' ');
-  let svg = '',
+  const points = (p) => p.map((v) => `${v.x},${v.y}`).join(" ");
+  let svg = "",
     travelled = visible
       .slice(1)
       .reduce((sum, b, i) => sum + Math.hypot(b.x - visible[i].x, b.y - visible[i].y), 0);

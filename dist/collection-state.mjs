@@ -1,4 +1,4 @@
-import { writeProgress } from './progress-write-guard.mjs';
+import { writeProgress } from "./progress-write-guard.mjs";
 // Histórico de alterações, progresso persistente e registro de eventos da coleção.
 // Histórico independente da interface: cada transação inclui valores, lápis e marcas.
 export function createHistory(initial) {
@@ -35,7 +35,7 @@ export function dailyIndex(game, date, count) {
 }
 export function loadCollection(store = globalThis.localStorage) {
   try {
-    const x = JSON.parse(store?.getItem('intuicao.collection.v1') || 'null');
+    const x = JSON.parse(store?.getItem("intuicao.collection.v1") || "null");
     return x?.version === 1 && x.sessions && Array.isArray(x.completed)
       ? x
       : { version: 1, sessions: {}, completed: [], events: [] };
@@ -45,7 +45,7 @@ export function loadCollection(store = globalThis.localStorage) {
 }
 export function saveCollection(data, store = globalThis.localStorage) {
   try {
-    writeProgress(store, 'intuicao.collection.v1', JSON.stringify(data));
+    writeProgress(store, "intuicao.collection.v1", JSON.stringify(data));
     return true;
   } catch {
     return false;

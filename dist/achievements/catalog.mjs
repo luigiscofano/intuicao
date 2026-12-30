@@ -10,15 +10,8 @@ export const ACTION_MISSIONS = Object.freeze([
   ...APPROVED_MISSIONS,
 ]);
 
-export const MISSION_CATALOG = Object.freeze([
-  ...CAMPAIGN_MISSIONS,
-  ...ACTION_MISSIONS,
-]);
+export const MISSION_CATALOG = Object.freeze([...CAMPAIGN_MISSIONS, ...ACTION_MISSIONS]);
 
-export const MISSION_BY_ID = new Map(
-  MISSION_CATALOG.map((mission) => [mission.id, mission]),
-);
+export const MISSION_BY_ID = new Map(MISSION_CATALOG.map((mission) => [mission.id, mission]));
 
-export const ACTION_MISSION_IDS = new Set(
-  ACTION_MISSIONS.map((mission) => mission.id),
-);
+export const ACTION_MISSION_IDS = new Set(ACTION_MISSIONS.map((mission) => mission.id));

@@ -34,14 +34,10 @@ export function restoreSession(engine, record) {
 }
 
 export function applySessionMove(engine, session, move) {
-  if (session.cursor >= MAX_ACTIONS)
-    throw new Error("Limite de histórico excedido.");
+  if (session.cursor >= MAX_ACTIONS) throw new Error("Limite de histórico excedido.");
   const next = engine.applyMove(currentState(session), move);
   return {
-    actions: [
-      ...session.actions.slice(0, session.cursor),
-      structuredClone(move),
-    ],
+    actions: [...session.actions.slice(0, session.cursor), structuredClone(move)],
     states: [...session.states.slice(0, session.cursor + 1), next],
     cursor: session.cursor + 1,
   };

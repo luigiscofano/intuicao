@@ -2,6 +2,20 @@
 
 [Como medimos a primeira jogada](PRIMEIRA-JOGADA.md) · Medição automática e protocolo de usabilidade.
 
+## Refatorações que preservam o comportamento
+
+A manutenção interna vai além de minificar arquivos: mantém construções legíveis, nomes compreensíveis e comentários em português para decisões relevantes. O padrão da formatação é de dois espaços, largura recomendada de 100 colunas, sem modificar os textos dos templates HTML. As linhas de dados, textos editoriais longos, caminhos SVG e expressões de markup com requisitos históricos podem exceder a largura.
+
+O [escopo explícito](../../scripts/code-scope.json) contém 37 arquivos de dados gerados/certificados e inventário offline e 49 arquivos com comparações históricas textuais que permanecem fora da formatação automática. Não foi feita exceção ou retirada de testes para aceitar a revisão. Cinco módulos de interface possuem formatação manual de markup, validada por análise sintática; os literais continuam iguais mesmo quando uma linha enorme vira várias strings concatenadas. Os recursos visuais, HTML inicial, dados certificados e arquivos legados documentais ficam intactos.
+
+- `npm ci --ignore-scripts`: instala apenas ferramentas de desenvolvimento fixadas pelo lockfile, não dependências de produção.
+- `npm run check:code` e `npm run format:code`: conferem e padronizam os arquivos do escopo. O comando de escrita recusa qualquer transformação que o comparador não prove equivalente.
+- `npm run compare:code -- <commit-base>`: para uma refatoração sem produto novo, compara os arquivos de produção alterados com a base e rejeita mudanças fora de escopo (incluindo dados e imagens). A árvore JavaScript mantém a ordem, a estrutura e os valores das expressões; templates vinculados preservam `raw` e `cooked`, e a comparação CSS preserva seletores, propriedades, valores e ordem das regras.
+- `python3 scripts/pages/cache_manifest.py`: gera somente o inventário/versão do cache offline a partir dos arquivos públicos reais. Use `--check` para verificar.
+
+A comparação estática atua como proteção adicional, não substitui os testes unitários, as verificações históricas, a matriz de navegador, a conferência do cache/PWA nem uma auditoria manual de usabilidade. A CI de qualidade roda a comparação por commit somente em PRs de alteração interna marcados `[preservar-runtime]`.
+
+
 ## Atualização da preparação de publicação — 01/11/2026
 
 <details>

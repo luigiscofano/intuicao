@@ -7,18 +7,12 @@ import {
   playerMark,
   playerName,
 } from "../../shared/markup.mjs";
-import {
-  CORNER_COLORS,
-  getLegalMoves,
-  getScores,
-  getSeals,
-} from "./engine.mjs";
+import { CORNER_COLORS, getLegalMoves, getScores, getSeals } from "./engine.mjs";
 
 const orientationNames = ["cima", "direita", "baixo", "esquerda"];
 const orientationArrows = ["↑", "→", "↓", "←"];
 const coord = (cell, state) => coordinate(cell, getMosaicoMap(state).cols);
-const validOrientation = (value) =>
-  Number.isInteger(value) && value >= 0 && value < 4;
+const validOrientation = (value) => Number.isInteger(value) && value >= 0 && value < 4;
 
 function tileArtwork(orientation) {
   const paths = [
@@ -50,9 +44,7 @@ function tileArtwork(orientation) {
 export function selectionForMove(state, move) {
   if (move?.type !== "place") return null;
   const legal = getLegalMoves(state).find(
-    (candidate) =>
-      candidate.cell === move.cell &&
-      candidate.orientation === move.orientation,
+    (candidate) => candidate.cell === move.cell && candidate.orientation === move.orientation,
   );
   return legal ? { cell: legal.cell, orientation: legal.orientation } : null;
 }
@@ -60,9 +52,7 @@ export function selectionForMove(state, move) {
 export function interact(state, selection, action) {
   if (state.result) return { selection, move: null };
   if (action?.type === "reset") return { selection: null, move: null };
-  const orientation = validOrientation(selection?.orientation)
-    ? selection.orientation
-    : 0;
+  const orientation = validOrientation(selection?.orientation) ? selection.orientation : 0;
   let nextSelection;
   if (action?.type === "orientation" && validOrientation(action.orientation)) {
     nextSelection = {
@@ -115,17 +105,14 @@ export function renderBoard(state, context = {}) {
     })
     .join("");
   // Realça a junção da jogada efetiva, sem repetir a animação durante prévias.
-  const recentSealIds = new Set((state.lastMove?.completed ?? [])
-    .filter(({ owner }) => owner >= 0).map(({ index }) => index));
+  const recentSealIds = new Set(
+    (state.lastMove?.completed ?? []).filter(({ owner }) => owner >= 0).map(({ index }) => index),
+  );
   const sealsMarkup = seals
     .map((seal) => {
       const newlyCompleted = seal.complete && !beforeSeals[seal.index].complete;
-      const symbol = !seal.complete
-        ? "·"
-        : seal.owner === -1
-          ? "–"
-          : playerMark(seal.owner);
-      return `<span class="mosaico-seal${seal.complete ? " mosaico-seal-complete" : ""}${newlyCompleted ? " mosaico-new-seal" : ""}${!pendingMove && recentSealIds.has(seal.index) ? " mosaico-last-score" : ""}" data-owner="${seal.owner ?? "none"}" style="left:${(seal.column + 1) * 100 / map.cols}%;top:${(seal.row + 1) * 100 / map.rows}%" role="img" aria-label="${escapeHTML(sealLabel(seal, state))}">${symbol}</span>`;
+      const symbol = !seal.complete ? "·" : seal.owner === -1 ? "–" : playerMark(seal.owner);
+      return `<span class="mosaico-seal${seal.complete ? " mosaico-seal-complete" : ""}${newlyCompleted ? " mosaico-new-seal" : ""}${!pendingMove && recentSealIds.has(seal.index) ? " mosaico-last-score" : ""}" data-owner="${seal.owner ?? "none"}" style="left:${((seal.column + 1) * 100) / map.cols}%;top:${((seal.row + 1) * 100) / map.rows}%" role="img" aria-label="${escapeHTML(sealLabel(seal, state))}">${symbol}</span>`;
     })
     .join("");
   return `<div class="mosaico-layout" style="--mosaico-columns:${map.cols};--mosaico-rows:${map.rows}">
@@ -133,12 +120,22 @@ export function renderBoard(state, context = {}) {
       ${orientationNames.map((name, index) => `<button type="button" class="mosaico-orientation${orientation === index ? " mosaico-orientation-selected" : ""}" ${actionAttributes({ type: "orientation", orientation: index })} aria-pressed="${orientation === index}" aria-label="Verdes para ${name}" ${disabled || state.result ? "disabled" : ""}>${tileArtwork(index)}<span>${orientationArrows[index]} ${name}</span></button>`).join("")}
     </div>
     <div class="mosaico-board-wrap">
-      <div class="mosaico-column-labels" aria-hidden="true">${Array.from({ length: map.cols }, (_, col) => String.fromCharCode(65 + col)).map((letter) => `<span>${letter}</span>`).join("")}</div>
-      <div class="mosaico-row-labels" aria-hidden="true">${Array.from({ length: map.rows }, (_, row) => row + 1).map((row) => `<span>${row}</span>`).join("")}</div>
+      <div class="mosaico-column-labels" aria-hidden="true">${Array.from(
+        { length: map.cols },
+        (_, col) => String.fromCharCode(65 + col),
+      )
+        .map((letter) => `<span>${letter}</span>`)
+        .join("")}</div>
+      <div class="mosaico-row-labels" aria-hidden="true">${Array.from(
+        { length: map.rows },
+        (_, row) => row + 1,
+      )
+        .map((row) => `<span>${row}</span>`)
+        .join("")}</div>
       <div class="mosaico-board"><div class="mosaico-grid">${cells}</div><div class="mosaico-seals">${sealsMarkup}</div></div>
     </div>
     <p class="mosaico-instruction">${state.result ? "O painel está concluído." : pendingMove ? `Prévia em ${coord(pendingMove.cell, state)}. Escolha outra orientação ou toque novamente na casa para colocar.` : "Escolha uma orientação e uma casa vazia. Toque novamente na casa para colocar."}</p>
-    <div class="mosaico-tools"><span>Reserva comum: <strong>${state.tiles.filter(tile => tile === null).length}</strong> ${state.tiles.filter(tile => tile === null).length === 1 ? "azulejo" : "azulejos"}</span></div>
+    <div class="mosaico-tools"><span>Reserva comum: <strong>${state.tiles.filter((tile) => tile === null).length}</strong> ${state.tiles.filter((tile) => tile === null).length === 1 ? "azulejo" : "azulejos"}</span></div>
     <div class="mosaico-key"><span>● Verde</span><span>◆ Âmbar</span><span>3 a 1 ou 4 a 0: 1 selo</span><span>2 a 2: sem assinatura</span></div>
   </div>`;
 }
@@ -152,9 +149,7 @@ export function describeMove(state, move, nextState) {
       (player) =>
         `${after[player] - before[player]} ${after[player] - before[player] === 1 ? "selo" : "selos"} para ${playerName(player)}`,
     );
-  const ties = nextState.lastMove.completed.filter(
-    ({ owner }) => owner === -1,
-  ).length;
+  const ties = nextState.lastMove.completed.filter(({ owner }) => owner === -1).length;
   const effects = gains.length
     ? `Assina ${gains.join(" e ")}.`
     : "Nenhum ponto novo para as oficinas.";
@@ -175,9 +170,12 @@ export function renderResult(state) {
 
 /** O painel mostra precisamente as casas já ocupadas e as ainda disponíveis. */
 export function mapPreview(map) {
-  const preset = new Map(map.initialTiles.map(tile => [tile.cell, tile.orientation]));
-  return `<svg viewBox="0 0 ${map.cols * 20} ${map.rows * 20}" aria-hidden="true" focusable="false">${Array.from({ length: map.rows * map.cols }, (_, cell) => {
-    const orientation = preset.get(cell);
-    return `<g transform="translate(${cell % map.cols * 20} ${Math.floor(cell / map.cols) * 20})"><rect x="1" y="1" width="18" height="18" rx="1" fill="#f7f3e8" stroke="#c6c6b2"/>${orientation === undefined ? '' : CORNER_COLORS[orientation].map((color, corner) => `<path d="${['M2 2H9L2 9Z','M18 2V9L11 2Z','M18 18H11L18 11Z','M2 18V11L9 18Z'][corner]}" fill="${color === 0 ? '#356a4d' : '#c59b37'}"/>`).join('')}</g>`;
-  }).join('')}</svg>`;
+  const preset = new Map(map.initialTiles.map((tile) => [tile.cell, tile.orientation]));
+  return `<svg viewBox="0 0 ${map.cols * 20} ${map.rows * 20}" aria-hidden="true" focusable="false">${Array.from(
+    { length: map.rows * map.cols },
+    (_, cell) => {
+      const orientation = preset.get(cell);
+      return `<g transform="translate(${(cell % map.cols) * 20} ${Math.floor(cell / map.cols) * 20})"><rect x="1" y="1" width="18" height="18" rx="1" fill="#f7f3e8" stroke="#c6c6b2"/>${orientation === undefined ? "" : CORNER_COLORS[orientation].map((color, corner) => `<path d="${["M2 2H9L2 9Z", "M18 2V9L11 2Z", "M18 18H11L18 11Z", "M2 18V11L9 18Z"][corner]}" fill="${color === 0 ? "#356a4d" : "#c59b37"}"/>`).join("")}</g>`;
+    },
+  ).join("")}</svg>`;
 }

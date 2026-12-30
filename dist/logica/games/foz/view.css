@@ -4,7 +4,6 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-
 .foz-svg {
   display: block;
   max-width: 710px;
@@ -13,24 +12,19 @@
   background: #FFFAF0;
   border-radius: 12px;
 }
-
 .foz-board--wide .foz-svg {
   min-width: 460px;
 }
-
 .foz-board [data-cell]:not([aria-disabled="true"]) {
   cursor: pointer;
 }
-
 .foz-board [data-cell]:focus-visible {
   outline: none;
 }
-
 .foz-board [data-cell]:focus-visible .foz-focus {
   stroke: #30412F;
   stroke-width: 3;
 }
-
 .foz-board [data-cell]:hover:not([aria-disabled="true"]) .foz-focus {
   stroke: #73965E;
   stroke-width: 2;

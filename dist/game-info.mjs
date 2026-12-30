@@ -48,8 +48,7 @@ export function initGameInfo(doc = document) {
     tip.hidden = true;
   };
   const dwell = createInfoDwell((anchor) => {
-    if (!anchor.isConnected || dialog.open || doc.querySelector("dialog[open]"))
-      return;
+    if (!anchor.isConnected || dialog.open || doc.querySelector("dialog[open]")) return;
     const info = GAME_INFO[anchor.dataset.infoGame];
     if (!info) return;
     const strong = doc.createElement("strong");
@@ -151,13 +150,17 @@ export function initGameInfo(doc = document) {
       "#selection-title,#game-title,#collection-title,#c-title,#s-selection-title,#s-title,#r-selection-title,#r-title,#o-selection-title,#o-title,#b-selection-title,#b-title,#ce-selection-title,#ce-title,#lg-selection-title,#lg-title,#tr-selection-title,#tr-title",
     )) {
       // A mesa já identifica o jogo no cabeçalho; conserva o mesmo ícone informativo ali.
-      const target = h.closest(".approved-game-section")?.querySelector(".approved-heading-actions") || h;
+      const target =
+        h.closest(".approved-game-section")?.querySelector(".approved-heading-actions") || h;
       let b = target.querySelector(".game-info-trigger");
       if (b?.dataset.infoGame === game) continue;
       b?.remove();
       b = h.querySelector(".game-info-trigger");
       if (b?.dataset.infoGame === game) target.append(b);
-      else { b?.remove(); target.append(makeTrigger(game)); }
+      else {
+        b?.remove();
+        target.append(makeTrigger(game));
+      }
     }
   };
   syncTitles();
@@ -195,8 +198,7 @@ export function initGameInfo(doc = document) {
   }).observe(nav);
   doc.addEventListener("pointerover", (event) => {
     const b = triggerFor(event.target);
-    if (b && event.pointerType !== "touch" && !b.contains(event.relatedTarget))
-      dwell.start(b);
+    if (b && event.pointerType !== "touch" && !b.contains(event.relatedTarget)) dwell.start(b);
   });
   doc.addEventListener("pointerout", (event) => {
     const b = triggerFor(event.target);
@@ -268,12 +270,7 @@ export function initGameInfo(doc = document) {
   });
   const outside = (e) => {
     const r = dialog.getBoundingClientRect();
-    return (
-      e.clientX < r.left ||
-      e.clientX > r.right ||
-      e.clientY < r.top ||
-      e.clientY > r.bottom
-    );
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
   dialog.addEventListener("pointerdown", (e) => {
     pointerOutside = e.target === dialog && outside(e);
@@ -293,10 +290,7 @@ export function initGameInfo(doc = document) {
     const focusables = [...dialog.querySelectorAll('button,[tabindex="0"]')],
       first = focusables[0],
       last = focusables.at(-1);
-    if (
-      e.shiftKey &&
-      (doc.activeElement === first || doc.activeElement === title)
-    ) {
+    if (e.shiftKey && (doc.activeElement === first || doc.activeElement === title)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && doc.activeElement === last) {
@@ -306,4 +300,3 @@ export function initGameInfo(doc = document) {
   });
 }
 if (typeof document !== "undefined") initGameInfo();
-

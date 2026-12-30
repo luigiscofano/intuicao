@@ -16,8 +16,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "V", "H", "H", "V", "V", "H", "H"],
     "version": 1,
     "name": "Vereda 3×3",
-    "description": "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 9, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 2.33},
+    "description":
+      "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 9,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 2.33,
+    },
   },
   {
     "id": "D-3x3-2",
@@ -26,8 +35,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "V", "H", "H", "V", "V", "V", "H"],
     "version": 1,
     "name": "Travessia 3×3",
-    "description": "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 6, "initialChoices": 9, "perfectPlies": 9, "branchPositions": 4, "forcedPositions": 5, "meanChoices": 2.22},
+    "description":
+      "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 6,
+      "initialChoices": 9,
+      "perfectPlies": 9,
+      "branchPositions": 4,
+      "forcedPositions": 5,
+      "meanChoices": 2.22,
+    },
   },
   {
     "id": "D-3x3-3",
@@ -36,8 +54,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "V", "V", "H", "H", "H", "V", "H"],
     "version": 1,
     "name": "Encontro 3×3",
-    "description": "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 6, "initialChoices": 9, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 2.33},
+    "description":
+      "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 6,
+      "initialChoices": 9,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 2.33,
+    },
   },
   {
     "id": "D-3x3-4",
@@ -46,8 +73,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "H", "H", "V", "H", "H", "H", "V"],
     "version": 1,
     "name": "Curva 3×3",
-    "description": "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 9, "perfectPlies": 7, "branchPositions": 4, "forcedPositions": 3, "meanChoices": 2.57},
+    "description":
+      "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 9,
+      "perfectPlies": 7,
+      "branchPositions": 4,
+      "forcedPositions": 3,
+      "meanChoices": 2.57,
+    },
   },
   {
     "id": "D-3x3-5",
@@ -56,8 +92,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "H", "H", "V", "V", "V", "H", "V"],
     "version": 1,
     "name": "Riacho 3×3",
-    "description": "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 6, "initialChoices": 9, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 2.33},
+    "description":
+      "3 linhas e 3 colunas: 6 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 6,
+      "initialChoices": 9,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 2.33,
+    },
   },
   {
     "id": "D-3x3-6",
@@ -66,8 +111,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "V", "H", "V", "H", "H", "H", "V"],
     "version": 1,
     "name": "Retorno 3×3",
-    "description": "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 9, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 2.33},
+    "description":
+      "3 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 9,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 2.33,
+    },
   },
   {
     "id": "D-3x4-1",
@@ -76,8 +130,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "V", "V", "H", "V", "V", "H", "V", "V", "H", "V"],
     "version": 1,
     "name": "Vereda 3×4",
-    "description": "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 12, "perfectPlies": 11, "branchPositions": 8, "forcedPositions": 3, "meanChoices": 2.82},
+    "description":
+      "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 12,
+      "perfectPlies": 11,
+      "branchPositions": 8,
+      "forcedPositions": 3,
+      "meanChoices": 2.82,
+    },
   },
   {
     "id": "D-3x4-2",
@@ -86,8 +149,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "V", "H", "H", "V", "H", "H", "H", "H", "H", "V", "V"],
     "version": 1,
     "name": "Travessia 3×4",
-    "description": "3 linhas e 4 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 12, "perfectPlies": 12, "branchPositions": 6, "forcedPositions": 6, "meanChoices": 2.5},
+    "description":
+      "3 linhas e 4 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 12,
+      "perfectPlies": 12,
+      "branchPositions": 6,
+      "forcedPositions": 6,
+      "meanChoices": 2.5,
+    },
   },
   {
     "id": "D-3x4-3",
@@ -96,8 +168,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "V", "V", "H", "V", "V", "V", "V", "V", "H", "H"],
     "version": 1,
     "name": "Encontro 3×4",
-    "description": "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 12, "perfectPlies": 11, "branchPositions": 6, "forcedPositions": 5, "meanChoices": 2.64},
+    "description":
+      "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 12,
+      "perfectPlies": 11,
+      "branchPositions": 6,
+      "forcedPositions": 5,
+      "meanChoices": 2.64,
+    },
   },
   {
     "id": "D-3x4-4",
@@ -106,8 +187,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "H", "V", "H", "V", "V", "H", "V", "H", "H", "V"],
     "version": 1,
     "name": "Curva 3×4",
-    "description": "3 linhas e 4 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 12, "perfectPlies": 12, "branchPositions": 6, "forcedPositions": 6, "meanChoices": 2.5},
+    "description":
+      "3 linhas e 4 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 12,
+      "perfectPlies": 12,
+      "branchPositions": 6,
+      "forcedPositions": 6,
+      "meanChoices": 2.5,
+    },
   },
   {
     "id": "D-3x4-5",
@@ -116,8 +206,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "V", "H", "H", "V", "H", "H", "V", "H", "H", "V", "H"],
     "version": 1,
     "name": "Riacho 3×4",
-    "description": "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 12, "perfectPlies": 7, "branchPositions": 6, "forcedPositions": 1, "meanChoices": 3.43},
+    "description":
+      "3 linhas e 4 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 12,
+      "perfectPlies": 7,
+      "branchPositions": 6,
+      "forcedPositions": 1,
+      "meanChoices": 3.43,
+    },
   },
   {
     "id": "D-4x3-1",
@@ -126,8 +225,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "V", "H", "H", "V", "V", "H", "V", "H", "V", "H"],
     "version": 1,
     "name": "Vereda 4×3",
-    "description": "4 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 12, "perfectPlies": 7, "branchPositions": 5, "forcedPositions": 2, "meanChoices": 3.43},
+    "description":
+      "4 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 12,
+      "perfectPlies": 7,
+      "branchPositions": 5,
+      "forcedPositions": 2,
+      "meanChoices": 3.43,
+    },
   },
   {
     "id": "D-4x3-2",
@@ -136,8 +244,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "V", "V", "H", "V", "V", "V", "H", "V", "V", "H"],
     "version": 1,
     "name": "Travessia 4×3",
-    "description": "4 linhas e 3 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 12, "perfectPlies": 12, "branchPositions": 6, "forcedPositions": 6, "meanChoices": 2.5},
+    "description":
+      "4 linhas e 3 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 12,
+      "perfectPlies": 12,
+      "branchPositions": 6,
+      "forcedPositions": 6,
+      "meanChoices": 2.5,
+    },
   },
   {
     "id": "D-4x3-3",
@@ -146,8 +263,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "H", "V", "H", "H", "V", "V", "V", "V", "H", "V", "V"],
     "version": 1,
     "name": "Encontro 4×3",
-    "description": "4 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 1, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 7, "forcedPositions": 2, "meanChoices": 3.11},
+    "description":
+      "4 linhas e 3 colunas: 1 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 1,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 7,
+      "forcedPositions": 2,
+      "meanChoices": 3.11,
+    },
   },
   {
     "id": "D-4x3-4",
@@ -156,8 +282,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "V", "H", "H", "V", "H", "V", "H", "V", "V", "H", "V"],
     "version": 1,
     "name": "Curva 4×3",
-    "description": "4 linhas e 3 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 12, "perfectPlies": 12, "branchPositions": 6, "forcedPositions": 6, "meanChoices": 2.5},
+    "description":
+      "4 linhas e 3 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 12,
+      "perfectPlies": 12,
+      "branchPositions": 6,
+      "forcedPositions": 6,
+      "meanChoices": 2.5,
+    },
   },
   {
     "id": "D-4x3-5",
@@ -166,8 +301,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "V", "H", "V", "V", "H", "H", "V", "H", "V", "H", "V"],
     "version": 1,
     "name": "Riacho 4×3",
-    "description": "4 linhas e 3 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 7, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 6, "forcedPositions": 3, "meanChoices": 3},
+    "description":
+      "4 linhas e 3 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 7,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 6,
+      "forcedPositions": 3,
+      "meanChoices": 3,
+    },
   },
   {
     "id": "D-2x6-1",
@@ -176,8 +320,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "H", "H", "V", "V", "V", "V", "V", "V", "H", "H"],
     "version": 1,
     "name": "Vereda 2×6",
-    "description": "2 linhas e 6 colunas: 2 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 2, "initialChoices": 12, "perfectPlies": 11, "branchPositions": 5, "forcedPositions": 6, "meanChoices": 2.91},
+    "description":
+      "2 linhas e 6 colunas: 2 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 2,
+      "initialChoices": 12,
+      "perfectPlies": 11,
+      "branchPositions": 5,
+      "forcedPositions": 6,
+      "meanChoices": 2.91,
+    },
   },
   {
     "id": "D-2x6-2",
@@ -186,8 +339,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "H", "V", "H", "V", "V", "V", "H", "H", "V", "V"],
     "version": 1,
     "name": "Travessia 2×6",
-    "description": "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 3, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 6, "forcedPositions": 3, "meanChoices": 3.67},
+    "description":
+      "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 3,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 6,
+      "forcedPositions": 3,
+      "meanChoices": 3.67,
+    },
   },
   {
     "id": "D-2x6-3",
@@ -196,8 +358,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "V", "H", "V", "V", "V", "V", "V", "H", "H", "H"],
     "version": 1,
     "name": "Encontro 2×6",
-    "description": "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 3, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 3.33},
+    "description":
+      "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 3,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 3.33,
+    },
   },
   {
     "id": "D-2x6-4",
@@ -206,8 +377,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "H", "V", "H", "H", "H", "V", "H", "V", "V", "H"],
     "version": 1,
     "name": "Curva 2×6",
-    "description": "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 3, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 5, "forcedPositions": 4, "meanChoices": 3.33},
+    "description":
+      "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 3,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 5,
+      "forcedPositions": 4,
+      "meanChoices": 3.33,
+    },
   },
   {
     "id": "D-2x6-5",
@@ -216,8 +396,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "V", "H", "V", "H", "H", "V", "V", "V", "H", "V"],
     "version": 1,
     "name": "Riacho 2×6",
-    "description": "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 3, "initialChoices": 12, "perfectPlies": 9, "branchPositions": 6, "forcedPositions": 3, "meanChoices": 3.67},
+    "description":
+      "2 linhas e 6 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 3,
+      "initialChoices": 12,
+      "perfectPlies": 9,
+      "branchPositions": 6,
+      "forcedPositions": 3,
+      "meanChoices": 3.67,
+    },
   },
   {
     "id": "D-2x8-1",
@@ -226,8 +415,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "V", "V", "V", "V", "H", "V", "V", "H", "H", "H", "H", "H", "H", "H"],
     "version": 1,
     "name": "Vereda 2×8",
-    "description": "2 linhas e 8 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 7, "initialChoices": 16, "perfectPlies": 11, "branchPositions": 7, "forcedPositions": 4, "meanChoices": 4.27},
+    "description":
+      "2 linhas e 8 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 7,
+      "initialChoices": 16,
+      "perfectPlies": 11,
+      "branchPositions": 7,
+      "forcedPositions": 4,
+      "meanChoices": 4.27,
+    },
   },
   {
     "id": "D-2x8-2",
@@ -236,8 +434,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "V", "V", "H", "H", "V", "H", "V", "V", "V", "H", "H", "V", "H", "H"],
     "version": 1,
     "name": "Travessia 2×8",
-    "description": "2 linhas e 8 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 16, "perfectPlies": 14, "branchPositions": 9, "forcedPositions": 5, "meanChoices": 3.93},
+    "description":
+      "2 linhas e 8 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 16,
+      "perfectPlies": 14,
+      "branchPositions": 9,
+      "forcedPositions": 5,
+      "meanChoices": 3.93,
+    },
   },
   {
     "id": "D-2x8-3",
@@ -246,8 +453,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["H", "V", "V", "V", "V", "V", "H", "H", "V", "H", "H", "V", "H", "H", "H", "H"],
     "version": 1,
     "name": "Encontro 2×8",
-    "description": "2 linhas e 8 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 3, "initialChoices": 16, "perfectPlies": 11, "branchPositions": 7, "forcedPositions": 4, "meanChoices": 4.27},
+    "description":
+      "2 linhas e 8 colunas: 3 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 3,
+      "initialChoices": 16,
+      "perfectPlies": 11,
+      "branchPositions": 7,
+      "forcedPositions": 4,
+      "meanChoices": 4.27,
+    },
   },
   {
     "id": "D-2x8-4",
@@ -256,8 +472,17 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "V", "V", "H", "V", "H", "H", "H", "H", "H", "V", "V", "V", "H", "V"],
     "version": 1,
     "name": "Curva 2×8",
-    "description": "2 linhas e 8 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 1, "winningOpenings": 0, "initialChoices": 16, "perfectPlies": 14, "branchPositions": 9, "forcedPositions": 5, "meanChoices": 4},
+    "description":
+      "2 linhas e 8 colunas: 0 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 1,
+      "winningOpenings": 0,
+      "initialChoices": 16,
+      "perfectPlies": 14,
+      "branchPositions": 9,
+      "forcedPositions": 5,
+      "meanChoices": 4,
+    },
   },
   {
     "id": "D-2x8-5",
@@ -266,7 +491,16 @@ export const DESVIO_ADDITIONAL_MAPS = freeze([
     "arrows": ["V", "H", "H", "H", "H", "H", "V", "H", "H", "V", "V", "V", "V", "H", "V", "V"],
     "version": 1,
     "name": "Riacho 2×8",
-    "description": "2 linhas e 8 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
-    "metrics": {"perfectWinner": 0, "winningOpenings": 7, "initialChoices": 16, "perfectPlies": 11, "branchPositions": 7, "forcedPositions": 4, "meanChoices": 4.27},
+    "description":
+      "2 linhas e 8 colunas: 7 aberturas vencedoras contra respostas perfeitas. Inverta o início na revanche.",
+    "metrics": {
+      "perfectWinner": 0,
+      "winningOpenings": 7,
+      "initialChoices": 16,
+      "perfectPlies": 11,
+      "branchPositions": 7,
+      "forcedPositions": 4,
+      "meanChoices": 4.27,
+    },
   },
 ]);

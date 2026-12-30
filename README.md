@@ -10,6 +10,11 @@ Projeto de **Luigi Scofano de Araujo**. O Intuição transforma relações abstr
 
 > **Catálogo oficial: 15 jogos ativos, sendo 8 campanhas e 7 Versus.** Documentos datados, PDFs e módulos retirados são preservados como histórico, não como anúncio de funcionalidades atuais. A referência é [game-catalog.mjs](dist/game-catalog.mjs).
 
+## Manutenção e qualidade do código
+
+O código-fonte servido diretamente pelo navegador está em `dist/`. A formatação padronizada não é uma nova versão das regras ou identidade visual. Use `npm ci --ignore-scripts`, `npm run check:code` e, antes de uma alteração exclusivamente interna, `npm run compare:code -- <commit-base>`. O site e o aplicativo continuam sem dependências npm em execução. Consulte [escopo, exceções e verificações](docs/qualidade/README.md#refatorações-que-preservam-o-comportamento).
+
+
 ## Manuais visuais para impressão
 
 <details>

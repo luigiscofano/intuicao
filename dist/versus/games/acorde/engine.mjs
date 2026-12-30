@@ -65,10 +65,7 @@ export function validateState(state) {
   for (const collection of state.collections) {
     if (
       !collection ||
-      SYMBOLS.some(
-        (symbol) =>
-          !Number.isInteger(collection[symbol]) || collection[symbol] < 0,
-      )
+      SYMBOLS.some((symbol) => !Number.isInteger(collection[symbol]) || collection[symbol] < 0)
     ) {
       throw new Error("Coleção de sinos inválida.");
     }
@@ -76,10 +73,8 @@ export function validateState(state) {
   for (const symbol of SYMBOLS) {
     const remaining = state.board.filter((item) => item === symbol).length;
     if (
-      remaining +
-        state.collections[0][symbol] +
-        state.collections[1][symbol] !==
-      getAcordeMap(state).board.filter(item => item === symbol).length
+      remaining + state.collections[0][symbol] + state.collections[1][symbol] !==
+      getAcordeMap(state).board.filter((item) => item === symbol).length
     ) {
       throw new Error("Cada símbolo precisa conservar os sinos do arranjo escolhido.");
     }
@@ -105,9 +100,7 @@ export function validateState(state) {
       state.moveCount !== 0 ||
       state.consecutivePasses !== 0)
   ) {
-    throw new Error(
-      "O carrinho só fica fora da grade antes da primeira coleta.",
-    );
+    throw new Error("O carrinho só fica fora da grade antes da primeira coleta.");
   }
   if (
     state.result !== null &&
@@ -119,26 +112,16 @@ export function validateState(state) {
   }
   const collected = state.board.filter((symbol) => symbol === null).length;
   if (state.moveCount < collected + state.consecutivePasses) {
-    throw new Error(
-      "A contagem de ações não pode ser menor que as coletas e passes.",
-    );
+    throw new Error("A contagem de ações não pode ser menor que as coletas e passes.");
   }
   const scores = getScores(state);
   const pairedWinner = scores.findIndex((score) => score >= 3);
   const exhausted = state.board.every((symbol) => symbol === null);
   const twoPasses = state.consecutivePasses === 2;
-  if (
-    twoPasses &&
-    (availableCells(state, 0).length || availableCells(state, 1).length)
-  ) {
-    throw new Error(
-      "Dois passes só são possíveis quando os dois eixos estão vazios.",
-    );
+  if (twoPasses && (availableCells(state, 0).length || availableCells(state, 1).length)) {
+    throw new Error("Dois passes só são possíveis quando os dois eixos estão vazios.");
   }
-  if (
-    state.result === null &&
-    (pairedWinner !== -1 || exhausted || twoPasses)
-  ) {
+  if (state.result === null && (pairedWinner !== -1 || exhausted || twoPasses)) {
     throw new Error("Uma posição encerrada precisa registrar o resultado.");
   }
   if (state.result !== null) {
@@ -180,7 +163,10 @@ function availableCells(state, player = state.player) {
   const axis = getActiveAxis(state, player);
   if (axis.index === null) return [];
   return state.board.flatMap((symbol, cell) => {
-    const coordinate = axis.kind === "row" ? Math.floor(cell / getAcordeMap(state).cols) : cell % getAcordeMap(state).cols;
+    const coordinate =
+      axis.kind === "row"
+        ? Math.floor(cell / getAcordeMap(state).cols)
+        : cell % getAcordeMap(state).cols;
     return symbol !== null && coordinate === axis.index ? [cell] : [];
   });
 }
@@ -189,9 +175,7 @@ export function getLegalMoves(state) {
   validateState(state);
   if (state.result !== null) return [];
   const cells = availableCells(state);
-  return cells.length
-    ? cells.map((cell) => ({ type: "collect", cell }))
-    : [{ type: "pass" }];
+  return cells.length ? cells.map((cell) => ({ type: "collect", cell })) : [{ type: "pass" }];
 }
 
 export function getScores(state) {
@@ -206,17 +190,11 @@ function resultByPairs(state, reason) {
 }
 
 function matchesMove(legal, move) {
-  return (
-    legal.type === move.type &&
-    (legal.type === "pass" || legal.cell === move.cell)
-  );
+  return legal.type === move.type && (legal.type === "pass" || legal.cell === move.cell);
 }
 
 export function applyMove(state, move) {
-  if (
-    !move ||
-    !getLegalMoves(state).some((legal) => matchesMove(legal, move))
-  ) {
+  if (!move || !getLegalMoves(state).some((legal) => matchesMove(legal, move))) {
     throw new Error("Coleta inválida: escolha um sino presente no eixo ativo.");
   }
   const next = {
@@ -269,11 +247,7 @@ export function evaluate(state, player) {
   validateState(state);
   if (!isPlayer(player)) throw new Error("Equipe inválida.");
   if (state.result) {
-    return state.result.winner === null
-      ? 0
-      : state.result.winner === player
-        ? 10000
-        : -10000;
+    return state.result.winner === null ? 0 : state.result.winner === player ? 10000 : -10000;
   }
   const scores = getScores(state);
   const value = (team) => {

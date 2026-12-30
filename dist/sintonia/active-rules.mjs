@@ -1,20 +1,20 @@
 // Validação do conjunto de mecanismos aceito pelas fases atuais de SINTONIA.
-import { validateLevel } from './engine.mjs';
+import { validateLevel } from "./engine.mjs";
 // O motor antigo continua legível para arquivos; a interface ativa aceita só este conjunto.
 const removed = {
-  boxes: 'caixas',
-  portals: 'portais',
-  fragile: 'pontes frágeis',
-  oneWays: 'passagens de sentido único',
-  selectors: 'seletores de conexão',
+  boxes: "caixas",
+  portals: "portais",
+  fragile: "pontes frágeis",
+  oneWays: "passagens de sentido único",
+  selectors: "seletores de conexão",
 };
 const tags = {
-  box: 'caixas',
-  portal: 'portais',
-  delivery: 'entrega de caixas',
-  oneway: 'passagens de sentido único',
-  fragile: 'pontes frágeis',
-  selector: 'seletores de conexão',
+  box: "caixas",
+  portal: "portais",
+  delivery: "entrega de caixas",
+  oneway: "passagens de sentido único",
+  fragile: "pontes frágeis",
+  selector: "seletores de conexão",
 };
 export function removedSintoniaMechanics(level) {
   const found = new Set();
@@ -23,7 +23,7 @@ export function removedSintoniaMechanics(level) {
       if (board?.[field]?.length) found.add(label);
     if (
       Array.isArray(board?.gates) &&
-      board.gates.some((gate) => gate?.condition?.type === 'selected')
+      board.gates.some((gate) => gate?.condition?.type === "selected")
     )
       found.add(tags.selector);
   }
@@ -40,8 +40,8 @@ export function goalButtonSintoniaOverlaps(level) {
   for (const [index, board] of (Array.isArray(level?.boards) ? level.boards : []).entries()) {
     if (!Number.isInteger(board?.goal)) continue;
     for (const [field, kind] of [
-      ['plates', 'placa de pressão'],
-      ['switches', 'interruptor'],
+      ["plates", "placa de pressão"],
+      ["switches", "interruptor"],
     ]) {
       for (const item of Array.isArray(board[field]) ? board[field] : [])
         if (item?.cell === board.goal)
@@ -56,7 +56,7 @@ export function validateActiveSintoniaLevel(level) {
     return {
       valid: false,
       errors: [
-        `Este nível usa elementos retirados de SINTONIA: ${banned.join(', ')}. Use paredes, gelo, placas, interruptores, chaves e cancelas.`,
+        `Este nível usa elementos retirados de SINTONIA: ${banned.join(", ")}. Use paredes, gelo, placas, interruptores, chaves e cancelas.`,
       ],
       removedMechanics: banned,
     };
@@ -66,7 +66,7 @@ export function validateActiveSintoniaLevel(level) {
       valid: false,
       errors: overlaps.map(
         (item) =>
-          `Tabuleiro ${item.board + 1}: o destino ocupa a mesma célula que ${item.kind === 'interruptor' ? 'um interruptor' : 'uma placa de pressão'} (${item.cell}). Separe o destino dos botões; o arquivo não foi alterado.`,
+          `Tabuleiro ${item.board + 1}: o destino ocupa a mesma célula que ${item.kind === "interruptor" ? "um interruptor" : "uma placa de pressão"} (${item.cell}). Separe o destino dos botões; o arquivo não foi alterado.`,
       ),
       goalButtonOverlaps: overlaps,
     };

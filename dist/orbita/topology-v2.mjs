@@ -35,12 +35,12 @@ function clip(poly, nx, ny, c) {
   return out;
 }
 function sitesFor(n, kind, rng) {
-  if (kind === 'chain')
+  if (kind === "chain")
     return Array.from({ length: n }, (_, i) => ({
       x: 100 + (800 / (n - 1)) * i,
       y: 500 + 130 * Math.sin(i * 1.8) + 60 * (rng() - 0.5),
     }));
-  if (kind === 'star' || kind === 'wheel')
+  if (kind === "star" || kind === "wheel")
     return [
       { x: 500, y: 500 },
       ...Array.from({ length: n - 1 }, (_, i) => {
@@ -87,8 +87,8 @@ function sharedEdges(polys) {
 }
 function chooseEdges(edges, n, total, kind, rng) {
   const scored = edges.map((e) => ({ ...e, score: rng() }));
-  if (kind === 'star') scored.sort((a, b) => (a.i !== 0) - (b.i !== 0) || a.score - b.score);
-  else if (kind === 'cycle')
+  if (kind === "star") scored.sort((a, b) => (a.i !== 0) - (b.i !== 0) || a.score - b.score);
+  else if (kind === "cycle")
     scored.sort(
       (a, b) =>
         Number(!(a.j - a.i === 1 || (a.i === 0 && a.j === n - 1))) -
@@ -105,14 +105,14 @@ function chooseEdges(edges, n, total, kind, rng) {
       used++;
     }
   if (new Set(parents.map((_, i) => root(i))).size !== 1)
-    throw new Error('Territories are disconnected');
+    throw new Error("Territories are disconnected");
   // Prefer genuinely different graph edges before increasing pair multiplicity in mesh/circuit recipes.
   while (used < total) {
     let candidates = scored.filter((e) => e.count < 5);
-    if (!candidates.length) throw new Error('Requested encounters exceed available planar edges');
-    if (['cycle', 'wheel', 'mesh'].includes(kind) && candidates.some((e) => !e.count))
+    if (!candidates.length) throw new Error("Requested encounters exceed available planar edges");
+    if (["cycle", "wheel", "mesh"].includes(kind) && candidates.some((e) => !e.count))
       candidates = candidates.filter((e) => !e.count);
-    else if (['chain', 'star'].includes(kind) && candidates.some((e) => e.count))
+    else if (["chain", "star"].includes(kind) && candidates.some((e) => e.count))
       candidates = candidates.filter((e) => e.count);
     const e = candidates[Math.floor(rng() * candidates.length)];
     e.count++;
@@ -127,17 +127,17 @@ function classify(n, edges) {
     degrees[e.j]++;
   });
   const max = Math.max(...edges.map((e) => e.count));
-  if (n === 2) return max === 2 ? 'lens' : max === 3 ? 'braid-three' : 'braid-many';
+  if (n === 2) return max === 2 ? "lens" : max === 3 ? "braid-three" : "braid-many";
   if (edges.length === n - 1)
-    return Math.max(...degrees) === n - 1 ? (n === 3 ? 'chain' : 'satellites') : 'chain';
-  if (degrees.every((d) => d === 2)) return n === 3 ? 'triangle' : 'circuit';
-  if (n === 5 && edges.length >= 7) return 'star-five';
-  return 'mesh';
+    return Math.max(...degrees) === n - 1 ? (n === 3 ? "chain" : "satellites") : "chain";
+  if (degrees.every((d) => d === 2)) return n === 3 ? "triangle" : "circuit";
+  if (n === 5 && edges.length >= 7) return "star-five";
+  return "mesh";
 }
 export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, family } = {}) {
-  if (ringCount === 2 && family !== 'nested' && variant % 3 === 0)
+  if (ringCount === 2 && family !== "nested" && variant % 3 === 0)
     return makeCrossingTopologyV2({ intersections, variant });
-  if (family === 'nested' && intersections >= ringCount && intersections <= ringCount + 3)
+  if (family === "nested" && intersections >= ringCount && intersections <= ringCount + 3)
     return makeNestedTopologyV2({ ringCount, intersections, variant });
   if (
     !Number.isInteger(ringCount) ||
@@ -149,21 +149,21 @@ export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, 
     intersections > 14 ||
     (ringCount === 2 && intersections > 5)
   )
-    throw new Error('Unrealizable ring/encounter request');
+    throw new Error("Unrealizable ring/encounter request");
   const rng = rngFor(variant * 7193 + ringCount * 191 + intersections * 991);
   let kind =
     family && /chain|reserve|bottleneck/.test(family)
-      ? 'chain'
+      ? "chain"
       : family && /satellite/.test(family)
-        ? 'star'
+        ? "star"
         : family && /star|wheel/.test(family)
-          ? 'wheel'
+          ? "wheel"
           : family && /circuit|triangle|pinwheel|clover|redundant/.test(family)
-            ? 'cycle'
-            : ['chain', 'star', 'cycle', 'wheel', 'mesh'][Math.abs(variant) % 5];
-  if (ringCount < 4 && kind === 'star') kind = 'chain';
-  if (ringCount === 2) kind = 'chain';
-  if (intersections > 5 * (ringCount - 1)) kind = 'cycle';
+            ? "cycle"
+            : ["chain", "star", "cycle", "wheel", "mesh"][Math.abs(variant) % 5];
+  if (ringCount < 4 && kind === "star") kind = "chain";
+  if (ringCount === 2) kind = "chain";
+  if (intersections > 5 * (ringCount - 1)) kind = "cycle";
   const sites = sitesFor(ringCount, kind, rng),
     polys = territories(sites),
     edges = chooseEdges(sharedEdges(polys), ringCount, intersections, kind, rng),
@@ -173,7 +173,7 @@ export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, 
     e.ids = [];
     for (let k = 0; k < e.count; k++) {
       const p = mix(e.a, e.b, (k + 1) / (e.count + 1)),
-        id = 'j' + cells.length;
+        id = "j" + cells.length;
       e.ids.push(id);
       cells.push({
         id,
@@ -191,7 +191,7 @@ export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, 
       },
       ids = [];
     const add = (p) => {
-      const cid = 'x' + cells.length;
+      const cid = "x" + cells.length;
       cells.push({ id: cid, ...p, rings: [id] });
       ids.push(cid);
     };
@@ -229,11 +229,11 @@ export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, 
       ids.push(id);
       if (
         cells.length < 76 &&
-        ring.cells.length + ids.filter((x) => x.startsWith('v')).length < 30 &&
+        ring.cells.length + ids.filter((x) => x.startsWith("v")).length < 30 &&
         distance(a, b) > 100 &&
         rng() < 0.42
       ) {
-        const cid = 'v' + cells.length;
+        const cid = "v" + cells.length;
         cells.push({ id: cid, ...mix(a, b, 0.4 + 0.2 * rng()), rings: [ring.id] });
         ids.push(cid);
       }
@@ -252,7 +252,7 @@ export function makeTopologyV2({ ringCount = 3, intersections = 3, variant = 0, 
   };
   const validation = validateGeometryV2(topology);
   if (!validation.valid)
-    throw new Error('Invalid generated geometry: ' + validation.errors.join('; '));
+    throw new Error("Invalid generated geometry: " + validation.errors.join("; "));
   return topology;
 }
 function segmentIntersection(a, b, c, d) {
@@ -296,7 +296,7 @@ export function validateGeometryV2(level) {
     !level.rings.length ||
     level.rings.length > 5
   )
-    return fail('Invalid geometry collection');
+    return fail("Invalid geometry collection");
   const width = level.layout?.width,
     height = level.layout?.height;
   if (
@@ -307,10 +307,10 @@ export function validateGeometryV2(level) {
     width > 16384 ||
     height > 16384
   )
-    return fail('Invalid geometry bounds');
+    return fail("Invalid geometry bounds");
   const validPoint = (p) =>
     p &&
-    typeof p === 'object' &&
+    typeof p === "object" &&
     Number.isFinite(p.x) &&
     Number.isFinite(p.y) &&
     p.x >= 0 &&
@@ -318,20 +318,20 @@ export function validateGeometryV2(level) {
     p.x <= width &&
     p.y <= height;
   if (
-    level.cells.some((c) => !validPoint(c) || typeof c.id !== 'string') ||
+    level.cells.some((c) => !validPoint(c) || typeof c.id !== "string") ||
     new Set(level.cells.map((c) => c.id)).size !== level.cells.length
   )
-    return fail('Invalid physical house coordinates or identities');
+    return fail("Invalid physical house coordinates or identities");
   for (const ring of level.rings) {
     if (
       !ring ||
-      typeof ring.id !== 'string' ||
+      typeof ring.id !== "string" ||
       !Array.isArray(ring.cells) ||
       ring.cells.length < 3 ||
       ring.cells.length > 32 ||
       new Set(ring.cells).size !== ring.cells.length
     )
-      return fail('Invalid cyclic ring');
+      return fail("Invalid cyclic ring");
     if (
       ring.path !== undefined &&
       (!Array.isArray(ring.path) ||
@@ -340,10 +340,10 @@ export function validateGeometryV2(level) {
         ring.path.some(
           (p) =>
             !validPoint(p) ||
-            (p.cell !== undefined && (typeof p.cell !== 'string' || !ring.cells.includes(p.cell))),
+            (p.cell !== undefined && (typeof p.cell !== "string" || !ring.cells.includes(p.cell))),
         ))
     )
-      return fail('Invalid rail path coordinates or marker identity');
+      return fail("Invalid rail path coordinates or marker identity");
   }
   const errors = [],
     map = new Map(level.cells.map((c) => [c.id, c])),
@@ -353,28 +353,28 @@ export function validateGeometryV2(level) {
     if (ring.path) {
       const marked = ring.path.filter((p) => p.cell);
       if (JSON.stringify(marked.map((p) => p.cell)) !== JSON.stringify(ring.cells))
-        errors.push('Rail markers disagree with cyclic engine order');
+        errors.push("Rail markers disagree with cyclic engine order");
       for (const p of marked) {
         const c = map.get(p.cell);
-        if (!c || distance(p, c) > 0.001) errors.push('Rail marker is not its physical house');
+        if (!c || distance(p, c) > 0.001) errors.push("Rail marker is not its physical house");
       }
     }
     for (const id of ring.cells) {
-      if (!members.has(id)) errors.push('Missing rail cell');
+      if (!members.has(id)) errors.push("Missing rail cell");
       else members.get(id).push(ring.id);
     }
     const points = ring.path
-      ? ring.path.map((p, i) => ({ ...p, id: p.cell ?? Symbol(ring.id + '-bend-' + i) }))
+      ? ring.path.map((p, i) => ({ ...p, id: p.cell ?? Symbol(ring.id + "-bend-" + i) }))
       : ring.cells.map((id) => map.get(id));
     const incidence = logicalIncidences(points);
     for (let i = 0; i < points.length; i++) {
       const a = points[i],
         b = points[(i + 1) % points.length];
       if (!a || !b) {
-        errors.push('Missing rail point');
+        errors.push("Missing rail point");
         continue;
       }
-      if (distance(a, b) < 0.001) errors.push('Zero rail segment');
+      if (distance(a, b) < 0.001) errors.push("Zero rail segment");
       segments.push({
         ring: ring.id,
         index: i,
@@ -392,27 +392,27 @@ export function validateGeometryV2(level) {
       const hit = segmentIntersection(a.a, a.b, b.a, b.b);
       if (!hit) continue;
       if (hit.overlap) {
-        errors.push('Overlapping rails');
+        errors.push("Overlapping rails");
         continue;
       }
       const shared = [a.a, a.b].find(
         (p) => (p.id === b.a.id || p.id === b.b.id) && distance(p, hit) < 0.001,
       );
       if (!shared)
-        errors.push(a.ring === b.ring ? 'Self crossing' : 'Unmarked visual intersection');
+        errors.push(a.ring === b.ring ? "Self crossing" : "Unmarked visual intersection");
     }
   let minimumCellDistance = Infinity;
   for (let i = 0; i < level.cells.length; i++)
     for (let j = i + 1; j < level.cells.length; j++)
       minimumCellDistance = Math.min(minimumCellDistance, distance(level.cells[i], level.cells[j]));
-  if (minimumCellDistance < 75.9) errors.push('Unreadably close physical cells');
+  if (minimumCellDistance < 75.9) errors.push("Unreadably close physical cells");
   let minimumCellRailClearance = Infinity,
     minimumRailClearance = Infinity;
   const pairJunctions = new Map();
   for (const a of level.rings)
     for (const b of level.rings)
       pairJunctions.set(
-        a.id + '|' + b.id,
+        a.id + "|" + b.id,
         level.cells.filter(
           (c) => members.get(c.id).includes(a.id) && members.get(c.id).includes(b.id),
         ),
@@ -429,7 +429,7 @@ export function validateGeometryV2(level) {
       const a = segments[i],
         b = segments[j];
       if (a.ring === b.ring && a.incident.some((id) => b.incident.includes(id))) continue;
-      const junctions = pairJunctions.get(a.ring + '|' + b.ring);
+      const junctions = pairJunctions.get(a.ring + "|" + b.ring);
       const dx = Math.max(
           0,
           Math.min(a.a.x, a.b.x) - Math.max(b.a.x, b.b.x),
@@ -451,9 +451,9 @@ export function validateGeometryV2(level) {
         pointSegmentDistance(b.b, a.a, a.b),
       );
     }
-  if (minimumCellRailClearance < 32.9) errors.push('Rail too close to a nonincident house');
-  if (minimumRailClearance < 8) errors.push('Ambiguously close separate rails');
-  if ([...members.values()].some((m) => m.length > 2)) errors.push('Triple contact');
+  if (minimumCellRailClearance < 32.9) errors.push("Rail too close to a nonincident house");
+  if (minimumRailClearance < 8) errors.push("Ambiguously close separate rails");
+  if ([...members.values()].some((m) => m.length > 2)) errors.push("Triple contact");
   const intersections = [...members.values()].filter((m) => m.length === 2).length;
   return {
     valid: errors.length === 0,
@@ -470,7 +470,7 @@ export function validateGeometryV2(level) {
 export function makeNestedTopologyV2({ ringCount = 2, intersections = 2, variant = 0 } = {}) {
   const k = intersections - (ringCount - 2);
   if (k < 2 || k > 5 || ringCount < 2 || ringCount > 5)
-    throw new Error('Nested doors require 2–5 inner contacts');
+    throw new Error("Nested doors require 2–5 inner contacts");
   const rng = rngFor(variant + 7759),
     count = k + ringCount - 2,
     cells = [],
@@ -485,13 +485,13 @@ export function makeNestedTopologyV2({ ringCount = 2, intersections = 2, variant
   for (let i = 0; i < count; i++) {
     const angle = (2 * Math.PI * i) / count + 0.13,
       p = polar(angle, 350),
-      owners = i < k ? ['A', 'B'] : ['A', String.fromCharCode(67 + i - k)];
-    const id = add('j' + i, p.x, p.y, owners);
+      owners = i < k ? ["A", "B"] : ["A", String.fromCharCode(67 + i - k)];
+    const id = add("j" + i, p.x, p.y, owners);
     outer.push(id);
     // Two exclusive cells preserve the outer perimeter between neighboring doors.
     for (let j = 1; j <= 2; j++) {
       const q = polar(angle + (((2 * Math.PI) / count) * j) / 3, 350);
-      outer.push(add('a' + i + '_' + j, q.x, q.y, ['A']));
+      outer.push(add("a" + i + "_" + j, q.x, q.y, ["A"]));
     }
     if (i < k) {
       inner.push(id);
@@ -501,7 +501,7 @@ export function makeNestedTopologyV2({ ringCount = 2, intersections = 2, variant
       const parts = 2 + ((variant + i) % 3);
       for (let j = 1; j < parts; j++) {
         const q = polar(angle + (gap * j) / parts, 150 + 30 * rng());
-        inner.push(add('b' + i + '_' + j, q.x, q.y, ['B']));
+        inner.push(add("b" + i + "_" + j, q.x, q.y, ["B"]));
       }
     } else {
       const rid = owners[1],
@@ -525,20 +525,20 @@ export function makeNestedTopologyV2({ ringCount = 2, intersections = 2, variant
     }
   }
   rings.unshift(
-    { id: 'A', cells: outer, step: 1, labelPosition: polar(0.13 + Math.PI / count, 290) },
-    { id: 'B', cells: inner, step: 1, labelPosition: { x: 500, y: 500 } },
+    { id: "A", cells: outer, step: 1, labelPosition: polar(0.13 + Math.PI / count, 290) },
+    { id: "B", cells: inner, step: 1, labelPosition: { x: 500, y: 500 } },
   );
   compactRails(cells, rings, rng);
   roundRails(cells, rings);
   const t = {
-    family: 'nested',
-    topologyRecipe: 'nested-doors',
+    family: "nested",
+    topologyRecipe: "nested-doors",
     cells,
     rings,
     layout: scaleRails(cells, rings),
   };
   const check = validateGeometryV2(t);
-  if (!check.valid) throw new Error(check.errors.join('; '));
+  if (!check.valid) throw new Error(check.errors.join("; "));
   return t;
 }
 
@@ -593,7 +593,7 @@ function compactRails(cells, rings, rng) {
     ring.cells = ring.cells.filter((id) => keep.has(id));
     // Collinear unoccupied subdivision points are not bends. Removing them avoids
     // an artificial tiny edge beside a junction and keeps movement paths minimal.
-    for (let changed = true; changed;) {
+    for (let changed = true; changed; ) {
       changed = false;
       for (let i = 0; i < ring.path.length; i++) {
         const p = ring.path[i],
@@ -648,7 +648,7 @@ function scaleRails(cells, rings) {
 
 /** Transverse braids supplement the isolated-contact layouts; odd counts add one explicit tangent door. */
 export function makeCrossingTopologyV2({ intersections = 4, variant = 0 } = {}) {
-  if (intersections < 2 || intersections > 5) throw new Error('A compact braid has 2–5 doors');
+  if (intersections < 2 || intersections > 5) throw new Error("A compact braid has 2–5 doors");
   const rng = rngFor(variant + 9953),
     A = [
       { x: -200, y: -200 },
@@ -701,7 +701,7 @@ export function makeCrossingTopologyV2({ intersections = 4, variant = 0 } = {}) 
   function add(p, ring) {
     let c = cells.find((c) => distance(c, p) < 0.001);
     if (!c) {
-      c = { id: 'c' + cells.length, ...p, rings: [] };
+      c = { id: "c" + cells.length, ...p, rings: [] };
       cells.push(c);
     }
     if (!c.rings.includes(ring)) c.rings.push(ring);
@@ -732,15 +732,15 @@ export function makeCrossingTopologyV2({ intersections = 4, variant = 0 } = {}) 
   compactRails(cells, rings, rng);
   roundRails(cells, rings);
   const t = {
-    family: intersections === 2 ? 'lens' : intersections === 3 ? 'braid-three' : 'braid-many',
-    topologyRecipe: 'transverse-braid',
+    family: intersections === 2 ? "lens" : intersections === 3 ? "braid-three" : "braid-many",
+    topologyRecipe: "transverse-braid",
     cells,
     rings,
     layout: scaleRails(cells, rings),
   };
   const check = validateGeometryV2(t);
   if (!check.valid || check.intersections !== intersections)
-    throw new Error('Crossing braid: ' + check.errors.join('; '));
+    throw new Error("Crossing braid: " + check.errors.join("; "));
   return t;
 }
 
@@ -783,7 +783,7 @@ function roundRails(cells, rings) {
 
 function logicalIncidences(points) {
   const marker = (p) =>
-    typeof p.cell === 'string' ? p.cell : typeof p.id === 'string' ? p.id : null;
+    typeof p.cell === "string" ? p.cell : typeof p.id === "string" ? p.id : null;
   return points.map((_, i) => {
     let a = null,
       b = null;
@@ -809,7 +809,7 @@ export function makePetalTopologyV2({
   variant = 0,
 } = {}) {
   if (![3, 4].includes(ringCount) || intersections !== ringCount * 2)
-    throw new Error('Petal networks require three/six or four/eight rings/doors');
+    throw new Error("Petal networks require three/six or four/eight rings/doors");
   const rng = rngFor(variant + 41273),
     pinwheel = variant % 2 !== 0,
     phase = 0.19 + (variant % 7) * 0.07,
@@ -843,7 +843,7 @@ export function makePetalTopologyV2({
         my = a.y + (along * dy) / d;
       for (const sign of [-1, 1]) {
         const p = {
-          id: 'j' + cells.length,
+          id: "j" + cells.length,
           x: mx - (sign * height * dy) / d,
           y: my + (sign * height * dx) / d,
           rings: [a.id, b.id],
@@ -854,7 +854,7 @@ export function makePetalTopologyV2({
       }
     }
   if (cells.length !== intersections)
-    throw new Error('Petal circles produced an unexpected meeting graph');
+    throw new Error("Petal circles produced an unexpected meeting graph");
   for (let i = 0; i < ringCount; i++) {
     const c = circles[i],
       points = anchors[i].map((p) => ({ ...p })),
@@ -881,7 +881,7 @@ export function makePetalTopologyV2({
           bestScore = score;
         }
       }
-      const id = 'x' + cells.length;
+      const id = "x" + cells.length;
       cells.push({ id, ...best.p, rings: [c.id] });
       points.push({ theta: best.theta, cell: id });
     }
@@ -910,13 +910,13 @@ export function makePetalTopologyV2({
     });
   }
   const topology = {
-    family: pinwheel ? 'pinwheel' : 'clover',
-    topologyRecipe: pinwheel ? 'unequal-orbital-petals' : 'balanced-orbital-petals',
+    family: pinwheel ? "pinwheel" : "clover",
+    topologyRecipe: pinwheel ? "unequal-orbital-petals" : "balanced-orbital-petals",
     cells,
     rings,
     layout: scaleRails(cells, rings),
   };
   const check = validateGeometryV2(topology);
-  if (!check.valid) throw new Error('Petal geometry: ' + check.errors.join('; '));
+  if (!check.valid) throw new Error("Petal geometry: " + check.errors.join("; "));
   return topology;
 }

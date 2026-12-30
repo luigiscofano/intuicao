@@ -34,6 +34,11 @@ As contagens de revisões anteriores abaixo são históricas, não o catálogo a
 
 Esta pasta contém o código-fonte servido ao navegador. Embora se chame `dist`, ela é editável e versionada: não deve ser apagada como saída temporária de build.
 
+## Manutenção interna
+
+A indentação usa dois espaços e o código novo deve manter nomes claros, funções focadas e comentários em português que esclareçam decisões. Os catálogos certificados, arquivos históricos, HTML inicial, imagens e caminhos públicos permanecem fora da formatação automática. Os contratos textuais históricos e os cinco módulos de markup com formatação manual estão listados em [code-scope.json](../scripts/code-scope.json). O [guia de qualidade](../docs/qualidade/README.md#refatorações-que-preservam-o-comportamento) explica como verificar e regenerar o cache sem reescrever dados.
+
+
 ## Executar
 
 <details>

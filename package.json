@@ -1,0 +1,16 @@
+{
+  "name": "intuicao-quality",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de desenvolvimento do Intuição; não integram o aplicativo publicado.",
+  "scripts": {
+    "format:code": "node scripts/code-quality.mjs --write",
+    "check:code": "node scripts/code-quality.mjs --check",
+    "compare:code": "node scripts/code-quality.mjs --compare"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "postcss": "8.5.6",
+    "prettier": "3.6.2"
+  }
+}

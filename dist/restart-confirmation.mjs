@@ -5,28 +5,28 @@ export function createRestartConfirmation(id) {
     pending = null;
   function mount() {
     if (dialog) return;
-    dialog = document.createElement('dialog');
+    dialog = document.createElement("dialog");
     dialog.id = id;
-    dialog.className = 'restart-dialog';
-    dialog.setAttribute('aria-labelledby', id + '-title');
-    dialog.setAttribute('aria-describedby', id + '-description');
+    dialog.className = "restart-dialog";
+    dialog.setAttribute("aria-labelledby", id + "-title");
+    dialog.setAttribute("aria-describedby", id + "-description");
     dialog.innerHTML = `<p class="eyebrow">UM NOVO COMEÇO</p><h2 id="${id}-title"></h2><p id="${id}-description"></p><div class="restart-dialog-actions"><button id="${id}-cancel" type="button">Cancelar</button><button id="${id}-confirm" type="button" class="action-reset"></button></div>`;
     document.body.appendChild(dialog);
-    dialog.querySelector('#' + id + '-cancel').onclick = () => finish(false);
-    dialog.querySelector('#' + id + '-confirm').onclick = () => finish(true);
-    dialog.addEventListener('cancel', (event) => {
+    dialog.querySelector("#" + id + "-cancel").onclick = () => finish(false);
+    dialog.querySelector("#" + id + "-confirm").onclick = () => finish(true);
+    dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
       finish(false);
     });
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         finish(false);
       }
-      if (event.key === 'Tab') {
-        const first = dialog.querySelector('#' + id + '-cancel'),
-          last = dialog.querySelector('#' + id + '-confirm');
+      if (event.key === "Tab") {
+        const first = dialog.querySelector("#" + id + "-cancel"),
+          last = dialog.querySelector("#" + id + "-confirm");
         if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();
@@ -69,17 +69,17 @@ export function createRestartConfirmation(id) {
       if (pending) return; // Cliques repetidos nunca empilham confirmações.
       mount();
       pending = { trigger, isCurrent, onConfirm, onCancel, fallbackFocus };
-      dialog.querySelector('#' + id + '-title').textContent = match
-        ? 'Reiniciar esta partida?'
-        : 'Reiniciar este nível?';
-      dialog.querySelector('#' + id + '-description').textContent = match
-        ? 'Suas jogadas nesta partida serão apagadas. O progresso dos outros níveis será mantido.'
-        : 'Suas jogadas nesta tentativa serão apagadas. O progresso dos outros níveis será mantido.';
-      dialog.querySelector('#' + id + '-confirm').textContent = match
-        ? 'Reiniciar partida'
-        : 'Reiniciar nível';
+      dialog.querySelector("#" + id + "-title").textContent = match
+        ? "Reiniciar esta partida?"
+        : "Reiniciar este nível?";
+      dialog.querySelector("#" + id + "-description").textContent = match
+        ? "Suas jogadas nesta partida serão apagadas. O progresso dos outros níveis será mantido."
+        : "Suas jogadas nesta tentativa serão apagadas. O progresso dos outros níveis será mantido.";
+      dialog.querySelector("#" + id + "-confirm").textContent = match
+        ? "Reiniciar partida"
+        : "Reiniciar nível";
       dialog.showModal();
-      dialog.querySelector('#' + id + '-cancel').focus();
+      dialog.querySelector("#" + id + "-cancel").focus();
     },
     dismiss,
     get isOpen() {

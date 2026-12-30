@@ -66,7 +66,7 @@ function graph(circles) {
 function circleProposal(n, k, rng, variant, family) {
   const circles = [];
   // Low-density alternatives are real cycles, not merely renamed tangent chains.
-  if (n === 3 && k === 3 && (variant % 3 === 0 || family === 'triangle')) {
+  if (n === 3 && k === 3 && (variant % 3 === 0 || family === "triangle")) {
     const r = [85 + 25 * rng(), 85 + 25 * rng(), 85 + 25 * rng()],
       d = r[0] + r[1],
       u = r[0] + r[2],
@@ -80,7 +80,7 @@ function circleProposal(n, k, rng, variant, family) {
   }
   if (
     ((n === 4 && k === 4) || (n === 5 && k === 5)) &&
-    (variant % 3 === 0 || family === 'circuit')
+    (variant % 3 === 0 || family === "circuit")
   ) {
     const r = 90 + 20 * rng(),
       orbit = r / Math.sin(Math.PI / n),
@@ -94,24 +94,24 @@ function circleProposal(n, k, rng, variant, family) {
   if (k <= 2 * (n - 1) || rng() < 0.45) {
     const tree =
       family && /satellite|star/.test(family)
-        ? 'star'
+        ? "star"
         : family && /chain/.test(family)
-          ? 'chain'
-          : ['chain', 'star', 'branch'][variant % 3];
+          ? "chain"
+          : ["chain", "star", "branch"][variant % 3];
     let tangentLeft = k <= 2 * (n - 1) ? 2 * (n - 1) - k : k % 2;
     const tangentEdges = Array.from({ length: n - 1 }, (_, i) => i < tangentLeft);
     for (let i = tangentEdges.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [tangentEdges[i], tangentEdges[j]] = [tangentEdges[j], tangentEdges[i]];
     }
-    circles.push({ cx: 0, cy: 0, r: tree === 'star' ? 125 : 90 + 30 * rng() });
+    circles.push({ cx: 0, cy: 0, r: tree === "star" ? 125 : 90 + 30 * rng() });
     const phase = rng() * TAU;
     for (let i = 1; i < n; i++) {
-      const parent = tree === 'star' ? 0 : tree === 'chain' ? i - 1 : Math.floor(rng() * i),
+      const parent = tree === "star" ? 0 : tree === "chain" ? i - 1 : Math.floor(rng() * i),
         a = circles[parent],
-        r = tree === 'star' ? 65 + 20 * rng() : 80 + 40 * rng(),
+        r = tree === "star" ? 65 + 20 * rng() : 80 + 40 * rng(),
         angle =
-          tree === 'star'
+          tree === "star"
             ? phase + ((i - 1) * TAU) / (n - 1) + (rng() - 0.5) * 0.3
             : phase + (rng() - 0.5) * 2.3,
         space = (a.r + r) * (tangentEdges[i - 1] ? 1 : 0.68 + 0.2 * rng());
@@ -139,15 +139,15 @@ function realizedFamily(matrix) {
   const n = matrix.length,
     degrees = matrix.map((row) => row.filter(Boolean).length),
     edges = degrees.reduce((a, b) => a + b, 0) / 2;
-  if (n === 2) return 'lens';
-  if (edges === n - 1) return Math.max(...degrees) === n - 1 && n > 3 ? 'satellites' : 'chain';
-  if (degrees.every((d) => d === 2)) return n === 3 ? 'triangle' : 'circuit';
-  if (n === 5 && edges >= 7) return 'star-five';
-  return 'mesh';
+  if (n === 2) return "lens";
+  if (edges === n - 1) return Math.max(...degrees) === n - 1 && n > 3 ? "satellites" : "chain";
+  if (degrees.every((d) => d === 2)) return n === 3 ? "triangle" : "circuit";
+  if (n === 5 && edges >= 7) return "star-five";
+  return "mesh";
 }
 function materialize(circles, g, rng, variant) {
   const cells = g.points.map((p, i) => ({
-      id: 'j' + i,
+      id: "j" + i,
       x: p.x,
       y: p.y,
       rings: p.owners.map((i) => String.fromCharCode(65 + i)),
@@ -181,7 +181,7 @@ function materialize(circles, g, rng, variant) {
         }
       }
       if (!best) return null;
-      const p = { id: 'x' + cells.length, ...best, rings: [id] };
+      const p = { id: "x" + cells.length, ...best, rings: [id] };
       cells.push(p);
       selected.push(p);
     }
@@ -192,7 +192,7 @@ function materialize(circles, g, rng, variant) {
       id,
       cells: selected.map((p) => p.id),
       step: 1,
-      geometry: { type: 'circle', cx: c.cx, cy: c.cy, r: c.r, rx: c.r, ry: c.r },
+      geometry: { type: "circle", cx: c.cx, cy: c.cy, r: c.r, rx: c.r, ry: c.r },
       labelPosition: { x: c.cx, y: c.cy },
     });
   }
@@ -229,7 +229,7 @@ function materialize(circles, g, rng, variant) {
   });
   return {
     family: realizedFamily(g.matrix),
-    topologyRecipe: 'analytic-circles',
+    topologyRecipe: "analytic-circles",
     cells,
     rings,
     layout: { width, height, padding: 60, pieceRadius: 19 },
@@ -251,7 +251,7 @@ export function makeCircleTopologyV3({
     intersections > Math.min(14, ringCount * (ringCount - 1)) ||
     (ringCount === 2 && intersections !== 2)
   )
-    throw new Error('Impossible connected circle/meeting count');
+    throw new Error("Impossible connected circle/meeting count");
   const rng = random(Math.imul(variant, 7193) + ringCount * 191 + intersections * 991);
   for (let attempt = 0; attempt < 6000; attempt++) {
     const circles = circleProposal(ringCount, intersections, rng, variant + attempt, family),
@@ -276,7 +276,7 @@ export function validateCircleGeometryV3(level) {
     level.rings.length < 1 ||
     level.rings.length > 5
   )
-    return fail('Invalid circle collection');
+    return fail("Invalid circle collection");
   const width = level.layout?.width,
     height = level.layout?.height;
   if (
@@ -287,7 +287,7 @@ export function validateCircleGeometryV3(level) {
     width > 16384 ||
     height > 16384
   )
-    return fail('Invalid circle layout');
+    return fail("Invalid circle layout");
   const cells = new Map(),
     owners = new Map(),
     errors = [],
@@ -295,7 +295,7 @@ export function validateCircleGeometryV3(level) {
   for (const p of level.cells) {
     if (
       !p ||
-      typeof p.id !== 'string' ||
+      typeof p.id !== "string" ||
       cells.has(p.id) ||
       !Number.isFinite(p.x) ||
       !Number.isFinite(p.y) ||
@@ -304,7 +304,7 @@ export function validateCircleGeometryV3(level) {
       p.x > width - 27 ||
       p.y > height - 27
     )
-      return fail('Invalid physical circle house');
+      return fail("Invalid physical circle house");
     cells.set(p.id, p);
     owners.set(p.id, []);
   }
@@ -313,41 +313,41 @@ export function validateCircleGeometryV3(level) {
     const c = r?.geometry;
     if (
       !r ||
-      typeof r.id !== 'string' ||
+      typeof r.id !== "string" ||
       ringIDs.has(r.id) ||
       r.path !== undefined ||
-      c?.type !== 'circle' ||
+      c?.type !== "circle" ||
       ![c.cx, c.cy, c.r, c.rx ?? c.r, c.ry ?? c.r].every(Number.isFinite) ||
       c.r <= 0 ||
       Math.abs((c.rx ?? c.r) - c.r) > EPS ||
       Math.abs((c.ry ?? c.r) - c.r) > EPS
     )
-      return fail('Every new rail must be a perfect analytic circle');
+      return fail("Every new rail must be a perfect analytic circle");
     ringIDs.add(r.id);
     circles.push(c);
     if (c.cx - c.r < 0 || c.cy - c.r < 0 || c.cx + c.r > width || c.cy + c.r > height)
-      return fail('Circle outside drawing bounds');
+      return fail("Circle outside drawing bounds");
     if (
       !Array.isArray(r.cells) ||
       r.cells.length < 3 ||
       r.cells.length > 32 ||
       new Set(r.cells).size !== r.cells.length
     )
-      return fail('Invalid cyclic circle houses');
+      return fail("Invalid cyclic circle houses");
     const angles = [];
     for (const id of r.cells) {
       const p = cells.get(id);
-      if (!p) return fail('Missing circle house');
+      if (!p) return fail("Missing circle house");
       owners.get(id).push(r.id);
       if (Math.abs(Math.hypot(p.x - c.cx, p.y - c.cy) - c.r) > 1e-4)
-        errors.push('House is not on its analytic circle');
+        errors.push("House is not on its analytic circle");
       angles.push(mod(Math.atan2(p.y - c.cy, p.x - c.cx)));
     }
     const total = angles.reduce((s, a, i) => s + mod(angles[(i + 1) % angles.length] - a), 0);
-    if (Math.abs(total - TAU) > 1e-5) errors.push('Circle order is not one clockwise revolution');
+    if (Math.abs(total - TAU) > 1e-5) errors.push("Circle order is not one clockwise revolution");
   }
   if ([...owners.values()].some((a) => !a.length || a.length > 2))
-    errors.push('Invalid or triple-owned physical house');
+    errors.push("Invalid or triple-owned physical house");
   const matrix = circles.map(() => circles.map(() => 0));
   let meetings = 0,
     tangencies = 0,
@@ -356,14 +356,14 @@ export function validateCircleGeometryV3(level) {
     for (let j = i + 1; j < circles.length; j++) {
       const hits = circleMeetings(circles[i], circles[j]);
       if (hits === null) {
-        errors.push('Coincident circles overlap along a rail');
+        errors.push("Coincident circles overlap along a rail");
         continue;
       }
       if (hits.length === 2) {
         const angle = circleCrossingAngle(circles[i], circles[j]);
         minimumCrossingAngle = Math.min(minimumCrossingAngle, angle);
         if (angle < 20 - 1e-7)
-          errors.push('Proper circle crossings must have at least a twenty-degree angle');
+          errors.push("Proper circle crossings must have at least a twenty-degree angle");
       }
       matrix[i][j] = matrix[j][i] = hits.length;
       meetings += hits.length;
@@ -373,16 +373,16 @@ export function validateCircleGeometryV3(level) {
           ids.every((id) => owners.get(p.id).includes(id)),
         );
       if (logical.length !== hits.length)
-        errors.push('Analytic and logical pair intersections disagree');
+        errors.push("Analytic and logical pair intersections disagree");
       for (const p of hits)
         if (logical.filter((q) => dist(p, q) < 0.001).length !== 1)
-          errors.push('Unmarked or ambiguous analytic intersection');
+          errors.push("Unmarked or ambiguous analytic intersection");
       if (!hits.length) {
         const a = circles[i],
           b = circles[j],
           d = Math.hypot(a.cx - b.cx, a.cy - b.cy),
           gap = d > a.r + b.r ? d - a.r - b.r : Math.abs(a.r - b.r) - d;
-        if (gap < 8) errors.push('Separate circles are visually too close');
+        if (gap < 8) errors.push("Separate circles are visually too close");
       }
     }
   let minimumCellDistance = Infinity,
@@ -399,9 +399,9 @@ export function validateCircleGeometryV3(level) {
           Math.abs(Math.hypot(p.x - c.cx, p.y - c.cy) - c.r),
         );
       }
-  if (minimumCellDistance < 75.99) errors.push('Circle houses are too close');
+  if (minimumCellDistance < 75.99) errors.push("Circle houses are too close");
   if (minimumCellRailClearance < 32.99)
-    errors.push('A foreign circular rail passes too close to a house');
+    errors.push("A foreign circular rail passes too close to a house");
   const reached = new Set([0]);
   for (let pass = 0; pass < circles.length; pass++)
     matrix.forEach((row, i) => {
@@ -410,7 +410,7 @@ export function validateCircleGeometryV3(level) {
           if (n) reached.add(j);
         });
     });
-  if (reached.size !== circles.length) errors.push('Disconnected circle network');
+  if (reached.size !== circles.length) errors.push("Disconnected circle network");
   return {
     valid: !errors.length,
     errors: [...new Set(errors)],

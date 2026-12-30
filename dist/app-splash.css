@@ -1,28 +1,60 @@
 /* A abertura é apenas uma pintura passageira; o aplicativo já está montado.
    Nunca recebe foco, intercepta toques ou participa do tamanho do documento. */
 #intuicao-splash {
-  position:fixed;inset:0;z-index:10000;
-  display:block;width:100%;height:100%;background:#fffdf5;
-  pointer-events:none;touch-action:auto;user-select:none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fffdf5;
+  pointer-events: none;
+  touch-action: auto;
+  user-select: none;
 }
-html[data-ui-reduced-motion="true"] #intuicao-splash{display:none}
-@media(prefers-reduced-motion:reduce){#intuicao-splash{display:none}}
-
+html[data-ui-reduced-motion="true"] #intuicao-splash {
+  display: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  #intuicao-splash {
+    display: none;
+  }
+}
 /* Antes de o módulo defer executar, a mesma cor evita mostrar o catálogo
    por um quadro. O guardião do HTML remove esse fundo em qualquer input ou
    quando o recurso decorativo não inicia rapidamente. */
 html[data-splash-gate="pending"]::before {
-  content:'';position:fixed;inset:0;z-index:9999;background:#fffdf5;pointer-events:none;
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #fffdf5;
+  pointer-events: none;
 }
-html[data-ui-reduced-motion="true"][data-splash-gate="pending"]::before{display:none}
-@media(prefers-reduced-motion:reduce){html[data-splash-gate="pending"]::before{display:none}}
-
+html[data-ui-reduced-motion="true"][data-splash-gate="pending"]::before {
+  display: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-splash-gate="pending"]::before {
+    display: none;
+  }
+}
 /* As peças são recortes estáticos do PNG: só transform e opacity mudam.
    O compositor pode continuar a abertura enquanto o JavaScript monta o jogo. */
 #intuicao-splash .splash-mosaic,
-#intuicao-splash :is(.splash-tile,.splash-word,.splash-particle){
-  position:absolute;display:block;pointer-events:none;background-repeat:no-repeat;
-  transform-origin:center;will-change:transform,opacity;
+#intuicao-splash :is(.splash-tile,.splash-word,.splash-particle) {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  transform-origin: center;
+  will-change: transform,opacity;
 }
-#intuicao-splash .splash-particle{border-radius:50%;opacity:0}
-#intuicao-splash .splash-word{clip-path:inset(0 100% 0 0);opacity:0}
+#intuicao-splash .splash-particle {
+  border-radius: 50%;
+  opacity: 0;
+}
+#intuicao-splash .splash-word {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}

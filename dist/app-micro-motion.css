@@ -1,7 +1,7 @@
 /* Movimento de interface, nunca das peças. Os eventos continuam nativos e
    síncronos: não há atraso, clonagem, temporizador ou dependência de animação. */
-@media(prefers-reduced-motion:no-preference){
-  html[data-ui-motion]:not([data-ui-reduced-motion="true"]){
+@media(prefers-reduced-motion:no-preference) {
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) {
     --app-touch-ease:cubic-bezier(.2,.7,.25,1);
     --app-touch-release:150ms;
     --app-touch-press:75ms;
@@ -18,14 +18,14 @@
     .approved-heading-actions button, .app-install-dialog button,
     #preferences-open, #about-open,
     .v8-more>summary, #progress-page :is(button,a)
-  ){
-    transition:scale var(--app-touch-release) var(--app-touch-ease),
+  ) {
+    transition: scale var(--app-touch-release) var(--app-touch-ease),
       translate var(--app-touch-release) var(--app-touch-ease),
       transform var(--app-touch-release) var(--app-touch-ease),
       border-color var(--app-touch-release) ease-out,
       background-color var(--app-touch-release) ease-out,
       box-shadow var(--app-touch-release) ease-out!important;
-    transform-origin:center;
+    transform-origin: center;
   }
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) :is(
     .app-dock button,
@@ -36,31 +36,32 @@
     .approved-heading-actions button, .app-install-dialog button,
     #preferences-open, #about-open,
     .v8-more>summary, #progress-page :is(button,a)
-  ):is(:active,[data-app-press]):not(:disabled):not([aria-disabled="true"]){
-    scale:.975;
-    transition-duration:var(--app-touch-press)!important;
+  ):is(:active,[data-app-press]):not(:disabled):not([aria-disabled="true"]) {
+    scale: .975;
+    transition-duration: var(--app-touch-press)!important;
   }
   /* O cartão já tem elevação e ação de pressionar na camada V2/UI; só
      substituímos o movimento individual, evitando acumular deslocamentos. */
-  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:is(:active,[data-app-press]):not(:disabled){
-    translate:0 0;
-    transform:translateY(2px)!important;
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:is(:active,[data-app-press]):not(:disabled) {
+    translate: 0 0;
+    transform: translateY(2px)!important;
   }
-  @media(hover:hover) and (pointer:fine){
-    html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:hover:not(:active):not([data-app-press]){
-      transform:none!important;
+  @media(hover:hover) and (pointer:fine) {
+    html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:hover:not(:active):not([data-app-press]) {
+      transform: none!important;
     }
     html[data-ui-motion]:not([data-ui-reduced-motion="true"]) :is(
       .app-dock button:not([aria-current="page"]), #categories button:not([aria-pressed="true"]),
       .v5-group-toggle, .v5-expand-all, .v5-rule-header,
       .approved-action-panel button, .app-top-page button
-    ):hover:not(:disabled):not([aria-disabled="true"]):not(:active):not([data-app-press]){
-      box-shadow:0 2px 0 #c7bfa95e;
+    ):hover:not(:disabled):not([aria-disabled="true"]):not(:active):not([data-app-press]) {
+      box-shadow: 0 2px 0 #c7bfa95e;
     }
   }
-  @media(hover:none),(pointer:coarse){
-    html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:not(:active):not([data-app-press]){
-      transform:none!important;translate:none!important;
+  @media(hover:none),(pointer:coarse) {
+    html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main>.games>button.has-game-nav-icon:not(:active):not([data-app-press]) {
+      transform: none!important;
+      translate: none!important;
     }
   }
   /* Cada mudança real de página revela somente o conteúdo recém-exibido.
@@ -69,34 +70,48 @@
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="mesa"] #main>#personal-v5:not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="progress"] #main>#progress-page:not([hidden]),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="profile"] #main>:is(#v8-profile-home,#v5-atelier):not([hidden]),
-  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="config"] #main>#preferences-page:not([hidden]){
-    animation:app-content-enter var(--app-page-enter) var(--app-touch-ease) both;
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) body[data-main-page="config"] #main>#preferences-page:not([hidden]) {
+    animation: app-content-enter var(--app-page-enter) var(--app-touch-ease) both;
   }
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .level-screen.unified-selection:not([hidden]) :is(.v5-campaign-overview,.v5-duel-guide),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .v5-level-grid:not(.v5-collapsed):not(.v5-filtered),
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main [data-selection-section="rules"]:not(.v5-rule-closed)>.v5-rule-content,
   html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main #progress-page .journey-game-detail:not([hidden]),
-  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .v8-more[open]>:not(summary){
-    animation:app-detail-enter 150ms var(--app-touch-ease) both;
+  html[data-ui-motion]:not([data-ui-reduced-motion="true"]) #main .v8-more[open]>:not(summary) {
+    animation: app-detail-enter 150ms var(--app-touch-ease) both;
   }
 }
 /* A expansão é instantânea no layout. Apenas a tinta do conteúdo novo se
    acomoda, sem animar alturas ou atrasar o primeiro toque em uma fase. */
-@keyframes app-content-enter{
-  from{opacity:.92;translate:0 4px}
-  to{opacity:1;translate:0 0}
+@keyframes app-content-enter {
+  from {
+    opacity: .92;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
-@keyframes app-detail-enter{
-  from{opacity:.82}
-  to{opacity:1}
+@keyframes app-detail-enter {
+  from {
+    opacity: .82;
+  }
+  to {
+    opacity: 1;
+  }
 }
 /* A camada anterior V2 possui uma transformação de cartão no toque.
    Neutraliza esse deslocamento e suas transições também no modo manual. */
-html[data-ui-reduced-motion="true"] #main>.games>button.has-game-nav-icon{
-  transform:none!important;translate:none!important;transition:none!important;
+html[data-ui-reduced-motion="true"] #main>.games>button.has-game-nav-icon {
+  transform: none!important;
+  translate: none!important;
+  transition: none!important;
 }
-@media(prefers-reduced-motion:reduce){
-  #main>.games>button.has-game-nav-icon{
-    transform:none!important;translate:none!important;transition:none!important;
+@media(prefers-reduced-motion:reduce) {
+  #main>.games>button.has-game-nav-icon {
+    transform: none!important;
+    translate: none!important;
+    transition: none!important;
   }
 }

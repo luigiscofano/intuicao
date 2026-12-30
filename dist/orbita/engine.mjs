@@ -3,7 +3,7 @@
  * ÓRBITA — permutações determinísticas das células físicas.
  * Coordenadas, animação, histórico, pontuação e persistência ficam fora das regras.
  */
-export const RULES_VERSION = 'orbita-1';
+export const RULES_VERSION = "orbita-1";
 export const LIMITS = Object.freeze({
   cells: 80,
   rings: 5,
@@ -13,14 +13,14 @@ export const LIMITS = Object.freeze({
   sequence: 20000,
 });
 
-const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const record = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const natural = (value) => Number.isSafeInteger(value) && value >= 0;
 const idOK = (value) =>
-  typeof value === 'string' &&
+  typeof value === "string" &&
   value.length > 0 &&
   value.length <= 96 &&
   !/[\u0000-\u001f]/.test(value) &&
-  !['__proto__', 'prototype', 'constructor'].includes(value);
+  !["__proto__", "prototype", "constructor"].includes(value);
 const modulo = (value, length) => ((value % length) + length) % length;
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const cloneMove = (move) => ({ command: move.command, direction: move.direction });
@@ -30,22 +30,22 @@ const frozenState = (occupancy, moves) =>
 // Confere a estrutura e os limites aceitos para uma fase.
 export function validateLevel(level) {
   const errors = [];
-  if (!record(level)) return { valid: false, errors: ['A fase deve ser um objeto.'] };
+  if (!record(level)) return { valid: false, errors: ["A fase deve ser um objeto."] };
   if (!((Number.isSafeInteger(level.id) && level.id > 0) || idOK(level.id)))
-    errors.push('Identificador de fase inválido.');
-  if (level.version !== 1) errors.push('Versão de fase incompatível.');
-  if (level.rulesVersion !== RULES_VERSION) errors.push('Versão de regras incompatível.');
+    errors.push("Identificador de fase inválido.");
+  if (level.version !== 1) errors.push("Versão de fase incompatível.");
+  if (level.rulesVersion !== RULES_VERSION) errors.push("Versão de regras incompatível.");
 
   const cells = new Map(),
     rings = new Map(),
     types = new Map(),
     symbols = new Set();
   if (!Array.isArray(level.cells) || !level.cells.length || level.cells.length > LIMITS.cells)
-    errors.push('A fase precisa de 1 a 80 casas físicas.');
+    errors.push("A fase precisa de 1 a 80 casas físicas.");
   else
     for (const cell of level.cells) {
       if (!record(cell) || !idOK(cell.id) || cells.has(cell.id)) {
-        errors.push('Cada casa precisa de um identificador único.');
+        errors.push("Cada casa precisa de um identificador único.");
         continue;
       }
       cells.set(cell.id, cell);
@@ -60,33 +60,33 @@ export function validateLevel(level) {
     !level.pieceTypes.length ||
     level.pieceTypes.length > LIMITS.pieceTypes
   )
-    errors.push('A fase precisa declarar seus tipos de peças.');
+    errors.push("A fase precisa declarar seus tipos de peças.");
   else
     for (const type of level.pieceTypes) {
       if (!record(type) || !idOK(type.id) || types.has(type.id)) {
-        errors.push('Os tipos de peças precisam de identificadores únicos.');
+        errors.push("Os tipos de peças precisam de identificadores únicos.");
         continue;
       }
       types.set(type.id, type);
       if (
-        typeof type.symbol !== 'string' ||
+        typeof type.symbol !== "string" ||
         !type.symbol.trim() ||
         type.symbol.length > 32 ||
         symbols.has(type.symbol)
       )
         errors.push(
-          'Cada tipo deve ter um símbolo visível e distinto; peças iguais usam o mesmo tipo.',
+          "Cada tipo deve ter um símbolo visível e distinto; peças iguais usam o mesmo tipo.",
         );
       symbols.add(type.symbol);
     }
 
   const membership = new Map([...cells.keys()].map((id) => [id, []]));
   if (!Array.isArray(level.rings) || !level.rings.length || level.rings.length > LIMITS.rings)
-    errors.push('A fase precisa ter de 1 a 5 anéis.');
+    errors.push("A fase precisa ter de 1 a 5 anéis.");
   else
     for (const ring of level.rings) {
       if (!record(ring) || !idOK(ring.id) || rings.has(ring.id)) {
-        errors.push('Os anéis precisam de identificadores únicos.');
+        errors.push("Os anéis precisam de identificadores únicos.");
         continue;
       }
       rings.set(ring.id, ring);
@@ -111,33 +111,33 @@ export function validateLevel(level) {
     if (!owners.length) errors.push(`A casa ${id} não pertence a nenhum anel.`);
     if (owners.length > 2) errors.push(`A casa ${id} pertence a mais de dois anéis.`);
     if (owners.length === 2) {
-      const key = owners.slice().sort().join('\u0000');
+      const key = owners.slice().sort().join("\u0000");
       pairCounts.set(key, (pairCounts.get(key) ?? 0) + 1);
     }
   }
   if ([...pairCounts.values()].some((count) => count > 14))
-    errors.push('Um par de anéis não pode compartilhar mais de catorze casas.');
+    errors.push("Um par de anéis não pode compartilhar mais de catorze casas.");
 
   const counts = new Map(),
     demands = new Map();
-  if (!record(level.initial)) errors.push('Falta a ocupação inicial das casas.');
+  if (!record(level.initial)) errors.push("Falta a ocupação inicial das casas.");
   else {
     if (Object.keys(level.initial).length !== cells.size)
-      errors.push('Toda casa física deve conter exatamente uma peça.');
+      errors.push("Toda casa física deve conter exatamente uma peça.");
     for (const id of cells.keys()) {
       if (!own(level.initial, id) || !types.has(level.initial[id]))
         errors.push(`A casa ${id} precisa de uma peça de tipo conhecido.`);
       else counts.set(level.initial[id], (counts.get(level.initial[id]) ?? 0) + 1);
     }
     if (Object.keys(level.initial).some((id) => !cells.has(id)))
-      errors.push('A ocupação contém casas que não existem.');
+      errors.push("A ocupação contém casas que não existem.");
   }
   if (!record(level.targets) || !Object.keys(level.targets).length)
-    errors.push('A fase precisa de pelo menos um alvo.');
+    errors.push("A fase precisa de pelo menos um alvo.");
   else
     for (const [id, type] of Object.entries(level.targets)) {
       if (!cells.has(id) || !types.has(type))
-        errors.push('Todo alvo deve referenciar uma casa e um tipo existentes.');
+        errors.push("Todo alvo deve referenciar uma casa e um tipo existentes.");
       demands.set(type, (demands.get(type) ?? 0) + 1);
     }
   for (const [type, count] of demands)
@@ -150,11 +150,11 @@ export function validateLevel(level) {
     !level.commands.length ||
     level.commands.length > LIMITS.commands
   )
-    errors.push('A fase precisa declarar de 1 a 24 comandos.');
+    errors.push("A fase precisa declarar de 1 a 24 comandos.");
   else
     for (const command of level.commands) {
       if (!record(command) || !idOK(command.id) || commands.has(command.id)) {
-        errors.push('Os comandos precisam de identificadores únicos.');
+        errors.push("Os comandos precisam de identificadores únicos.");
         continue;
       }
       commands.set(command.id, command);
@@ -211,11 +211,11 @@ export function validateLevel(level) {
     }
   if (level.solution !== undefined) {
     if (!Array.isArray(level.solution) || level.solution.length > LIMITS.sequence)
-      errors.push('A solução precisa ser uma lista limitada de comandos.');
+      errors.push("A solução precisa ser uma lista limitada de comandos.");
     else
       for (const move of level.solution)
         if (!record(move) || !commands.has(move.command) || ![1, -1].includes(move.direction)) {
-          errors.push('A solução contém um comando ou sentido inválido.');
+          errors.push("A solução contém um comando ou sentido inválido.");
           break;
         }
   }
@@ -224,7 +224,7 @@ export function validateLevel(level) {
 
 function assertLevel(level) {
   const check = validateLevel(level);
-  if (!check.valid) throw new TypeError(check.errors.join(' '));
+  if (!check.valid) throw new TypeError(check.errors.join(" "));
 }
 
 // Prepara os dados da fase que serão reutilizados pelas operações do motor.
@@ -267,14 +267,14 @@ function compile(level) {
 
 function stateErrors(context, state) {
   const errors = [];
-  if (!record(state) || !record(state.occupancy)) return ['Estado de ocupação inválido.'];
-  if (!natural(state.moves)) errors.push('Contador de movimentos inválido.');
+  if (!record(state) || !record(state.occupancy)) return ["Estado de ocupação inválido."];
+  if (!natural(state.moves)) errors.push("Contador de movimentos inválido.");
   if (Object.keys(state.occupancy).length !== context.cellIds.length)
-    errors.push('O estado não contém exatamente uma peça por casa.');
+    errors.push("O estado não contém exatamente uma peça por casa.");
   const counts = new Map();
   for (const id of context.cellIds) {
     if (!own(state.occupancy, id) || !context.types.has(state.occupancy[id])) {
-      errors.push('Uma casa está vazia ou contém um tipo desconhecido.');
+      errors.push("Uma casa está vazia ou contém um tipo desconhecido.");
       continue;
     }
     counts.set(state.occupancy[id], (counts.get(state.occupancy[id]) ?? 0) + 1);
@@ -283,7 +283,7 @@ function stateErrors(context, state) {
     counts.size !== context.counts.size ||
     [...context.counts].some(([type, count]) => counts.get(type) !== count)
   )
-    errors.push('A quantidade de peças de cada tipo foi alterada.');
+    errors.push("A quantidade de peças de cada tipo foi alterada.");
   return [...new Set(errors)];
 }
 
@@ -296,7 +296,7 @@ function classify(context, state) {
   }
   const total = context.targets.length,
     won = matched === total;
-  return { won, matched, total, status: won ? 'won' : 'playing', mismatches };
+  return { won, matched, total, status: won ? "won" : "playing", mismatches };
 }
 
 function status(context, state, commandId, direction = 1) {
@@ -304,8 +304,8 @@ function status(context, state, commandId, direction = 1) {
   if (!command || ![1, -1].includes(direction))
     return {
       allowed: false,
-      reason: 'Escolha um anel e um sentido de giro.',
-      reasonCode: 'unknown-command',
+      reason: "Escolha um anel e um sentido de giro.",
+      reasonCode: "unknown-command",
       affectedCells: [],
       affectedRings: [],
       conditions: [],
@@ -321,13 +321,13 @@ function status(context, state, commandId, direction = 1) {
     ...new Set(
       unmet.map((condition) => context.types.get(condition.type)?.symbol ?? condition.type),
     ),
-  ].join(' e ');
+  ].join(" e ");
   return {
     allowed: !unmet.length,
     reason: unmet.length
-      ? `Coloque ${required} ${unmet.length === 1 ? 'no sensor marcado' : 'nos sensores marcados'} para liberar este giro.`
-      : '',
-    reasonCode: unmet.length ? 'sensor' : '',
+      ? `Coloque ${required} ${unmet.length === 1 ? "no sensor marcado" : "nos sensores marcados"} para liberar este giro.`
+      : "",
+    reasonCode: unmet.length ? "sensor" : "",
     command: command.id,
     affectedCells: command.affectedCells.slice(),
     affectedRings: command.turns.map((turn) => turn.ring.id),
@@ -372,8 +372,8 @@ function step(context, state, move) {
       positionChanged: false,
       state,
       movements: [],
-      reason: 'Escolha um anel e um sentido de giro.',
-      reasonCode: 'unknown-command',
+      reason: "Escolha um anel e um sentido de giro.",
+      reasonCode: "unknown-command",
       affectedCells: [],
       affectedRings: [],
       conditions: [],
@@ -396,8 +396,8 @@ function step(context, state, move) {
       allowed: false,
       changed: false,
       positionChanged: false,
-      reason: 'O contador chegou ao limite desta tentativa. Reinicie para continuar.',
-      reasonCode: 'move-limit',
+      reason: "O contador chegou ao limite desta tentativa. Reinicie para continuar.",
+      reasonCode: "move-limit",
       state,
       movements: [],
       result: classify(context, state),
@@ -425,7 +425,7 @@ export function createEngine(level) {
   const check = (state) => {
     if (generated.has(state)) return;
     const errors = stateErrors(context, state);
-    if (errors.length) throw new TypeError(errors.join(' '));
+    if (errors.length) throw new TypeError(errors.join(" "));
   };
   const initial = () => {
     const state = frozenState({ ...context.initial }, 0);
@@ -517,12 +517,12 @@ export function allowedMoves(level, state) {
 }
 export function invertMove(move) {
   if (!record(move) || !idOK(move.command) || ![1, -1].includes(move.direction))
-    throw new TypeError('Comando inválido.');
+    throw new TypeError("Comando inválido.");
   return { command: move.command, direction: -move.direction };
 }
 // Produz uma chave do estado para comparação e controle da busca.
 export function stateKey(state) {
-  if (!record(state?.occupancy)) return '';
+  if (!record(state?.occupancy)) return "";
   return JSON.stringify(
     Object.keys(state.occupancy)
       .sort()
@@ -539,7 +539,7 @@ export function replay(level, moves, { state } = {}) {
       solved: false,
       state: state ?? null,
       steps: [],
-      error: checked.errors.join(' '),
+      error: checked.errors.join(" "),
     };
   const engine = createEngine(level);
   let current = state ?? engine.initialState();
@@ -550,7 +550,7 @@ export function replay(level, moves, { state } = {}) {
       solved: false,
       state: current,
       steps: [],
-      error: stateCheck.errors.join(' '),
+      error: stateCheck.errors.join(" "),
     };
   if (!Array.isArray(moves) || moves.length > LIMITS.sequence)
     return {
@@ -558,7 +558,7 @@ export function replay(level, moves, { state } = {}) {
       solved: false,
       state: current,
       steps: [],
-      error: 'Sequência inválida ou extensa demais.',
+      error: "Sequência inválida ou extensa demais.",
     };
   const steps = [];
   for (const move of moves) {
@@ -569,7 +569,7 @@ export function replay(level, moves, { state } = {}) {
         solved: false,
         state: current,
         steps,
-        error: result.reason || 'Um comando não está disponível.',
+        error: result.reason || "Um comando não está disponível.",
       };
     steps.push(result);
     current = result.state;
