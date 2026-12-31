@@ -61,7 +61,7 @@ export function createLogicGenerator({
             );
           worker.postMessage({ id, request });
         } catch {
-          // Each generator has a deterministic operation budget. Never uses a catalogue fallback.
+          // Cada gerador tem um limite determinístico de operações; nunca recorre ao catálogo como alternativa.
           Promise.resolve()
             .then(() => generateLogicChallenge(request))
             .then(

@@ -70,7 +70,7 @@ export function normalizeLogicData(value) {
               }
             : {}),
         };
-        // A malformed newer save must never silently become a campaign-sequence save.
+        // Um salvamento recente inválido nunca deve virar silenciosamente um registro de sequência da campanha.
         if (run.version != null) data.games[game].endless.version = run.version;
         if (
           run.version === 2 &&

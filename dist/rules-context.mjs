@@ -108,7 +108,7 @@ export function rulesMechanics(game, level = {}) {
 
 function campaignIndex(level, catalogue, index) {
   if (!Array.isArray(catalogue) || !catalogue.length) return -1;
-  // An explicit catalogue identity wins over stale selection/progression state.
+  // A identidade explícita do catálogo tem prioridade sobre a seleção ou o progresso desatualizado.
   if (level.id != null) {
     const found = catalogue.findIndex((item) => item.id === level.id);
     if (found >= 0) return found;

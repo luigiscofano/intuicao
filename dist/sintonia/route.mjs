@@ -1,6 +1,6 @@
 import { writeProgress } from "../progress-write-guard.mjs";
 // Load the 80-level catalog only when SINTONIA is opened or resumed.
-// The other six games retain their initial loading path.
+// Os outros seis jogos mantêm seu caminho inicial de carregamento.
 export function createSintoniaRoute({ hideOtherGames }) {
   let ui = null,
     loading = null,

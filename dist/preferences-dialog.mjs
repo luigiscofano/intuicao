@@ -1,8 +1,10 @@
-import { shotAudio } from './shot-audio.mjs';
-import { initMotionPreference } from './motion-preference.mjs';
+import { shotAudio } from "./shot-audio.mjs";
+import { initMotionPreference } from "./motion-preference.mjs";
 
-export const INTERFACE_SIZE_KEY = 'intuicao.interface-size.v1';
-export function normalizeInterfaceSize(value) { return value === 'large' ? 'large' : 'standard'; }
+export const INTERFACE_SIZE_KEY = "intuicao.interface-size.v1";
+export function normalizeInterfaceSize(value) {
+  return value === "large" ? "large" : "standard";
+}
 
 /** Reúne preferências existentes; não copia jogos nem recria seus controles. */
 export function initPreferencesDialog(doc = globalThis.document, win = doc?.defaultView) {
@@ -74,4 +76,4 @@ export function initPreferencesDialog(doc = globalThis.document, win = doc?.defa
     if (event.key === INTERFACE_SIZE_KEY) { size = normalizeInterfaceSize(event.newValue); applySize(); }
   });
 }
-if (typeof document !== 'undefined') initPreferencesDialog();
+if (typeof document !== "undefined") initPreferencesDialog();

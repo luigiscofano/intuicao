@@ -716,7 +716,7 @@ function draftFor(
   }
   const occupiedRows = [...new Set(pieces.map((p) => p.row))].sort((a, b) => a - b),
     occupiedCols = [...new Set(pieces.map((p) => p.col))].sort((a, b) => a - b);
-  // Keep one genuine empty band occasionally, but it is ignored by signatures.
+  // Preserva ocasionalmente uma faixa realmente vazia, ignorada pelas assinaturas estruturais.
   const keepGap = desired >= 5 && rng() < 0.18;
   const rows = keepGap ? R : occupiedRows.length,
     cols = keepGap ? C : occupiedCols.length;

@@ -11,7 +11,7 @@ import {
   solve,
 } from "./engine.mjs";
 
-// A certificate is useful only after replaying it against the complete state.
+// O certificado só é útil depois de reproduzir seus comandos a partir do estado completo.
 export function certifiedSuffix(level, state) {
   if (
     !validateLevel(level).valid ||

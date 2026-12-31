@@ -1,7 +1,7 @@
 /** Galeria dos mascotes: reutiliza as artes e fichas oficiais, sem duplicar conteúdo. */
-import { FAUNA_ART } from './fauna-art.mjs';
-import { FAUNA_INFO } from './fauna-info-content.mjs';
-import { faunaCropMarkup, initFaunaInfo } from './fauna-info.mjs';
+import { FAUNA_ART } from "./fauna-art.mjs";
+import { FAUNA_INFO } from "./fauna-info-content.mjs";
+import { faunaCropMarkup, initFaunaInfo } from "./fauna-info.mjs";
 
 export function mascotCardsMarkup() {
   return FAUNA_ART.map(art => `
@@ -110,4 +110,4 @@ export function initMascotsDialog(doc = document) {
   });
 }
 
-if (typeof document !== 'undefined') initMascotsDialog();
+if (typeof document !== "undefined") initMascotsDialog();

@@ -86,8 +86,7 @@ body.approved-game-view #approved-game-hero[hidden] {
 .approved-hero-copy h1 {
   margin: 0;
   color: var(--approved-ink);
-  font:
-    750 clamp(38px, 4.45vw, 64px) / 1.04 var(--font-ui);
+  font: 750 clamp(38px, 4.45vw, 64px) / 1.04 var(--font-ui);
   letter-spacing: -0.02em;
   text-wrap: balance;
   max-width: 900px;
@@ -96,8 +95,7 @@ body.approved-game-view #approved-game-hero[hidden] {
 .approved-hero-copy p {
   margin: 18px 0 0;
   color: var(--approved-ink);
-  font:
-    400 20px/1.5 var(--font-ui);
+  font: 400 20px/1.5 var(--font-ui);
 }
 
 .approved-tiles {
@@ -147,8 +145,7 @@ body.approved-game-view #approved-game-hero[hidden] {
   gap: 16px;
   margin-top: 8px;
   min-width: 0;
-  font:
-    700 18px/1.4 var(--font-ui);
+  font: 700 18px/1.4 var(--font-ui);
   text-transform: uppercase;
 }
 
@@ -197,16 +194,14 @@ body.approved-game-view #main .approved-play-surface::after {
 .approved-game-title {
   margin: 16px 0 6px;
   color: var(--approved-ink);
-  font:
-    750 clamp(25px, 2.6vw, 34px) / 1.2 var(--font-ui);
+  font: 750 clamp(25px, 2.6vw, 34px) / 1.2 var(--font-ui);
   letter-spacing: -0.02em;
 }
 
 .approved-game-position {
   margin: 0 0 28px;
   color: var(--approved-ink);
-  font:
-    400 16px/1.5 var(--font-ui);
+  font: 400 16px/1.5 var(--font-ui);
 }
 
 /* A especificidade vence a regra antiga que forçava todos os painéis numa coluna. */
@@ -283,22 +278,19 @@ body.approved-game-view #main .approved-workspace > .approved-action-panel {
 .approved-action-kicker {
   margin: 0 0 18px;
   color: var(--approved-blue);
-  font:
-    750 12px/1.5 var(--font-ui);
+  font: 750 12px/1.5 var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
 .approved-action-panel > h3 {
   margin: 0 0 18px;
-  font:
-    750 22px/1.3 var(--font-ui);
+  font: 750 22px/1.3 var(--font-ui);
 }
 
 .approved-action-panel > .instructions {
   margin: 0 0 26px;
-  font:
-    400 17px/1.65 var(--font-ui);
+  font: 400 17px/1.65 var(--font-ui);
   white-space: pre-line;
 }
 
@@ -330,8 +322,7 @@ body.approved-game-view #main .approved-real-actions button,
 body.approved-game-view #main .approved-real-actions summary {
   min-height: 44px;
   max-width: 100%;
-  font:
-    700 15px/1.4 var(--font-ui);
+  font: 700 15px/1.4 var(--font-ui);
   white-space: normal;
   border-radius: 10px;
 }
@@ -552,8 +543,7 @@ body.approved-game-view #main .approved-heading-actions summary {
   min-height: 44px;
   padding: 10px 20px;
   border-radius: 10px;
-  font:
-    700 15px/1.4 var(--font-ui);
+  font: 700 15px/1.4 var(--font-ui);
 }
 body.approved-game-view #main .approved-heading-actions .action-reset {
   background: var(--approved-green);
@@ -727,15 +717,30 @@ body.approved-game-view .approved-versus-surface .grid-cell {
 }
 
 /* AIIJ B do Pulso: azulejos com três batidas, fundo vazado. */
-.approved-tiles.approved-tiles--pulso{display:block;aspect-ratio:320 / 200;background:url("./platform-assets/pulso-aiij-azulejo.svg") center/contain no-repeat;transform:none}
-.approved-tiles.approved-tiles--pulso > span{display:none}
+.approved-tiles.approved-tiles--pulso {
+  display: block;
+  aspect-ratio: 320 / 200;
+  background: url("./platform-assets/pulso-aiij-azulejo.svg") center/contain no-repeat;
+  transform: none;
+}
+.approved-tiles.approved-tiles--pulso > span {
+  display: none;
+}
 
 /* AIIJ aprovada do Refúgio; o visual normal mantém o mosaico anterior. */
-.approved-tiles.approved-tiles--refugio { aspect-ratio: 300 / 210; background: url("./platform-assets/refugio-aiij-folhas.svg") center/contain no-repeat; transform: none; }
-.approved-tiles.approved-tiles--refugio > span { display: none; }
+.approved-tiles.approved-tiles--refugio {
+  aspect-ratio: 300 / 210;
+  background: url("./platform-assets/refugio-aiij-folhas.svg") center/contain no-repeat;
+  transform: none;
+}
+.approved-tiles.approved-tiles--refugio > span {
+  display: none;
+}
 
 /* Ações de campanha: reinício sempre depois do histórico, sem mudar ações de duelo. */
-.approved-restart-action { width: 100%; }
+.approved-restart-action {
+  width: 100%;
+}
 body.approved-game-view #main .approved-restart-action > button {
   width: 100%;
   background: var(--approved-paper);
@@ -772,5 +777,7 @@ body.approved-campaign-actions #main button.campaign-levels-return:focus-visible
 
 /* AIIJs aprovadas: área reservada, sem movimento, interação ou expansão do tabuleiro. */
 .approved-game-band > .approved-individual-art { width:120px; height:76px; object-fit:contain; flex:0 0 120px; margin-left:auto; pointer-events:none; }
-.approved-game-band > .approved-individual-art[hidden] { display:none; }
+.approved-game-band > .approved-individual-art[hidden] {
+  display: none;
+}
 @media (max-width:600px) { .approved-game-band > .approved-individual-art { width:72px; height:46px; flex-basis:72px; } }

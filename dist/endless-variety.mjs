@@ -1,4 +1,4 @@
-// Keep a small browser-local history of playable definitions, not their seed/label.
+// Mantém no navegador um histórico curto das definições jogáveis, não das sementes ou rótulos.
 export function playableSignature(result) {
   const definition = result.initial ?? result.level;
   const { id, name, hint, hints, seed, description, ...playable } = definition;

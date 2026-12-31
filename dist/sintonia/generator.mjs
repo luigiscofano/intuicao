@@ -619,7 +619,7 @@ function candidate(
     }
   }
   // Every additional animal in a control composition owns a preparation cut.
-  // Do not leave a fourth panel as a copy or a decorative independent corridor.
+  // O quarto tabuleiro não deve ser uma cópia nem um corredor decorativo independente.
   if (["plate", "alternate", "handoff", "and"].includes(primary))
     for (let index = 0; index < animals; index++)
       if (!used.has(index)) {
@@ -1478,10 +1478,10 @@ function reasoningFor(level, analysis, primary, rng, recentFamilies = []) {
   if (analysis.goalDepartures.some(Boolean)) observedFamilies.push("goal-transit");
   if (analysis.directionChanges >= 3) observedFamilies.push("priority-change");
   if (!family) family = preferUnrecent(rng, observedFamilies, recentFamilies, (value) => [value]);
-  // A blocked push after the box reaches its plate can also serve as the
-  // asymmetric waiting point, giving the object a second genuine function.
-  // A blocked push in one witness does not establish a second necessary role.
-  // Dual-use claims are assigned only by the support-then-release construction.
+  // Um empurrão bloqueado depois que a caixa alcança a placa pode servir de
+  // ponto de espera assimétrico, dando ao objeto uma segunda função real.
+  // Um bloqueio em uma solução não prova a necessidade de uma segunda função.
+  // O uso duplo só é atribuído pela construção de apoio e liberação.
   const secondary = shuffled(
       rng,
       observedFamilies.filter((f) => f !== family),
@@ -1600,8 +1600,8 @@ function chooseMechanics(rng, difficulty, learnedMechanics, requested, recentFam
     learned = Array.isArray(learnedMechanics) ? new Set(["walls", ...learnedMechanics]) : null;
   const available = learned ? unlocked.filter((m) => learned.has(m)) : unlocked;
   const unknown = learned ? unlocked.filter((m) => !learned.has(m)) : [];
-  // The next unknown concept is introduced alone. A selected high difficulty
-  // remains available immediately, but does not silently require several rules.
+  // O próximo conceito desconhecido é introduzido isoladamente. A dificuldade
+  // alta continua disponível, sem exigir silenciosamente várias regras novas.
   const mechanicFamilies = (mechanic) =>
     mechanic === "walls" ? WALL_FAMILIES : [FAMILY_BY_MECHANIC[mechanic]];
   const primary = unknown.length

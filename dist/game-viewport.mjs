@@ -1,6 +1,7 @@
-import { FIT_BOARD_SELECTOR } from './board-fit.mjs';
+import { FIT_BOARD_SELECTOR } from "./board-fit.mjs";
 
-export const PLAY_PARTS = '.approved-game-heading, .table-shell-objective, .approved-play-surface, .approved-action-panel';
+export const PLAY_PARTS =
+  ".approved-game-heading, .table-shell-objective, .approved-play-surface, .approved-action-panel";
 export function centeredScrollTop(top, height, viewport, scrollY, maximum) {
   return Math.max(0, Math.min(maximum, scrollY + top - Math.max(0, (viewport - height) / 2)));
 }
@@ -11,11 +12,14 @@ export function headingScrollTop(top, scrollY, maximum, gap = 12) {
 export function availableBoardHeight(boardHeight, contentHeight, viewportHeight, gap = 20) {
   return Math.max(72, boardHeight - Math.max(0, contentHeight - viewportHeight + gap));
 }
-const visible = node => node && !node.closest('[hidden]') && node.getClientRects().length;
+const visible = (node) => node && !node.closest("[hidden]") && node.getClientRects().length;
 export function playBounds(section) {
-  const rects = [...section.querySelectorAll(PLAY_PARTS)].filter(visible).map(node => node.getBoundingClientRect());
+  const rects = [...section.querySelectorAll(PLAY_PARTS)]
+    .filter(visible)
+    .map((node) => node.getBoundingClientRect());
   if (!rects.length) return null;
-  const top = Math.min(...rects.map(rect => rect.top)), bottom = Math.max(...rects.map(rect => rect.bottom));
+  const top = Math.min(...rects.map((rect) => rect.top)),
+    bottom = Math.max(...rects.map((rect) => rect.bottom));
   return { top, bottom, height: bottom - top };
 }
 // O tamanho depende apenas da janela e do formato do tabuleiro. Mensagens,
@@ -26,7 +30,12 @@ export function stableBoardHeight(viewportHeight, viewportWidth) {
 }
 export function stableBoardWidth(width, height, viewportHeight, viewportWidth) {
   if (![width, height].every(Number.isFinite) || width <= 0 || height <= 0) return width;
-  return Math.max(1, Math.floor(Math.min(width, width * stableBoardHeight(viewportHeight, viewportWidth) / height)));
+  return Math.max(
+    1,
+    Math.floor(
+      Math.min(width, (width * stableBoardHeight(viewportHeight, viewportWidth)) / height),
+    ),
+  );
 }
 export function installGameViewport(doc = globalThis.document, win = globalThis) {
   const main = doc?.getElementById('main');
@@ -143,4 +152,4 @@ export function installGameViewport(doc = globalThis.document, win = globalThis)
   observe();schedule();
   return()=>{disposed=true;observer.disconnect();resize?.disconnect();if(frame)win.cancelAnimationFrame(frame);if(centerFrame)win.cancelAnimationFrame(centerFrame);for(const event of events)win.removeEventListener(event,interrupt,true);win.removeEventListener('resize',schedule);win.removeEventListener('popstate',schedule);win.visualViewport?.removeEventListener('resize',schedule);};
 }
-if(globalThis.document)installGameViewport();
+if (globalThis.document) installGameViewport();

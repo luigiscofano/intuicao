@@ -45,7 +45,7 @@ export function structuralSignature(level) {
   for (let turn = 0; turn < 4; turn++) {
     for (const g of [grid, grid.map((row) => row.slice().reverse())]) {
       const map = new Map();
-      // Use the actual partition to normalize letters, not their arbitrary names.
+      // Normaliza as letras pela partição real, não pelos nomes arbitrários.
       const normalized = g.flat().map((i) => {
         const v = level.solution[i];
         if (!map.has(v)) map.set(v, map.size);

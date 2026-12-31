@@ -28,7 +28,9 @@ body.approved-game-view > header {
 }
 
 /* Acompanha o recuo já usado pelas páginas dos jogos. */
-body.approved-game-view > header { --header-edge: 58px; }
+body.approved-game-view > header {
+  --header-edge: 58px;
+}
 
 @media (max-width: 760px) {
   body > header,

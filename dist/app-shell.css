@@ -1,5 +1,7 @@
 /* A barra é uma camada do aplicativo; não altera as mecânicas ou a versão desktop. */
-.app-dock { font-family: inherit; }
+.app-dock {
+  font-family: inherit;
+}
 .app-dock { display:none; }
 @media (max-width: 720px), (display-mode: standalone) {
   body.app-mode:not(.approved-game-view) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -18,32 +20,87 @@
 .app-dock[hidden],.app-top-page[hidden],.preferences-content [hidden]{display:none!important}
 body[data-main-page="config"] #main > :not(#preferences-page):not(dialog),
 body[data-main-page="progress"] #main > :not(#progress-page):not(dialog),
-body[data-main-page="profile"] #main > :not(#v5-atelier):not(#v8-profile-home):not(dialog){display:none!important}
+body[data-main-page="profile"] #main > :not(#v5-atelier):not(#v8-profile-home):not(dialog) {
+  display: none !important;
+}
 body[data-main-page]:not([data-main-page="game"]) .app-dock:not([hidden]){
  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
  border:1px solid #d8cfb9;border-radius:15px;background:#fffdf5;
  margin:8px auto;padding:6px;max-width:min(1100px,calc(100% - 28px));
 }
 .app-dock button{font:700 14px/1.2 var(--font-ui,inherit);display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:11px;background:transparent;color:#254633;cursor:pointer}
-.app-dock button{transition:none!important}
-.app-dock button:not([aria-current]){background:transparent!important}
-.app-dock button[aria-current="page"]{background:#dce8d3!important;color:#254633}
-.app-dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.app-dock button {
+  transition: none !important;
+}
+.app-dock button:not([aria-current]) {
+  background: transparent !important;
+}
+.app-dock button[aria-current="page"] {
+  background: #dce8d3 !important;
+  color: #254633;
+}
+.app-dock svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 .app-dock button:focus-visible,.app-top-page button:focus-visible{outline:3px solid #ae812e;outline-offset:2px}
-.app-top-page{max-width:760px;margin:16px auto 36px;color:#30412f}
+.app-top-page {
+  max-width: 760px;
+  margin: 16px auto 36px;
+  color: #30412f;
+}
 .app-top-page h2{font:800 clamp(25px,3.5vw,32px)/1.16 var(--font-ui,inherit);margin:0 0 10px;color:#254633}
-.app-top-page section{border:1px solid #d8cfb9;border-radius:16px;background:#fffdf5;padding:18px;margin:12px 0;box-shadow:0 3px 0 #e2d8c2}
-.app-top-page h3{font-size:19px;margin:0 0 12px;color:#244b63}
-.app-top-page p{line-height:1.55;margin:8px 0}
+.app-top-page section {
+  border: 1px solid #d8cfb9;
+  border-radius: 16px;
+  background: #fffdf5;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 3px 0 #e2d8c2;
+}
+.app-top-page h3 {
+  font-size: 19px;
+  margin: 0 0 12px;
+  color: #244b63;
+}
+.app-top-page p {
+  line-height: 1.55;
+  margin: 8px 0;
+}
 .app-top-page :is(.motion-preferences,.sound-preferences) label{display:flex;gap:12px;align-items:center;min-height:44px}
 .app-top-page input[type=checkbox]{accent-color:#39654c;width:20px;height:20px;margin:0}
-.app-top-page .motion-preferences{border:0;padding:0;background:none}
-.app-top-page #progress-backup-panel{margin:0;padding:0;border:0;box-shadow:none}
-.app-top-page .progress-backup{margin:0}
-.app-top-page button{min-height:44px}
-#app-offline-panel{box-shadow:none;background:transparent}
-#app-offline-panel [hidden]{display:none!important}
-#app-offline-panel button{margin-top:8px}
+.app-top-page .motion-preferences {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.app-top-page #progress-backup-panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.app-top-page .progress-backup {
+  margin: 0;
+}
+.app-top-page button {
+  min-height: 44px;
+}
+#app-offline-panel {
+  box-shadow: none;
+  background: transparent;
+}
+#app-offline-panel [hidden] {
+  display: none !important;
+}
+#app-offline-panel button {
+  margin-top: 8px;
+}
 html[data-interface-size="large"] .app-top-page :is(button,select,summary){min-height:48px;font-size:1rem}
 /* Áreas estáticas reservam o gesto horizontal, mantendo controles e
    regiões que possam rolar na horizontal sob o comportamento nativo. */
@@ -59,7 +116,9 @@ body[data-main-page]:not([data-main-page="game"]) :is(#library-feature h1,.categ
 /* A navegação principal já contém Minha mesa. O controle histórico continua
    montado para o roteador, mas não aparece duplicado junto dos filtros. */
 body[data-main-page="jogos"] #main #categories > button[data-mesa],
-body[data-main-page="mesa"] #main #categories > button[data-mesa]{display:none!important}
+body[data-main-page="mesa"] #main #categories > button[data-mesa] {
+  display: none !important;
+}
 
 /* Cinco destinos com ícones e rótulos separados, inclusive em 320 px e em modo instalado. */
 @media(max-width:760px),(display-mode:standalone){
@@ -88,9 +147,9 @@ html body > header{
  -webkit-backdrop-filter:none;
  border-bottom:1px solid #d8cfb9!important;
 }
-html body > header > .brand{
- display:flex;
- align-items:center;
+html body > header > .brand {
+  display: flex;
+  align-items: center;
 }
 html body > header > .brand > .brand-image{
  position:static;

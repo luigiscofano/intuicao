@@ -1,35 +1,130 @@
 /* Coesão aprovada: identidade existente, sem trocar tabuleiros nem criar novas skins. */
-:root { --ui-control-radius: 7px; --ui-focus: #244b63; }
-body :is(button, a, input, select, summary):focus-visible { outline-color: var(--ui-focus); }
+:root {
+  --ui-control-radius: 7px;
+  --ui-focus: #244b63;
+}
+body :is(button, a, input, select, summary):focus-visible {
+  outline-color: var(--ui-focus);
+}
 /* Seletor compacto: proximidade e estado ativo agrupam os filtros sem uma caixa externa.
    Bordas de foco e dos controles continuam disponíveis; nenhum evento é alterado. */
-#main > .category-heading { padding-block: 18px 0; margin-bottom: 14px; gap: 12px; }
-.library-visible-count { color: #626f60; font-size: 13px; }
-#library-filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 22px; align-items: center; }
+#main > .category-heading {
+  padding-block: 18px 0;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+.library-visible-count {
+  color: #626f60;
+  font-size: 13px;
+}
+#library-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 22px;
+  align-items: center;
+}
 #library-filters[hidden],
 #library-filters #mesa-opcoes[hidden],
-#library-filters #favorites-edit[hidden] { display: none; }
-.library-filter-options { display: flex; gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; max-width: 100%; }
-#library-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 15px; font-size: 15px; line-height: 1.25; font-weight: 600; white-space: nowrap; box-shadow: none; }
-#library-filters .library-filter-options button { background: transparent; border: 1px solid transparent; border-radius: 6px; color: #30412f; }
-#library-filters .library-filter-options button:hover { background: #e1e4d6; }
+#library-filters #favorites-edit[hidden] {
+  display: none;
+}
+.library-filter-options {
+  display: flex;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  max-width: 100%;
+}
+#library-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 15px;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+}
+#library-filters .library-filter-options button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #30412f;
+}
+#library-filters .library-filter-options button:hover {
+  background: #e1e4d6;
+}
 #library-filters .library-filter-options [aria-pressed="true"] { background: #244b63; color: #fffaf0; border-color: #244b63; }
-#library-filters #favorites-edit { margin: 0; padding-left: 12px; border: 0; border-radius: 0; background: transparent; color: #39654c; font-size: 14px; }
-#library-filters #favorites-edit:hover { text-decoration: underline; text-underline-offset: 4px; }
-.library-filter-icon { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#library-filters #favorites-edit {
+  margin: 0;
+  padding-left: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #39654c;
+  font-size: 14px;
+}
+#library-filters #favorites-edit:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.library-filter-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 @media (max-width: 760px) {
-  #library-filters { gap: 4px; flex-direction: column; align-items: flex-start; }
-  #library-filters .library-filter-options { width: min(100%, 360px); }
-  #library-filters .library-filter-options button { flex: 1; padding-inline: 9px; font-size: 14px; gap: 6px; }
-  #library-filters #favorites-edit { padding-left: 5px; border-left: 0; }
+  #library-filters {
+    gap: 4px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #library-filters .library-filter-options {
+    width: min(100%, 360px);
+  }
+  #library-filters .library-filter-options button {
+    flex: 1;
+    padding-inline: 9px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  #library-filters #favorites-edit {
+    padding-left: 5px;
+    border-left: 0;
+  }
 }
 @media (max-width: 360px) {
-  #library-filters .library-filter-options button { padding-inline: 6px; font-size: 13px; gap: 5px; }
+  #library-filters .library-filter-options button {
+    padding-inline: 6px;
+    font-size: 13px;
+    gap: 5px;
+  }
 }
-#library-empty { padding:18px; border-left:3px solid #cca034; background:#fffaf0; }
+#library-empty {
+  padding: 18px;
+  border-left: 3px solid #cca034;
+  background: #fffaf0;
+}
 #main > .games > button.is-favorite::after { content:'★'; color:#a47a16; margin-left:8px; }
-#main > .games.library-filtered { display:flex; flex-wrap:wrap; }
-#main > .games.library-filtered > button { flex:1 1 280px; max-width:calc(33.333% - 10px); }
+#main > .games.library-filtered {
+  display: flex;
+  flex-wrap: wrap;
+}
+#main > .games.library-filtered > button {
+  flex: 1 1 280px;
+  max-width: calc(33.333% - 10px);
+}
 /* Compacta apenas os cards da biblioteca; ícones, descrições e alvos de toque permanecem. */
 #main > .games > button:not(.game-info-nav) {
   min-height: 116px;
@@ -56,19 +151,71 @@ body :is(button, a, input, select, summary):focus-visible { outline-color: var(-
 #favorites-dialog, #preferences-dialog { color:#30412f; background:#fffaf0; border:1px solid #9eae95; border-radius:12px; width:min(760px,calc(100vw - 28px)); max-height:calc(100dvh - 32px); overflow:auto; padding:24px; }
 #favorites-dialog::backdrop, #preferences-dialog::backdrop { background:#20372b88; }
 #favorites-dialog [data-favorites-list] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:20px 0; }
-#favorites-dialog label { display:flex; align-items:center; gap:10px; min-height:44px; border:1px solid #c8ccb8; padding:8px 12px; border-radius:7px; }
-#favorites-dialog input { accent-color:#39654c; width:18px; height:18px; }
-.preferences-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-#preferences-dialog section { border-top:1px solid #c8ccb8; padding:18px 0; }
-#preferences-dialog h3 { margin:0 0 12px; color:#244b63; font-size:19px; }
-#preferences-dialog p { font-size:15px; line-height:1.6; }
-.preferences-options { display:flex; flex-wrap:wrap; gap:8px; }
-.preferences-options [aria-pressed="true"] { background:#39654c; color:#fffaf0; border-color:#39654c; }
-#preferences-dialog .motion-preferences { border:0; padding:0; background:transparent; }
-#preferences-dialog :is(.motion-preferences, .sound-preferences) label { display:flex; gap:12px; align-items:center; min-height:44px; }
-#preferences-dialog #progress-backup-panel { margin:0; padding:0; }
-#preferences-dialog .progress-backup { margin:0; }
-#preferences-open { margin-left:0; white-space:nowrap; }
+#favorites-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid #c8ccb8;
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+#favorites-dialog input {
+  accent-color: #39654c;
+  width: 18px;
+  height: 18px;
+}
+.preferences-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+#preferences-dialog section {
+  border-top: 1px solid #c8ccb8;
+  padding: 18px 0;
+}
+#preferences-dialog h3 {
+  margin: 0 0 12px;
+  color: #244b63;
+  font-size: 19px;
+}
+#preferences-dialog p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.preferences-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preferences-options [aria-pressed="true"] {
+  background: #39654c;
+  color: #fffaf0;
+  border-color: #39654c;
+}
+#preferences-dialog .motion-preferences {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+#preferences-dialog :is(.motion-preferences, .sound-preferences) label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+}
+#preferences-dialog #progress-backup-panel {
+  margin: 0;
+  padding: 0;
+}
+#preferences-dialog .progress-backup {
+  margin: 0;
+}
+#preferences-open {
+  margin-left: 0;
+  white-space: nowrap;
+}
 body > header { flex-wrap:wrap; }
 body :is(.approved-real-actions,.selection-section,.library-navigation,.category-choices,.library-filters) button { border-radius:var(--ui-control-radius); }
 /* A folha decorativa pertence à descoberta; pistas e peças não recebem sobreposição. */
@@ -83,4 +230,9 @@ html[data-interface-size="large"] :is(#preferences-dialog,#favorites-dialog,#lib
   #preferences-open { min-height:44px; }
 }
 
-#preferences-dialog .sound-preferences input { width: 20px; height: 20px; margin: 0; accent-color: #39654c; }
+#preferences-dialog .sound-preferences input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #39654c;
+}

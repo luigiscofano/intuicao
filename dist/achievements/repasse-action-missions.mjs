@@ -2,7 +2,7 @@ import { CAMPAIGN } from "../repasse/campaign.mjs";
 import { initialState, stateKey, transition } from "../repasse/engine.mjs";
 
 // Ephemeral evidence only: persisted completion flags never identify this round.
-// A depth counts distinct pieces carrying one contribution, including its origin.
+// A profundidade conta as peças distintas que transportam uma contribuição, incluindo a origem.
 export function createRepasseMissionAttempt(level, { mode = "campaign", resumed = false } = {}) {
   const eligible = mode === "campaign" && CAMPAIGN.includes(level) && !resumed;
   return {

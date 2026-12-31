@@ -6,9 +6,17 @@
 .versus-victory .vv-copy>.v5-celebration>.victory-tiles{margin:auto}
 .versus-victory .vv-copy>:not(.v5-celebration){grid-column:2}
 /* A arte anterior não cobre o tabuleiro; o status e o resultado nativo ficam disponíveis. */
-.level-feedback-layer.level-feedback-victory{background:transparent!important;overflow:hidden}
+.level-feedback-layer.level-feedback-victory {
+  background: transparent !important;
+  overflow: hidden;
+}
 .level-feedback-victory>.level-feedback-card{position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;max-height:none!important;min-height:0!important;min-width:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;animation:none!important;white-space:nowrap!important;box-shadow:none!important}
-#repasse .r-edge-box.exact .r-box-state{font-weight:850;outline:1px solid currentColor;border-radius:50%;outline-offset:2px}
+#repasse .r-edge-box.exact .r-box-state {
+  font-weight: 850;
+  outline: 1px solid currentColor;
+  border-radius: 50%;
+  outline-offset: 2px;
+}
 #sintonia .s-animal-board.arrived .s-board-heading>span{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:no-preference){html:not([data-ui-reduced-motion='true']) .v5-celebration-motion>.v5-result-emblem{animation:v5-emblem-settle .55s cubic-bezier(.18,.72,.25,1) both}}
 @keyframes v5-emblem-settle{from{transform:translateY(4px) scale(.94);opacity:.65}to{transform:none;opacity:1}}
@@ -17,11 +25,39 @@
 html[data-ui-reduced-motion='true'] .v5-celebration,html[data-ui-reduced-motion='true'] .v5-celebration *{animation:none!important;transition:none!important}
 /* Reflexos em campanha já possui uma ação nativa de conclusão; integramos a
    arte àquela faixa sem duplicar o botão nem alterar o resultado anunciado. */
-body:has(#light-victory:not([hidden])) #result-motion .result-badge.result-light{position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden!important;padding:0!important;white-space:nowrap!important}
-body:has(#light-victory:not([hidden])) .level-victory-next{display:none!important}
+body:has(#light-victory:not([hidden])) #result-motion .result-badge.result-light {
+  position: absolute !important;
+  clip-path: inset(50%);
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+body:has(#light-victory:not([hidden])) .level-victory-next {
+  display: none !important;
+}
 #light-victory:not([hidden]){display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 12px;border-radius:16px;padding:14px;background:#e9f0e0;border-color:#b7c9a8}
-#light-victory:not([hidden])::before{content:"";width:52px;height:52px;border-radius:12px;background:url("platform-assets/game-emblems-v7/light.svg") center/contain no-repeat;grid-column:1;grid-row:1;align-self:center}
+#light-victory:not([hidden])::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: url("platform-assets/game-emblems-v7/light.svg") center/contain no-repeat;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
 #light-victory:not([hidden])>div{grid-column:2}
-#light-victory:not([hidden]) h2{font-family:var(--font-ui);font-weight:800;font-size:19px}
-#light-victory:not([hidden]) button:not([hidden]){grid-column:1/-1;width:100%;border-radius:12px;min-height:46px}
+#light-victory:not([hidden]) h2 {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 19px;
+}
+#light-victory:not([hidden]) button:not([hidden]) {
+  grid-column: 1/-1;
+  width: 100%;
+  border-radius: 12px;
+  min-height: 46px;
+}
 @media(prefers-reduced-motion:no-preference){html:not([data-ui-reduced-motion='true']) #light-victory:not([hidden])::before{animation:v5-emblem-settle .55s cubic-bezier(.18,.72,.25,1) both}}

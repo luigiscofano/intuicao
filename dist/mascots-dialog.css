@@ -18,12 +18,12 @@
   padding:24px
 }
 .mascots-shell header {
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:12px;
-  border-bottom:2px solid #d6ad38;
-  padding-bottom:14px
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #d6ad38;
+  padding-bottom: 14px;
 }
 .mascots-shell h2 {
   font-family:var(--font-title,'Literata',serif);
@@ -41,11 +41,11 @@
   min-height:44px
 }
 .mascots-shell [data-mascots-close] {
-  border:1px solid #b7c9bd;
-  border-radius:8px;
-  background:#f5f4e9;
-  color:inherit;
-  padding:8px 14px
+  border: 1px solid #b7c9bd;
+  border-radius: 8px;
+  background: #f5f4e9;
+  color: inherit;
+  padding: 8px 14px;
 }
 .mascots-grid {
   display:grid;
@@ -56,30 +56,30 @@
   list-style:none
 }
 .mascots-grid button {
-  width:100%;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  border:1px solid transparent;
-  border-radius:8px;
-  background:transparent;
-  color:inherit;
-  padding:8px 4px
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  padding: 8px 4px;
 }
 .mascots-grid button:hover {
-  background:#f0f3e8;
-  border-color:#a8bdaa
+  background: #f0f3e8;
+  border-color: #a8bdaa;
 }
 .mascots-grid button:focus-visible,.mascots-shell [data-mascots-close]:focus-visible {
   outline:3px solid #255b85;
   outline-offset:3px
 }
 .mascots-grid .fauna-art-view {
-  width:88px;
-  height:88px;
-  max-width:100%
+  width: 88px;
+  height: 88px;
+  max-width: 100%;
 }
 .mascots-grid button>span:last-child {
   font-size:.85rem;
@@ -87,12 +87,12 @@
   text-align:center
 }
 .mascots-shell footer {
-  border-top:1px solid #d7dfd3;
-  padding-top:14px
+  border-top: 1px solid #d7dfd3;
+  padding-top: 14px;
 }
 .mascots-open {
-  color:#174d3d!important;
-  border-color:#96b6a6!important
+  color: #174d3d !important;
+  border-color: #96b6a6 !important;
 }
 @media(max-width:540px) {
   .mascots-shell {
@@ -124,10 +124,12 @@
   font-size:14px;
   padding:9px 13px;
 }
-#library-filters #catalog-mascots-open:hover { background:#eef3e9; }
+#library-filters #catalog-mascots-open:hover {
+  background: #eef3e9;
+}
 #library-filters #catalog-mascots-open:focus-visible {
-  outline:3px solid #255b85;
-  outline-offset:3px;
+  outline: 3px solid #255b85;
+  outline-offset: 3px;
 }
 @media(max-width:760px) {
   #library-filters #catalog-mascots-open { align-self:flex-end; }

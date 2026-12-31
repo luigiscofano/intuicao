@@ -556,7 +556,7 @@ function endpointOptions(comp, domains, p, r, cell, budget) {
         if (common === -2) common = dir;
         else if (common !== dir) common = -1;
         if (dir < 0 || segmentForbidden(comp, cell, other)) continue;
-        // A settled intermediate point is necessarily the first visible point.
+        // Um ponto intermediário já definido é necessariamente o primeiro ponto visível.
         if (p.some((fixed, t) => t !== r && t !== s && fixed >= 0 && inside(l, fixed, cell, other)))
           continue;
         rays[dir].push({ region: s, cell: other, length: distance(l, cell, other) });

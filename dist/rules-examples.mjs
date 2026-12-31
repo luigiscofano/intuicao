@@ -2,7 +2,7 @@ import { LOGIC_RULE_EXAMPLES } from "./rules-logic-examples.mjs";
 import { VERSUS_RULE_EXAMPLES } from "./rules-versus-examples.mjs";
 // Pequenos exemplos visuais que demonstram uma ação de cada jogo.
 // Small illustrative states, not playable levels. Grounded in the shipped engines.
-// No campaign counts: these examples teach one action while the text states the goal.
+// Estes exemplos ensinam uma ação, e o texto explica o objetivo; não contam na campanha.
 const ink = "#304c38",
   green = "#486c4d",
   pale = "#e6eedb",
