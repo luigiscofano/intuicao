@@ -5,7 +5,7 @@ arquivo	classificacao	linhas	maior_linha	funcoes	maior_funcao	maior_decisoes	sta
 .github/workflows/documentation.yml	ci	22	82	0	0	0	analisado
 .github/workflows/engine-smoke.yml	ci	65	99	0	0	0	analisado
 .github/workflows/level-feedback.yml	ci	17	186	0	0	0	analisado
-.github/workflows/pages.yml	ci	128	274	0	0	0	analisado
+.github/workflows/pages.yml	ci	129	291	0	0	0	analisado
 .github/workflows/rules-compact.yml	ci	18	150	0	0	0	analisado
 .github/workflows/security.yml	ci	43	120	0	0	0	analisado
 dist/about-dialog.css	produto-contrato	129	147	0	0	0	analisado
@@ -37,7 +37,7 @@ dist/answer-progress.mjs	produto	59	89	7	54	12	analisado
 dist/app-cache-list.js	dados-gerados	3	18714	0	0	0	preservado
 dist/app-micro-motion.css	produto	118	154	0	0	0	analisado
 dist/app-micro-motion.mjs	produto	63	83	7	38	4	analisado
-dist/app-shell.css	produto-contrato	167	527	0	0	0	analisado
+dist/app-shell.css	produto-contrato	166	527	0	0	0	analisado
 dist/app-shell.mjs	produto-contrato	180	392	20	20	15	analisado
 dist/app-splash.css	produto	61	80	0	0	0	analisado
 dist/app-splash.mjs	produto	419	126	23	142	10	analisado
@@ -319,7 +319,7 @@ dist/rules-preview.mjs	produto	149	728	18	61	7	analisado
 dist/rules-quick-start.mjs	produto	217	125	1	1	0	analisado
 dist/rules-sidebar.css	produto	125	165	0	0	0	analisado
 dist/rules-versus-examples.mjs	produto	255	357	22	17	4	analisado
-dist/scroll-bounce.mjs	produto	216	96	27	196	10	analisado
+dist/scroll-bounce.mjs	produto	245	100	30	192	10	analisado
 dist/selection-presentation.css	produto-contrato	253	309	0	0	0	analisado
 dist/selection-presentation.mjs	produto-contrato	185	708	16	41	36	analisado
 dist/shot-audio.mjs	produto	78	85	8	73	5	analisado
@@ -470,7 +470,7 @@ scripts/pages/package.py	ferramenta	84	111	2	54	10	analisado
 scripts/pages/play_header_browser.py	ferramenta	96	106	2	48	9	analisado
 scripts/pages/profile_browser.py	ferramenta	202	111	7	130	11	analisado
 scripts/pages/progress_browser.py	ferramenta	204	231	4	120	5	analisado
-scripts/pages/scroll_bounce_browser.py	ferramenta	185	173	7	57	9	analisado
+scripts/pages/scroll_bounce_browser.py	ferramenta	269	173	13	49	6	analisado
 scripts/pages/splash_browser.py	ferramenta	130	99	5	48	6	analisado
 scripts/pages/v5_browser.py	ferramenta	227	159	4	55	10	analisado
 scripts/pages/verify_http.py	ferramenta	48	83	2	23	4	analisado
@@ -948,7 +948,7 @@ tests/run-repasse80-suite.mjs	teste	39	81	2	1	0	analisado
 tests/run-rules-sidebar-suite.mjs	teste	57	93	7	1	0	analisado
 tests/run-rules-toolbar-suite.mjs	teste	57	93	7	1	0	analisado
 tests/run-sintonia80-suite.mjs	teste	41	85	2	1	0	analisado
-tests/scroll-bounce.test.mjs	teste	22	81	2	8	0	analisado
+tests/scroll-bounce.test.mjs	teste	63	90	7	36	1	analisado
 tests/selected-card-without-flower.test.mjs	teste	13	96	2	4	0	analisado
 tests/selection-cleanup.test.mjs	teste	52	109	3	31	2	analisado
 tests/selection-difficulty-labels.test.mjs	teste	62	180	3	1	0	analisado

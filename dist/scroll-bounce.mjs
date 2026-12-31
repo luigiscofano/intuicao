@@ -1,8 +1,9 @@
 import { prefersReducedUIMotion } from "./ui-motion.mjs";
 
-// A borda elástica é um retorno visual, não uma alteração da posição de rolagem.
-// Não captura o gesto, não bloqueia o clique e deixa a barra inferior fixa.
+// O celular usa a física de rolagem do navegador, como no Dot & Rule.
+// A mola visual legada fica exclusiva do desktop sem toque.
 const installed = new WeakMap();
+const NATIVE_SCROLL_MEDIA = "(any-pointer: coarse), (max-width: 760px), (display-mode: standalone)";
 const IGNORE =
   'dialog[open],canvas,[data-no-swipe],.logic-board,.collection-board,.board,[id$="-board"]';
 const DOWN_KEYS = new Set(["ArrowDown", "PageDown", "End", " "]);
@@ -20,6 +21,36 @@ export function reachesScrollStart(scrollTop, scrollHeight, viewportHeight) {
 export function installScrollBounce(doc = globalThis.document, win = doc?.defaultView) {
   if (!doc?.documentElement || !win) return () => {};
   if (installed.has(doc)) return installed.get(doc);
+
+  const media = win.matchMedia(NATIVE_SCROLL_MEDIA);
+  const appPreview = new URLSearchParams(win.location.search).get("app") === "1";
+  let cleanupDesktop = null;
+
+  function syncMode() {
+    // No Safari/iOS instalado, navigator.standalone também é um sinal válido.
+    // Não instalamos ouvintes nem bloqueamos a elasticidade nativa nesses modos.
+    const native = media.matches || win.navigator.standalone === true || appPreview;
+    if (native) {
+      cleanupDesktop?.();
+      cleanupDesktop = null;
+    } else if (!cleanupDesktop) {
+      cleanupDesktop = installDesktopScrollBounce(doc, win);
+    }
+  }
+
+  media.addEventListener("change", syncMode);
+  syncMode();
+
+  const cleanup = () => {
+    media.removeEventListener("change", syncMode);
+    cleanupDesktop?.();
+    installed.delete(doc);
+  };
+  installed.set(doc, cleanup);
+  return cleanup;
+}
+
+function installDesktopScrollBounce(doc, win) {
   const root = doc.documentElement;
   const surfaces = () =>
     [
@@ -208,8 +239,6 @@ export function installScrollBounce(doc = globalThis.document, win = doc?.defaul
     stop();
     root.removeAttribute("data-scroll-end");
     root.removeAttribute("data-scroll-start");
-    installed.delete(doc);
   };
-  installed.set(doc, cleanup);
   return cleanup;
 }

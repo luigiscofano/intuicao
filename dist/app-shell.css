@@ -134,7 +134,6 @@ body[data-main-page="mesa"] #main #categories > button[data-mesa] {
 html:has(body.app-mode){
  background:#fffdf5;
  padding-top:env(safe-area-inset-top,0px);
- overscroll-behavior-y:none;
 }
 html body > header{
  position:relative;
@@ -161,6 +160,6 @@ html body > header > .brand > .brand-image{
  image-rendering:auto;
 }
 
-/* Nos dois extremos, a mola controlada evita o retorno nativo duplicado.
-   No restante da página, a rolagem segue nativa. */
+/* Só o controlador de desktop marca as bordas. No celular e no aplicativo
+   não há bloqueio de overscroll no documento: o navegador faz a mola nativa. */
 html:is([data-scroll-start],[data-scroll-end]){overscroll-behavior-y:none}

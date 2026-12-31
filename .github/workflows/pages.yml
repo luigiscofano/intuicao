@@ -29,7 +29,7 @@ jobs:
         run: |
           node scripts/check-assets.mjs
           python3 scripts/pages/cache_manifest.py --check
-          node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs tests/daily-archive.test.mjs tests/original-daily.test.mjs tests/campaign-progress-page.test.mjs tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/v7-gameplay.test.mjs
+          node --test tests/app-pwa.test.cjs tests/approved-game-shell.test.mjs tests/daily-archive.test.mjs tests/original-daily.test.mjs tests/campaign-progress-page.test.mjs tests/v5-evolution.test.mjs tests/main-page-swipe.test.mjs tests/scroll-bounce.test.mjs tests/v7-gameplay.test.mjs
           node scripts/build-achievement-index.mjs --check
           node --test tests/{broto-engine,cerco-engine,cerco-bot,sintonia-engine,repasse-engine,progress-backup,endless-existing-procedural,game-aiij,retired-games,game-catalog-indices,achievements,library-navigation}.test.mjs tests/versus/*.test.mjs tests/logica/*.test.mjs
       - name: Preparar somente os arquivos públicos
@@ -51,6 +51,7 @@ jobs:
           fi
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas" "${referencia[@]}"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/app_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/app"
+          "$RUNNER_TEMP/qa/bin/python" scripts/pages/scroll_bounce_browser.py http://127.0.0.1:8765/intuicao/
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/v5_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/v5"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/main_nav_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/navegacao"
           "$RUNNER_TEMP/qa/bin/python" scripts/pages/profile_browser.py http://127.0.0.1:8765/intuicao/ "$RUNNER_TEMP/capturas/perfil"

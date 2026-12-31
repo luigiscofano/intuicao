@@ -77,7 +77,7 @@ Cada cartão apresenta seu emblema V7 aprovado no mesmo espaço visual (com o pi
 | [design-v2.css](design-v2.css) | Acabamento dos cartões, tabuleiro em primeiro lugar e controles |
 | [app-shell.mjs](app-shell.mjs) | Instalação e navegação do aplicativo |
 | [progress-page.mjs](progress-page.mjs) | Página Progresso baseada em registros das campanhas atuais |
-| [scroll-bounce.mjs](scroll-bounce.mjs) | Retorno elástico nos dois extremos da rolagem, com gestos passivos e movimento reduzido |
+| [scroll-bounce.mjs](scroll-bounce.mjs) | Rolagem elástica nativa no celular/PWA e mola visual passiva exclusiva do desktop sem toque |
 | [sw.js](sw.js) | Cache estático versionado para acesso offline |
 | [app.mjs](app.mjs) | Integração principal dos experimentos e navegação |
 | [collection-ui.mjs](collection-ui.mjs) | Interface compartilhada de ELO, PRUMO, PACTO e DESVIO |
