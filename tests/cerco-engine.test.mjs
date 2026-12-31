@@ -1,6 +1,6 @@
 // Testes e verificações de CERCO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import test from "node:test";
+import assert from "node:assert/strict";
 import {
   createCerco,
   applyCercoMove,
@@ -13,18 +13,18 @@ import {
   restoreCerco,
   serializeCerco,
   CERCO_ISOLATED_EXAMPLE,
-} from '../dist/cerco/engine.mjs';
+} from "../dist/cerco/engine.mjs";
 const play = (moves, s = createCerco()) =>
   moves.reduce((state, move) => applyCercoMove(state, move).state, s);
 const invariants = (s) => {
   assert.equal(s.board.length, 25);
   assert.equal(s.board.filter((x) => x === 0).length, 3);
   assert.equal(s.board.filter((x) => x === 1).length, 3);
-  assert.equal(s.board.filter((x) => x === 'barrier').length, s.turn);
+  assert.equal(s.board.filter((x) => x === "barrier").length, s.turn);
   assert.equal(s.board.filter((x) => x === null).length, 19 - s.turn);
   assert(s.turn <= 19);
 };
-test('opening has exact six pieces, 19 empty cells and both teams mobile', () => {
+test("opening has exact six pieces, 19 empty cells and both teams mobile", () => {
   const s = createCerco();
   assert.deepEqual(
     s.board,
@@ -36,10 +36,10 @@ test('opening has exact six pieces, 19 empty cells and both teams mobile', () =>
   assert(legalCercoMoves(s, 1).length);
   invariants(s);
 });
-test('L1C3 to L2C3 creates only origin barrier, switches team, preserves six pieces', () => {
+test("L1C3 to L2C3 creates only origin barrier, switches team, preserves six pieces", () => {
   const s = createCerco(),
     r = applyCercoMove(s, { from: 2, to: 7 });
-  assert.equal(r.state.board[2], 'barrier');
+  assert.equal(r.state.board[2], "barrier");
   assert.equal(r.state.board[7], 0);
   assert.equal(r.state.player, 1);
   assert.equal(r.state.turn, 1);
@@ -52,7 +52,7 @@ test('L1C3 to L2C3 creates only origin barrier, switches team, preserves six pie
   assert.equal(s.board[2], 0);
   invariants(r.state);
 });
-test('diagonal/jump/occupied/opponent/outside and stale actions reject without mutation', () => {
+test("diagonal/jump/occupied/opponent/outside and stale actions reject without mutation", () => {
   const s = createCerco(),
     before = serializeCerco(s);
   for (const move of [
@@ -75,7 +75,7 @@ test('diagonal/jump/occupied/opponent/outside and stale actions reject without m
   ]);
   assert.throws(() => applyCercoMove(after, { from: 7, to: 2 }));
 });
-test('one isolated piece does not end turn when other team pieces can move; tutorial is legal', () => {
+test("one isolated piece does not end turn when other team pieces can move; tutorial is legal", () => {
   const s = play(CERCO_ISOLATED_EXAMPLE);
   assert.equal(s.player, 1);
   assert.equal(s.board[21], 1);
@@ -85,8 +85,8 @@ test('one isolated piece does not end turn when other team pieces can move; tuto
   assert(legalCercoMoves(s).some((m) => m.from === 24));
   assert(restoreCerco(s));
 });
-test('simultaneous immobility awards last mover, not draw', () => {
-  const board = Array(25).fill('barrier');
+test("simultaneous immobility awards last mover, not draw", () => {
+  const board = Array(25).fill("barrier");
   for (const c of [0, 2, 4]) board[c] = 0;
   for (const c of [20, 22, 24]) board[c] = 1;
   board[1] = null;
@@ -98,7 +98,7 @@ test('simultaneous immobility awards last mover, not draw', () => {
   assert.equal(legalCercoMoves({ ...r.state, over: false }, 0).length, 0);
   assert.equal(legalCercoMoves({ ...r.state, over: false }, 1).length, 0);
 });
-test('preview cancellation preserves exact game and confirmed move equals preview', () => {
+test("preview cancellation preserves exact game and confirmed move equals preview", () => {
   const s = play(CERCO_ISOLATED_EXAMPLE),
     raw = serializeCerco(s),
     move = legalCercoMoves(s)[0],
@@ -107,7 +107,7 @@ test('preview cancellation preserves exact game and confirmed move equals previe
   assert.deepEqual(p, applyCercoMove(s, move));
   assert(Object.isFrozen(p.state.board));
 });
-test('undo redo restores every field and branch replacement discards only future', () => {
+test("undo redo restores every field and branch replacement discards only future", () => {
   const s = play(CERCO_ISOLATED_EXAMPLE),
     move = legalCercoMoves(s)[0],
     after = applyCercoMove(s, move).state,
@@ -119,18 +119,18 @@ test('undo redo restores every field and branch replacement discards only future
   assert.deepEqual(branch.future, []);
   assert.equal(redoCerco(branch), branch);
 });
-test('reset preserves starter and logical state excludes all mascots/configuration', () => {
+test("reset preserves starter and logical state excludes all mascots/configuration", () => {
   for (const starter of [0, 1]) {
     const initial = createCerco(starter),
       s = applyCercoMove(initial, legalCercoMoves(initial)[0]).state;
     assert.deepEqual(resetCerco(s), initial);
     assert(!Object.keys(s).some((k) => /mascot|animal|size|color|mode/i.test(k)));
-    const a = { mascots: ['tatu', 'tatu'], state: s },
-      b = { mascots: ['tucano', 'capivara'], state: s };
+    const a = { mascots: ["tatu", "tatu"], state: s },
+      b = { mascots: ["tucano", "capivara"], state: s };
     assert.deepEqual(legalCercoMoves(a.state), legalCercoMoves(b.state));
   }
 });
-test('strict canonical restore rejects tampered cells, turn, result, history and future', () => {
+test("strict canonical restore rejects tampered cells, turn, result, history and future", () => {
   const s = play(CERCO_ISOLATED_EXAMPLE);
   for (const alter of [
     (x) => (x.board[0] = null),
@@ -138,10 +138,10 @@ test('strict canonical restore rejects tampered cells, turn, result, history and
     (x) => x.turn++,
     (x) => (x.winner = 1),
     (x) => (x.over = true),
-    (x) => (x.rulesVersion = 'other'),
+    (x) => (x.rulesVersion = "other"),
     (x) => (x.history[0].to = 24),
     (x) => (x.future = [{ from: 0, to: 24 }]),
-    (x) => (x.extra = 'cosmetic'),
+    (x) => (x.extra = "cosmetic"),
   ]) {
     const bad = structuredClone(s);
     alter(bad);
@@ -149,10 +149,10 @@ test('strict canonical restore rejects tampered cells, turn, result, history and
     assert.equal(restoreCerco(bad), null);
     assert.equal(JSON.stringify(bad), raw);
   }
-  for (const raw of ['bad', {}, null, 'null']) assert.equal(restoreCerco(raw), null);
+  for (const raw of ["bad", {}, null, "null"]) assert.equal(restoreCerco(raw), null);
   assert.deepEqual(restoreCerco(serializeCerco(s)), s);
 });
-test('2000 seeded games alternate starters: legal paths, wins both sides, max19, replay and rematch', () => {
+test("2000 seeded games alternate starters: legal paths, wins both sides, max19, replay and rematch", () => {
   let seed = 67,
     winners = [0, 0],
     min = 19,

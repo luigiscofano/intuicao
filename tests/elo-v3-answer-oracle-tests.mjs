@@ -1,8 +1,8 @@
 // Testes e verificações de ELO.
 /** Full answers checked with a separate graph construction, never eloEdges/validator. */
-import assert from 'node:assert/strict';
-import { GEOMETRY_LEVELS } from '../dist/geometry-levels.mjs';
-import { GEOMETRY_ANSWERS } from '../dist/geometry-answers.mjs';
+import assert from "node:assert/strict";
+import { GEOMETRY_LEVELS } from "../dist/geometry-levels.mjs";
+import { GEOMETRY_ANSWERS } from "../dist/geometry-answers.mjs";
 export function independentAnswerCheck(l, p) {
   const R = l.rows,
     C = l.cols,
@@ -99,7 +99,7 @@ export function independentAnswerCheck(l, p) {
     const [a, b] = ns[r].map((n) => p[n]),
       c = p[r],
       straight = (x(a) === x(c) && x(b) === x(c)) || (y(a) === y(c) && y(b) === y(c));
-    assert.equal(straight, type === 'straight');
+    assert.equal(straight, type === "straight");
   }
   const used = (c) => edges.some(([a, b]) => on(c, p[a], p[b], true));
   for (const c of cs.passages ?? []) assert.ok(used(c));
@@ -121,7 +121,7 @@ export function independentAnswerCheck(l, p) {
     assert.ok(same(observed, cs.order) || same([...observed].reverse(), cs.order));
   }
   for (const cut of cs.cuts ?? []) {
-    const value = cut.axis === 'row' ? y : x;
+    const value = cut.axis === "row" ? y : x;
     assert.equal(
       edges.filter(([a, b]) => value(p[a]) <= cut.index !== value(p[b]) <= cut.index).length,
       cut.count,
@@ -134,10 +134,10 @@ for (const l of GEOMETRY_LEVELS.elo) {
   try {
     independentAnswerCheck(l, GEOMETRY_ANSWERS[l.id]);
   } catch (e) {
-    e.message = l.id + ': ' + e.message;
+    e.message = l.id + ": " + e.message;
     throw e;
   }
 }
 console.log(
-  'PASS 200 ELO answers through an independent row/column-sorted graph and all final constraint checks. This is not a second uniqueness proof.',
+  "PASS 200 ELO answers through an independent row/column-sorted graph and all final constraint checks. This is not a second uniqueness proof.",
 );

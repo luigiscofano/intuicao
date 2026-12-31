@@ -1,40 +1,40 @@
 // Geração e preparação de dados de ELO.
 /** Offline, deterministic ELO campaign production. No generation runs in the app. */
-import fs from 'node:fs';
-import { createHash } from 'node:crypto';
-import { eloEdges, validateGeometry, geometryLocalAnalysis } from '../dist/geometry-games.mjs';
-import { analyzeEloLocal, solveElo } from '../dist/elo-rules.mjs';
-import { explainElo } from './elo-campaign-reasoning.mjs';
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { eloEdges, validateGeometry, geometryLocalAnalysis } from "../dist/geometry-games.mjs";
+import { analyzeEloLocal, solveElo } from "../dist/elo-rules.mjs";
+import { explainElo } from "./elo-campaign-reasoning.mjs";
 const readLiteral = (path, marker) => {
-  const text = fs.readFileSync(new URL(path, import.meta.url), 'utf8'),
+  const text = fs.readFileSync(new URL(path, import.meta.url), "utf8"),
     start = text.indexOf(marker) + marker.length;
-  return JSON.parse(text.slice(start, text.indexOf('\n', start)).replace(/;\s*$/, ''));
+  return JSON.parse(text.slice(start, text.indexOf("\n", start)).replace(/;\s*$/, ""));
 };
-const sources = readLiteral('../dist/geometry-levels.mjs', 'export const GEOMETRY_LEVELS = ').elo;
-const oldAnswers = readLiteral('../dist/geometry-answers.mjs', 'export const GEOMETRY_ANSWERS=');
+const sources = readLiteral("../dist/geometry-levels.mjs", "export const GEOMETRY_LEVELS = ").elo;
+const oldAnswers = readLiteral("../dist/geometry-answers.mjs", "export const GEOMETRY_ANSWERS=");
 export const stageNames = [
-  'Fundamentos',
-  'Curvas e retas',
-  'Passagens',
-  'Trechos vedados',
-  'Contagens',
-  'Distâncias',
-  'Vizinhanças',
-  'Ordem no circuito',
-  'Travessias',
-  'Escolhas interligadas',
+  "Fundamentos",
+  "Curvas e retas",
+  "Passagens",
+  "Trechos vedados",
+  "Contagens",
+  "Distâncias",
+  "Vizinhanças",
+  "Ordem no circuito",
+  "Travessias",
+  "Escolhas interligadas",
 ];
 export const families = [
-  'core',
-  'shapes',
-  'passages',
-  'forbiddenEdges',
-  'counts',
-  'distances',
-  'neighbors',
-  'order',
-  'cuts',
-  'exclusivePassages',
+  "core",
+  "shapes",
+  "passages",
+  "forbiddenEdges",
+  "counts",
+  "distances",
+  "neighbors",
+  "order",
+  "cuts",
+  "exclusivePassages",
 ];
 const rng = (seed) => () => {
   seed |= 0;
@@ -111,7 +111,7 @@ export function usedPassages(l, p, edges) {
   return used;
 }
 const crossedCut = (l, p, e, cut) => {
-  const q = (c) => (cut.axis === 'row' ? Math.floor(c / l.cols) : c % l.cols);
+  const q = (c) => (cut.axis === "row" ? Math.floor(c / l.cols) : c % l.cols);
   return q(p[e[0]]) <= cut.index !== q(p[e[1]]) <= cut.index;
 };
 function cycleOrder(edges, k) {
@@ -148,7 +148,7 @@ export function validConstraints(l, p, complete = false) {
   for (const [r, type] of Object.entries(c.shapes || {}))
     if (
       rays[r].length === 2 &&
-      (type === 'straight' ? !opposite(...rays[r]) : opposite(...rays[r]))
+      (type === "straight" ? !opposite(...rays[r]) : opposite(...rays[r]))
     )
       return false;
   for (const e of c.forbiddenEdges || [])
@@ -171,12 +171,12 @@ export function validConstraints(l, p, complete = false) {
     )
       return false;
   for (const [axis, key] of [
-    ['row', 'rowCounts'],
-    ['col', 'colCounts'],
+    ["row", "rowCounts"],
+    ["col", "colCounts"],
   ])
     for (const [index, n] of Object.entries(c[key] || {})) {
       const count = p.filter(
-        (x) => x >= 0 && (axis === 'row' ? Math.floor(x / l.cols) : x % l.cols) === +index,
+        (x) => x >= 0 && (axis === "row" ? Math.floor(x / l.cols) : x % l.cols) === +index,
       ).length;
       if (count > n || (complete && count !== n)) return false;
     }
@@ -243,8 +243,8 @@ export function independentSolve(l, { limit = 2, maxNodes = 120000 } = {}) {
         const ds = [0, 1, 2, 3].filter((d) => mask & (1 << d));
         if (ds.length < 2) return false;
         const shape = c.shapes?.[r];
-        if (shape === 'straight' && !((mask & 3) === 3 || (mask & 12) === 12)) return false;
-        if (shape === 'turn' && !(mask & 3 && mask & 12)) return false;
+        if (shape === "straight" && !((mask & 3) === 3 || (mask & 12) === 12)) return false;
+        if (shape === "turn" && !(mask & 3 && mask & 12)) return false;
         return true;
       });
       if (ds.length !== domains[r].length) {
@@ -261,11 +261,11 @@ export function independentSolve(l, { limit = 2, maxNodes = 120000 } = {}) {
   function feasible() {
     if (!validConstraints(l, p)) return false;
     for (const [axis, key] of [
-      ['row', 'rowCounts'],
-      ['col', 'colCounts'],
+      ["row", "rowCounts"],
+      ["col", "colCounts"],
     ])
       for (const [index, n] of Object.entries(c[key] || {})) {
-        const q = (x) => (axis === 'row' ? Math.floor(x / l.cols) : x % l.cols) === +index;
+        const q = (x) => (axis === "row" ? Math.floor(x / l.cols) : x % l.cols) === +index;
         let min = 0,
           max = 0;
         for (let r = 0; r < k; r++) {
@@ -295,13 +295,13 @@ export function independentSolve(l, { limit = 2, maxNodes = 120000 } = {}) {
   const order = domains.map((_, r) => r).sort((a, b) => domains[a].length - domains[b].length);
   function dfs(d) {
     if (++stats.nodes > maxNodes) {
-      cutoffReason = 'maxNodes';
+      cutoffReason = "maxNodes";
       return;
     }
     if (d === k) {
       if (validConstraints(l, p, true)) {
         solutions.push(p.slice());
-        if (solutions.length >= limit) cutoffReason = 'solutionLimit';
+        if (solutions.length >= limit) cutoffReason = "solutionLimit";
       }
       return;
     }
@@ -451,7 +451,7 @@ function growRegions(R, C, p, random) {
         }
       }
     }
-    if (best < 0) throw Error('growth');
+    if (best < 0) throw Error("growth");
     const options = [...front[best]],
       c = options[Math.floor(random() * options.length)];
     regions[c] = best;
@@ -469,16 +469,16 @@ export function constraintPool(l, p, random) {
   const add = (family, key, value, label) => pool.push({ family, key, value, label });
   rays.forEach((ds, r) =>
     add(
-      'shapes',
-      'shapes',
-      { [r]: opposite(...ds) ? 'straight' : 'turn' },
-      `A região ${r + 1} deve formar ${opposite(...ds) ? 'um trecho reto' : 'uma curva'}.`,
+      "shapes",
+      "shapes",
+      { [r]: opposite(...ds) ? "straight" : "turn" },
+      `A região ${r + 1} deve formar ${opposite(...ds) ? "um trecho reto" : "uma curva"}.`,
     ),
   );
   for (const c of used)
     add(
-      'passages',
-      'passages',
+      "passages",
+      "passages",
       [c],
       `A passagem ${coord(l, c)} precisa ser atravessada, sem receber ponto.`,
     );
@@ -491,8 +491,8 @@ export function constraintPool(l, p, random) {
         const cc = { ...l, constraints: { forbiddenEdges: [[c, d]] } };
         if (validConstraints(cc, p, true))
           add(
-            'forbiddenEdges',
-            'forbiddenEdges',
+            "forbiddenEdges",
+            "forbiddenEdges",
             [[c, d]],
             `Nenhuma ligação pode percorrer o intervalo ${coord(l, c)}–${coord(l, d)}.`,
           );
@@ -500,12 +500,12 @@ export function constraintPool(l, p, random) {
   for (let r = 0; r < l.rows; r++) {
     const n = p.filter((c) => Math.floor(c / l.cols) === r).length;
     if (n)
-      add('counts', 'rowCounts', { [r]: n }, `A linha ${r + 1} recebe exatamente ${n} pontos.`);
+      add("counts", "rowCounts", { [r]: n }, `A linha ${r + 1} recebe exatamente ${n} pontos.`);
   }
   for (let c = 0; c < l.cols; c++) {
     const n = p.filter((x) => x % l.cols === c).length;
     if (n)
-      add('counts', 'colCounts', { [c]: n }, `A coluna ${c + 1} recebe exatamente ${n} pontos.`);
+      add("counts", "colCounts", { [c]: n }, `A coluna ${c + 1} recebe exatamente ${n} pontos.`);
   }
   p.forEach((cell, r) => {
     const sum = edges
@@ -518,16 +518,16 @@ export function constraintPool(l, p, random) {
         0,
       );
     add(
-      'distances',
-      'distances',
+      "distances",
+      "distances",
       { [r]: sum },
       `As duas ligações da região ${r + 1} somam ${sum} intervalos.`,
     );
   });
   for (const e of edges)
     add(
-      'neighbors',
-      'neighbors',
+      "neighbors",
+      "neighbors",
       [e],
       `As regiões ${e[0] + 1} e ${e[1] + 1} precisam ser vizinhas diretas, sem outro ponto entre elas.`,
     );
@@ -538,21 +538,21 @@ export function constraintPool(l, p, random) {
     );
     const order = cycle.filter((r) => marked.has(r));
     add(
-      'order',
-      'order',
+      "order",
+      "order",
       order,
-      `Percorrendo o circuito, os marcos ${order.map((r) => r + 1).join(' → ')} respeitam esta ordem, admitindo rotação e inversão.`,
+      `Percorrendo o circuito, os marcos ${order.map((r) => r + 1).join(" → ")} respeitam esta ordem, admitindo rotação e inversão.`,
     );
   }
-  for (const axis of ['row', 'col'])
-    for (let index = 0; index < (axis === 'row' ? l.rows : l.cols) - 1; index++) {
+  for (const axis of ["row", "col"])
+    for (let index = 0; index < (axis === "row" ? l.rows : l.cols) - 1; index++) {
       const count = edges.filter((e) => crossedCut(l, p, e, { axis, index })).length;
       if (count > 0)
         add(
-          'cuts',
-          'cuts',
+          "cuts",
+          "cuts",
           [{ axis, index, count }],
-          `O corte após ${axis === 'row' ? 'a linha' : 'a coluna'} ${index + 1} deve ser cruzado por ${count} ligações.`,
+          `O corte após ${axis === "row" ? "a linha" : "a coluna"} ${index + 1} deve ser cruzado por ${count} ligações.`,
         );
     }
   const unused = noPoint.filter(
@@ -569,10 +569,10 @@ export function constraintPool(l, p, random) {
       const others = shuffle(unused, random).slice(0, random() < 0.25 ? 2 : 1);
       const cells = shuffle([cell, ...others], random);
       add(
-        'exclusivePassages',
-        'exclusivePassages',
+        "exclusivePassages",
+        "exclusivePassages",
         [{ id: `X${cell}_${j}`, cells }],
-        `Exatamente uma das passagens ${cells.map((c) => coord(l, c)).join(', ')} é utilizada; nenhuma recebe ponto.`,
+        `Exatamente uma das passagens ${cells.map((c) => coord(l, c)).join(", ")} é utilizada; nenhuma recebe ponto.`,
       );
     }
   return shuffle(pool, random);
@@ -580,7 +580,7 @@ export function constraintPool(l, p, random) {
 export function combineClues(clues) {
   const c = {};
   for (const q of clues) {
-    if (q.key === 'order') c.order = q.value;
+    if (q.key === "order") c.order = q.value;
     else if (Array.isArray(q.value)) c[q.key] = [...(c[q.key] || []), ...q.value];
     else c[q.key] = { ...c[q.key], ...q.value };
   }
@@ -589,8 +589,8 @@ export function combineClues(clues) {
 const matches = (l, p, q) =>
   validConstraints({ ...l, constraints: combineClues([q]) }, p, true) &&
   ![
-    ...(q.key === 'passages' ? q.value : []),
-    ...(q.key === 'exclusivePassages' ? q.value.flatMap((x) => x.cells) : []),
+    ...(q.key === "passages" ? q.value : []),
+    ...(q.key === "exclusivePassages" ? q.value.flatMap((x) => x.cells) : []),
   ].some((c) => p.includes(c));
 export function canonical(l) {
   const variants = [];
@@ -612,7 +612,7 @@ export function canonical(l) {
           if (!map.has(r)) map.set(r, map.size);
           return map.get(r);
         });
-        variants.push(`${R}x${C}:${norm.join(',')}`);
+        variants.push(`${R}x${C}:${norm.join(",")}`);
       }
   return variants.sort()[0];
 }
@@ -627,47 +627,47 @@ function dims(stage, pos) {
   return [7 + ((stage + pos) % 3), 7 + ((stage + pos + 1) % 3)];
 }
 function difficulty(stage, pos) {
-  if (stage === 1 && pos <= 2) return 'introdução';
-  if (pos <= 2) return stage < 5 ? 'aprendizagem' : 'intermediário';
-  if (pos <= 6) return stage < 4 ? 'intermediário' : 'avançado';
-  if (pos >= 17) return stage < 3 ? 'avançado' : 'especialista';
-  return stage < 3 ? 'intermediário' : 'avançado';
+  if (stage === 1 && pos <= 2) return "introdução";
+  if (pos <= 2) return stage < 5 ? "aprendizagem" : "intermediário";
+  if (pos <= 6) return stage < 4 ? "intermediário" : "avançado";
+  if (pos >= 17) return stage < 3 ? "avançado" : "especialista";
+  return stage < 3 ? "intermediário" : "avançado";
 }
 export function makeMetadata(l, p, stage, pos, clues, result, extra = {}) {
   const current = families[stage - 1],
-    mech = ['core', ...new Set(clues.map((q) => q.family))],
+    mech = ["core", ...new Set(clues.map((q) => q.family))],
     graphInfo = graph(l, p),
     local = geometryLocalAnalysis({ ...l, constraints: {} }, {}),
     active = clues.filter((q) => q.family === current),
     discovery =
       active[0]?.label ||
-      'Compare as posições de cada região: duas direções visíveis e um único circuito precisam permanecer possíveis.';
+      "Compare as posições de cada região: duas direções visíveis e um único circuito precisam permanecer possíveis.";
   const idea =
     stage === 1
-      ? 'Duas alternativas de alinhamento devem ser distinguidas sem criar terceira direção, cruzamento ou circuito separado.'
-      : current === 'shapes'
-        ? 'A orientação exigida elimina alinhamentos que parecem fechar o circuito, mas formam o tipo errado de ponto.'
-        : current === 'passages'
-          ? 'Uma casa sem ponto exige dois alinhamentos em lados opostos; a escolha limita as regiões distantes.'
-          : current === 'forbiddenEdges'
-            ? 'Um trecho vedado elimina uma ligação automática, sem escondê-la: é preciso mudar os pontos e preservar o circuito.'
-            : current === 'counts'
-              ? 'As cotas compartilham regiões: ocupar uma linha ou coluna retira alternativas de outras regiões.'
-              : current === 'distances'
-                ? 'Comprimentos curtos e longos competem pela soma: escolher um vizinho restringe onde o outro pode ficar.'
-                : current === 'neighbors'
-                  ? 'Alinhar o par não basta: a primeira peça visível deve pertencer à região pedida.'
-                  : current === 'order'
-                    ? 'As ligações locais precisam deixar uma travessia global dos marcos na ordem indicada, em qualquer sentido.'
-                    : current === 'cuts'
-                      ? 'A continuidade exige travessias pares, e a cota do corte limita como áreas distantes se conectam.'
-                      : 'Escolher uma passagem elimina as outras do mesmo grupo, propagando consequências entre os alinhamentos.';
+      ? "Duas alternativas de alinhamento devem ser distinguidas sem criar terceira direção, cruzamento ou circuito separado."
+      : current === "shapes"
+        ? "A orientação exigida elimina alinhamentos que parecem fechar o circuito, mas formam o tipo errado de ponto."
+        : current === "passages"
+          ? "Uma casa sem ponto exige dois alinhamentos em lados opostos; a escolha limita as regiões distantes."
+          : current === "forbiddenEdges"
+            ? "Um trecho vedado elimina uma ligação automática, sem escondê-la: é preciso mudar os pontos e preservar o circuito."
+            : current === "counts"
+              ? "As cotas compartilham regiões: ocupar uma linha ou coluna retira alternativas de outras regiões."
+              : current === "distances"
+                ? "Comprimentos curtos e longos competem pela soma: escolher um vizinho restringe onde o outro pode ficar."
+                : current === "neighbors"
+                  ? "Alinhar o par não basta: a primeira peça visível deve pertencer à região pedida."
+                  : current === "order"
+                    ? "As ligações locais precisam deixar uma travessia global dos marcos na ordem indicada, em qualquer sentido."
+                    : current === "cuts"
+                      ? "A continuidade exige travessias pares, e a cota do corte limita como áreas distantes se conectam."
+                      : "Escolher uma passagem elimina as outras do mesmo grupo, propagando consequências entre os alinhamentos.";
   return {
     ...l,
-    id: l.id || `elo-v3-${String((stage - 1) * 20 + pos).padStart(3, '0')}`,
-    name: `${stageNames[stage - 1]} ${String(pos).padStart(2, '0')}`,
+    id: l.id || `elo-v3-${String((stage - 1) * 20 + pos).padStart(3, "0")}`,
+    name: `${stageNames[stage - 1]} ${String(pos).padStart(2, "0")}`,
     campaignNumber: (stage - 1) * 20 + pos,
-    version: l.id?.startsWith('elo-v2') ? 2 : 3,
+    version: l.id?.startsWith("elo-v2") ? 2 : 3,
     regrasVersion: 2,
     stage,
     stageName: stageNames[stage - 1],
@@ -675,42 +675,42 @@ export function makeMetadata(l, p, stage, pos, clues, result, extra = {}) {
     mechanics: mech,
     difficulty: difficulty(stage, pos),
     lesson: idea,
-    logicIdea: idea + ' ' + discovery,
+    logicIdea: idea + " " + discovery,
     reasoningTrace: [
-      { kind: 'premise', text: discovery },
-      { kind: 'deduction-framework', text: idea },
+      { kind: "premise", text: discovery },
+      { kind: "deduction-framework", text: idea },
       ...local.eliminations.slice(0, 3).map((e) => ({
-        kind: 'verified-local-elimination',
+        kind: "verified-local-elimination",
         region: e.index,
         cell: e.value,
         technique: e.technique,
         text: e.explanation,
       })),
       {
-        kind: 'global-check',
-        text: 'Depois das exclusões, reconstrua o primeiro ponto visível em cada direção; confira grau dois, ausência de cruzamentos e circuito único.',
+        kind: "global-check",
+        text: "Depois das exclusões, reconstrua o primeiro ponto visível em cada direção; confira grau dois, ausência de cruzamentos e circuito único.",
       },
     ],
     uniqueness: {
       status:
         result.exhaustive && result.count === 1
-          ? 'unique'
+          ? "unique"
           : result.count > 1
-            ? 'multiple'
-            : 'inconclusive',
+            ? "multiple"
+            : "inconclusive",
       count: result.count,
       exhaustive: result.exhaustive,
-      method: 'Enumeração exaustiva de posições pelo motor de regras, após propagação local segura',
+      method: "Enumeração exaustiva de posições pelo motor de regras, após propagação local segura",
       cutoffReason: result.cutoffReason || null,
     },
     validation: {
       solutionCount: result.count,
       solutionVerified: true,
-      method: 'automatic-nearest-neighbor-full-rules',
+      method: "automatic-nearest-neighbor-full-rules",
     },
     profile: {
       classification:
-        'Estimativa editorial por dependências e interação de regras; não calibrada por jogadores.',
+        "Estimativa editorial por dependências e interação de regras; não calibrada por jogadores.",
       humanCalibration: false,
       topology: {
         vertices: p.length,
@@ -727,7 +727,7 @@ export function makeMetadata(l, p, stage, pos, clues, result, extra = {}) {
       searchProfile: {
         nodes: result.stats.nodes,
         branches: result.stats.branches,
-        note: 'Métrica computacional, não medida de dificuldade humana.',
+        note: "Métrica computacional, não medida de dificuldade humana.",
       },
     },
     ...extra,
@@ -741,9 +741,9 @@ export async function build() {
   let random = rng(0xe1032026);
   const startStage = Number(process.env.ELO_START || 2),
     endStage = Number(process.env.ELO_END || 10),
-    progressFile = process.env.ELO_OUT || '/tmp/elo-campaign-progress.json',
-    repairs = (process.env.ELO_REPAIR || '').split(',').map(Number).filter(Boolean),
-    requireMain = process.env.ELO_REQUIRE_MAIN === '1';
+    progressFile = process.env.ELO_OUT || "/tmp/elo-campaign-progress.json",
+    repairs = (process.env.ELO_REPAIR || "").split(",").map(Number).filter(Boolean),
+    requireMain = process.env.ELO_REQUIRE_MAIN === "1";
   const selected = [
     0, 7, 16, 19, 23, 26, 39, 47, 55, 61, 70, 76, 90, 105, 121, 139, 64, 67, 73, 152,
   ];
@@ -751,7 +751,7 @@ export async function build() {
     const source = sources[selected[pos - 1]],
       p = oldAnswers[source.id],
       l = {
-        game: 'elo',
+        game: "elo",
         rows: source.rows,
         cols: source.cols,
         regions: source.regions,
@@ -759,7 +759,7 @@ export async function build() {
         id: source.id,
       },
       result = productionSolve(l, { maxNodes: 1500000 });
-    if (result.count !== 1 || !result.exhaustive) throw Error('classic not unique ' + source.id);
+    if (result.count !== 1 || !result.exhaustive) throw Error("classic not unique " + source.id);
     const level = makeMetadata(l, p, 1, pos, [], result, { sourceLevelId: source.id });
     levels.push(level);
     answers[level.id] = p;
@@ -788,12 +788,12 @@ export async function build() {
   for (let stage = startStage; stage <= endStage; stage++)
     for (let pos = 1; pos <= 20; pos++) {
       if (levels.some((l) => l.campaignNumber === (stage - 1) * 20 + pos)) continue;
-      if (process.env.ELO_ONLY === '1' && !repairs.includes((stage - 1) * 20 + pos)) continue;
+      if (process.env.ELO_ONLY === "1" && !repairs.includes((stage - 1) * 20 + pos)) continue;
       if (stage >= 5 && pos === 12) {
         const source = sources[154 + (stage - 5) * 9],
           p = oldAnswers[source.id],
           l = {
-            game: 'elo',
+            game: "elo",
             rows: source.rows,
             cols: source.cols,
             regions: source.regions,
@@ -802,9 +802,9 @@ export async function build() {
           },
           result = productionSolve(l, { maxNodes: 1500000 });
         if (result.count !== 1 || !result.exhaustive)
-          throw Error('classic not unique ' + source.id);
+          throw Error("classic not unique " + source.id);
         const level = makeMetadata(l, p, stage, pos, [], result, {
-          mechanics: ['core'],
+          mechanics: ["core"],
           logicIdea: source.lesson,
           sourceLevelId: source.id,
           designAudit: { classicInterlude: true, mainFamilyEssential: null },
@@ -823,7 +823,7 @@ export async function build() {
         });
         seen.add(canonical(l));
         fs.writeFileSync(progressFile, JSON.stringify({ levels, answers, audit }));
-        console.log('classic', level.id, stage, pos);
+        console.log("classic", level.id, stage, pos);
         continue;
       }
       random = rng(
@@ -846,7 +846,7 @@ export async function build() {
         let p = resized?.p || scaleSolution(source, oldAnswers[source.id], R, C, random);
         if (!p) continue;
         if (!resized) p = shuffle(p, random);
-        const l = { game: 'elo', rows: R, cols: C, regions: [], fixed: {}, constraints: {} };
+        const l = { game: "elo", rows: R, cols: C, regions: [], fixed: {}, constraints: {} };
         if (!resized && ((stage === 2 && pos % 3 !== 0) || random() < 0.25))
           addStraight(l, p, random);
         const grown = resized || growRegions(R, C, p, random);
@@ -895,7 +895,7 @@ export async function build() {
               q.family === main &&
               (stage !== 2 ||
                 pos > 2 ||
-                Object.values(q.value).includes(pos === 1 ? 'turn' : 'straight')) &&
+                Object.values(q.value).includes(pos === 1 ? "turn" : "straight")) &&
               (stage !== 9 || pos <= 2 || q.value[0].count >= 4),
           );
           if (!mainPool.length) continue;
@@ -910,8 +910,8 @@ export async function build() {
         if (stage === 2) {
           const all = pool.filter(
             (q) =>
-              q.family === 'shapes' &&
-              (pos > 2 || Object.values(q.value).includes(pos === 1 ? 'turn' : 'straight')),
+              q.family === "shapes" &&
+              (pos > 2 || Object.values(q.value).includes(pos === 1 ? "turn" : "straight")),
           );
           l.constraints = combineClues(all);
           const test = productionSolve(l, { limit: 2, maxNodes: 60000 });
@@ -952,7 +952,7 @@ export async function build() {
               if (noMain.count < 2) break;
             }
             if (
-              process.env.ELO_REQUIRE_PROOF === '1' &&
+              process.env.ELO_REQUIRE_PROOF === "1" &&
               !explainElo(l, { maxEvaluations: 3000 }).solved
             )
               break;
@@ -966,7 +966,7 @@ export async function build() {
           const alternatives = result.solutions.filter((sol) => sol.some((x, i) => x !== p[i]));
           const unused = pool.filter(
             (q) =>
-              !clues.includes(q) && !(q.key === 'order' && clues.some((c) => c.key === 'order')),
+              !clues.includes(q) && !(q.key === "order" && clues.some((c) => c.key === "order")),
           );
           if (!unused.length || clues.length >= Math.min(9, Math.ceil(p.length * 0.7))) break;
           let options = unused
@@ -978,8 +978,8 @@ export async function build() {
           if (alternatives.length && options[0].score === 0) break;
           clues.push(options[0].q);
         }
-        if (invalid) throw Error('construction invalid ' + stage + ' ' + pos);
-        if (attempt % 25 === 24) console.log('retry', stage, pos, attempt + 1);
+        if (invalid) throw Error("construction invalid " + stage + " " + pos);
+        if (attempt % 25 === 24) console.log("retry", stage, pos, attempt + 1);
       }
       if (!accepted) throw Error(`Could not select ${stage}:${pos} ${R}x${C}`);
       const { l, p, result, clues, attempt, source } = accepted;
@@ -996,7 +996,7 @@ export async function build() {
         if (
           test.exhaustive &&
           test.count === 1 &&
-          (process.env.ELO_REQUIRE_PROOF !== '1' ||
+          (process.env.ELO_REQUIRE_PROOF !== "1" ||
             explainElo({ ...l, constraints: combineClues(trial) }, { maxEvaluations: 3000 }).solved)
         ) {
           clues.splice(clues.indexOf(q), 1);
@@ -1004,7 +1004,7 @@ export async function build() {
       }
       l.constraints = combineClues(clues);
       const final = productionSolve(l, { maxNodes: 1000000 });
-      if (!final.exhaustive || final.count !== 1) throw Error('final uniqueness');
+      if (!final.exhaustive || final.count !== 1) throw Error("final uniqueness");
       const banned =
           stage === 10
             ? new Set(
@@ -1024,12 +1024,12 @@ export async function build() {
       const essential = classic ? null : stripped.count >= 2;
       const level = makeMetadata(l, p, stage, pos, clues, final, {
         designAudit: {
-          production: 'offline-candidate-selection',
+          production: "offline-candidate-selection",
           attempts: attempt,
           mainFamilyEssential: essential,
           withoutMainFamily: { count: stripped.count, exhaustive: stripped.exhaustive },
           editorialReview:
-            'Automated mathematical review and rule-based explanation; no claim of human playtesting.',
+            "Automated mathematical review and rule-based explanation; no claim of human playtesting.",
           classicInterlude: classic,
         },
       });
@@ -1051,43 +1051,43 @@ export async function build() {
         reasoningTrace: level.reasoningTrace,
       });
       console.log(
-        'selected',
+        "selected",
         level.id,
         `${R}x${C}`,
         p.length,
-        'regions',
+        "regions",
         clues.length,
-        'clues',
+        "clues",
         final.stats.nodes,
-        'nodes',
-        'essential',
+        "nodes",
+        "essential",
         essential,
       );
       fs.writeFileSync(progressFile, JSON.stringify({ levels, answers, audit }));
     }
   if (startStage !== 2 || endStage !== 10) {
-    console.log('CHUNK DONE', startStage, endStage);
+    console.log("CHUNK DONE", startStage, endStage);
     return;
   }
   fs.writeFileSync(
-    new URL('../dist/elo-campaign.mjs', import.meta.url),
-    '// Materialized offline ELO campaign. No answer data; see development audit.\nexport const ELO_CAMPAIGN = ' +
+    new URL("../dist/elo-campaign.mjs", import.meta.url),
+    "// Materialized offline ELO campaign. No answer data; see development audit.\nexport const ELO_CAMPAIGN = " +
       JSON.stringify(levels) +
-      ';\n',
+      ";\n",
   );
   fs.writeFileSync(
-    new URL('../dist/elo-campaign-answers.mjs', import.meta.url),
-    '// Verified answers, isolated from ordinary rendering and win validation.\nexport const ELO_CAMPAIGN_ANSWERS = ' +
+    new URL("../dist/elo-campaign-answers.mjs", import.meta.url),
+    "// Verified answers, isolated from ordinary rendering and win validation.\nexport const ELO_CAMPAIGN_ANSWERS = " +
       JSON.stringify(answers) +
-      ';\n',
+      ";\n",
   );
   fs.writeFileSync(
-    new URL('./elo-campaign-audit.json', import.meta.url),
+    new URL("./elo-campaign-audit.json", import.meta.url),
     JSON.stringify(
       {
         generatedAt: new Date().toISOString(),
         method:
-          'offline candidate selection, exact enumeration, clue deletion and symmetry rejection',
+          "offline candidate selection, exact enumeration, clue deletion and symmetry rejection",
         humanCalibration: false,
         levels: audit,
       },
@@ -1095,6 +1095,6 @@ export async function build() {
       2,
     ),
   );
-  console.log('DONE', levels.length);
+  console.log("DONE", levels.length);
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) await build();

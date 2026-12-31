@@ -9,14 +9,9 @@ import {
   getScores,
   positionKey,
 } from "../../dist/versus/games/vazante/engine.mjs";
-import {
-  interact,
-  renderBoard,
-  selectionForMove,
-} from "../../dist/versus/games/vazante/view.mjs";
+import { interact, renderBoard, selectionForMove } from "../../dist/versus/games/vazante/view.mjs";
 
-const cell = (value) =>
-  (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
+const cell = (value) => (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
 const move = (from, to) => ({ type: "move", from: cell(from), to: cell(to) });
 const freeze = (value) => {
   if (value && typeof value === "object") Object.values(value).forEach(freeze);
@@ -174,10 +169,7 @@ test("selecionar barco e destino prepara a prévia, com seis peças completas e 
     previewState: preview,
     config: { mascots: ["capivara", "peixeBoi"] },
   });
-  assert.equal(
-    (html.match(/<span class="vazante-boat(?: |")/g) ?? []).length,
-    6,
-  );
+  assert.equal((html.match(/<span class="vazante-boat(?: |")/g) ?? []).length, 6);
   assert.equal((html.match(/<i><\/i>/g) ?? []).length, 10);
   assert.match(html, /vs-mascot/);
   assert.match(html, /vazante-preview-trails/);

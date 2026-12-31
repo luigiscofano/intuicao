@@ -107,12 +107,22 @@
 
 /* O aside permanece no DOM: atualizar texto/arte não reinicia sua entrada. */
 @keyframes mission-notice-enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes mission-emblem-enter {
-  from { transform: rotate(-9deg) scale(0.9); }
-  to { transform: none; }
+  from {
+    transform: rotate(-9deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
 }
 @keyframes mission-light-draw {
   0% { stroke-dashoffset: 1; opacity: 0.8; }

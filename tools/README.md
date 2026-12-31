@@ -25,3 +25,5 @@ Atualize este índice ao alterar o conteúdo da pasta. Verifique os links com `n
 
 </details>
 
+
+A padronização da auditoria integral compara a AST dos geradores e verificadores antes/depois; catálogos certificados não são regenerados por limpeza de código. Para inspeção das funções, veja [auditoria](../docs/qualidade/REFATORACAO-INTEGRAL.md).

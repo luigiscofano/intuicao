@@ -11,8 +11,8 @@ import {
   solveLevel,
 } from "./engine.mjs";
 
-// A stored witness is useful only when the complete current logical state lies
-// on its path. Positions alone are insufficient after keys or bridges change.
+// Uma solução armazenada só é útil se o estado lógico completo estiver no seu percurso.
+// As posições, sozinhas, não bastam após alterações de chaves ou pontes.
 export function certifiedSuffix(level, state) {
   if (!validateLevel(level).valid || !validateState(level, state).valid) return null;
   if (isWon(level, state))

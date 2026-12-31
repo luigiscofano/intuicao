@@ -6,17 +6,8 @@ import {
   legacyVersusMissionUnlocks,
 } from "../dist/achievements/legacy-versus-missions.mjs";
 import { createBroto, applyBrotoMove } from "../dist/broto/engine.mjs";
-import {
-  createCerco,
-  applyCercoMove,
-  legalCercoMoves,
-} from "../dist/cerco/engine.mjs";
-import {
-  DESVIO_MAPS,
-  createDesvio,
-  applyDesvioMove,
-  legalDesvioMoves,
-} from "../dist/desvio.mjs";
+import { createCerco, applyCercoMove, legalCercoMoves } from "../dist/cerco/engine.mjs";
+import { DESVIO_MAPS, createDesvio, applyDesvioMove, legalDesvioMoves } from "../dist/desvio.mjs";
 
 // As testemunhas são partidas legais reproduzíveis, não tabuleiros inventados.
 const witnesses = [
@@ -101,8 +92,7 @@ function lastTransition(witness) {
   let context;
   for (const action of witness.moves) {
     const before = state;
-    const move =
-      witness.game === "cerco" ? { from: action[0], to: action[1] } : action;
+    const move = witness.game === "cerco" ? { from: action[0], to: action[1] } : action;
     const result =
       witness.game === "broto"
         ? applyBrotoMove(before, move)
@@ -119,13 +109,8 @@ function lastTransition(witness) {
       legalBefore: witness.game === "cerco" ? legalCercoMoves(before) : [],
       legalAfter: witness.game === "desvio" ? legalDesvioMoves(map, state) : [],
       opponentMovesBefore:
-        witness.game === "cerco"
-          ? legalCercoMoves(before, 1 - before.player)
-          : [],
-      opponentMovesAfter:
-        witness.game === "cerco"
-          ? legalCercoMoves(state, 1 - before.player)
-          : [],
+        witness.game === "cerco" ? legalCercoMoves(before, 1 - before.player) : [],
+      opponentMovesAfter: witness.game === "cerco" ? legalCercoMoves(state, 1 - before.player) : [],
     };
   }
   return context;
@@ -133,10 +118,7 @@ function lastTransition(witness) {
 
 test("os três duelos anteriores têm duas missões distintas, todas com testemunha", () => {
   assert.equal(LEGACY_VERSUS_MISSIONS.length, 6);
-  assert.equal(
-    new Set(LEGACY_VERSUS_MISSIONS.map((mission) => mission.id)).size,
-    6,
-  );
+  assert.equal(new Set(LEGACY_VERSUS_MISSIONS.map((mission) => mission.id)).size, 6);
   assert.deepEqual(
     new Set(LEGACY_VERSUS_MISSIONS.map((mission) => mission.id)),
     new Set(witnesses.map((witness) => witness.id)),
@@ -147,9 +129,7 @@ for (const witness of witnesses) {
   test(`${witness.id}: uma sequência legal confirma a missão sem alterar o estado`, () => {
     const context = lastTransition(witness);
     const snapshot = JSON.stringify(context);
-    assert.ok(
-      legacyVersusMissionUnlocks(witness.game, context).includes(witness.id),
-    );
+    assert.ok(legacyVersusMissionUnlocks(witness.game, context).includes(witness.id));
     assert.equal(JSON.stringify(context), snapshot);
     assert.ok(
       legacyVersusMissionUnlocks(witness.game, {
@@ -170,10 +150,7 @@ test("prévia, bot, importação e deslocamento no histórico não geram conquis
       { mode: "replay" },
       { before: context.after },
     ])
-      assert.deepEqual(
-        legacyVersusMissionUnlocks(witness.game, { ...context, ...change }),
-        [],
-      );
+      assert.deepEqual(legacyVersusMissionUnlocks(witness.game, { ...context, ...change }), []);
   }
   assert.deepEqual(legacyVersusMissionUnlocks("unknown", {}), []);
   assert.deepEqual(legacyVersusMissionUnlocks("broto"), []);
@@ -196,15 +173,9 @@ test("plantio sem flores e sem quatro receptores não antecipa conquistas", () =
 
 test("a interface registra apenas um caminho de confirmação por jogo", async () => {
   for (const path of ["broto/ui.mjs", "cerco/ui.mjs", "collection-ui.mjs"]) {
-    const source = await readFile(
-      new URL(`../dist/${path}`, import.meta.url),
-      "utf8",
-    );
+    const source = await readFile(new URL(`../dist/${path}`, import.meta.url), "utf8");
     assert.equal(
-      (
-        source.match(/recordMissionUnlocks\(\s*legacyVersusMissionUnlocks/g) ??
-        []
-      ).length,
+      (source.match(/recordMissionUnlocks\(\s*legacyVersusMissionUnlocks/g) ?? []).length,
       1,
       path,
     );

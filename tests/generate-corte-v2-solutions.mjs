@@ -1,7 +1,7 @@
 // Geração e preparação de dados de componentes compartilhados do Intuição.
-import fs from 'node:fs';
-import { cutLevels } from '../dist/levels.mjs';
-import { curvedCut, shapePolygon, basicCutState } from '../dist/curves.mjs';
+import fs from "node:fs";
+import { cutLevels } from "../dist/levels.mjs";
+import { curvedCut, shapePolygon, basicCutState } from "../dist/curves.mjs";
 const answers = [];
 for (const [i, l] of cutLevels.entries()) {
   const poly = shapePolygon(l.shape);
@@ -18,4 +18,4 @@ for (const [i, l] of cutLevels.entries()) {
   answers.push(travel);
   console.log(i + 1, travel.toFixed(3), r.ratio * 100, r.errorPP);
 }
-fs.writeFileSync('/tmp/corte-v2-solutions.json', JSON.stringify(answers));
+fs.writeFileSync("/tmp/corte-v2-solutions.json", JSON.stringify(answers));

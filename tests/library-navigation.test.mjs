@@ -1,32 +1,25 @@
-import { LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames } from "../dist/library-preferences.mjs";
-import { isRetiredGame, retiredGameFromLocation, retiredGameCategory } from "../dist/retired-games.mjs";
+import {
+  LIBRARY_PREFERENCES_KEY,
+  readLibraryPreferences,
+  saveLibraryPreferences,
+  recordRecentGame,
+  filterLibraryGames,
+} from "../dist/library-preferences.mjs";
+import {
+  isRetiredGame,
+  retiredGameFromLocation,
+  retiredGameCategory,
+} from "../dist/retired-games.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 const root = new URL("..", import.meta.url),
   html = readFileSync(new URL("dist/index.html", root), "utf8");
-const source = readFileSync(
-  new URL("dist/category-navigation.mjs", root),
-  "utf8",
-);
-const ORIGINAL_IDS = [
-  "light",
-  "cut",
-  "pacto",
-  "sintonia",
-  "repasse",
-  "desvio",
-  "broto",
-  "cerco",
-];
+const source = readFileSync(new URL("dist/category-navigation.mjs", root), "utf8");
+const ORIGINAL_IDS = ["light", "cut", "pacto", "sintonia", "repasse", "desvio", "broto", "cerco"];
 const LOGIC_IDS = ["foz", "refugio", "renovo"];
-const VERSUS_IDS = [
-  "mosaico",
-  "quinhao",
-  "estalo",
-  "acorde",
-];
+const VERSUS_IDS = ["mosaico", "quinhao", "estalo", "acorde"];
 const ALL_IDS = [...ORIGINAL_IDS, ...LOGIC_IDS, ...VERSUS_IDS];
 const cardId = (card) => Object.values(card.dataset)[0];
 
@@ -34,8 +27,7 @@ function cardDataset(id) {
   if (LOGIC_IDS.includes(id)) return { logic: id };
   if (VERSUS_IDS.includes(id)) return { versus: id };
   if (["light", "cut"].includes(id)) return { game: id };
-  if (["elo", "prumo", "pacto", "desvio"].includes(id))
-    return { collection: id };
+  if (["elo", "prumo", "pacto", "desvio"].includes(id)) return { collection: id };
   return { [id]: id };
 }
 
@@ -44,8 +36,7 @@ function originalNavigation(markup) {
     .replace(/<small class="game-card-progress">\s*<\/small>/g, "")
     .match(/<nav(?: hidden)? class="games"[^>]*>([\s\S]*?)<\/nav>/)[1];
   // Apenas os cartões novos são retirados; conteúdo e atributos dos originais permanecem comparados.
-  const added =
-    /<button\b[^>]*\bdata-(?:logic|versus)="[^"]+"[^>]*>[\s\S]*?<\/button>/g;
+  const added = /<button\b[^>]*\bdata-(?:logic|versus)="[^"]+"[^>]*>[\s\S]*?<\/button>/g;
   return body
     .replace(added, "")
     .replace(/<button\b[^>]*data-collection="(?:elo|prumo)"[^>]*>[\s\S]*?<\/button>/g, "")
@@ -62,7 +53,9 @@ function harness(url = "https://example.test/") {
     hidden: false,
     attrs: {},
     classList: { toggle() {} },
-    querySelector() { return null; },
+    querySelector() {
+      return null;
+    },
     style: {},
     childNodes: [],
     events: {},
@@ -93,7 +86,8 @@ function harness(url = "https://example.test/") {
   const introClasses = new Set();
   const intro = el();
   intro.classList.toggle = (name, enabled) => {
-    if (enabled) introClasses.add(name); else introClasses.delete(name);
+    if (enabled) introClasses.add(name);
+    else introClasses.delete(name);
   };
   const nav = el();
   nav.children = cards;
@@ -105,18 +99,15 @@ function harness(url = "https://example.test/") {
         ? infos
         : cards.filter((card) =>
             s.split(",").some((selector) => {
-              const attribute = selector
-                .trim()
-                .match(/^\[data-([a-z]+)\]$/)?.[1];
+              const attribute = selector.trim().match(/^\[data-([a-z]+)\]$/)?.[1];
               return attribute && Object.hasOwn(card.dataset, attribute);
             }),
           );
-  const filters = [""].map((x) =>
-      el({ category: x }),
-    ),
+  const filters = [""].map((x) => el({ category: x })),
     categories = el();
   categories.querySelectorAll = () => filters;
-  const title = el(), back = el();
+  const title = el(),
+    back = el();
   const nodes = {
     categories,
     "category-back": back,
@@ -127,19 +118,38 @@ function harness(url = "https://example.test/") {
   const context = {
     URL,
     URLSearchParams,
-    LIBRARY_PREFERENCES_KEY, readLibraryPreferences, saveLibraryPreferences, recordRecentGame, filterLibraryGames, isRetiredGame, retiredGameFromLocation, retiredGameCategory,
+    LIBRARY_PREFERENCES_KEY,
+    readLibraryPreferences,
+    saveLibraryPreferences,
+    recordRecentGame,
+    filterLibraryGames,
+    isRetiredGame,
+    retiredGameFromLocation,
+    retiredGameCategory,
     VERSUS_GAME_IDS: VERSUS_IDS,
     location: new URL(url),
     history: {
       state: null,
-      replaceState(state, __, u) { this.state = state; context.location = new URL(u); },
-      pushState(state, __, u) { this.replaceState(state, __, u); },
+      replaceState(state, __, u) {
+        this.state = state;
+        context.location = new URL(u);
+      },
+      pushState(state, __, u) {
+        this.replaceState(state, __, u);
+      },
     },
-    document: { querySelector: (selector) => selector === "#main > .intro" ? intro : nav, getElementById: (id) => nodes[id] },
+    document: {
+      querySelector: (selector) => (selector === "#main > .intro" ? intro : nav),
+      getElementById: (id) => nodes[id],
+    },
     window: {
       scrollY: 0,
-      requestAnimationFrame(callback) { callback(); },
-      scrollTo({ top }) { this.scrollY = top; },
+      requestAnimationFrame(callback) {
+        callback();
+      },
+      scrollTo({ top }) {
+        this.scrollY = top;
+      },
       addEventListener(k, f) {
         this[k] = f;
       },
@@ -147,25 +157,25 @@ function harness(url = "https://example.test/") {
     readAchievements() {
       return {
         games: ids
-          .filter(
-            (id) => !["desvio", "broto", "cerco", ...VERSUS_IDS].includes(id),
-          )
+          .filter((id) => !["desvio", "broto", "cerco", ...VERSUS_IDS].includes(id))
           .map((id) => ({ id, completed: 3, total: 80 })),
       };
     },
   };
   vm.createContext(context);
-  vm.runInContext(
-    source.replace(/^import [\s\S]*?;\n/gm, "").replaceAll("export ", ""),
-    context,
-  );
+  vm.runInContext(source.replace(/^import [\s\S]*?;\n/gm, "").replaceAll("export ", ""), context);
   context.initCategoryNavigation({
     hideGames() {
       hidden++;
     },
   });
   const click = (host, b) => {
-    const event = { target: { closest: selector => selector === "[data-mesa]" && !Object.hasOwn(b.dataset, "mesa") ? null : b } };
+    const event = {
+      target: {
+        closest: (selector) =>
+          selector === "[data-mesa]" && !Object.hasOwn(b.dataset, "mesa") ? null : b,
+      },
+    };
     host.events["click:capture"]?.(event);
     host.events.click(event);
   };
@@ -189,31 +199,19 @@ function harness(url = "https://example.test/") {
 }
 test("a biblioteca mostra 15 jogos e preserva os cartões originais ainda ativos", () => {
   // A referência versionada não depende do histórico de publicação do site.
-  const prior = readFileSync(
-    new URL("tests/fixtures/library-github-baseline.html", root),
-    "utf8",
-  );
+  const prior = readFileSync(new URL("tests/fixtures/library-github-baseline.html", root), "utf8");
   // A renumeração editorial é autorizada; o restante do cartão deve ser idêntico.
-  const withoutNumbers = source => originalNavigation(source).replace(/<span>\d{2}<\/span>/g, '<span>índice</span>');
+  const withoutNumbers = (source) =>
+    originalNavigation(source).replace(/<span>\d{2}<\/span>/g, "<span>índice</span>");
   assert.equal(withoutNumbers(html), withoutNumbers(prior));
   const currentCards = [
-    ...html.matchAll(
-      /<button\b[^>]*\bdata-logic="([^"]+)"[^>]*>[\s\S]*?<\/button>/g,
-    ),
+    ...html.matchAll(/<button\b[^>]*\bdata-logic="([^"]+)"[^>]*>[\s\S]*?<\/button>/g),
   ];
-  assert.deepEqual(
-    currentCards.map((match) => match[1]).sort(),
-    [...LOGIC_IDS].sort(),
-  );
+  assert.deepEqual(currentCards.map((match) => match[1]).sort(), [...LOGIC_IDS].sort());
   const versusCards = [
-    ...html.matchAll(
-      /<button\b[^>]*\bdata-versus="([^"]+)"[^>]*>[\s\S]*?<\/button>/g,
-    ),
+    ...html.matchAll(/<button\b[^>]*\bdata-versus="([^"]+)"[^>]*>[\s\S]*?<\/button>/g),
   ];
-  assert.deepEqual(
-    versusCards.map((match) => match[1]).sort(),
-    [...VERSUS_IDS].sort(),
-  );
+  assert.deepEqual(versusCards.map((match) => match[1]).sort(), [...VERSUS_IDS].sort());
   assert.equal((originalNavigation(html).match(/<button\b/g) || []).length, 8);
   const h = harness();
   assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
@@ -223,14 +221,14 @@ test("a biblioteca mostra 15 jogos e preserva os cartões originais ainda ativos
 test("links de categorias antigos abrem os quinze jogos, sem filtros visíveis", () => {
   for (const category of ["intuicao", "logica", "versus", "invalid"]) {
     const h = harness("https://example.test/?category=" + category);
-    assert.equal(h.cards.filter(x=>!x.hidden).length,15);
-    assert.equal(h.infos.filter(x=>!x.hidden).length,15);
-    assert.equal(h.heads.filter(x=>!x.hidden).length,3);
-    assert.equal(h.context.location.search,"");
-    assert.equal(h.title.textContent,"Todos os jogos");
+    assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
+    assert.equal(h.infos.filter((x) => !x.hidden).length, 15);
+    assert.equal(h.heads.filter((x) => !x.hidden).length, 3);
+    assert.equal(h.context.location.search, "");
+    assert.equal(h.title.textContent, "Todos os jogos");
   }
-  assert.doesNotMatch(html,/data-category="(?:intuicao|logica|versus)"/);
-  assert.match(html,/<div id="library-controls" hidden>/);
+  assert.doesNotMatch(html, /data-category="(?:intuicao|logica|versus)"/);
+  assert.match(html, /<div id="library-controls" hidden>/);
 });
 test("links de conquistas abrem a biblioteca sem painel e preservam a rota de jogo", () => {
   const h = harness("https://example.test/?screen=achievements");
@@ -262,17 +260,17 @@ test("as rotas diretas dos 15 jogos acionam exatamente o handler correspondente"
   }
 });
 test("links antigos de jogo filtrado, jogos retirados e recarga levam ao catálogo completo", () => {
-  const h=harness("https://example.test/?game=pacto&category=logica");
-  assert.equal(h.context.location.search,"?game=pacto");
-  assert.equal(h.cards.find(x=>cardId(x)==="pacto").clicked,1);
+  const h = harness("https://example.test/?game=pacto&category=logica");
+  assert.equal(h.context.location.search, "?game=pacto");
+  assert.equal(h.cards.find((x) => cardId(x) === "pacto").clicked, 1);
   h.back.onclick();
-  assert.equal(h.context.location.search,"");
-  assert.equal(h.cards.filter(x=>!x.hidden).length,15);
-  for(const url of ["?game=trama","?game=elo&category=logica","?category=invalid"]){
-    const old=harness("https://example.test/"+url);
-    assert.equal(old.context.location.search,"");
-    assert.equal(old.cards.filter(x=>!x.hidden).length,15);
-    assert.equal(old.cards.filter(x=>x.clicked).length,0);
+  assert.equal(h.context.location.search, "");
+  assert.equal(h.cards.filter((x) => !x.hidden).length, 15);
+  for (const url of ["?game=trama", "?game=elo&category=logica", "?category=invalid"]) {
+    const old = harness("https://example.test/" + url);
+    assert.equal(old.context.location.search, "");
+    assert.equal(old.cards.filter((x) => !x.hidden).length, 15);
+    assert.equal(old.cards.filter((x) => x.clicked).length, 0);
   }
 });
 test("os jogos de lógica conservam progresso, clique e retorno ao catálogo completo", () => {
@@ -291,13 +289,8 @@ test("os jogos de lógica conservam progresso, clique e retorno ao catálogo com
     assert.equal(h.cards.filter((item) => !item.hidden).length, 15);
     assert.equal(h.infos.filter((item) => !item.hidden).length, 15);
     assert.equal(h.context.location.search, "");
-    const direct = harness(
-      `https://example.test/?game=${game}&category=logica`,
-    );
-    assert.equal(
-      direct.cards.find((item) => item.dataset.logic === game).clicked,
-      1,
-    );
+    const direct = harness(`https://example.test/?game=${game}&category=logica`);
+    assert.equal(direct.cards.find((item) => item.dataset.logic === game).clicked, 1);
     assert.equal(direct.cards.filter((item) => !item.hidden).length, 15);
   }
 });
@@ -325,13 +318,8 @@ test("os quatro versus compartilhados conservam entrada e retorno ao catálogo",
     assert.equal(h.nav.hidden, true);
     h.back.onclick();
     assert.equal(h.cards.filter((item) => !item.hidden).length, 15);
-    const direct = harness(
-      `https://example.test/?game=${game}&category=versus`,
-    );
-    assert.equal(
-      direct.cards.find((item) => item.dataset.versus === game).clicked,
-      1,
-    );
+    const direct = harness(`https://example.test/?game=${game}&category=versus`);
+    assert.equal(direct.cards.find((item) => item.dataset.versus === game).clicked, 1);
     assert.equal(direct.cards.filter((item) => !item.hidden).length, 15);
   }
 });
@@ -341,7 +329,10 @@ test("contador indica catálogo completo e desaparece durante o jogo", () => {
   const h = harness();
   assert.equal(h.count.textContent, "15 jogos");
   assert.equal(h.count.textContent, "15 jogos");
-  h.click(h.nav, h.cards.find(card => cardId(card) === "pacto"));
+  h.click(
+    h.nav,
+    h.cards.find((card) => cardId(card) === "pacto"),
+  );
   assert.equal(h.count.hidden, true);
 });
 

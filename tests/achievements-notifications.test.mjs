@@ -98,17 +98,11 @@ function harness() {
     MISSION_UNLOCK_EVENT: "intuicao:missions-unlocked",
     MISSION_BY_ID: new Map([
       ["first", { name: "Corrente acesa", gameName: "ENLACE", icon: "first" }],
-      [
-        "second",
-        { name: "Volta ao centro", gameName: "LASTRO", icon: "second" },
-      ],
+      ["second", { name: "Volta ao centro", gameName: "LASTRO", icon: "second" }],
     ]),
     renderAchievementIcon: (id) => `<svg data-icon="${id}"></svg>`,
   });
-  vm.runInContext(
-    source.replace(/^import .*\n/gm, "").replaceAll("export ", ""),
-    context,
-  );
+  vm.runInContext(source.replace(/^import .*\n/gm, "").replaceAll("export ", ""), context);
   context.initMissionNotifications();
   return {
     clock,
@@ -187,7 +181,6 @@ test("fechar o aviso cancela o descarte pendente e permite uma notificação pos
   assert.equal(ui.notice.hidden, true);
 });
 
-
 test("iniciar ou visitar a galeria não anuncia conquistas antigas", () => {
   const ui = harness();
   assert.equal(ui.notice.hidden, true);
@@ -233,14 +226,23 @@ test("atualizar um aviso visível preserva controles, foco e dez segundos de lei
   assert.equal(ui.notice.hidden, true);
 });
 
-const css = readFileSync(new URL("../dist/achievements/notifications.css", import.meta.url), "utf8");
+const css = readFileSync(
+  new URL("../dist/achievements/notifications.css", import.meta.url),
+  "utf8",
+);
 
 test("movimento é local, finito e desligado pelas duas preferências", () => {
-  assert.match(css, /\.mission-notice:not\(\[hidden\]\)\s*\{\s*animation: mission-notice-enter 300ms/);
+  assert.match(
+    css,
+    /\.mission-notice:not\(\[hidden\]\)\s*\{\s*animation: mission-notice-enter 300ms/,
+  );
   assert.match(css, /animation: mission-emblem-enter 480ms/);
   assert.match(css, /animation: mission-light-draw 1100ms/);
   assert.doesNotMatch(css, /infinite/);
-  assert.match(css, /html\[data-ui-reduced-motion="true"\] \.mission-notice,[\s\S]*?animation: none;/);
+  assert.match(
+    css,
+    /html\[data-ui-reduced-motion="true"\] \.mission-notice,[\s\S]*?animation: none;/,
+  );
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation: none;/);
   assert.match(css, /100% \{ stroke-dashoffset: 0; opacity: 0; \}/);
   assert.match(css, /pointer-events: none/);

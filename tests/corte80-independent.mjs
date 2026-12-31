@@ -1,27 +1,27 @@
 // Testes e verificações de Corte certo.
 // Independent oracle: interval-union sweep, not production polygon clipping/triangulation.
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { cutSuccess } from '../dist/math.mjs';
-import { cutLevels } from '../dist/levels.mjs';
-import { shapePolygon, regionGeometry, curvedCut, basicCutState } from '../dist/curves.mjs';
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { cutSuccess } from "../dist/math.mjs";
+import { cutLevels } from "../dist/levels.mjs";
+import { shapePolygon, regionGeometry, curvedCut, basicCutState } from "../dist/curves.mjs";
 const round = (x) => Math.round(x * 1e6) / 1e6;
 function formula(u, l) {
   const z = u / 160,
     a = l.amplitude ?? 60,
     f = l.frequency ?? 1;
   switch (l.family) {
-    case 'Reta':
+    case "Reta":
       return 0;
-    case 'Parábola':
+    case "Parábola":
       return a * z * z;
-    case 'Seno':
+    case "Seno":
       return a * Math.sin(f * Math.PI * z);
-    case 'Cosseno':
+    case "Cosseno":
       return a * Math.cos(f * Math.PI * z);
-    case 'Cúbica':
+    case "Cúbica":
       return a * z * z * z;
-    case 'Dupla curva':
+    case "Dupla curva":
       return a * (z * z * z * z - z * z);
     default:
       throw Error(l.family);
@@ -88,7 +88,7 @@ function oracle(poly, holes, l, travel) {
     n = { x: Math.cos(r), y: Math.sin(r) },
     t = { x: -n.y, y: n.x },
     d =
-      ((typeof l.basicDirection === 'number'
+      ((typeof l.basicDirection === "number"
         ? l.basicDirection
         : (l.basicDirection?.angle ?? l.angle)) *
         Math.PI) /
@@ -149,13 +149,13 @@ const rect = (x, y, w, h) => [
   { x, y: y + h },
 ];
 const cases = [
-  ['clipped', [rect(5, 5, 10, 10)], 75],
-  ['overlap', [rect(0, 0, 5, 10), rect(2, 0, 5, 10)], 30],
-  ['duplicate', [rect(2, 2, 3, 3), rect(2, 2, 3, 3)], 91],
-  ['outside', [rect(20, 20, 5, 5)], 100],
-  ['nested', [rect(2, 2, 6, 6), rect(3, 3, 2, 2)], 64],
+  ["clipped", [rect(5, 5, 10, 10)], 75],
+  ["overlap", [rect(0, 0, 5, 10), rect(2, 0, 5, 10)], 30],
+  ["duplicate", [rect(2, 2, 3, 3), rect(2, 2, 3, 3)], 91],
+  ["outside", [rect(20, 20, 5, 5)], 100],
+  ["nested", [rect(2, 2, 6, 6), rect(3, 3, 2, 2)], 64],
   [
-    'concave',
+    "concave",
     [
       [
         { x: 1, y: 1 },
@@ -171,7 +171,7 @@ const cases = [
 ];
 for (const [name, holes, expected] of cases) {
   const p = rect(0, 0, 10, 10),
-    l = { family: 'Reta', angle: 0, basicDirection: 0, basicOrigin: { x: 5, y: 5 } };
+    l = { family: "Reta", angle: 0, basicDirection: 0, basicOrigin: { x: 5, y: 5 } };
   const q = oracle(p, holes, l, 0);
   assert.ok(Math.abs(q.useful - expected) < 1e-6, name);
   assert.ok(Math.abs(regionGeometry(p, holes).totalArea - expected) < 1e-6, name);
@@ -182,14 +182,14 @@ for (const target of [20, 25, 40, 50, 75, 80]) {
   assert.ok(!cutSuccess(target - 3.001, target));
   assert.ok(!cutSuccess(target + 3.001, target));
 }
-assert.equal(cutLevels.length, 80, 'campaign must be ready');
+assert.equal(cutLevels.length, 80, "campaign must be ready");
 const expectedDebuts = {
-  'Reta': 1,
-  'Parábola': 7,
-  'Seno': 16,
-  'Cúbica': 31,
-  'Cosseno': 39,
-  'Dupla curva': 46,
+  "Reta": 1,
+  "Parábola": 7,
+  "Seno": 16,
+  "Cúbica": 31,
+  "Cosseno": 39,
+  "Dupla curva": 46,
 };
 for (const [family, level] of Object.entries(expectedDebuts)) {
   assert.equal(cutLevels.findIndex((l) => l.family === family) + 1, level, `debut ${family}`);
@@ -209,7 +209,7 @@ for (let i = 6; i < cutLevels.length; i++)
     );
 assert.equal(cutLevels.findIndex((l) => l.holes?.length) + 1, 11);
 assert.ok(cutLevels.slice(60).some((l) => !l.holes?.length));
-assert.ok(cutLevels.slice(45).some((l) => l.family === 'Reta'));
+assert.ok(cutLevels.slice(45).some((l) => l.family === "Reta"));
 const rows = [];
 for (const [i, l] of cutLevels.entries()) {
   const p = shapePolygon(l.shape),
@@ -235,12 +235,12 @@ for (const [i, l] of cutLevels.entries()) {
   const s = basicCutState(l, travel),
     s2 = basicCutState(l, travel + 1),
     d =
-      ((typeof l.basicDirection === 'number' ? l.basicDirection : l.basicDirection.angle) *
+      ((typeof l.basicDirection === "number" ? l.basicDirection : l.basicDirection.angle) *
         Math.PI) /
       180;
   assert.ok(Math.abs(s2.centerX - s.centerX - Math.cos(d)) < 1e-8);
   assert.ok(Math.abs(s2.centerY - s.centerY - Math.sin(d)) < 1e-8);
-  for (const k of ['family', 'angle', 'amplitude', 'frequency', 'offset'])
+  for (const k of ["family", "angle", "amplitude", "frequency", "offset"])
     assert.equal(s[k], s2[k]);
   // Existing integer handle steps and 0.1 slider steps must both comfortably solve it.
   const integer = oracle(p, hs, l, Math.round(l.solutionTravel));
@@ -298,22 +298,22 @@ for (const [i, l] of cutLevels.entries()) {
     i + 1,
     l.family,
     round(q.percent),
-    hs.length ? `hole effect ${round(gap)} / sensitivity ${round(relative)}` : 'no holes',
+    hs.length ? `hole effect ${round(gap)} / sensitivity ${round(relative)}` : "no holes",
   );
 }
 assert.deepEqual(
   rows.filter((r) => !r.holesCausal).map((r) => r.level),
   [],
-  'all holes must change estimation or sensitivity',
+  "all holes must change estimation or sensitivity",
 );
 const result = {
   passed: true,
   method:
-    'Independent interval-union sweep in curve coordinates. Polygon useful area exact between all edge-intersection breakpoints; selected area adaptive Simpson with independent six-family formulas. No production polygon subtraction or clipping reused.',
+    "Independent interval-union sweep in curve coordinates. Polygon useful area exact between all edge-intersection breakpoints; selected area adaptive Simpson with independent six-family formulas. No production polygon subtraction or clipping reused.",
   fixtures: cases.map((c) => c[0]),
   levels: rows.length,
   introException:
-    'Levels 1–6 explicitly teach straight lines; no three consecutive family repetitions after that six-level introduction.',
+    "Levels 1–6 explicitly teach straight lines; no three consecutive family repetitions after that six-level introduction.",
   overlapLevels: rows.filter((r) => r.overlapArea > 0.01).map((r) => r.level),
   edgeOpeningLevels: rows.filter((r) => r.edgeOpening).map((r) => r.level),
   weakHoles: rows.filter((r) => !r.holesCausal).map((r) => r.level),
@@ -321,11 +321,11 @@ const result = {
   minimumInitialErrorPP: Math.min(...rows.map((r) => r.initialErrorPP)),
   maximumIntegerErrorPP: Math.max(...rows.map((r) => r.integerErrorPP)),
   browser:
-    'Not run: existing native ATSPI unavailable and DevTools organization-denied; no bypass.',
+    "Not run: existing native ATSPI unavailable and DevTools organization-denied; no bypass.",
   rows,
 };
 fs.writeFileSync(
-  'tests/corte80-independent-validation.json',
-  JSON.stringify(result, null, 2) + '\n',
+  "tests/corte80-independent-validation.json",
+  JSON.stringify(result, null, 2) + "\n",
 );
 console.log(JSON.stringify({ ...result, rows: undefined }, null, 2));

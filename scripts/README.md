@@ -62,3 +62,7 @@ Execute `node --test tests/doc-links.test.mjs`. O GitHub pode apresentar `.githu
 
 
 `CHROME_BIN=/caminho/para/chrome python scripts/pages/illustrated_rules.py http://127.0.0.1:8765/intuicao/ /tmp/regras-ilustradas` verifica os 15 jogos em três larguras (320, 390 e 1366 px), incluindo posição do tabuleiro, controles, ajuda completa, as três regras ilustradas, ausência de recortes horizontais e mensagens de erro. As capturas ficam fora do pacote público.
+
+### Auditoria de código
+
+`npm run audit:code -- --check` valida a sintaxe dos arquivos mantidos. `npm run audit:code -- --tsv` emite tabela por arquivo, e `npm run audit:code` emite JSON detalhado por função (linha, tamanho, decisões aproximadas e parâmetros). `npm run verify:integral` compara a revisão de referência da auditoria com a árvore candidata, incluindo AST JavaScript/Python e CSS. O aplicativo não inclui essas ferramentas.

@@ -1,9 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  VERSUS_GAME_IDS,
-  loadVersusGame,
-} from "../../dist/versus/metadata.mjs";
+import { VERSUS_GAME_IDS, loadVersusGame } from "../../dist/versus/metadata.mjs";
 import {
   createSession,
   currentState,
@@ -13,10 +10,7 @@ import {
   travelHistory,
 } from "../../dist/versus/session.mjs";
 import { chooseMove } from "../../dist/versus/search.mjs";
-import {
-  createVersusStorage,
-  VERSUS_STORAGE_ID,
-} from "../../dist/versus/storage.mjs";
+import { createVersusStorage, VERSUS_STORAGE_ID } from "../../dist/versus/storage.mjs";
 import {
   createProgressBackup,
   previewProgressRestore,
@@ -73,11 +67,7 @@ for (const id of VERSUS_GAME_IDS) {
       nodes: 300,
       milliseconds: 1000,
     });
-    assert.ok(
-      moves.some(
-        (move) => JSON.stringify(move) === JSON.stringify(answer.move),
-      ),
-    );
+    assert.ok(moves.some((move) => JSON.stringify(move) === JSON.stringify(answer.move)));
     assert.ok(answer.nodes <= 300);
     assert.deepEqual(initial, snapshot);
 
@@ -86,17 +76,10 @@ for (const id of VERSUS_GAME_IDS) {
     const record = serializeSession(undone, config);
     const restored = restoreSession(engine, JSON.parse(JSON.stringify(record)));
     assert.deepEqual(restored, undone);
-    assert.deepEqual(
-      currentState(travelHistory(restored, 1)),
-      currentState(original),
-    );
+    assert.deepEqual(currentState(travelHistory(restored, 1)), currentState(original));
     assert.match(view.getStatus(initial), /\S/);
     assert.match(
-      view.describeMove(
-        initial,
-        answer.move,
-        engine.applyMove(initial, answer.move),
-      ),
+      view.describeMove(initial, answer.move, engine.applyMove(initial, answer.move)),
       /\S/,
     );
   });
@@ -147,10 +130,7 @@ test("oito partidas reais sobrevivem a backup e restauração, incluindo o futur
   const records = new Map();
   for (const id of VERSUS_GAME_IDS) {
     const { engine } = await loadVersusGame(id);
-    const session = travelHistory(
-      advance(engine, createSession(engine), 4),
-      -1,
-    );
+    const session = travelHistory(advance(engine, createSession(engine), 4), -1);
     const record = serializeSession(session, config);
     records.set(id, record);
     assert.equal(save.save(id, record), true);
@@ -164,10 +144,7 @@ test("oito partidas reais sobrevivem a backup e restauração, incluindo o futur
   for (const [id, record] of records) {
     const { engine } = await loadVersusGame(id);
     assert.deepEqual(restored.read(id), record);
-    assert.equal(
-      restoreSession(engine, restored.read(id)).cursor,
-      record.cursor,
-    );
+    assert.equal(restoreSession(engine, restored.read(id)).cursor, record.cursor);
   }
 });
 

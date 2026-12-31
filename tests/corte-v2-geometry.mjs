@@ -1,8 +1,8 @@
 // Testes e verificações de Corte certo.
-import assert from 'node:assert/strict';
-import { area } from '../dist/math.mjs';
-import { regionGeometry, curvedCut, basicCutState, shapePolygon } from '../dist/curves.mjs';
-import { cutLevels } from '../dist/levels.mjs';
+import assert from "node:assert/strict";
+import { area } from "../dist/math.mjs";
+import { regionGeometry, curvedCut, basicCutState, shapePolygon } from "../dist/curves.mjs";
+import { cutLevels } from "../dist/levels.mjs";
 const rect = (x, y, w, h) => [
   { x, y },
   { x: x + w, y },
@@ -12,14 +12,14 @@ const rect = (x, y, w, h) => [
 const near = (a, b, e = 1e-7) => assert.ok(Math.abs(a - b) < e, `${a} != ${b}`);
 const box = rect(0, 0, 10, 10),
   cases = [
-    ['outside', [rect(20, 20, 5, 5)], 100],
-    ['clipped', [rect(5, 5, 10, 10)], 75],
-    ['overlap', [rect(0, 0, 5, 10), rect(2, 0, 5, 10)], 30],
-    ['duplicate', [rect(2, 2, 3, 3), rect(2, 2, 3, 3)], 91],
-    ['nested', [rect(2, 2, 6, 6), rect(3, 3, 2, 2)], 64],
-    ['touch', [rect(0, 0, 5, 5), rect(5, 0, 5, 5)], 50],
+    ["outside", [rect(20, 20, 5, 5)], 100],
+    ["clipped", [rect(5, 5, 10, 10)], 75],
+    ["overlap", [rect(0, 0, 5, 10), rect(2, 0, 5, 10)], 30],
+    ["duplicate", [rect(2, 2, 3, 3), rect(2, 2, 3, 3)], 91],
+    ["nested", [rect(2, 2, 6, 6), rect(3, 3, 2, 2)], 64],
+    ["touch", [rect(0, 0, 5, 5), rect(5, 0, 5, 5)], 50],
     [
-      'concave',
+      "concave",
       [
         [
           { x: 1, y: 1 },
@@ -50,13 +50,13 @@ for (const [name, holes, expected] of cases) {
     1e-6,
   );
   for (let x = -2; x <= 12; x += 0.5) {
-    const c = { family: 'Reta', angle: 0, offset: 0, centerX: x, centerY: 0, holes };
+    const c = { family: "Reta", angle: 0, offset: 0, centerX: x, centerY: 0, holes };
     const left = curvedCut(box, c),
       right = curvedCut(box, { ...c, angle: 180 });
     near(left.selectedArea + right.selectedArea, expected, 1e-6);
     assert.ok(left.selectedArea >= -1e-8 && left.selectedArea <= expected + 1e-8);
   }
-  console.log('PASS', name);
+  console.log("PASS", name);
 }
 let maxError = 0,
   minRemoved = 1,
@@ -128,7 +128,7 @@ for (let x = 0.0125; x < 10; x += 0.025)
   for (let y = 0.0125; y < 10; y += 0.025)
     if (!hs.some((h) => pointIn({ x, y }, h))) sampled += 0.025 ** 2;
 near(sampled, truth.totalArea, 0.01);
-console.log('PASS independent union raster area', sampled, truth.totalArea);
+console.log("PASS independent union raster area", sampled, truth.totalArea);
 for (const l of cutLevels) {
   const result = curvedCut(
     shapePolygon(l.shape),
@@ -136,7 +136,7 @@ for (const l of cutLevels) {
   );
   assert.ok(Math.abs(result.ratio * 100 - l.target) < 0.031);
 }
-console.log('PASS all 100 solutions remain valid on 0.1-unit slider grid');
+console.log("PASS all 100 solutions remain valid on 0.1-unit slider grid");
 let initialMin = 100,
   initialMax = 0;
 for (const l of cutLevels) {
@@ -147,4 +147,4 @@ for (const l of cutLevels) {
   initialMin = Math.min(initialMin, difference);
   initialMax = Math.max(initialMax, difference);
 }
-console.log('PASS all 100 initial states are non-solutions', initialMin, initialMax);
+console.log("PASS all 100 initial states are non-solutions", initialMin, initialMax);

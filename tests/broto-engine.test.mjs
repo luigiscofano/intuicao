@@ -1,6 +1,6 @@
 // Testes e verificações de BROTO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import test from "node:test";
+import assert from "node:assert/strict";
 import {
   createBroto,
   legalBrotoMoves,
@@ -13,7 +13,7 @@ import {
   rematchBroto,
   restoreBroto,
   serializeBroto,
-} from '../dist/broto/engine.mjs';
+} from "../dist/broto/engine.mjs";
 const moves = (cells, s = createBroto()) => cells.reduce((a, c) => applyBrotoMove(a, c).state, s);
 const piece = (owner, h = false, v = false) => ({ owner, h, v });
 const fixture = (pieces) => ({
@@ -24,7 +24,7 @@ const finish = (s) => {
   while (!s.roundOver) s = applyBrotoMove(s, legalBrotoMoves(s)[0]).state;
   return s;
 };
-test('initial state and isolated planting consume exactly one seed without points', () => {
+test("initial state and isolated planting consume exactly one seed without points", () => {
   const s = createBroto(),
     r = applyBrotoMove(s, 5);
   assert.equal(s.board[5], null);
@@ -36,7 +36,7 @@ test('initial state and isolated planting consume exactly one seed without point
   assert.deepEqual(r.events.receivers, []);
   assert(Object.isFrozen(r.state.board[5]));
 });
-test('exact mandatory five-move example, every state and final board', () => {
+test("exact mandatory five-move example, every state and final board", () => {
   let s = createBroto();
   s = applyBrotoMove(s, 1).state;
   assert.deepEqual(s.board[1], piece(0));
@@ -75,7 +75,7 @@ test('exact mandatory five-move example, every state and final board', () => {
   assert.deepEqual(r.state.history, [1, 5, 7, 6, 3]);
   assert(restoreBroto(r.state));
 });
-test('rays cross empties, hit first only, never diagonals or return to new seed', () => {
+test("rays cross empties, hit first only, never diagonals or return to new seed", () => {
   const r = applyBrotoMove(fixture({ 0: piece(1), 1: piece(1), 4: piece(1), 10: piece(1) }), 3);
   assert.deepEqual(
     r.events.receivers.map((x) => x.cell),
@@ -86,13 +86,13 @@ test('rays cross empties, hit first only, never diagonals or return to new seed'
   assert.deepEqual(r.state.board[3], piece(0));
   assert.deepEqual(r.state.board[10], piece(1));
 });
-test('repeated horizontal is idempotent, not vertical', () => {
+test("repeated horizontal is idempotent, not vertical", () => {
   const r = applyBrotoMove(fixture({ 5: piece(1, true, false) }), 7);
   assert.equal(r.events.receivers[0].alreadyReceived, true);
   assert.deepEqual(r.state.board[5], piece(1, true, false));
   assert.deepEqual(r.events.points, [0, 0]);
 });
-test('all four snapshot recipients resolve simultaneously and points belong to both owners', () => {
+test("all four snapshot recipients resolve simultaneously and points belong to both owners", () => {
   const r = applyBrotoMove(
     fixture({
       1: piece(1, true),
@@ -112,7 +112,7 @@ test('all four snapshot recipients resolve simultaneously and points belong to b
   assert.deepEqual(r.state.board[5], piece(0));
   assert.deepEqual(r.state.reserves, [7, 8]);
 });
-test('harvest never extends the ray into a second receptor or propagates a chain', () => {
+test("harvest never extends the ray into a second receptor or propagates a chain", () => {
   const r = applyBrotoMove(fixture({ 1: piece(1, false, true), 0: piece(0), 5: piece(0) }), 3);
   assert.equal(r.state.board[1], null);
   assert.deepEqual(r.state.board[0], piece(0));
@@ -120,14 +120,14 @@ test('harvest never extends the ray into a second receptor or propagates a chain
   assert.deepEqual(r.events.points, [0, 1]);
   assert.equal(r.events.receivers.length, 1);
 });
-test('harvested cell reused with fresh marks, reserve never replenished', () => {
+test("harvested cell reused with fresh marks, reserve never replenished", () => {
   const s = moves([1, 5, 7, 6, 3]),
     r = applyBrotoMove(s, 1);
   assert.deepEqual(r.state.board[1], piece(1));
   assert.deepEqual(r.state.reserves, [5, 5]);
   assert.deepEqual(r.state.scores, [2, 1]);
 });
-test('preview is identical to applying move but cannot mutate game, points/history or future', () => {
+test("preview is identical to applying move but cannot mutate game, points/history or future", () => {
   const s = moves([1, 5, 7, 6]),
     raw = serializeBroto(s),
     preview = previewBrotoMove(s, 3);
@@ -138,7 +138,7 @@ test('preview is identical to applying move but cannot mutate game, points/histo
   });
   assert.equal(serializeBroto(s), raw);
 });
-test('illegal/stale/duplicate confirmations reject without consuming a seed', () => {
+test("illegal/stale/duplicate confirmations reject without consuming a seed", () => {
   const s = moves([1]);
   for (const cell of [1, -1, 16, 1.5, null]) assert.throws(() => applyBrotoMove(s, cell));
   assert.throws(() => applyBrotoMove(s, 2, { expectedPlayer: 0 }));
@@ -146,7 +146,7 @@ test('illegal/stale/duplicate confirmations reject without consuming a seed', ()
   assert.equal(s.turn, 1);
   assert.deepEqual(s.reserves, [7, 8]);
 });
-test('sixteenth move resolves effects then ends; leftovers receive no closing harvest', () => {
+test("sixteenth move resolves effects then ends; leftovers receive no closing harvest", () => {
   let s = createBroto();
   while (s.turn < 15) s = applyBrotoMove(s, legalBrotoMoves(s)[0]).state;
   const r = applyBrotoMove(s, legalBrotoMoves(s)[0]);
@@ -162,7 +162,7 @@ test('sixteenth move resolves effects then ends; leftovers receive no closing ha
   assert.equal(legalBrotoMoves(r.state).length, 0);
   assert.throws(() => applyBrotoMove(r.state, 0));
 });
-test('next round alternates starter, preserves finalized first result, resets board/reserves', () => {
+test("next round alternates starter, preserves finalized first result, resets board/reserves", () => {
   const first = finish(createBroto()),
     second = nextBrotoRound(first);
   assert.equal(second.round, 2);
@@ -176,12 +176,12 @@ test('next round alternates starter, preserves finalized first result, resets bo
   assert.equal(undoBroto(second), second);
   assert.throws(() => nextBrotoRound(second));
 });
-test('duel result totals are idempotent on serialization/reopen; rematch begins with player1', () => {
+test("duel result totals are idempotent on serialization/reopen; rematch begins with player1", () => {
   const end = finish(nextBrotoRound(finish(createBroto())));
   assert(end.duelOver);
   assert.equal(
     end.winner,
-    end.totals[0] === end.totals[1] ? 'draw' : end.totals[0] > end.totals[1] ? 0 : 1,
+    end.totals[0] === end.totals[1] ? "draw" : end.totals[0] > end.totals[1] ? 0 : 1,
   );
   const a = restoreBroto(serializeBroto(end)),
     b = restoreBroto(serializeBroto(a));
@@ -193,7 +193,7 @@ test('duel result totals are idempotent on serialization/reopen; rematch begins 
   assert.deepEqual(rematch.completedRounds, []);
   assert.throws(() => rematchBroto(createBroto()));
 });
-test('undo/redo restores complete harvested state; new branch discards redo', () => {
+test("undo/redo restores complete harvested state; new branch discards redo", () => {
   const before = moves([1, 5, 7, 6]),
     after = applyBrotoMove(before, 3).state,
     undo = undoBroto(after);
@@ -204,7 +204,7 @@ test('undo/redo restores complete harvested state; new branch discards redo', ()
   assert.deepEqual(branch.future, []);
   assert.equal(redoBroto(branch), branch);
 });
-test('undo final turn reopens round and redo restores closure, no consolidated round undo', () => {
+test("undo final turn reopens round and redo restores closure, no consolidated round undo", () => {
   const first = finish(createBroto()),
     second = nextBrotoRound(first),
     end = finish(second),
@@ -219,14 +219,14 @@ test('undo final turn reopens round and redo restores closure, no consolidated r
   assert.deepEqual(u.completedRounds, second.completedRounds);
   assert.deepEqual(u.totals, first.scores);
 });
-test('restart round two preserves first result and clears only current history', () => {
+test("restart round two preserves first result and clears only current history", () => {
   const first = finish(createBroto()),
     s = moves([1, 5, 7, 6, 3], nextBrotoRound(first)),
     r = resetBrotoRound(s);
   assert.deepEqual(r, nextBrotoRound(first));
   assert(restoreBroto(r));
 });
-test('restoration rejects malformed/adulterated derived fields, histories and prior scores', () => {
+test("restoration rejects malformed/adulterated derived fields, histories and prior scores", () => {
   const end = finish(nextBrotoRound(finish(createBroto())));
   for (const mutate of [
     (s) => s.totals[0]++,
@@ -239,16 +239,16 @@ test('restoration rejects malformed/adulterated derived fields, histories and pr
     (s) => (s.completedRounds[0].history[1] = s.completedRounds[0].history[0]),
     (s) => (s.rulesVersion = 2),
     (s) => (s.future = [0]),
-    (s) => (s.winner = 'anything'),
+    (s) => (s.winner = "anything"),
     (s) => (s.extra = true),
   ]) {
     const bad = structuredClone(end);
     mutate(bad);
     assert.equal(restoreBroto(bad), null);
   }
-  for (const raw of [null, {}, 'broken', '[]', 'null']) assert.equal(restoreBroto(raw), null);
+  for (const raw of [null, {}, "broken", "[]", "null"]) assert.equal(restoreBroto(raw), null);
 });
-test('seeded 500 full duels: invariants, replay, round boundaries, previews and histories', () => {
+test("seeded 500 full duels: invariants, replay, round boundaries, previews and histories", () => {
   let rng = 1937;
   const rand = (n) => {
     rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;
@@ -278,7 +278,7 @@ test('seeded 500 full duels: invariants, replay, round boundaries, previews and 
   }
 });
 
-test('last seed can harvest both owners before round result, without bonus for leftovers', () => {
+test("last seed can harvest both owners before round result, without bonus for leftovers", () => {
   const s = fixture({
     1: piece(0, false, true),
     7: piece(1, true, false),
@@ -294,7 +294,7 @@ test('last seed can harvest both owners before round result, without bonus for l
   assert.deepEqual(result.state.board[12], piece(0, true, false));
   assert.equal(result.events.blooms.length, 2);
 });
-test('second-round ties have no invented tiebreak and winner uses summed flowers', () => {
+test("second-round ties have no invented tiebreak and winner uses summed flowers", () => {
   const s = fixture({});
   Object.assign(s, {
     round: 2,
@@ -303,7 +303,7 @@ test('second-round ties have no invented tiebreak and winner uses summed flowers
     totals: [3, 3],
     history: Array(15).fill(0),
   });
-  assert.equal(applyBrotoMove(s, 0).state.winner, 'draw');
+  assert.equal(applyBrotoMove(s, 0).state.winner, "draw");
   s.totals = [2, 5];
   assert.equal(applyBrotoMove(s, 0).state.winner, 1);
   s.totals = [7, 1];

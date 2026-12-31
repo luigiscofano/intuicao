@@ -112,10 +112,7 @@ for (const game of [...LOGIC_IDS, ...VERSUS_IDS]) {
     f.update();
     assert.equal(f.surface.current.open, false);
     assert.equal(f.surface.current.dataset.game, game);
-    assert.equal(
-      f.surface.current.children[1].textContent,
-      guidanceForGame(game),
-    );
+    assert.equal(f.surface.current.children[1].textContent, guidanceForGame(game));
     cleanup();
     assert.equal(f.disconnected(), true);
   });
@@ -147,9 +144,7 @@ test("library and unavailable DOM do not receive a guide", () => {
   const f = fixture("");
   initContextualGuidance(f.doc, f.win);
   assert.equal(f.surface.current, null);
-  assert.doesNotThrow(() =>
-    initContextualGuidance({ getElementById: () => null }, {}),
-  );
+  assert.doesNotThrow(() => initContextualGuidance({ getElementById: () => null }, {}));
 });
 
 test("visual refinement preserves layout when decorative tiles become transparent PNGs", () => {
@@ -167,7 +162,16 @@ test("visual refinement preserves layout when decorative tiles become transparen
       .replace(/\s+/g, "")
       .replace(/;}/g, "}");
   assert.equal(
-    canonical(current.replace("background-color:transparent;", "background-color:#e7ddc3;").replace(/background-image:url\("platform-assets\/tiles\/blue-br\.png"\)[^;]+;/, baseline.match(/background-image:radial-gradient[^;]+;/)[0].replaceAll("#bd4e2c", "#244B63"))),
+    canonical(
+      current
+        .replace("background-color:transparent;", "background-color:#e7ddc3;")
+        .replace(
+          /background-image:url\("platform-assets\/tiles\/blue-br\.png"\)[^;]+;/,
+          baseline
+            .match(/background-image:radial-gradient[^;]+;/)[0]
+            .replaceAll("#bd4e2c", "#244B63"),
+        ),
+    ),
     canonical(
       baseline.replaceAll(
         "radial-gradient(ellipse at 100% 100%,#bd4e2c 70%,transparent 71%)",

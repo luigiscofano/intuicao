@@ -19,9 +19,13 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check:code
+      - run: npm run audit:code -- --check
       - run: node --test tests/code-equivalence.test.mjs tests/modularization.test.mjs
       - name: Comparar alterações exclusivamente internas com a base
         if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '[preservar-runtime]')
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: npm run compare:code -- "$BASE_SHA"
+      - name: Provar equivalência da auditoria integral
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '[auditar-integral]')
+        run: npm run verify:integral

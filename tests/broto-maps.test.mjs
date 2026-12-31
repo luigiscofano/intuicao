@@ -1,6 +1,6 @@
 // Testes e verificações de BROTO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import test from "node:test";
+import assert from "node:assert/strict";
 import {
   BROTO_MAPS,
   getBrotoMap,
@@ -15,7 +15,7 @@ import {
   rematchBroto,
   restoreBroto,
   serializeBroto,
-} from '../dist/broto/engine.mjs';
+} from "../dist/broto/engine.mjs";
 const play = (cells, s = createBroto()) => cells.reduce((a, c) => applyBrotoMove(a, c).state, s);
 const piece = (owner, h = false, v = false) => ({ owner, h, v });
 const finish = (s) => {
@@ -33,22 +33,22 @@ function invariant(s) {
   assert.equal(s.board.length, map.rows * map.cols);
   assert.equal(s.turn + s.reserves[0] + s.reserves[1], 16);
   assert.equal(
-    s.board.filter((p) => p && typeof p === 'object').length + s.scores[0] + s.scores[1],
+    s.board.filter((p) => p && typeof p === "object").length + s.scores[0] + s.scores[1],
     s.turn,
   );
-  for (const c of map.walls) assert.equal(s.board[c], 'wall');
-  for (const c of map.outside) assert.equal(s.board[c], 'outside');
-  for (const hit of s.board) if (hit && typeof hit === 'object') assert(!(hit.h && hit.v));
+  for (const c of map.walls) assert.equal(s.board[c], "wall");
+  for (const c of map.outside) assert.equal(s.board[c], "outside");
+  for (const hit of s.board) if (hit && typeof hit === "object") assert(!(hit.h && hit.v));
   if (!s.roundOver) assert(legalBrotoMoves(s).length >= map.playableCount - s.turn);
 }
-test('seven named maps: exact classic plus six distinct connected symmetric gardens with at least16 cells', () => {
+test("seven named maps: exact classic plus six distinct connected symmetric gardens with at least16 cells", () => {
   assert.equal(BROTO_MAPS.length, 7);
   assert.equal(new Set(BROTO_MAPS.map((m) => m.id)).size, 7);
   assert.deepEqual(BROTO_MAPS[0], {
-    id: 'classic',
+    id: "classic",
     version: 1,
-    name: 'Jardim clássico',
-    description: 'O jardim original: quatro linhas e quatro colunas, sem obstáculos.',
+    name: "Jardim clássico",
+    description: "O jardim original: quatro linhas e quatro colunas, sem obstáculos.",
     rows: 4,
     cols: 4,
     walls: [],
@@ -63,7 +63,7 @@ test('seven named maps: exact classic plus six distinct connected symmetric gard
     assert.equal(map.playableCount, map.rows * map.cols - blocked.size);
     for (const type of [map.walls, map.outside])
       for (const cell of type)
-        assert(type.includes(map.rows * map.cols - 1 - cell), '180-degree symmetry');
+        assert(type.includes(map.rows * map.cols - 1 - cell), "180-degree symmetry");
     const legal = legalBrotoMoves(createBroto(0, map.id)),
       seen = new Set([legal[0]]),
       queue = [legal[0]];
@@ -93,13 +93,13 @@ test('seven named maps: exact classic plus six distinct connected symmetric gard
         }
       }
     }
-    assert.equal(seen.size, map.playableCount, 'all playable cells connected');
+    assert.equal(seen.size, map.playableCount, "all playable cells connected");
     signatures.add(`${map.rows}:${map.cols}:${map.walls}:${map.outside}`);
     assert(Object.isFrozen(map));
   }
   assert.equal(signatures.size, 7);
 });
-test('classic five-move example and default coordinates remain exactly4x4', () => {
+test("classic five-move example and default coordinates remain exactly4x4", () => {
   const s = play([1, 5, 7, 6, 3]);
   assert.equal(s.board.length, 16);
   assert.deepEqual(s.scores, [2, 0]);
@@ -107,29 +107,29 @@ test('classic five-move example and default coordinates remain exactly4x4', () =
   assert.deepEqual(s.board[3], piece(0));
   assert.equal(s.board[1], null);
   assert.equal(s.board[7], null);
-  assert.equal(s.mapId, 'classic');
+  assert.equal(s.mapId, "classic");
 });
-test('wall blocks rays without receiving marks or exposing pieces behind it', () => {
-  const s = structuredClone(createBroto(0, 'clareira'));
+test("wall blocks rays without receiving marks or exposing pieces behind it", () => {
+  const s = structuredClone(createBroto(0, "clareira"));
   s.board[14] = piece(1, false, true);
   const r = applyBrotoMove(s, 10);
   assert.equal(r.events.receivers.length, 0);
   assert.deepEqual(r.state.board[14], piece(1, false, true));
-  assert.equal(r.state.board[12], 'wall');
+  assert.equal(r.state.board[12], "wall");
   assert.deepEqual(r.events.points, [0, 0]);
   assert.throws(() => applyBrotoMove(s, 12));
 });
-test('outside shape interrupts rays and cannot receive planting, even with playable cells further on', () => {
-  const s = structuredClone(createBroto(0, 'ampulheta'));
+test("outside shape interrupts rays and cannot receive planting, even with playable cells further on", () => {
+  const s = structuredClone(createBroto(0, "ampulheta"));
   s.board[20] = piece(1, true, false);
   const r = applyBrotoMove(s, 0);
   assert.equal(r.events.receivers.length, 0);
   assert.deepEqual(r.state.board[20], piece(1, true, false));
-  assert.equal(r.state.board[5], 'outside');
+  assert.equal(r.state.board[5], "outside");
   assert.throws(() => applyBrotoMove(s, 5));
 });
-test('five-column strides reach first receivers and never wrap row edges', () => {
-  const s = structuredClone(createBroto(0, 'passagens'));
+test("five-column strides reach first receivers and never wrap row edges", () => {
+  const s = structuredClone(createBroto(0, "passagens"));
   s.board[4] = piece(1);
   s.board[24] = piece(0);
   const r = applyBrotoMove(s, 14);
@@ -144,13 +144,13 @@ test('five-column strides reach first receivers and never wrap row edges', () =>
       [19, 24],
     ],
   );
-  assert(r.events.receivers.every((x) => x.axis === 'v'));
-  const wrap = structuredClone(createBroto(0, 'clareira'));
+  assert(r.events.receivers.every((x) => x.axis === "v"));
+  const wrap = structuredClone(createBroto(0, "clareira"));
   wrap.board[4] = piece(1);
   assert(!applyBrotoMove(wrap, 5).events.receivers.some((x) => x.cell === 4));
 });
-test('new-map harvest remains snapshot-based and never chains through newly cleared cells', () => {
-  const s = structuredClone(createBroto(0, 'clareira'));
+test("new-map harvest remains snapshot-based and never chains through newly cleared cells", () => {
+  const s = structuredClone(createBroto(0, "clareira"));
   s.board[1] = piece(1, false, true);
   s.board[0] = piece(0);
   s.board[7] = piece(1);
@@ -160,42 +160,42 @@ test('new-map harvest remains snapshot-based and never chains through newly clea
   assert.deepEqual(r.state.board[7], piece(1));
   assert.deepEqual(r.events.points, [0, 1]);
 });
-test('unknown, missing-half and wrong-version map identities are rejected, no silent fallback', () => {
-  assert.throws(() => createBroto(0, 'missing'));
-  assert.throws(() => getBrotoMap('missing'));
+test("unknown, missing-half and wrong-version map identities are rejected, no silent fallback", () => {
+  assert.throws(() => createBroto(0, "missing"));
+  assert.throws(() => getBrotoMap("missing"));
   assert.throws(() => createBroto(0, null));
   for (const alter of [
-    (s) => (s.mapId = 'missing'),
+    (s) => (s.mapId = "missing"),
     (s) => (s.mapVersion = 2),
     (s) => delete s.mapId,
     (s) => delete s.mapVersion,
     (s) => (s.mapId = null),
   ]) {
-    const s = structuredClone(createBroto(0, 'cruz'));
+    const s = structuredClone(createBroto(0, "cruz"));
     alter(s);
     assert.equal(restoreBroto(s), null);
   }
-  assert.equal(restoreBroto({ ...createBroto(), mapId: 'cruz' }), null);
+  assert.equal(restoreBroto({ ...createBroto(), mapId: "cruz" }), null);
 });
-test('legacy classic is restored and serialized byte/schema exact; all operations preserve legacy schema', () => {
+test("legacy classic is restored and serialized byte/schema exact; all operations preserve legacy schema", () => {
   let s = legacy(play([1, 5, 7, 6, 3]));
   const raw = JSON.stringify(s);
   assert.deepEqual(restoreBroto(raw), s);
   assert.equal(serializeBroto(restoreBroto(raw)), raw);
-  assert.equal(getBrotoMap(s).id, 'classic');
+  assert.equal(getBrotoMap(s).id, "classic");
   assert.deepEqual(redoBroto(undoBroto(s)), s);
-  assert(!Object.hasOwn(undoBroto(s), 'mapId'));
-  assert(!Object.hasOwn(resetBrotoRound(s), 'mapId'));
+  assert(!Object.hasOwn(undoBroto(s), "mapId"));
+  assert(!Object.hasOwn(resetBrotoRound(s), "mapId"));
   s = finish(s);
   const second = nextBrotoRound(s);
-  assert(!Object.hasOwn(second, 'mapId'));
+  assert(!Object.hasOwn(second, "mapId"));
   assert.equal(second.board.length, 16);
   assert.deepEqual(restoreBroto(serializeBroto(second)), second);
   const end = finish(second);
-  assert(!Object.hasOwn(rematchBroto(end), 'mapId'));
+  assert(!Object.hasOwn(rematchBroto(end), "mapId"));
   assert.deepEqual(restoreBroto(serializeBroto(end)), end);
 });
-test('every map retains geometry through undo, reset, roundtwo, replay and rematch', () => {
+test("every map retains geometry through undo, reset, roundtwo, replay and rematch", () => {
   for (const map of BROTO_MAPS) {
     const initial = createBroto(1, map.id),
       firstMove = legalBrotoMoves(initial)[0],
@@ -220,8 +220,8 @@ test('every map retains geometry through undo, reset, roundtwo, replay and remat
     assert.deepEqual(restoreBroto(serializeBroto(end)), end);
   }
 });
-test('blocked cells, totals and prior-round certificates are validated strictly', () => {
-  for (const id of ['clareira', 'ampulheta', 'cruz']) {
+test("blocked cells, totals and prior-round certificates are validated strictly", () => {
+  for (const id of ["clareira", "ampulheta", "cruz"]) {
     const map = getBrotoMap(id),
       end = finish(nextBrotoRound(finish(createBroto(0, id))));
     for (const alter of [
@@ -239,7 +239,7 @@ test('blocked cells, totals and prior-round certificates are validated strictly'
     }
   }
 });
-test('1400 complete seeded duels: all maps/both starters,44800 plants, previews, certificates and no deadlocks', () => {
+test("1400 complete seeded duels: all maps/both starters,44800 plants, previews, certificates and no deadlocks", () => {
   let seed = 7349,
     plants = 0;
   for (const map of BROTO_MAPS)

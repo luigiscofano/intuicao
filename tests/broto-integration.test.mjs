@@ -1,6 +1,6 @@
 // Testes e verificações de BROTO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import test from "node:test";
+import assert from "node:assert/strict";
 import {
   createBroto,
   applyBrotoMove,
@@ -10,7 +10,7 @@ import {
   redoBroto,
   restoreBroto,
   legalBrotoMoves,
-} from '../dist/broto/engine.mjs';
+} from "../dist/broto/engine.mjs";
 
 // Independent geometric oracle: recipients are found using row/column filtering
 // and nearest-distance sorting, not the production ray-walking algorithm.
@@ -29,28 +29,28 @@ function oracle(before, cell) {
         (p) => p.col === col && p.row < row,
         (p) => row - p.row,
       ),
-      'v',
+      "v",
     ],
     [
       nearest(
         (p) => p.col === col && p.row > row,
         (p) => p.row - row,
       ),
-      'v',
+      "v",
     ],
     [
       nearest(
         (p) => p.row === row && p.col < col,
         (p) => col - p.col,
       ),
-      'h',
+      "h",
     ],
     [
       nearest(
         (p) => p.row === row && p.col > col,
         (p) => p.col - col,
       ),
-      'h',
+      "h",
     ],
   ].filter(([p]) => p);
   board[cell] = { owner: before.player, h: false, v: false };
@@ -64,7 +64,7 @@ function oracle(before, cell) {
   return { board, points, receivers: hits.map(([p, axis]) => [p.i, axis]), blooms };
 }
 
-test('independent nearest-row/column oracle matches 3200 complete-round resolutions', () => {
+test("independent nearest-row/column oracle matches 3200 complete-round resolutions", () => {
   let seed = 10631;
   const rand = (n) => {
     seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
@@ -98,7 +98,7 @@ test('independent nearest-row/column oracle matches 3200 complete-round resoluti
   }
 });
 
-test('persisted undo branch replays fully but cannot cross consolidated boundary', () => {
+test("persisted undo branch replays fully but cannot cross consolidated boundary", () => {
   let s = createBroto();
   while (!s.roundOver) s = applyBrotoMove(s, legalBrotoMoves(s)[0]).state;
   s = nextBrotoRound(s);
@@ -118,82 +118,82 @@ test('persisted undo branch replays fully but cannot cross consolidated boundary
   assert.equal(restoreBroto(corrupted), null);
 });
 
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { GAME_INFO } from '../dist/game-info-content.mjs';
-import { RULE_EXAMPLES } from '../dist/rules-examples.mjs';
-import { GAME_NAV_ICONS } from '../dist/game-nav-icons.mjs';
-import { CATEGORY_GAMES } from '../dist/category-navigation.mjs';
-const ui = readFileSync(new URL('../dist/broto/ui.mjs', import.meta.url), 'utf8');
-const css = readFileSync(new URL('../dist/broto/ui.css', import.meta.url), 'utf8');
-test('registration preserves all nine existing information, illustrations and icons', () => {
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { GAME_INFO } from "../dist/game-info-content.mjs";
+import { RULE_EXAMPLES } from "../dist/rules-examples.mjs";
+import { GAME_NAV_ICONS } from "../dist/game-nav-icons.mjs";
+import { CATEGORY_GAMES } from "../dist/category-navigation.mjs";
+const ui = readFileSync(new URL("../dist/broto/ui.mjs", import.meta.url), "utf8");
+const css = readFileSync(new URL("../dist/broto/ui.css", import.meta.url), "utf8");
+test("registration preserves all nine existing information, illustrations and icons", () => {
   for (const [object, expected] of [
-    [GAME_INFO, 'b40b3cc2a94ee10fcd1953d7f6e7a226d870a85f4a1d215d9e886f8c79de659f'],
-    [RULE_EXAMPLES, 'a2d1b40c86b5024daed15bc787e83f3912aa2a54f929a5d72f06a211d55aec56'],
-    [GAME_NAV_ICONS, 'a3dd0753da93030ceb5833e82371b720a20638092ef49edc51881e3a526afcab'],
+    [GAME_INFO, "b40b3cc2a94ee10fcd1953d7f6e7a226d870a85f4a1d215d9e886f8c79de659f"],
+    [RULE_EXAMPLES, "a2d1b40c86b5024daed15bc787e83f3912aa2a54f929a5d72f06a211d55aec56"],
+    [GAME_NAV_ICONS, "a3dd0753da93030ceb5833e82371b720a20638092ef49edc51881e3a526afcab"],
   ]) {
     const prior = Object.fromEntries(
       Object.entries(object).filter(([key]) =>
         [
-          'light',
-          'cut',
-          'elo',
-          'prumo',
-          'pacto',
-          'desvio',
-          'sintonia',
-          'repasse',
-          'orbita',
+          "light",
+          "cut",
+          "elo",
+          "prumo",
+          "pacto",
+          "desvio",
+          "sintonia",
+          "repasse",
+          "orbita",
         ].includes(key),
       ),
     );
-    assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'), expected);
+    assert.equal(createHash("sha256").update(JSON.stringify(prior)).digest("hex"), expected);
     assert(object.broto);
   }
   assert.deepEqual(CATEGORY_GAMES, {
-    intuicao: ['light', 'cut'],
-    logica: ['elo', 'prumo', 'pacto', 'sintonia', 'repasse', 'orbita'],
-    versus: ['desvio', 'broto', 'cerco', 'trama', 'vertice'],
+    intuicao: ["light", "cut"],
+    logica: ["elo", "prumo", "pacto", "sintonia", "repasse", "orbita"],
+    versus: ["desvio", "broto", "cerco", "trama", "vertice"],
   });
   assert.equal(
     GAME_INFO.broto.description,
-    'Plante sementes, complete estímulos e escolha quem floresce.',
+    "Plante sementes, complete estímulos e escolha quem floresce.",
   );
 });
-test('UI reuses applicable contracts and keeps storage and styles scoped', () => {
+test("UI reuses applicable contracts and keeps storage and styles scoped", () => {
   for (const dependency of [
-    'restart-confirmation.mjs',
-    'rules-preview.mjs',
-    'result-motion.mjs',
-    'middle-confirm.mjs',
-    'sintonia/animal-roster.mjs',
+    "restart-confirmation.mjs",
+    "rules-preview.mjs",
+    "result-motion.mjs",
+    "middle-confirm.mjs",
+    "sintonia/animal-roster.mjs",
   ])
     assert(ui.includes(dependency));
   assert(ui.includes("BROTO_STORAGE_KEY='intuicao.broto.v1'"));
-  assert(ui.includes('restoreBroto(raw.state)'));
-  assert(ui.includes('serializeBroto(state)'));
+  assert(ui.includes("restoreBroto(raw.state)"));
+  assert(ui.includes("serializeBroto(state)"));
   assert(!/localStorage\.(clear|removeItem)\(/.test(ui));
   assert(!/intuicao\.(collection|sintonia|orbita|repasse)\.v1/.test(ui));
-  assert(css.includes('#broto .b-workspace'));
-  assert(css.includes('@media(prefers-reduced-motion:reduce)'));
+  assert(css.includes("#broto .b-workspace"));
+  assert(css.includes("@media(prefers-reduced-motion:reduce)"));
   assert(!/\n(?:body|button|\.collection|\.rules|\.stage)/.test(css));
 });
-test('source has duplicate guard, stale motion cancellation, competitive and keyboard contracts', () => {
+test("source has duplicate guard, stale motion cancellation, competitive and keyboard contracts", () => {
   assert(
-    ui.includes('selected<0||animation||restart.isOpen||state.roundOver||!active||host.hidden'),
+    ui.includes("selected<0||animation||restart.isOpen||state.roundOver||!active||host.hidden"),
   );
-  assert(ui.includes('timers.forEach(clearTimeout)'));
-  assert(ui.includes('token===revision&&active&&!host.hidden'));
+  assert(ui.includes("timers.forEach(clearTimeout)"));
+  assert(ui.includes("token===revision&&active&&!host.hidden"));
   assert(ui.includes("if(mode!=='local'"));
-  assert(ui.includes('Os dois jogadores concordam em'));
-  assert(ui.includes('resetBrotoRound(state)'));
-  assert(ui.includes('nextBrotoRound(state)'));
-  assert(ui.includes('rematchBroto(state)'));
-  assert(ui.includes('aria-disabled='));
-  assert(ui.includes('Horizontal recebido'));
-  assert(ui.includes('falta vertical'));
-  assert(ui.includes('ArrowLeft'));
-  assert(ui.includes('ArrowRight'));
+  assert(ui.includes("Os dois jogadores concordam em"));
+  assert(ui.includes("resetBrotoRound(state)"));
+  assert(ui.includes("nextBrotoRound(state)"));
+  assert(ui.includes("rematchBroto(state)"));
+  assert(ui.includes("aria-disabled="));
+  assert(ui.includes("Horizontal recebido"));
+  assert(ui.includes("falta vertical"));
+  assert(ui.includes("ArrowLeft"));
+  assert(ui.includes("ArrowRight"));
   assert(ui.includes("e.key==='Escape'"));
   assert(!/Checar resposta|Ver gabarito|Opções avançadas|três erros/i.test(ui));
 });

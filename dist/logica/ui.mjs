@@ -1,26 +1,63 @@
-import { saveDailyCampaign, dailyCampaignSession, requestedDailyDay, firstDailyDay, resolveCampaignDaily, dateLabel, recordDailyCompletion } from '../daily-archive.mjs';
+import {
+  saveDailyCampaign,
+  dailyCampaignSession,
+  requestedDailyDay,
+  firstDailyDay,
+  resolveCampaignDaily,
+  dateLabel,
+  recordDailyCompletion,
+} from "../daily-archive.mjs";
 import { levelCompletionState } from "../level-completion-state.mjs";
 import { campaignLevelName } from "../campaign-level-names.mjs";
 import { rulesPreviewMarkup } from '../rules-preview.mjs';
-import { createRestartConfirmation } from '../restart-confirmation.mjs';
-import { createResultMotion } from '../result-motion.mjs';
-import { DIFFICULTIES, LOGIC_GAMES, loadLogicGame, escapeHTML as esc } from './metadata.mjs';
-import { restoreSession, currentState, applySessionAction, moveHistory, restartSession, applySolution, checkSession } from './session.mjs';
-import { createLogicStorage, gameProgress, saveSession, recordCompletion, saveEndless } from './storage.mjs';
-import { restoreEndless, endlessLevel, acceptGeneratedChallenge, markEndlessCompleted, freshSeed, createEndlessAdvance } from './endless.mjs';
-import { createLogicGenerator } from './endless-service.mjs';
-import { normalizeDifficulty } from './endless-generator.mjs';
-import { nextBoardCell } from './keyboard.mjs';
-import { readRefugioSkin } from './games/refugio/skin.mjs';
-import { readPulsoSkin, writePulsoSkin } from './games/pulso/skin.mjs';
+import { createRestartConfirmation } from "../restart-confirmation.mjs";
+import { createResultMotion } from "../result-motion.mjs";
+import { DIFFICULTIES, LOGIC_GAMES, loadLogicGame, escapeHTML as esc } from "./metadata.mjs";
+import {
+  restoreSession,
+  currentState,
+  applySessionAction,
+  moveHistory,
+  restartSession,
+  applySolution,
+  checkSession,
+} from "./session.mjs";
+import {
+  createLogicStorage,
+  gameProgress,
+  saveSession,
+  recordCompletion,
+  saveEndless,
+} from "./storage.mjs";
+import {
+  restoreEndless,
+  endlessLevel,
+  acceptGeneratedChallenge,
+  markEndlessCompleted,
+  freshSeed,
+  createEndlessAdvance,
+} from "./endless.mjs";
+import { createLogicGenerator } from "./endless-service.mjs";
+import { normalizeDifficulty } from "./endless-generator.mjs";
+import { nextBoardCell } from "./keyboard.mjs";
+import { readRefugioSkin } from "./games/refugio/skin.mjs";
+import { readPulsoSkin, writePulsoSkin } from "./games/pulso/skin.mjs";
 import { createRenovoTraceInput } from './games/renovo/trace-input.mjs';
 
 /** O desafio diário usa o mesmo catálogo certificado e não cria progresso paralelo. */
 export function dailyLevelIndex(game, date = new Date(), count = 80) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
-  const day = ['year', 'month', 'day'].map(type => parts.find(part => part.type === type).value).join('-');
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const day = ["year", "month", "day"]
+    .map((type) => parts.find((part) => part.type === type).value)
+    .join("-");
   let hash = 2166136261;
-  for (const character of `${game}:${day}`) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
+  for (const character of `${game}:${day}`)
+    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
   return hash % count;
 }
 

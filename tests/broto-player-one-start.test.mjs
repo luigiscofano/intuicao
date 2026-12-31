@@ -1,7 +1,7 @@
 // Testes e verificações de BROTO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   createBroto,
   applyBrotoMove,
@@ -12,12 +12,12 @@ import {
   restoreBroto,
   serializeBroto,
   BROTO_MAPS,
-} from '../dist/broto/engine.mjs';
+} from "../dist/broto/engine.mjs";
 const finish = (s) => {
   while (!s.roundOver) s = applyBrotoMove(s, legalBrotoMoves(s)[0]).state;
   return s;
 };
-test('all seven maps: new duel and every rematch start player1, second round player2', () => {
+test("all seven maps: new duel and every rematch start player1, second round player2", () => {
   for (const map of BROTO_MAPS) {
     let s = createBroto(0, map.id);
     for (let duel = 0; duel < 3; duel++) {
@@ -37,7 +37,7 @@ test('all seven maps: new duel and every rematch start player1, second round pla
     }
   }
 });
-test('existing player2-first saves stay exact; only a new rematch adopts player1', () => {
+test("existing player2-first saves stay exact; only a new rematch adopts player1", () => {
   for (const map of BROTO_MAPS) {
     let s = createBroto(1, map.id);
     s = applyBrotoMove(s, legalBrotoMoves(s)[0]).state;
@@ -56,13 +56,13 @@ test('existing player2-first saves stay exact; only a new rematch adopts player1
     assert.deepEqual(end, restoreBroto(endRaw));
   }
 });
-test('local and competitive share explicit player1 initialization and honest result label', () => {
-  const source = readFileSync(new URL('../dist/broto/ui.mjs', import.meta.url), 'utf8');
+test("local and competitive share explicit player1 initialization and honest result label", () => {
+  const source = readFileSync(new URL("../dist/broto/ui.mjs", import.meta.url), "utf8");
   assert(source.includes("mode=$('b-mode').value;state=createBroto(0,selectedMapId)"));
-  assert(source.includes('Revanche · Jogador 1 começa'));
-  assert(!source.includes('Revanche · inverter início'));
-  assert(source.includes('state=rematchBroto(state)'));
-  assert(source.includes('state=resetBrotoRound(state)'));
+  assert(source.includes("Revanche · Jogador 1 começa"));
+  assert(!source.includes("Revanche · inverter início"));
+  assert(source.includes("state=rematchBroto(state)"));
+  assert(source.includes("state=resetBrotoRound(state)"));
   assert(source.includes("mode==='local'"));
-  assert(source.includes('competitivo'));
+  assert(source.includes("competitivo"));
 });

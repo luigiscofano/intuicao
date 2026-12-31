@@ -33,21 +33,33 @@
   color: #30412f;
   box-shadow: none;
 }
-#library-controls > .category-choices > button::before { display: none; }
+#library-controls > .category-choices > button::before {
+  display: none;
+}
 #library-controls > .category-choices > button[aria-pressed='true'] { background: #e9d18a; border-color: #856a22; }
-#library-controls > .category-choices > button:hover { background: #eadeb8; }
+#library-controls > .category-choices > button:hover {
+  background: #eadeb8;
+}
 #library-controls > .category-choices[hidden],
-#library-controls:has(> .category-choices[hidden]):not(:has(> .library-navigation)) { display: none; }
+#library-controls:has(> .category-choices[hidden]):not(:has(> .library-navigation)) {
+  display: none;
+}
 #main > .games > .game-section-title {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
-.opening-category-count { font: 400 12px/1.4 var(--font-ui); letter-spacing: 0; text-transform: none; }
-#main > .games > button:not(.game-info-nav) > span:not(.game-nav-icon) { display: none; }
+.opening-category-count {
+  font: 400 12px/1.4 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#main > .games > button:not(.game-info-nav) > span:not(.game-nav-icon) {
+  display: none;
+}
 #main > .games > button:not(.game-info-nav) {
-  font-family:var(--font-ui);
+  font-family: var(--font-ui);
   /* Reserva o ícone de informação e 16px de margem até a borda do cartão. */
   padding-right: 60px;
 }
@@ -86,9 +98,18 @@
   /* Afasta os filtros da divisória sem aumentar o espaço abaixo do título. */
   padding-block: 28px 16px;
 }
-.library-heading-row > .category-heading { margin: 0; padding: 0; gap: 12px; }
-.library-heading-row > #library-controls { padding: 0; margin-inline-start: auto; }
-.library-heading-row #categories { justify-content: flex-end; }
+.library-heading-row > .category-heading {
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+}
+.library-heading-row > #library-controls {
+  padding: 0;
+  margin-inline-start: auto;
+}
+.library-heading-row #categories {
+  justify-content: flex-end;
+}
 body.approved-game-view .library-heading-row { padding-block: 8px 12px; }
 @media(max-width:760px) {
   .library-heading-row { gap: 12px; }

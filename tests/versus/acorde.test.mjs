@@ -7,10 +7,7 @@ import { game } from "../../dist/versus/games/acorde/index.mjs";
 function play(cells, initial = engine.createState()) {
   return cells.reduce(
     (state, cell) =>
-      engine.applyMove(
-        state,
-        cell === "pass" ? { type: "pass" } : { type: "collect", cell },
-      ),
+      engine.applyMove(state, cell === "pass" ? { type: "pass" } : { type: "collect", cell }),
     initial,
   );
 }
@@ -168,9 +165,7 @@ test("ACORDE esgotamento encerra imediatamente e conserva os dezesseis sinos", (
 
 test("ACORDE rejeita conservação, carrinho e resultado inconsistentes", () => {
   const state = engine.createState();
-  assert.throws(() =>
-    engine.validateState({ ...state, board: state.board.slice(0, 15) }),
-  );
+  assert.throws(() => engine.validateState({ ...state, board: state.board.slice(0, 15) }));
   assert.throws(() => engine.validateState({ ...state, cursor: 4 }));
   assert.throws(() => engine.validateState({ ...state, player: 2 }));
   assert.throws(() =>

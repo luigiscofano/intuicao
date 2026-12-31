@@ -87,7 +87,7 @@ export function eloRulesMarkup(l) {
     .join("")}</ul>`;
 }
 export function eloPublicLevel(l) {
-  // An allowlist keeps solver traces/answers out of both the editor and JSON export.
+  // A lista de campos permitidos exclui rastros do solucionador e gabaritos do editor e da exportação.
   const keys = [
     "game",
     "id",

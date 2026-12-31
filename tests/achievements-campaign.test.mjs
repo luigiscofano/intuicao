@@ -70,11 +70,7 @@ test("cada uma das 14 campanhas tem duas missões com identidades e símbolos pr
   assert.equal(new Set(CAMPAIGN_MISSIONS.map((item) => item.id)).size, 28);
   assert.equal(new Set(CAMPAIGN_MISSIONS.map((item) => item.icon)).size, 28);
   for (const gameId of Object.keys(campaigns)) {
-    assert.equal(
-      CAMPAIGN_MISSIONS.filter((item) => item.gameId === gameId).length,
-      2,
-      gameId,
-    );
+    assert.equal(CAMPAIGN_MISSIONS.filter((item) => item.gameId === gameId).length, 2, gameId);
   }
 });
 
@@ -85,15 +81,10 @@ for (const mission of CAMPAIGN_MISSIONS) {
     assert.ok(mission.matchesLevel(witness));
     const adapter = logicAdapters.get(mission.gameId);
     if (adapter)
-      assert.equal(
-        adapter.checkState(witness, adapter.solutionState(witness)).valid,
-        true,
-      );
+      assert.equal(adapter.checkState(witness, adapter.solutionState(witness)).valid, true);
     const completed = summaryFor(mission.gameId, witness);
     const snapshot = JSON.stringify(completed);
-    assert.ok(
-      campaignMissionUnlocks(mission.gameId, [completed]).includes(mission.id),
-    );
+    assert.ok(campaignMissionUnlocks(mission.gameId, [completed]).includes(mission.id));
     assert.equal(
       campaignMissionUnlocks(mission.gameId, [completed, completed]).filter(
         (id) => id === mission.id,
@@ -102,14 +93,11 @@ for (const mission of CAMPAIGN_MISSIONS) {
     );
     assert.equal(JSON.stringify(completed), snapshot);
     const ordinary = levels.find((level) => !mission.matchesLevel(level));
-    assert.ok(
-      ordinary,
-      "uma missão específica não pode ser apenas vencer qualquer fase",
-    );
+    assert.ok(ordinary, "uma missão específica não pode ser apenas vencer qualquer fase");
     assert.equal(
-      campaignMissionUnlocks(mission.gameId, [
-        summaryFor(mission.gameId, ordinary),
-      ]).includes(mission.id),
+      campaignMissionUnlocks(mission.gameId, [summaryFor(mission.gameId, ordinary)]).includes(
+        mission.id,
+      ),
       false,
     );
   });

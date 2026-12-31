@@ -48,9 +48,7 @@ function applyEndlessOptions(mode, difficulty) {
   const options = readProgress().endless.desvio.options;
   // O simulador de DOM não escolhe automaticamente o <option selected>.
   for (const spec of collectionOptionSpec("desvio")) {
-    host.querySelector(`[data-endless-option="${spec.key}"]`).value = String(
-      options[spec.key],
-    );
+    host.querySelector(`[data-endless-option="${spec.key}"]`).value = String(options[spec.key]);
   }
   $("c-endless-duel-mode").value = mode;
   $("c-endless-bot-difficulty").value = difficulty;
@@ -80,7 +78,7 @@ test("DESVIO preserva opções válidas e a chave das partidas existentes", () =
     key: "Enter",
   });
   assert.ok(!$("c-confirm"));
-  $("c-board").querySelector('[data-cell="0"]').dispatch("keydown", {key:"Enter"});
+  $("c-board").querySelector('[data-cell="0"]').dispatch("keydown", { key: "Enter" });
   const played = structuredClone(campaignSession("training").history.present);
   assert.equal(played.turn, 1);
   $("c-back").click();
@@ -98,9 +96,7 @@ test("DESVIO rejeita opções desconhecidas nos dois seletores da interface", ()
     const saved = campaignSession("local");
     assert.equal(saved.duelMode, "local");
     assert.equal(saved.botDifficulty, "perfect");
-    assert.deepEqual(Object.keys(readProgress().sessions), [
-      `desvio:${DESVIO_MAPS[0].id}:local`,
-    ]);
+    assert.deepEqual(Object.keys(readProgress().sessions), [`desvio:${DESVIO_MAPS[0].id}:local`]);
   }
 
   app.activate("desvio");
@@ -137,8 +133,5 @@ test("DESVIO normaliza opções corrompidas ao retomar o Modo Sem Parar", () => 
   assert.equal(restored.endless.desvio.duelMode, "local");
   assert.equal(restored.endless.desvio.botDifficulty, "perfect");
   assert.equal(restored.endless.desvio.seed, expectedSeed);
-  assert.deepEqual(
-    restored.sessions["endless:desvio"].history,
-    expectedHistory,
-  );
+  assert.deepEqual(restored.sessions["endless:desvio"].history, expectedHistory);
 });

@@ -229,7 +229,7 @@ function validateSymbolState(level, values, editing) {
         center = c.cells[0];
       if (same > 1 && !markedGroups.has(center)) {
         // Highlight the actual equal-symbol group, not unrelated neighbors of it.
-        // A larger connected group can violate several centers; report it once.
+        // Um grupo conectado maior pode violar vários centros; informe-o uma única vez.
         const cells = [center],
           seen = new Set(cells);
         for (let j = 0; j < cells.length; j++)

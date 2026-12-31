@@ -1,11 +1,11 @@
 // Testes e verificações de CERCO.
-import test, { after } from 'node:test';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import test, { after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import {
   CERCO_MAPS,
   CERCO_GRID_SIZES,
@@ -23,20 +23,20 @@ import {
   rematchCerco,
   restoreCerco,
   serializeCerco,
-} from '../dist/cerco/engine.mjs';
-import { CERCO_BOT_LEVELS, chooseCercoMove, chooseCercoMoveAsync } from '../dist/cerco/bot.mjs';
-const root = fileURLToPath(new URL('../', import.meta.url)),
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cerco-five-baseline-'));
-for (const name of ['maps.mjs', 'engine.mjs'])
+} from "../dist/cerco/engine.mjs";
+import { CERCO_BOT_LEVELS, chooseCercoMove, chooseCercoMoveAsync } from "../dist/cerco/bot.mjs";
+const root = fileURLToPath(new URL("../", import.meta.url)),
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cerco-five-baseline-"));
+for (const name of ["maps.mjs", "engine.mjs"])
   fs.writeFileSync(
     path.join(tmp, name),
-    execFileSync('git', ['show', `95aed627:dist/cerco/${name}`], { cwd: root }),
+    execFileSync("git", ["show", `95aed627:dist/cerco/${name}`], { cwd: root }),
   );
-const old = await import(pathToFileURL(path.join(tmp, 'engine.mjs')));
+const old = await import(pathToFileURL(path.join(tmp, "engine.mjs")));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 const copy = (x) => structuredClone(x),
-  families = ['classic', 'lago', 'pilares', 'portais', 'ampulheta', 'cantos', 'canais'];
-test('28 curated immutable maps, seven per size; original seven remain byte-equivalent', () => {
+  families = ["classic", "lago", "pilares", "portais", "ampulheta", "cantos", "canais"];
+test("28 curated immutable maps, seven per size; original seven remain byte-equivalent", () => {
   assert.deepEqual(CERCO_GRID_SIZES, [5, 6, 7, 8]);
   assert.equal(CERCO_MAPS.length, 28);
   assert.equal(new Set(CERCO_MAPS.map((m) => m.id)).size, 28);
@@ -76,18 +76,18 @@ test('28 curated immutable maps, seven per size; original seven remain byte-equi
             seen.add(to);
             queue.push(to);
           }
-      assert.equal(seen.size, n - blocked.length, m.id + ' connected');
+      assert.equal(seen.size, n - blocked.length, m.id + " connected");
       const s = createCerco(0, m.id);
       for (const p of [0, 1])
         for (const from of m.starts[p])
           assert(
             legalCercoMoves(s, p).some((m) => m.from === from),
-            'each initial piece mobile',
+            "each initial piece mobile",
           );
     }
   }
 });
-test('dimension helper preserves family through 5→6→7→8→5; malformed choices fail closed', () => {
+test("dimension helper preserves family through 5→6→7→8→5; malformed choices fail closed", () => {
   for (const m of CERCO_MAPS)
     for (const size of CERCO_GRID_SIZES) {
       const next = getCercoMapVariant(m.id, size);
@@ -95,13 +95,13 @@ test('dimension helper preserves family through 5→6→7→8→5; malformed cho
       assert.equal(next.family || next.id, m.family || m.id);
       assert.equal(getCercoMapVariant(createCerco(1, m.id), size), next);
     }
-  assert.equal(getCercoMapVariant('unknown', 8), null);
-  for (const size of [0, 4, 9, '8', NaN, null]) {
-    assert.equal(getCercoMapVariant('classic', size), null);
+  assert.equal(getCercoMapVariant("unknown", 8), null);
+  for (const size of [0, 4, 9, "8", NaN, null]) {
+    assert.equal(getCercoMapVariant("classic", size), null);
     assert.equal(getCercoMapsForSize(size).length, 0);
   }
-  assert.equal(getCercoMap({ board: [] }).id, 'classic');
-  assert.equal(getCercoMapVariant({}, 8).id, 'classic-8');
+  assert.equal(getCercoMap({ board: [] }).id, "classic");
+  assert.equal(getCercoMapVariant({}, 8).id, "classic-8");
   for (const size of CERCO_GRID_SIZES) {
     const m = getCercoMapsForSize(size)[0];
     for (let cell = 0; cell < size * size; cell++)
@@ -143,11 +143,11 @@ for (const map of CERCO_MAPS)
           }
           assert.equal(s.board.filter((v) => v === 0).length, 3);
           assert.equal(s.board.filter((v) => v === 1).length, 3);
-          assert.equal(s.board.filter((v) => v === 'barrier').length, s.turn);
+          assert.equal(s.board.filter((v) => v === "barrier").length, s.turn);
           assert.equal(s.board.filter((v) => v === null).length, map.maxMoves - s.turn);
           assert(s.turn <= map.maxMoves);
-          for (const c of map.walls) assert.equal(s.board[c], 'wall');
-          for (const c of map.outside) assert.equal(s.board[c], 'outside');
+          for (const c of map.walls) assert.equal(s.board[c], "wall");
+          for (const c of map.outside) assert.equal(s.board[c], "outside");
           if (trial === 0) {
             const undone = undoCerco(s);
             assert.deepEqual(redoCerco(undone), s);
@@ -176,7 +176,7 @@ for (const map of CERCO_MAPS)
       wins,
     });
   });
-test('legacy save without map metadata stays exact; all larger saves reject wrong dimensions and identities', () => {
+test("legacy save without map metadata stays exact; all larger saves reject wrong dimensions and identities", () => {
   let legacy = copy(createCerco());
   delete legacy.mapId;
   delete legacy.mapVersion;
@@ -184,14 +184,14 @@ test('legacy save without map metadata stays exact; all larger saves reject wron
   for (let i = 0; i < 4; i++) legacy = applyCercoMove(legacy, legalCercoMoves(legacy)[0]).state;
   legacy = undoCerco(legacy);
   assert.deepEqual(restoreCerco(serializeCerco(legacy)), legacy);
-  assert(!Object.hasOwn(redoCerco(legacy), 'mapId'));
+  assert(!Object.hasOwn(redoCerco(legacy), "mapId"));
   assert.deepEqual(resetCerco(legacy), original);
   for (const m of CERCO_MAPS) {
     const s = createCerco(1, m.id);
     for (const mutate of [
       (x) => x.board.push(null),
       (x) => x.board.pop(),
-      (x) => (x.mapId = 'classic-9'),
+      (x) => (x.mapId = "classic-9"),
       (x) => x.mapVersion++,
       (x) => (x.history = Array(m.maxMoves + 1).fill({ from: 0, to: 1 })),
     ]) {
@@ -208,7 +208,7 @@ test('legacy save without map metadata stays exact; all larger saves reject wron
     }
   }
 });
-test('all map sizes and difficulties use legal bounded moves; budgets unchanged', () => {
+test("all map sizes and difficulties use legal bounded moves; budgets unchanged", () => {
   assert.deepEqual(CERCO_BOT_LEVELS, {
     beginner: { depth: 1, nodes: 64 },
     intermediate: { depth: 2, nodes: 2000 },
@@ -216,7 +216,7 @@ test('all map sizes and difficulties use legal bounded moves; budgets unchanged'
   });
   for (const m of CERCO_MAPS)
     for (const starter of [0, 1])
-      for (const difficulty of ['beginner', 'intermediate', 'strong']) {
+      for (const difficulty of ["beginner", "intermediate", "strong"]) {
         let s = createCerco(starter, m.id);
         for (let ply = 0; ply < 3 && !s.over; ply++) {
           const before = JSON.stringify(s),
@@ -229,13 +229,13 @@ test('all map sizes and difficulties use legal bounded moves; budgets unchanged'
         }
       }
 });
-test('cooperative search aborts without applying stale moves; move guards reject prior turn', async () => {
+test("cooperative search aborts without applying stale moves; move guards reject prior turn", async () => {
   for (const size of CERCO_GRID_SIZES) {
-    const s = createCerco(0, `classic${size === 5 ? '' : '-' + size}`),
+    const s = createCerco(0, `classic${size === 5 ? "" : "-" + size}`),
       controller = new AbortController(),
-      promise = chooseCercoMoveAsync(s, { difficulty: 'strong', signal: controller.signal });
+      promise = chooseCercoMoveAsync(s, { difficulty: "strong", signal: controller.signal });
     controller.abort();
-    await assert.rejects(promise, { name: 'AbortError' });
+    await assert.rejects(promise, { name: "AbortError" });
     assert.equal(s.turn, 0);
     const move = legalCercoMoves(s)[0],
       next = applyCercoMove(s, move).state;
@@ -244,15 +244,15 @@ test('cooperative search aborts without applying stale moves; move guards reject
     );
   }
 });
-test('worker keeps request ids and validates larger-map saves', async () => {
+test("worker keeps request ids and validates larger-map saves", async () => {
   const oldSelf = globalThis.self;
   const messages = [];
   globalThis.self = { postMessage: (m) => messages.push(m) };
   try {
-    await import('../dist/cerco/worker.mjs?grid-sizes-test');
+    await import("../dist/cerco/worker.mjs?grid-sizes-test");
     for (const size of CERCO_GRID_SIZES) {
-      const state = createCerco(0, `classic${size === 5 ? '' : '-' + size}`);
-      self.onmessage({ data: { id: `grid-${size}`, state, options: { difficulty: 'beginner' } } });
+      const state = createCerco(0, `classic${size === 5 ? "" : "-" + size}`);
+      self.onmessage({ data: { id: `grid-${size}`, state, options: { difficulty: "beginner" } } });
       const response = messages.at(-1);
       assert.equal(response.id, `grid-${size}`);
       assert(
@@ -262,14 +262,14 @@ test('worker keeps request ids and validates larger-map saves', async () => {
       );
     }
     self.onmessage({
-      data: { id: 'stale-invalid', state: { ...createCerco(0, 'classic-8'), mapId: 'classic' } },
+      data: { id: "stale-invalid", state: { ...createCerco(0, "classic-8"), mapId: "classic" } },
     });
-    assert.equal(messages.at(-1).id, 'stale-invalid');
+    assert.equal(messages.at(-1).id, "stale-invalid");
     assert(messages.at(-1).error);
   } finally {
     globalThis.self = oldSelf;
   }
 });
 after(() => {
-  console.log('CERCO grid certificates:', JSON.stringify(certificates));
+  console.log("CERCO grid certificates:", JSON.stringify(certificates));
 });

@@ -202,9 +202,9 @@ function fourColor(graph) {
   return { indices: search(graph.length) ? assigned : null, visits };
 }
 function invalidGraphFallback(graph) {
-  // Only unvalidated/disconnected maps can reach this fallback. Keep the exact
-  // PRUMO colours even here and report threshold/duplicate failures explicitly;
-  // do not invent extra tones or silently promise contrast for an invalid map.
+  // Só mapas não validados ou desconectados chegam a esta alternativa.
+  // Preserve as cores exatas de PRUMO e informe falhas de contraste ou duplicatas;
+  // não invente tons nem prometa contraste para um mapa inválido.
   const candidates = [...PRUMO_REGION_PALETTE];
   const colors = [];
   for (let region = 0; region < graph.length; region++) {

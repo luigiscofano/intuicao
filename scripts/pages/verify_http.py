@@ -1,4 +1,5 @@
 """Compara todos os bytes publicados com o artefato reconstruído do mesmo SHA."""
+
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -18,7 +19,9 @@ def verify(root, base):
         url = urljoin(base, quote(name))
         for attempt in range(4):
             try:
-                with urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=30) as res:
+                with urlopen(
+                    Request(url, headers={"Cache-Control": "no-cache"}), timeout=30
+                ) as res:
                     if sha256(res.read()).digest() == expected:
                         return
                 error = "SHA-256 divergente"

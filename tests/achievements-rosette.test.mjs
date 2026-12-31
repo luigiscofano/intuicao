@@ -35,7 +35,9 @@ test("a mesma moldura vetorial mantém tamanho, acessibilidade e alternativa pad
 test("somente os ícones recebem as paletas de descoberta e de aviso", () => {
   const css = readFileSync(new URL("../dist/achievements.css", import.meta.url), "utf8");
   const locked = css.match(/\.achievement-icon \{([^}]+)\}/)[1];
-  const unlocked = css.match(/\.is-unlocked \.achievement-icon,\s*\.mission-notice-icon \.achievement-icon \{([^}]+)\}/)[1];
+  const unlocked = css.match(
+    /\.is-unlocked \.achievement-icon,\s*\.mission-notice-icon \.achievement-icon \{([^}]+)\}/,
+  )[1];
   assert.match(locked, /--medal-gold: #bdc5ad/);
   assert.match(unlocked, /--medal-gold: #dbb651/);
   assert.match(locked, /width: 64px/);

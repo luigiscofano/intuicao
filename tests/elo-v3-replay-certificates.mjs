@@ -1,21 +1,21 @@
 // Auditoria e verificação de ELO.
 /** Recompute bounded explanations without passing or importing a reference answer. */
-import fs from 'node:fs';
-import assert from 'node:assert/strict';
+import fs from "node:fs";
+import assert from "node:assert/strict";
 import {
   explainElo,
   levelHash,
   reasoningEngineHash,
   reasoningMethodVersion,
-} from './elo-campaign-reasoning.mjs';
-import { validateElo } from '../dist/elo-rules.mjs';
+} from "./elo-campaign-reasoning.mjs";
+import { validateElo } from "../dist/elo-rules.mjs";
 const path = process.argv[2];
 const data = path
   ? JSON.parse(fs.readFileSync(path))
-  : { levels: (await import('../dist/elo-campaign.mjs')).ELO_CAMPAIGN, pendingRedesign: [] };
+  : { levels: (await import("../dist/elo-campaign.mjs")).ELO_CAMPAIGN, pendingRedesign: [] };
 const pending = new Set(data.pendingRedesign ?? []),
   records = [];
-const resultPath = new URL('./elo-v3-proof-replay-results.json', import.meta.url);
+const resultPath = new URL("./elo-v3-proof-replay-results.json", import.meta.url);
 let cache = {};
 if (fs.existsSync(resultPath)) {
   const previous = JSON.parse(fs.readFileSync(resultPath));
@@ -27,31 +27,31 @@ if (fs.existsSync(resultPath)) {
 }
 const save = () =>
   fs.writeFileSync(
-    new URL('./elo-v3-proof-replay-results.json', import.meta.url),
+    new URL("./elo-v3-proof-replay-results.json", import.meta.url),
     JSON.stringify(
       {
         generatedAt: new Date().toISOString(),
         engineHash: reasoningEngineHash,
         methodVersion: reasoningMethodVersion,
-        input: path ?? 'dist/elo-campaign.mjs',
+        input: path ?? "dist/elo-campaign.mjs",
         total: data.levels.length,
         complete: records.length === data.levels.length && records.every((r) => r.solved),
         records,
       },
       null,
       2,
-    ) + '\n',
+    ) + "\n",
   );
 for (const l of data.levels) {
   if (pending.has(l.campaignNumber) || pending.has(l.id)) {
-    records.push({ id: l.id, levelHash: levelHash(l), solved: false, status: 'pending-redesign' });
+    records.push({ id: l.id, levelHash: levelHash(l), solved: false, status: "pending-redesign" });
     save();
     continue;
   }
   if (cache[l.id]?.levelHash === levelHash(l)) {
     records.push({ ...cache[l.id], reusedMatchingVerification: true });
     save();
-    console.log('PASS', l.id, 'matching verified hash');
+    console.log("PASS", l.id, "matching verified hash");
     continue;
   }
   const t = performance.now(),
@@ -69,7 +69,7 @@ for (const l of data.levels) {
     elapsedMs: Math.round(performance.now() - t),
   });
   save();
-  console.log(valid ? 'PASS' : 'FAIL', l.id, records.at(-1).elapsedMs + 'ms');
+  console.log(valid ? "PASS" : "FAIL", l.id, records.at(-1).elapsedMs + "ms");
 }
 console.log(
   JSON.stringify({

@@ -1,40 +1,40 @@
 // Interação com os animais da abertura e apresentação de suas informações.
-import { ANIMAL_SPRITES } from './sintonia/animal-roster.mjs';
-import { createInfoDwell } from './game-info.mjs';
-import { FAUNA_ART } from './fauna-art.mjs';
-import { FAUNA_INFO } from './fauna-info-content.mjs';
-import { FAUNA_RANGES } from './fauna-ranges.mjs';
-import { faunaRangeMapMarkup } from './fauna-range-map.mjs';
-import { faunaCultureMarkup } from './fauna-culture.mjs';
+import { ANIMAL_SPRITES } from "./sintonia/animal-roster.mjs";
+import { createInfoDwell } from "./game-info.mjs";
+import { FAUNA_ART } from "./fauna-art.mjs";
+import { FAUNA_INFO } from "./fauna-info-content.mjs";
+import { FAUNA_RANGES } from "./fauna-ranges.mjs";
+import { faunaRangeMapMarkup } from "./fauna-range-map.mjs";
+import { faunaCultureMarkup } from "./fauna-culture.mjs";
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const sheets = {
-  front: ['platform-assets/fauna-green-original.png', 1079, 1458],
-  side: ['platform-assets/fauna-side-original.png', 971, 1620],
-  sprite: ['platform-assets/fauna-sprites-original.png', 1983, 793],
+  front: ["platform-assets/fauna-green-original.png", 1079, 1458],
+  side: ["platform-assets/fauna-side-original.png", 971, 1620],
+  sprite: ["platform-assets/fauna-sprites-original.png", 1983, 793],
 };
 export const FAUNA_SINTONIA_IDS = Object.freeze({
-  tuiuiu: 'tuiuiu',
-  capivara: 'capivara',
-  bemtevi: 'bemtevi',
-  mico: 'macaco',
-  micoLeao: 'mico',
-  tatu: 'tatu',
-  onca: 'onca',
-  lobo: 'lobo',
-  coral: 'coral',
-  jacare: 'jacare',
-  arara: 'arara',
-  peixeBoi: 'peixeboi',
-  piranha: 'piranha',
-  tucano: 'tucano',
-  tamandua: 'tamandua',
+  tuiuiu: "tuiuiu",
+  capivara: "capivara",
+  bemtevi: "bemtevi",
+  mico: "macaco",
+  micoLeao: "mico",
+  tatu: "tatu",
+  onca: "onca",
+  lobo: "lobo",
+  coral: "coral",
+  jacare: "jacare",
+  arara: "arara",
+  peixeBoi: "peixeboi",
+  piranha: "piranha",
+  tucano: "tucano",
+  tamandua: "tamandua",
 });
 export function faunaCropMarkup(art, kind) {
-  if (kind === 'sprite') {
+  if (kind === "sprite") {
     const sprite = ANIMAL_SPRITES[FAUNA_SINTONIA_IDS[art.id]],
       { columns, rows, frame } = sprite;
     const x = ((frame % columns) / (columns - 1)) * 100,
@@ -44,7 +44,7 @@ export function faunaCropMarkup(art, kind) {
   const [x, y, w, h] = art[kind],
     max = Math.max(w, h),
     [url, sw, sh] = sheets[kind];
-  return `<span class="fauna-art-view"><span class="fauna-sheet-crop" style="width:${(w / max) * 100}%;height:${(h / max) * 100}%;${art[kind + 'Clip'] ? 'clip-path:' + art[kind + 'Clip'] + ';' : ''}"><img alt="" draggable="false" src="${url}" width="${sw}" height="${sh}" style="width:${(sw / w) * 100}%;height:${(sh / h) * 100}%;left:${(-x / w) * 100}%;top:${(-y / h) * 100}%" class="${kind === 'sprite' ? 'fauna-pixel' : ''}"></span></span>`;
+  return `<span class="fauna-art-view"><span class="fauna-sheet-crop" style="width:${(w / max) * 100}%;height:${(h / max) * 100}%;${art[kind + "Clip"] ? "clip-path:" + art[kind + "Clip"] + ";" : ""}"><img alt="" draggable="false" src="${url}" width="${sw}" height="${sh}" style="width:${(sw / w) * 100}%;height:${(sh / h) * 100}%;left:${(-x / w) * 100}%;top:${(-y / h) * 100}%" class="${kind === "sprite" ? "fauna-pixel" : ""}"></span></span>`;
 }
 export function initFaunaInfo(doc = document) {
   const gallery = doc.querySelector('.hero-fauna');
@@ -221,4 +221,4 @@ export function initFaunaInfo(doc = document) {
     if (dialog.open) dialog.close();
   });
 }
-if (typeof document !== 'undefined') initFaunaInfo();
+if (typeof document !== "undefined") initFaunaInfo();

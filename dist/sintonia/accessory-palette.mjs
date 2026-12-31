@@ -97,7 +97,7 @@ export function accessoryPaletteDecision(level, roster) {
   const compatible = preference.filter((id) => !scores[id].conflicts.length);
   if (compatible.length)
     return { id: compatible[0], compatible, preference, scores, fallback: false, animals };
-  // If all three conflict, maximize the worst measured distance. Blue arara never shares D.
+  // Se as três opções conflitam, maximiza a menor distância medida. A arara azul nunca compartilha D.
   const eligible = preference.filter((id) => !(id === "D" && animals.includes("arara"))),
     selected = eligible.reduce(
       (best, id) => (scores[id].minimum > scores[best].minimum + 1e-12 ? id : best),

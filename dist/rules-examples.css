@@ -41,7 +41,9 @@
 .rules-preview .rp-tap-ring{transform-box:fill-box;transform-origin:center;animation:rp-tap-ring var(--rp-cycle,4.8s) linear infinite}
 @keyframes rp-tap{0%,18%,40%,100%{opacity:0}22%,32%{opacity:1}}
 @keyframes rp-tap-ring{0%,18%,100%{transform:scale(.55)}33%,99%{transform:scale(1.3)}}
-:root[data-ui-reduced-motion="true"] .rules-preview .rp-tap{display:none}
+:root[data-ui-reduced-motion="true"] .rules-preview .rp-tap {
+  display: none;
+}
 @media(prefers-reduced-motion:reduce){.rules-preview .rp-tap{display:none}}
 
 /* Estalo: seis aberturas encadeadas, seguidas da contagem, sem alterar o motor. */

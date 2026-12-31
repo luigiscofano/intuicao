@@ -14,7 +14,9 @@
   --identity-paper: var(--surface-paper);
   --identity-cream: var(--surface-surround);
 }
-body { background-color: var(--surface-surround); }
+body {
+  background-color: var(--surface-surround);
+}
 
 /* Navegação permanece leve e idêntica na biblioteca, conquistas e jogos. */
 body > header .doc-link,
@@ -29,12 +31,18 @@ body.approved-game-view > header .doc-link {
   font-size: 14px;
 }
 body > header .doc-link:hover,
-body.approved-game-view > header .doc-link:hover { background: var(--surface-paper); border-color: var(--surface-line); }
+body.approved-game-view > header .doc-link:hover {
+  background: var(--surface-paper);
+  border-color: var(--surface-line);
+}
 
 /* Uma superfície por etapa. As ilustrações e as células individuais conservam
    suas cores: não há seleção genérica de SVG, canvas ou de botões do tabuleiro. */
 body #main .unified-selection,
-body #main .level-screen { background-color: var(--surface-paper); border-color: var(--surface-line); }
+body #main .level-screen {
+  background-color: var(--surface-paper);
+  border-color: var(--surface-line);
+}
 body.approved-game-view #main .approved-workspace > .approved-play-surface {
   border-color: var(--surface-line);
   border-radius: 12px;
@@ -74,7 +82,9 @@ body.approved-game-view #main .action-sidebar.action-sidebar [data-sidebar-actio
   box-shadow: none;
   border-radius: 10px;
 }
-#main > .games > button:not(.game-info-nav):hover { border-color: var(--action-green); }
+#main > .games > button:not(.game-info-nav):hover {
+  border-color: var(--action-green);
+}
 #main > .games > button[aria-pressed='true']:not(.game-info-nav) {
   background-color: #e6eddf;
   border-color: var(--action-green);
@@ -88,8 +98,13 @@ body.approved-game-view #main .action-sidebar.action-sidebar [data-sidebar-actio
   box-shadow: none;
   border-radius: 10px;
 }
-#achievements .achievement-toolbar { border-color: var(--surface-line); }
-#achievements .achievement-summary { gap: 16px; margin-block: 22px; }
+#achievements .achievement-toolbar {
+  border-color: var(--surface-line);
+}
+#achievements .achievement-summary {
+  gap: 16px;
+  margin-block: 22px;
+}
 
 /* Diálogos recebem papel claro; o conteúdo, ícones e nomes acessíveis permanecem. */
 :is(#about-dialog, #game-info-dialog, #fauna-dialog, #preferences-dialog, #favorites-dialog) {
@@ -110,7 +125,9 @@ body.approved-game-view #main .action-sidebar.action-sidebar [data-sidebar-actio
 :is(#about-dialog, #game-info-dialog, #fauna-dialog, #preferences-dialog, #favorites-dialog) h2 {
   color: var(--editorial-ink);
 }
-.approved-game-heading .approved-game-title { text-wrap: balance; }
+.approved-game-heading .approved-game-title {
+  text-wrap: balance;
+}
 
 /* O título legado também hospeda Informações sobre o jogo e metadados de modo.
    Mantemos esses acessos visíveis, com peso secundário em vez de esconder nós. */
@@ -130,7 +147,9 @@ body.approved-game-view #main .approved-game-section > .lab-heading
   display: none;
 }
 @media (forced-colors: active) {
-  .approved-game-band > .approved-band-line { background: CanvasText; }
+  .approved-game-band > .approved-band-line {
+    background: CanvasText;
+  }
   body > header .doc-link,
   #main > .games > button:not(.game-info-nav),
   body.approved-game-view #main .approved-workspace > .approved-play-surface {
@@ -220,9 +239,14 @@ body.approved-game-view #main .action-sidebar.action-sidebar .approved-secondary
   color: #233e30;
   background: #edf3e9;
 }
-#light-victory h2 { margin: 0 0 4px; font-size: 1rem; }
+#light-victory h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
 #light-victory p { margin: 0; font-size: .875rem; }
-#light-victory button:not([hidden]) { min-height: 44px; }
+#light-victory button:not([hidden]) {
+  min-height: 44px;
+}
 
 /* Ferramenta selecionada e orientação não dependem apenas da cor. */
 .elo-tools-row [data-tool][aria-pressed="true"] {

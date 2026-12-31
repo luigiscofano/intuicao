@@ -5,10 +5,7 @@ import * as engine from "../../dist/versus/games/estalo/engine.mjs";
 
 const game = { id: "estalo", engine };
 
-function controlledEnvironment(
-  t,
-  { workerAvailable = true, postMessageThrows = false } = {},
-) {
+function controlledEnvironment(t, { workerAvailable = true, postMessageThrows = false } = {}) {
   const instances = [];
   const timers = new Map();
   const scheduled = [];
@@ -127,12 +124,10 @@ test("respostas e falhas antigas não resolvem nem encerram uma análise nova", 
     turn: 0,
   });
   let resolved = false;
-  const second = service
-    .analyze(game, current, "intermediate")
-    .then((answer) => {
-      resolved = true;
-      return answer;
-    });
+  const second = service.analyze(game, current, "intermediate").then((answer) => {
+    resolved = true;
+    return answer;
+  });
   const newWorker = instances[1];
   const newRequestId = newWorker.messages[0].requestId;
   assert.notEqual(newRequestId, oldRequestId);

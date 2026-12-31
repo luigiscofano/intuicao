@@ -6,7 +6,13 @@ import { initLogicGames, dailyLevelIndex } from "../dist/logica/ui.mjs";
 import { LOGIC_GAME_IDS, loadLogicGame } from "../dist/logica/metadata.mjs";
 import { MISSION_STORAGE_ID } from "../dist/achievements/mission-store.mjs";
 import { APPROVED_ATTEMPTS_STORAGE_ID } from "../dist/achievements/approved-store.mjs";
-import { DAILY_CAMPAIGNS, civilDay, dateLabel, dailyRecord, resolveCampaignDaily } from "../dist/daily-archive.mjs";
+import {
+  DAILY_CAMPAIGNS,
+  civilDay,
+  dateLabel,
+  dailyRecord,
+  resolveCampaignDaily,
+} from "../dist/daily-archive.mjs";
 import { LOGIC_STORAGE_KEY } from "../dist/logica/storage.mjs";
 Element.prototype.getAttribute = function (k) {
   return this.attrs[k] ?? null;
@@ -26,8 +32,7 @@ globalThis.removeEventListener = () => {};
 const app = initLogicGames(),
   read = () => JSON.parse(store.get(LOGIC_STORAGE_KEY));
 const settle = async () => {
-  for (let i = 0; i < 100; i++)
-    await new Promise((resolve) => setImmediate(resolve));
+  for (let i = 0; i < 100; i++) await new Promise((resolve) => setImmediate(resolve));
 };
 for (const game of LOGIC_GAME_IDS) {
   const adapter = await loadLogicGame(game),
@@ -91,7 +96,10 @@ for (const game of LOGIC_GAME_IDS) {
   // Os jogos públicos têm histórico por data. Os arquivados mantêm seu
   // comportamento legado: não são oferecidos no catálogo público.
   const normalBeforeDaily = structuredClone(read().games[game]);
-  const missionsBeforeDaily = [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)];
+  const missionsBeforeDaily = [
+    store.get(MISSION_STORAGE_ID),
+    store.get(APPROVED_ATTEMPTS_STORAGE_ID),
+  ];
   const day = civilDay(game);
   host.querySelector("[data-logic-daily]").click();
   if (DAILY_CAMPAIGNS.includes(game)) {
@@ -107,7 +115,10 @@ for (const game of LOGIC_GAME_IDS) {
       $(id).click(); // tentativa de disparo mesmo fora da interface visível
     }
     assert.deepEqual(dailyRecord(game, day), record);
-    assert.deepEqual([store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)], missionsBeforeDaily);
+    assert.deepEqual(
+      [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)],
+      missionsBeforeDaily,
+    );
     assert.deepEqual(read().games[game], normalBeforeDaily);
     assert.ok(host.innerHTML.includes(dateLabel(day)));
   } else {

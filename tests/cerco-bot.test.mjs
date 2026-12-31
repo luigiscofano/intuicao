@@ -1,8 +1,8 @@
 // Testes e verificações de CERCO.
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createCerco, legalCercoMoves, applyCercoMove } from '../dist/cerco/engine.mjs';
-import { chooseCercoMove, chooseCercoMoveAsync, evaluateCerco } from '../dist/cerco/bot.mjs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createCerco, legalCercoMoves, applyCercoMove } from "../dist/cerco/engine.mjs";
+import { chooseCercoMove, chooseCercoMoveAsync, evaluateCerco } from "../dist/cerco/bot.mjs";
 const apply = (s, m) => applyCercoMove(s, m).state;
 const wins = (s) => legalCercoMoves(s).filter((m) => apply(s, m).over);
 const safe = (s) =>
@@ -10,8 +10,8 @@ const safe = (s) =>
     const n = apply(s, m);
     return n.over || !wins(n).length;
   });
-test('three actual difficulties return legal moves with bounded reported search', () => {
-  for (const difficulty of ['beginner', 'intermediate', 'strong'])
+test("three actual difficulties return legal moves with bounded reported search", () => {
+  for (const difficulty of ["beginner", "intermediate", "strong"])
     for (const starter of [0, 1]) {
       const s = createCerco(starter),
         r = chooseCercoMove(s, { difficulty, nodeBudget: 700, seed: 5 });
@@ -22,7 +22,7 @@ test('three actual difficulties return legal moves with bounded reported search'
       assert(Number.isFinite(evaluateCerco(s, 0)));
     }
 });
-test('intermediate and strong take immediate wins and avoid one-ply losses when possible', () => {
+test("intermediate and strong take immediate wins and avoid one-ply losses when possible", () => {
   let seed = 99,
     checkedWins = 0,
     checkedDefense = 0;
@@ -33,7 +33,7 @@ test('intermediate and strong take immediate wins and avoid one-ply losses when 
         ss = safe(s),
         moves = legalCercoMoves(s);
       if (ws.length || (ss.length && ss.length < moves.length)) {
-        for (const difficulty of ['intermediate', 'strong']) {
+        for (const difficulty of ["intermediate", "strong"]) {
           const r = chooseCercoMove(s, { difficulty, nodeBudget: 600 });
           assert(r.nodes <= r.nodeBudget);
           if (ws.length) {
@@ -52,9 +52,9 @@ test('intermediate and strong take immediate wins and avoid one-ply losses when 
   assert(checkedWins > 0);
   assert(checkedDefense > 0);
 });
-test('async fallback matches synchronous search and yields to event loop', async () => {
+test("async fallback matches synchronous search and yields to event loop", async () => {
   const s = createCerco(),
-    options = { difficulty: 'strong', nodeBudget: 1000 };
+    options = { difficulty: "strong", nodeBudget: 1000 };
   let yielded = false;
   const timer = setTimeout(() => {
     yielded = true;
@@ -64,17 +64,17 @@ test('async fallback matches synchronous search and yields to event loop', async
   assert(yielded);
   assert.deepEqual(r, chooseCercoMove(s, options));
 });
-test('async fallback cancellation returns AbortError, never a stale move', async () => {
+test("async fallback cancellation returns AbortError, never a stale move", async () => {
   const controller = new AbortController();
   const promise = chooseCercoMoveAsync(createCerco(), {
-    difficulty: 'strong',
+    difficulty: "strong",
     nodeBudget: 12000,
     signal: controller.signal,
   });
   controller.abort();
-  await assert.rejects(promise, { name: 'AbortError' });
+  await assert.rejects(promise, { name: "AbortError" });
 });
-test('closed game produces no bot move', () => {
+test("closed game produces no bot move", () => {
   let s = createCerco();
   while (!s.over) s = apply(s, legalCercoMoves(s)[0]);
   assert.equal(chooseCercoMove(s).move, null);

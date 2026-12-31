@@ -19,9 +19,7 @@ function share(state, start, basket) {
 }
 
 function conservedFruitCounts(state) {
-  const total = state.inventories[0].map(
-    (count, fruit) => count + state.inventories[1][fruit],
-  );
+  const total = state.inventories[0].map((count, fruit) => count + state.inventories[1][fruit]);
   for (const basket of state.baskets) total[basket.fruit] += 1;
   return total;
 }
@@ -137,9 +135,7 @@ test("QUINHÃO: várias partilhas completas mantêm o estoque e o vencedor corre
       assert.ok(Number.isFinite(engine.evaluate(state, 0)));
     }
     assert.deepEqual(
-      state.inventories.map((inventory) =>
-        inventory.reduce((sum, count) => sum + count, 0),
-      ),
+      state.inventories.map((inventory) => inventory.reduce((sum, count) => sum + count, 0)),
       [12, 12],
     );
     const [green, amber] = engine.getScores(state);
@@ -147,10 +143,7 @@ test("QUINHÃO: várias partilhas completas mantêm o estoque e o vencedor corre
     assert.equal(state.result.winner, expected);
     winners.add(expected);
   }
-  assert.ok(
-    winners.has(0) || winners.has(1),
-    "A regra não deve impor empate a toda distribuição.",
-  );
+  assert.ok(winners.has(0) || winners.has(1), "A regra não deve impor empate a toda distribuição.");
 });
 
 test("QUINHÃO: a interface prepara cada decisão sem alterar os depósitos", () => {
@@ -169,19 +162,13 @@ test("QUINHÃO: a interface prepara cada decisão sem alterar os depósitos", ()
     pendingMove: choice.move,
     previewState: preview,
   });
-  assert.equal(
-    (html.match(/class="quinhao-choice(?: is-selected)?"/g) ?? []).length,
-    3,
-  );
+  assert.equal((html.match(/class="quinhao-choice(?: is-selected)?"/g) ?? []).length, 3);
   assert.match(html, /Prévia:/);
   assert.deepEqual(offered.inventories, [
     [0, 0, 0],
     [0, 0, 0],
   ]);
-  assert.deepEqual(
-    view.interact(offered, null, { type: "basket", basket: 10 }).move,
-    null,
-  );
+  assert.deepEqual(view.interact(offered, null, { type: "basket", basket: 10 }).move, null);
 });
 
 test("QUINHÃO: a dica recupera a oferta ou escolha para comparação antes de confirmar", () => {
@@ -189,10 +176,10 @@ test("QUINHÃO: a dica recupera a oferta ou escolha para comparação antes de c
   const offer = { type: "offer", start: 24 };
   const selected = view.selectionForMove(state, offer);
   assert.deepEqual(selected, { basket: 24 });
-  assert.deepEqual(
-    view.interact(state, selected, { type: "basket", basket: 2 }).move,
-    { type: "offer", start: 2 },
-  );
+  assert.deepEqual(view.interact(state, selected, { type: "basket", basket: 2 }).move, {
+    type: "offer",
+    start: 2,
+  });
   const offered = freeze(engine.applyMove(state, offer));
   const choice = { type: "choose", basket: 1 };
   assert.deepEqual(view.selectionForMove(offered, choice), { basket: 1 });
@@ -204,8 +191,5 @@ test("QUINHÃO: a dica recupera a oferta ou escolha para comparação antes de c
     { type: "choose", basket: 24 },
   );
   assert.equal(view.selectionForMove(offered, offer), null);
-  assert.equal(
-    view.selectionForMove(offered, { type: "choose", basket: 10 }),
-    null,
-  );
+  assert.equal(view.selectionForMove(offered, { type: "choose", basket: 10 }), null);
 });

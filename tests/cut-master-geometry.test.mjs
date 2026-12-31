@@ -1,40 +1,40 @@
 // Testes e verificações de Corte certo.
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
-import { performance } from 'node:perf_hooks';
-import { cutMasterShapes } from '../dist/cut-fauna-master-data.mjs';
-import { cutMasterLevels } from '../dist/cut-fauna-master-levels.mjs';
-import { cutFaunaArea, getFaunaGeometry } from '../dist/cut-fauna-geometry.mjs';
-import { basicCutState } from '../dist/curves.mjs';
-import { area } from '../dist/math.mjs';
-import { after } from 'node:test';
-import os from 'node:os';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execFileSync } from 'node:child_process';
-const checkout = fileURLToPath(new URL('../', import.meta.url)),
-  root = path.join(checkout, 'dist/'),
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cut-master-oracle-'));
-for (const name of ['curves.mjs', 'math.mjs'])
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { inflateSync } from "node:zlib";
+import { performance } from "node:perf_hooks";
+import { cutMasterShapes } from "../dist/cut-fauna-master-data.mjs";
+import { cutMasterLevels } from "../dist/cut-fauna-master-levels.mjs";
+import { cutFaunaArea, getFaunaGeometry } from "../dist/cut-fauna-geometry.mjs";
+import { basicCutState } from "../dist/curves.mjs";
+import { area } from "../dist/math.mjs";
+import { after } from "node:test";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+const checkout = fileURLToPath(new URL("../", import.meta.url)),
+  root = path.join(checkout, "dist/"),
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cut-master-oracle-"));
+for (const name of ["curves.mjs", "math.mjs"])
   fs.writeFileSync(
     path.join(tmp, name),
-    execFileSync('git', ['show', `ff222574:dist/${name}`], { cwd: checkout }),
+    execFileSync("git", ["show", `ff222574:dist/${name}`], { cwd: checkout }),
   );
-fs.appendFileSync(path.join(tmp, 'curves.mjs'), '\nexport {cutSolid};\n');
-const { cutSolid } = await import(pathToFileURL(path.join(tmp, 'curves.mjs')));
+fs.appendFileSync(path.join(tmp, "curves.mjs"), "\nexport {cutSolid};\n");
+const { cutSolid } = await import(pathToFileURL(path.join(tmp, "curves.mjs")));
 fs.writeFileSync(
-  path.join(tmp, 'previous-levels.mjs'),
+  path.join(tmp, "previous-levels.mjs"),
   execFileSync(
-    'git',
-    ['show', '97a05b215c7d962faf51a9725cfabbb12ec4b29a:dist/cut-fauna-master-levels.mjs'],
+    "git",
+    ["show", "97a05b215c7d962faf51a9725cfabbb12ec4b29a:dist/cut-fauna-master-levels.mjs"],
     { cwd: checkout },
   ),
 );
 const { cutMasterLevels: previousLevels } = await import(
-  pathToFileURL(path.join(tmp, 'previous-levels.mjs'))
+  pathToFileURL(path.join(tmp, "previous-levels.mjs"))
 );
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 function components(mask, w, h) {
@@ -65,7 +65,7 @@ function components(mask, w, h) {
 }
 
 function containsHole(h, x, y) {
-  if (h.kind === 'ellipse') {
+  if (h.kind === "ellipse") {
     const a = (h.rotation * Math.PI) / 180,
       dx = x - h.cx,
       dy = y - h.cy,
@@ -118,17 +118,17 @@ function decodePNG(bytes) {
   const packed = [];
   while (pos < bytes.length) {
     const n = bytes.readUInt32BE(pos),
-      kind = bytes.toString('ascii', pos + 4, pos + 8),
+      kind = bytes.toString("ascii", pos + 4, pos + 8),
       data = bytes.subarray(pos + 8, pos + 8 + n);
-    if (kind === 'IHDR') {
+    if (kind === "IHDR") {
       w = data.readUInt32BE(0);
       h = data.readUInt32BE(4);
       depth = data[8];
       type = data[9];
       assert.equal(data[12], 0);
     }
-    if (kind === 'PLTE') palette = data;
-    if (kind === 'IDAT') packed.push(data);
+    if (kind === "PLTE") palette = data;
+    if (kind === "IDAT") packed.push(data);
     pos += n + 12;
   }
   assert([2, 3].includes(type));
@@ -173,7 +173,7 @@ function decodePNG(bytes) {
 for (const [i, s] of cutMasterShapes.entries())
   test(s.id, () => {
     const bytes = fs.readFileSync(root + s.source);
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), s.sha256);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), s.sha256);
     const png = decodePNG(bytes),
       [cx, cy, w, h] = s.crop,
       expected = new Uint8Array(w * h),
@@ -184,17 +184,17 @@ for (const [i, s] of cutMasterShapes.entries())
       removed = 0;
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
-        let green = png.rgb(cx + x, cy + y).join(',') === '29,102,88';
+        let green = png.rgb(cx + x, cy + y).join(",") === "29,102,88";
         if (
-          s.view === 'side' &&
-          s.animal === 'tucano' &&
+          s.view === "side" &&
+          s.animal === "tucano" &&
           x + 0.5 >= 0.78 * w &&
           y + 0.5 >= 0.355 * h
         )
           green = false;
         if (
-          s.view === 'side' &&
-          s.animal === 'tamandua' &&
+          s.view === "side" &&
+          s.animal === "tamandua" &&
           x + 0.5 < 0.109 * w &&
           y + 0.5 < 0.19 * h
         )
@@ -225,7 +225,7 @@ for (const [i, s] of cutMasterShapes.entries())
     assert.equal(
       components(originalMask, w, h),
       components(expected, w, h),
-      'nenhum componente eliminado ou dividido',
+      "nenhum componente eliminado ou dividido",
     );
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
@@ -242,8 +242,8 @@ for (const [i, s] of cutMasterShapes.entries())
           !originalMask[p + w];
         if (boundary && !expected[p])
           assert(
-            s.addedHoles.some((h) => h.type === 'open' && containsHole(h, x, y)),
-            'só cortadores abertos podem retirar contorno',
+            s.addedHoles.some((h) => h.type === "open" && containsHole(h, x, y)),
+            "só cortadores abertos podem retirar contorno",
           );
       }
     assert.equal(base, s.basePixelArea);
@@ -279,18 +279,18 @@ for (const [i, s] of cutMasterShapes.entries())
       assert.equal(unique, cutter.uniqueRemovedPixelArea);
       assert.equal(cutter.grossPixelArea - cutter.pixelArea, cutter.outsidePixelArea);
       assert(cutter.grossPixelArea >= actualArea);
-      if (cutter.type === 'open') {
+      if (cutter.type === "open") {
         openCount++;
-        assert(outerContact > 0, 'forma cruza fundo externo real');
+        assert(outerContact > 0, "forma cruza fundo externo real");
         assert.equal(
           removedConnected,
           actualArea,
-          'remoção aberta ligada ao exterior por4vizinhos',
+          "remoção aberta ligada ao exterior por4vizinhos",
         );
         assert(cutter.mouthWidthAt273px >= 8);
         assert(cutter.originalBoundaryPixelsRemoved > 0);
       } else {
-        assert.equal(cutter.type, 'internal');
+        assert.equal(cutter.type, "internal");
         assert.equal(cutter.grossPixelArea, actualArea);
         assert.equal(cutter.originalBoundaryPixelsRemoved, 0);
         assert(cutter.sourceClearance >= 4);
@@ -324,19 +324,19 @@ for (const [i, s] of cutMasterShapes.entries())
       );
     }
   });
-test('Mestre alterna15animais; Sábio mantém estilo com mais recortes e assimetria', () => {
+test("Mestre alterna15animais; Sábio mantém estilo com mais recortes e assimetria", () => {
   assert.equal(new Set(cutMasterShapes.slice(0, 15).map((s) => s.animal)).size, 15);
   for (let i = 0; i < 20; i++) {
     const s = cutMasterShapes[i];
     if (i > 0 && i !== 15) assert.notEqual(s.view, cutMasterShapes[i - 1].view);
     assert.equal(
       s.addedHoles.length,
-      i < 15 ? (['onca', 'arara'].includes(s.animal) ? 4 : 2) : s.view === 'front' ? 3 : 4,
+      i < 15 ? (["onca", "arara"].includes(s.animal) ? 4 : 2) : s.view === "front" ? 3 : 4,
     );
     if (i >= 15) assert(new Set(s.addedHoles.map((h) => h.pixelArea)).size >= 2);
   }
 });
-test('600 estados extremos finitos e certificados', () => {
+test("600 estados extremos finitos e certificados", () => {
   let seed = 9817;
   const rand = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 2 ** 32;
   let maxMs = 0,
@@ -344,7 +344,7 @@ test('600 estados extremos finitos e certificados', () => {
   for (let i = 0; i < 600; i++) {
     const s = cutMasterShapes[i % 20],
       state = {
-        family: ['Reta', 'Parábola', 'Seno', 'Cúbica', 'Cosseno', 'Dupla curva'][i % 6],
+        family: ["Reta", "Parábola", "Seno", "Cúbica", "Cosseno", "Dupla curva"][i % 6],
         angle: rand() * 360,
         centerX: rand() * 1600 - 400,
         centerY: rand() * 1260 - 400,
@@ -362,15 +362,15 @@ test('600 estados extremos finitos e certificados', () => {
   console.log(JSON.stringify({ randomCases: 600, maxMs, maxErrorPP }));
 });
 
-test('Campanha80 completa: primeiros60 intactos e todas soluções válidas', async () => {
-  const { cutLevels } = await import('../dist/cut-campaign.mjs');
-  const { curvedCut, shapePolygon } = await import('../dist/curves.mjs');
+test("Campanha80 completa: primeiros60 intactos e todas soluções válidas", async () => {
+  const { cutLevels } = await import("../dist/cut-campaign.mjs");
+  const { curvedCut, shapePolygon } = await import("../dist/curves.mjs");
   const campaign = cutLevels;
   assert.equal(
-    createHash('sha256')
+    createHash("sha256")
       .update(JSON.stringify(campaign.slice(0, 60)))
-      .digest('hex'),
-    '83705f3aefdce59cfad01b87eec7e40bd2bbd5f9722e13217516257749e5e22f',
+      .digest("hex"),
+    "83705f3aefdce59cfad01b87eec7e40bd2bbd5f9722e13217516257749e5e22f",
   );
   assert.deepEqual(campaign.slice(60), cutMasterLevels);
   assert.equal(campaign.length, 80);
@@ -383,22 +383,22 @@ test('Campanha80 completa: primeiros60 intactos e todas soluções válidas', as
   }
 });
 
-test('Variedade legível em cada fase, sem mudanças de famílias/metas herdadas', () => {
+test("Variedade legível em cada fase, sem mudanças de famílias/metas herdadas", () => {
   for (const s of cutMasterShapes) {
-    assert(s.id.includes('-v4-'));
-    assert(s.previousId.includes('-v3-'));
+    assert(s.id.includes("-v4-"));
+    assert(s.previousId.includes("-v3-"));
     assert(new Set(s.addedHoles.map((h) => h.form)).size >= 2);
     for (const h of s.addedHoles) {
-      assert(['ellipse', 'polygon'].includes(h.kind));
+      assert(["ellipse", "polygon"].includes(h.kind));
       assert(
         (h.minWidthSource * s.transform.scale * 273) / 800 >= 6,
-        'largura projetada mínima de6px',
+        "largura projetada mínima de6px",
       );
     }
   }
 });
 
-test('V3→V4 preserva famílias/metas/controles e fornece aliases somente de seleção', () => {
+test("V3→V4 preserva famílias/metas/controles e fornece aliases somente de seleção", () => {
   for (let i = 0; i < 20; i++) {
     const before = previousLevels[i],
       after = cutMasterLevels[i];
@@ -406,20 +406,20 @@ test('V3→V4 preserva famílias/metas/controles e fornece aliases somente de se
     assert.notEqual(after.id, before.id);
     assert.equal(after.origin.id, before.id);
     for (const key of [
-      'family',
-      'target',
-      'angle',
-      'amplitude',
-      'frequency',
-      'basicDirection',
-      'permissions',
-      'lockedAngle',
+      "family",
+      "target",
+      "angle",
+      "amplitude",
+      "frequency",
+      "basicDirection",
+      "permissions",
+      "lockedAngle",
     ])
       assert.deepEqual(after[key], before[key], key);
   }
 });
 
-test('Mistura de fases internas/abertas com maior frequência em Sábio', () => {
+test("Mistura de fases internas/abertas com maior frequência em Sábio", () => {
   assert.equal(cutMasterShapes.slice(0, 15).filter((s) => s.openCutCount > 0).length, 8);
   assert.equal(cutMasterShapes.slice(0, 15).filter((s) => s.openCutCount === 0).length, 7);
   assert(cutMasterShapes.slice(15).every((s) => s.openCutCount >= 1));
