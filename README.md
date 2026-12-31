@@ -12,7 +12,7 @@ Projeto de **Luigi Scofano de Araujo**. O Intuição transforma relações abstr
 
 ## Manutenção e qualidade do código
 
-O código-fonte servido diretamente pelo navegador está em `dist/`. A formatação padronizada não é uma nova versão das regras ou identidade visual. Use `npm ci --ignore-scripts`, `npm run check:code` e, antes de uma alteração exclusivamente interna, `npm run compare:code -- <commit-base>`. O site e o aplicativo continuam sem dependências npm em execução. Consulte [escopo, exceções e verificações](docs/qualidade/README.md#refatorações-que-preservam-o-comportamento).
+O código-fonte servido diretamente pelo navegador está em `dist/`. A formatação padronizada não é uma nova versão das regras ou identidade visual. Use `npm ci --ignore-scripts`, `npm run check:code` e, antes de uma alteração exclusivamente interna, `npm run compare:code -- <commit-base>`. O site e o aplicativo continuam sem dependências npm em execução. Para a divisão de responsabilidades dos controladores, consulte [modularização](docs/qualidade/MODULARIZACAO.md). Consulte [escopo, exceções e verificações](docs/qualidade/README.md#refatorações-que-preservam-o-comportamento).
 
 
 ## Manuais visuais para impressão

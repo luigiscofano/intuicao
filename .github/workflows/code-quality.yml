@@ -19,7 +19,7 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check:code
-      - run: node --test tests/code-equivalence.test.mjs
+      - run: node --test tests/code-equivalence.test.mjs tests/modularization.test.mjs
       - name: Comparar alterações exclusivamente internas com a base
         if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '[preservar-runtime]')
         env:

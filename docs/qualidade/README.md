@@ -97,3 +97,5 @@ O [plano de integração](../github/README.md) mantém as dependências de revis
 
 </details>
 
+
+- [Modularização dos controladores (segunda etapa)](MODULARIZACAO.md): limites, arquitetura e prova de equivalência.
