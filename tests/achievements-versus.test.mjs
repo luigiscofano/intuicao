@@ -1,25 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  VERSUS_MISSIONS,
-  evaluateVersusMissions,
-} from "../dist/achievements/versus-missions.mjs";
+import { VERSUS_MISSIONS, evaluateVersusMissions } from "../dist/achievements/versus-missions.mjs";
 
 const engines = Object.fromEntries(
   await Promise.all(
-    [
-      "enlace",
-      "vazante",
-      "mosaico",
-      "quinhao",
-      "estalo",
-      "dobra",
-      "acorde",
-      "lastro",
-    ].map(async (id) => [
-      id,
-      await import(`../dist/versus/games/${id}/engine.mjs`),
-    ]),
+    ["enlace", "vazante", "mosaico", "quinhao", "estalo", "dobra", "acorde", "lastro"].map(
+      async (id) => [id, await import(`../dist/versus/games/${id}/engine.mjs`)],
+    ),
   ),
 );
 
@@ -42,13 +29,10 @@ const mosaicoSeals = [
   [6, 0],
 ].map(([cell, orientation]) => ({ type: "place", cell, orientation }));
 
-const boatMoves = (pairs) =>
-  pairs.map(([from, to]) => ({ type: "move", from, to }));
-const folds = (pairs) =>
-  pairs.map(([cell, edge]) => ({ type: "fold", cell, edge }));
+const boatMoves = (pairs) => pairs.map(([from, to]) => ({ type: "move", from, to }));
+const folds = (pairs) => pairs.map(([cell, edge]) => ({ type: "fold", cell, edge }));
 const collections = (cells) => cells.map((cell) => ({ type: "collect", cell }));
-const advances = (pairs) =>
-  pairs.map(([piece, to]) => ({ type: "advance", piece, to }));
+const advances = (pairs) => pairs.map(([piece, to]) => ({ type: "advance", piece, to }));
 
 const witnesses = [
   {
@@ -216,8 +200,7 @@ const witnesses = [
 function replayWitness({ gameId, actions }) {
   const engine = engines[gameId];
   let before = engine.createState();
-  for (const move of actions.slice(0, -1))
-    before = engine.applyMove(before, move);
+  for (const move of actions.slice(0, -1)) before = engine.applyMove(before, move);
   const move = actions.at(-1);
   return {
     gameId,
@@ -234,10 +217,7 @@ test("cada um dos oito duelos tem duas missões identificadas e alcançáveis", 
   assert.equal(VERSUS_MISSIONS.length, 16);
   assert.equal(new Set(VERSUS_MISSIONS.map(({ id }) => id)).size, 16);
   for (const gameId of Object.keys(engines)) {
-    assert.equal(
-      VERSUS_MISSIONS.filter((mission) => mission.gameId === gameId).length,
-      2,
-    );
+    assert.equal(VERSUS_MISSIONS.filter((mission) => mission.gameId === gameId).length, 2);
   }
   assert.deepEqual(
     VERSUS_MISSIONS.map(({ id }) => id).sort(),
@@ -254,10 +234,7 @@ for (const witness of witnesses) {
     });
     const unlocked = evaluateVersusMissions(context);
     assert.ok(unlocked.includes(witness.id));
-    assert.deepEqual(
-      { before: context.before, after: context.after },
-      snapshot,
-    );
+    assert.deepEqual({ before: context.before, after: context.after }, snapshot);
   });
 }
 
@@ -285,26 +262,17 @@ test("as ações do computador não recebem missões do jogador humano", () => {
   const witness = witnesses.find(({ id }) => id === "acorde-tres-vozes");
   const context = replayWitness(witness);
   assert.equal(context.actor, 1);
-  assert.deepEqual(
-    evaluateVersusMissions({ ...context, config: { mode: "bot" } }),
-    [],
-  );
+  assert.deepEqual(evaluateVersusMissions({ ...context, config: { mode: "bot" } }), []);
   const human = replayWitness(witnesses[0]);
   assert.ok(
-    evaluateVersusMissions({ ...human, config: { mode: "bot" } }).includes(
-      witnesses[0].id,
-    ),
+    evaluateVersusMissions({ ...human, config: { mode: "bot" } }).includes(witnesses[0].id),
   );
 });
 
 test("confirmações humanas de treino e competitivo também podem cumprir a missão", () => {
   const context = replayWitness(witnesses[0]);
   for (const mode of ["training", "competitive"]) {
-    assert.ok(
-      evaluateVersusMissions({ ...context, config: { mode } }).includes(
-        witnesses[0].id,
-      ),
-    );
+    assert.ok(evaluateVersusMissions({ ...context, config: { mode } }).includes(witnesses[0].id));
   }
 });
 
@@ -325,9 +293,7 @@ test("contextos ausentes, fora de turno ou desconhecidos não geram conquistas",
 });
 
 test("iniciar a segunda rodada de LASTRO não equivale a ajustar o aparelho", () => {
-  const context = replayWitness(
-    witnesses.find(({ id }) => id === "lastro-ultimo-ajuste"),
-  );
+  const context = replayWitness(witnesses.find(({ id }) => id === "lastro-ultimo-ajuste"));
   assert.equal(context.after.phase, "between-rounds");
   const before = context.after;
   const move = { type: "next-round" };

@@ -52,3 +52,7 @@ Preserve a separação entre regra, animação e armazenamento. Não mova um mó
 A marca de flor indica as casas que floresceriam na prévia e acompanha o florescimento confirmado durante a animação. Com movimento reduzido, o tabuleiro e o placar passam diretamente ao resultado, sem atraso.
 
 A interface ativa usa dois toques no alvo para confirmar a prévia, sem botões Confirmar ou Cancelar. Escape ou tocar fora do tabuleiro cancela a prévia, e Desfazer apenas a limpa quando há um rascunho.
+
+### Limite de apresentação
+
+`board-view.mjs` deriva HTML e orientação a partir do estado existente. `ui.mjs` continua a controlar eventos, histórico, foco e armazenamento. Nenhuma regra ou chave de salvamento muda nesta extração. Consulte [a prova da refatoração](../../docs/qualidade/REFATORACAO-INTEGRAL.md).

@@ -99,3 +99,5 @@ O [plano de integração](../github/README.md) mantém as dependências de revis
 
 
 - [Modularização dos controladores (segunda etapa)](MODULARIZACAO.md): limites, arquitetura e prova de equivalência.
+
+- [Auditoria integral de código](REFATORACAO-INTEGRAL.md): inventário por arquivo e função, contratos preservados e protocolo de equivalência.

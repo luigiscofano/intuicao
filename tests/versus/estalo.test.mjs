@@ -31,17 +31,14 @@ test("ESTALO: as seis cadeias do exemplo dão os placares esperados", () => {
     assert.deepEqual(state.scores, scores[index]);
     for (let owner = 0; owner < 2; owner += 1) {
       assert.equal(
-        state.board.filter((pod) => pod?.owner === owner).length +
-          state.scores[owner],
+        state.board.filter((pod) => pod?.owner === owner).length + state.scores[owner],
         8,
       );
     }
   }
   assert.equal(state.result.winner, 1);
   assert.deepEqual(engine.getLegalMoves(state), []);
-  assert.throws(() =>
-    engine.applyMove(state, { type: "burst", cell: 13, turn: 0 }),
-  );
+  assert.throws(() => engine.applyMove(state, { type: "burst", cell: 13, turn: 0 }));
 });
 
 test("ESTALO: o circuito para na casca que acabou de abrir", () => {
@@ -60,15 +57,9 @@ test("ESTALO: apenas a origem gira e apenas em 90°", () => {
   const moved = engine.applyMove(state, { type: "burst", cell: 0, turn: -1 });
   assert.deepEqual(moved.lastChain, [0]);
   assert.equal(moved.board[1].direction, state.board[1].direction);
-  assert.throws(() =>
-    engine.applyMove(state, { type: "burst", cell: 0, turn: 2 }),
-  );
-  assert.throws(() =>
-    engine.applyMove(state, { type: "burst", cell: 2, turn: 0 }),
-  );
-  assert.throws(() =>
-    engine.applyMove(state, { type: "burst", cell: 16, turn: 0 }),
-  );
+  assert.throws(() => engine.applyMove(state, { type: "burst", cell: 0, turn: 2 }));
+  assert.throws(() => engine.applyMove(state, { type: "burst", cell: 2, turn: 0 }));
+  assert.throws(() => engine.applyMove(state, { type: "burst", cell: 16, turn: 0 }));
   assert.throws(() => engine.applyMove(state, { type: "pass" }));
 });
 
@@ -142,10 +133,7 @@ test("ESTALO: seleção e orientação produzem prévia numerada, sem aplicar po
   assert.match(html, /Jogador 1 \+4/);
   assert.match(html, /Jogador 2 \+2/);
   assert.deepEqual(state.scores, [0, 0]);
-  assert.equal(
-    view.interact(state, null, { type: "cell", cell: 2 }).move,
-    null,
-  );
+  assert.equal(view.interact(state, null, { type: "cell", cell: 2 }).move, null);
 });
 
 test("ESTALO: a dica mantém a origem selecionada ao comparar outro giro", () => {
@@ -160,12 +148,6 @@ test("ESTALO: a dica mantém a origem selecionada ao comparar outro giro", () =>
   });
   assert.deepEqual(alternative.move, { type: "burst", cell: 0, turn: -1 });
   assert.deepEqual(engine.traceMove(state, alternative.move), [0]);
-  assert.equal(
-    view.selectionForMove(state, { type: "burst", cell: 2, turn: 0 }),
-    null,
-  );
-  assert.equal(
-    view.selectionForMove(state, { type: "burst", cell: 0, turn: 2 }),
-    null,
-  );
+  assert.equal(view.selectionForMove(state, { type: "burst", cell: 2, turn: 0 }), null);
+  assert.equal(view.selectionForMove(state, { type: "burst", cell: 0, turn: 2 }), null);
 });

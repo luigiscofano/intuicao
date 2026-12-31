@@ -142,3 +142,5 @@ A entrada dos jogos usa cabeçalho compacto, título e missão únicos, pictogra
 ### Divisão de responsabilidades da interface
 
 Os controladores de Reflexos, Corte certo e coleção orquestram os eventos, enquanto os módulos `original-*-view.mjs`, `collection-*-view.mjs` e `collection-view-primitives.mjs` produzem os fragmentos HTML/SVG. Sintonia e Repasse delegam normalização e transições de sessão a `session-state.mjs`, preservando as exportações anteriores. Repasse também separa caixas, setas e nomes em `board-view.mjs`. Consulte [a arquitetura e os limites da modularização](../docs/qualidade/MODULARIZACAO.md).
+
+BROTO e CERCO também delegam a apresentação de tabuleiro/estado visível a `board-view.mjs`. Em BROTO a preparação da prévia se mantém imutável; em CERCO as casas, setas e rótulos são desenhados a partir do estado informado pelo controlador. [Auditoria integral](../docs/qualidade/REFATORACAO-INTEGRAL.md).

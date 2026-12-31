@@ -1,4 +1,5 @@
 """Verifica uma publicação pelo navegador em perfis descartáveis, sem conta."""
+
 import argparse
 import json
 import os
@@ -20,16 +21,19 @@ for games, start, board in [
     ("repasse", ".level-tile", "#r-board"),
     ("foz refugio renovo", ".logic-level", "#lg-board"),
     ("desvio", "#c-start-duel", "#c-board"),
-    ("broto", "#b-start", "#b-board"), ("cerco", "#ce-quick-local", "#ce-board"),
+    ("broto", "#b-start", "#b-board"),
+    ("cerco", "#ce-quick-local", "#ce-board"),
     ("mosaico quinhao estalo acorde", "#nv-start", "#nv-board"),
 ]:
     SCREENS.update({game: (start, board) for game in games.split()})
+
 
 def capture(page, path):
     page.mouse.move(0, 0)
     page.evaluate("document.fonts.ready")
     # Os atlas de Sintonia são fundos CSS grandes. document.images não os inclui.
-    page.evaluate(r"""async () => {
+    page.evaluate(
+        r"""async () => {
       const images = [...document.images].filter(i => i.currentSrc && i.getClientRects().length);
       const urls = new Set();
       for (const el of document.querySelectorAll('main *,header *,footer *')) {
@@ -47,10 +51,12 @@ def capture(page, path):
       await Promise.all(images.map(async img => {
         try { await img.decode(); } catch { throw Error("Falha ao decodificar " + img.src); }
       }));
-    }""")
+    }"""
+    )
     # Aguarde o enquadramento por rAF usado pelo próprio jogo. Registre a posição
     # natural e use a mesma âncora de rolagem nas duas origens para comparar pixels.
-    geometry = page.evaluate("""async (board) => {
+    geometry = page.evaluate(
+        """async (board) => {
       const anchor = board ? document.querySelector('.approved-game-section:not([hidden]) .approved-game-heading') : null;
       function rect() {
         const r = anchor?.getBoundingClientRect();
@@ -69,23 +75,34 @@ def capture(page, path):
       else scrollTo({top:0, behavior:'instant'});
       await frame(); await frame();
       return {natural, comparison:rect()};
-    }""", path.stem.endswith("-jogo"))
+    }""",
+        path.stem.endswith("-jogo"),
+    )
     path.with_suffix(".json").write_text(json.dumps(geometry))
     page.screenshot(path=path, animations="disabled")
+
 
 def new_context(browser, width, height, *, service_workers="block"):
     # Os cenários descartáveis verificam as ações e dados isolados, não a
     # instalação do PWA. Sem isso cada um solicita novamente todo o cache
     # estático em paralelo à navegação pública. A matriz principal e os
     # testes explícitos de instalação/offline mantêm o worker habilitado.
-    context = browser.new_context(viewport={"width": width, "height": height},
-                                  device_scale_factor=1, reduced_motion="reduce",
-                                  locale="pt-BR", timezone_id="America/Sao_Paulo",
-                                  has_touch=width < 500, is_mobile=width < 500,
-                                  service_workers=service_workers)
+    context = browser.new_context(
+        viewport={"width": width, "height": height},
+        device_scale_factor=1,
+        reduced_motion="reduce",
+        locale="pt-BR",
+        timezone_id="America/Sao_Paulo",
+        has_touch=width < 500,
+        is_mobile=width < 500,
+        service_workers=service_workers,
+    )
     # Semente e data controladas somente no perfil de teste.
-    context.add_init_script("let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);")
+    context.add_init_script(
+        "let seed=421; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);"
+    )
     return context
+
 
 @contextmanager
 def diagnosed_scenario(browser, base, width, height, name):
@@ -116,14 +133,17 @@ def diagnosed_scenario(browser, base, width, height, name):
             # A coleta não deve substituir a falha original se a página já encerrou.
             try:
                 body = page.locator("body")
-                state = body.evaluate("""() => ({
+                state = body.evaluate(
+                    """() => ({
                     documento: document.readyState,
                     titulo: document.title,
                     painel: document.querySelector('.approved-game-section:not([hidden])')?.id,
                     catalogoVisivel: !!document.querySelector('#main>.games:not([hidden])')?.getClientRects().length,
                     telaSelecao: [...document.querySelectorAll('.level-screen')].find(n => n.getClientRects().length)?.className,
                     regrasSelecao: document.querySelectorAll('.v5-rule-header').length
-                })""", timeout=1000)
+                })""",
+                    timeout=1000,
+                )
                 print(f"  Estado final: {json.dumps(state, ensure_ascii=False)}", flush=True)
             except BrowserError:
                 print("  Não foi possível consultar o estado da página.", flush=True)
@@ -133,38 +153,48 @@ def diagnosed_scenario(browser, base, width, height, name):
 def measure_first_play(browser, base, out):
     """Mede a rota pública sem inserir instrumentação no código entregue."""
     results = {}
-    for profile, width, height, cpu in [("desktop", 1280, 900, 1), ("celular-emulado", 390, 844, 4)]:
+    for profile, width, height, cpu in [
+        ("desktop", 1280, 900, 1),
+        ("celular-emulado", 390, 844, 4),
+    ]:
         samples = []
         for _ in range(3):
             with new_context(browser, width, height, service_workers="allow") as context:
                 # Amplia o buffer antes do primeiro carregamento para não truncar a amostra.
-                context.add_init_script("""(() => {
+                context.add_init_script(
+                    """(() => {
                     const capacity = 2000;
                     window.firstPlayResources = { capacity, saturated: false };
                     performance.setResourceTimingBufferSize(capacity);
                     performance.addEventListener('resourcetimingbufferfull', () => {
                         window.firstPlayResources.saturated = true;
                     });
-                })()""")
+                })()"""
+                )
                 page = context.new_page()
                 page.emulate_media(reduced_motion="no-preference")
                 cdp = context.new_cdp_session(page)
                 cdp.send("Emulation.setCPUThrottlingRate", {"rate": cpu})
                 page.goto(base, wait_until="domcontentloaded")
-                open_game = page.locator("#library-feature").get_by_role("link", name="Jogar Reflexos")
+                open_game = page.locator("#library-feature").get_by_role(
+                    "link", name="Jogar Reflexos"
+                )
                 open_game.wait_for()
                 nav, home_ms = page.evaluate("[performance.timeOrigin, performance.now()]")
+
                 def activate(locator):
                     if width < 500:
                         locator.tap()
                     else:
                         locator.click()
+
                 activate(open_game)
                 activate(page.get_by_role("button", name="Jogar fase 1", exact=True))
                 shoot = page.get_by_role("button", name="Disparar raios", exact=True)
                 shoot.wait_for()
                 # Observe do início do evento de entrada ao primeiro quadro com resposta visível.
-                playing = page.evaluate("""() => {
+                playing = page.evaluate(
+                    """() => {
                     const metrics = { board: performance.timeOrigin + performance.now(), input: null };
                     window.firstPlayProbe = metrics;
                     document.querySelector('#confirm').addEventListener('click', () => {
@@ -198,34 +228,57 @@ def measure_first_play(browser, base, out):
                     return { board_ms: metrics.board, resources: resources.length, counts, legacyOrbitaLoaded,
                              saturated: saturated || resources.length >= capacity,
                              zero_bytes: zeroBytes, visible_bytes: visibleBytes || null };
-                }""")
-                assert not playing["legacyOrbitaLoaded"], "O catálogo arquivado de ÓRBITA não pertence à abertura"
+                }"""
+                )
+                assert not playing[
+                    "legacyOrbitaLoaded"
+                ], "O catálogo arquivado de ÓRBITA não pertence à abertura"
                 activate(shoot)
                 page.wait_for_function("window.firstPlayProbe.input !== null")
                 given = page.evaluate("window.firstPlayProbe")
-                samples.append({
-                    "biblioteca_ms": round(home_ms, 1),
-                    "tabuleiro_ms": round(playing["board_ms"] - nav, 1),
-                    "primeira_acao_ms": round(given["firstAction"] - nav, 1),
-                    "resposta_ms": round(given["input"], 1),
-                    "recursos_ate_tabuleiro": None if playing["saturated"] else playing["resources"],
-                    "bytes_visiveis_ate_tabuleiro": None if playing["saturated"] else playing["visible_bytes"],
-                    "entradas_sem_bytes_informados": playing["zero_bytes"],
-                    "buffer_saturado": playing["saturated"],
-                    "entradas_registradas": playing["resources"],
-                    "entradas_por_iniciador": playing["counts"],
-                })
+                samples.append(
+                    {
+                        "biblioteca_ms": round(home_ms, 1),
+                        "tabuleiro_ms": round(playing["board_ms"] - nav, 1),
+                        "primeira_acao_ms": round(given["firstAction"] - nav, 1),
+                        "resposta_ms": round(given["input"], 1),
+                        "recursos_ate_tabuleiro": (
+                            None if playing["saturated"] else playing["resources"]
+                        ),
+                        "bytes_visiveis_ate_tabuleiro": (
+                            None if playing["saturated"] else playing["visible_bytes"]
+                        ),
+                        "entradas_sem_bytes_informados": playing["zero_bytes"],
+                        "buffer_saturado": playing["saturated"],
+                        "entradas_registradas": playing["resources"],
+                        "entradas_por_iniciador": playing["counts"],
+                    }
+                )
         summary = {}
-        for key in ("biblioteca_ms", "tabuleiro_ms", "primeira_acao_ms", "resposta_ms",
-                    "recursos_ate_tabuleiro", "bytes_visiveis_ate_tabuleiro", "entradas_sem_bytes_informados"):
+        for key in (
+            "biblioteca_ms",
+            "tabuleiro_ms",
+            "primeira_acao_ms",
+            "resposta_ms",
+            "recursos_ate_tabuleiro",
+            "bytes_visiveis_ate_tabuleiro",
+            "entradas_sem_bytes_informados",
+        ):
             values = [sample[key] for sample in samples]
             summary[key] = round(median(values), 1) if None not in values else None
-        summary["amostras_com_buffer_saturado"] = sum(sample["buffer_saturado"] for sample in samples)
+        summary["amostras_com_buffer_saturado"] = sum(
+            sample["buffer_saturado"] for sample in samples
+        )
         results[profile] = {
-            "viewport": [width, height], "cpu": cpu, "amostras": samples, "medianas": summary,
+            "viewport": [width, height],
+            "cpu": cpu,
+            "amostras": samples,
+            "medianas": summary,
         }
     out.mkdir(parents=True, exist_ok=True)
-    (out / "primeira-jogada.json").write_text(json.dumps({"origem": base, "perfis": results}, indent=2) + "\n")
+    (out / "primeira-jogada.json").write_text(
+        json.dumps({"origem": base, "perfis": results}, indent=2) + "\n"
+    )
     for profile, result in results.items():
         print(f"Primeira jogada · {profile} · n=3: {json.dumps(result['medianas'])}", flush=True)
 
@@ -237,7 +290,8 @@ def check_light_first_phase(page, base, width):
     for control in ("#selection-rules", "#selection-daily", "#selection-free"):
         assert entry.evaluate(
             "(el, selector) => !!(el.compareDocumentPosition(document.querySelector(selector)) & Node.DOCUMENT_POSITION_FOLLOWING)",
-            control)
+            control,
+        )
     if width < 500:
         entry.tap()
     else:
@@ -349,7 +403,8 @@ def check_cerco_quick_start(page, base, width):
     assert page.locator(".ce-team-0.ce-current .ce-turn-badge").inner_text() == "Sua vez"
     assert page.locator("#ce-turn").inner_text() == "Sua vez: Time Verde"
     # Registre o rótulo do bot mesmo se a busca terminar entre dois comandos.
-    page.evaluate("""() => {
+    page.evaluate(
+        """() => {
         const teams = document.querySelector('#ce-teams');
         window.cercoBotTurnSeen = false;
         new MutationObserver(records => {
@@ -364,7 +419,8 @@ def check_cerco_quick_start(page, base, width):
                 }
             }
         }).observe(teams, { childList: true });
-    }""")
+    }"""
+    )
     assert save()["matchId"] != original["matchId"]
     assert save()["state"]["turn"] == 0
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -413,7 +469,9 @@ def check_cerco_latest_barrier(page, base, width):
         assert page.locator("#ce-board .ce-latest-barrier").count() == 1
         assert page.locator("#ce-board .ce-barrier").count() == count
         assert "Barreira da última jogada" in mark.get_attribute("aria-label")
-        assert mark.evaluate("(cell) => getComputedStyle(cell, '::after').borderTopStyle") == "dashed"
+        assert (
+            mark.evaluate("(cell) => getComputedStyle(cell, '::after').borderTopStyle") == "dashed"
+        )
         assert mark.locator(".ce-barrier-mark").inner_text() == "×"
         previous = page.locator("#ce-board .ce-barrier:not(.ce-latest-barrier) .ce-barrier-mark")
         assert previous.all_inner_texts() == ["—"] * (count - 1)
@@ -473,8 +531,19 @@ def check_cerco_turn_until_result(page, base, width):
     # O toggle de <details> é entregue pelo navegador depois do gesto.
     page.locator("#ce-rules-sidebar").wait_for(state="hidden")
     assert page.locator("#ce-rules").get_attribute("aria-expanded") == "false"
-    moves = [(2, 7), (22, 23), (7, 12), (24, 19), (12, 11), (19, 18),
-             (4, 9), (20, 21), (11, 16), (18, 17), (9, 14)]
+    moves = [
+        (2, 7),
+        (22, 23),
+        (7, 12),
+        (24, 19),
+        (12, 11),
+        (19, 18),
+        (4, 9),
+        (20, 21),
+        (11, 16),
+        (18, 17),
+        (9, 14),
+    ]
     for i, (origin, destination) in enumerate(moves):
         team = "Verde" if i % 2 == 0 else "Amarelo"
         active = page.locator(f".ce-team-{i % 2}.ce-current")
@@ -528,14 +597,16 @@ def check_foz_ignored_action(page, base, width):
 
     # A direção inexistente não é mais uma opção de interface: o ciclo visita
     # somente os canais reais e volta ao vazio, sem alterar a foz fixa.
-    assert page.locator('#lg-tools button').count() == 0
-    data = page.evaluate("""async () => {
+    assert page.locator("#lg-tools button").count() == 0
+    data = page.evaluate(
+        """async () => {
       const {CAMPAIGN} = await import(new URL('logica/games/foz/campaign.mjs', document.baseURI));
       const {neighborsFor} = await import(new URL('logica/games/foz/engine.mjs', document.baseURI));
       const level = CAMPAIGN[0];
       const index = [...Array(level.width * level.height).keys()].find(i => i !== level.root && neighborsFor(level,i).length);
       return {index, neighbors:neighborsFor(level,index),width:level.width};
-    }""")
+    }"""
+    )
     cell = board.locator(f'[data-cell="{data["index"]}"]')
     original = cell.get_attribute("aria-label")
     for neighbor in data["neighbors"]:
@@ -556,7 +627,8 @@ def check_versus_turn_announcement(page, base, width):
     page.goto(urljoin(base, "?game=quinhao"))
     page.locator("#nv-start:visible").wait_for()
     # Gere um replay legal com o motor publicado, sem depender de dados de jogadores.
-    expected = page.evaluate("""async () => {
+    expected = page.evaluate(
+        """async () => {
         const url = (name) => new URL(name, document.baseURI);
         const {loadVersusGame} = await import(url('versus/metadata.mjs'));
         const {createSession, currentState, applySessionMove, serializeSession} =
@@ -579,17 +651,20 @@ def check_versus_turn_announcement(page, base, width):
           session = next;
         }
         throw new Error('Replay de Quinhão não chegou ao fim.');
-      }""")
+      }"""
+    )
     page.reload()
     page.locator('[data-shell-action="resume"]').click()
     turn = page.locator("#nv-turn-announcement")
     assert turn.get_attribute("aria-live") == "polite"
     assert turn.evaluate("(node) => getComputedStyle(node).display !== 'none'")
-    turn.evaluate("""(node) => {
+    turn.evaluate(
+        """(node) => {
         window.turnMutations = 0;
         new MutationObserver(() => window.turnMutations++)
           .observe(node, {childList: true, characterData: true, subtree: true});
-      }""")
+      }"""
+    )
     # No celular, o anel substitui a lista de cestos da versão de computador.
     selector = ".quinhao-basket" if width < 500 else ".quinhao-choice"
     action = f'{{"type":"basket","basket":{expected["basket"]}}}'
@@ -648,17 +723,18 @@ def check_foz_tab_stop(page, base):
 def check_rules_example_motion(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=cerco"))
+
     def open_selection_rules():
         if page.locator('script[src="v5-selection.mjs"]').count():
-            disclosure = page.locator('.level-screen:visible .v5-rule-header').first
+            disclosure = page.locator(".level-screen:visible .v5-rule-header").first
             disclosure.wait_for()
             if disclosure.get_attribute("aria-expanded") == "false":
                 disclosure.click()
             assert disclosure.get_attribute("aria-expanded") == "true"
-        page.locator('.rules-preview:visible').first.wait_for()
+        page.locator(".rules-preview:visible").first.wait_for()
 
     open_selection_rules()
-    example = page.locator('.rules-preview:visible').first
+    example = page.locator(".rules-preview:visible").first
     marker = example.locator(".rp-tap").first
     example.scroll_into_view_if_needed()
     page.wait_for_function(
@@ -704,19 +780,23 @@ def check_light_result_announcements(page, base, width):
     page.emulate_media(reduced_motion="no-preference")
     page.goto(urljoin(base, "?game=light"))
     page.locator("#light-first-phase").click()
-    page.locator("#feedback").evaluate("""(feedback) => {
+    page.locator("#feedback").evaluate(
+        """(feedback) => {
         window.resultAnnouncements = [];
         const observer = new MutationObserver((records) => {
             records.forEach(() => window.resultAnnouncements.push(feedback.textContent));
         });
         observer.observe(feedback, { childList: true });
-    }""")
+    }"""
+    )
     fire = page.get_by_role("button", name="Disparar raios", exact=True)
     if width < 500:
         fire.tap()
     else:
         fire.press("Enter")
-    page.wait_for_function("() => document.querySelector('#light-first-phase-guide').dataset.step === 'result'")
+    page.wait_for_function(
+        "() => document.querySelector('#light-first-phase-guide').dataset.step === 'result'"
+    )
     announcements = page.evaluate("() => window.resultAnnouncements")
     assert len(announcements) == 2, announcements
     assert announcements[0].startswith("Aguarde a luz")
@@ -740,12 +820,14 @@ def check_light_reduced_motion(page, base, width, *, system):
         activate(page.locator("[data-preferences-close]"))
 
     scene = page.locator("#scene")
-    scene.evaluate("""(scene) => {
+    scene.evaluate(
+        """(scene) => {
         window.lightBusyTransitions = [];
         new MutationObserver(records => window.lightBusyTransitions.push(
             ...records.map(record => record.oldValue)
         )).observe(scene, { attributes: true, attributeFilter: ['aria-busy'], attributeOldValue: true });
-    }""")
+    }"""
+    )
     activate(page.get_by_role("button", name="Disparar raios", exact=True))
     assert page.locator("#light-first-phase-guide").get_attribute("data-step") == "result"
     assert scene.get_attribute("aria-busy") == "false"
@@ -757,7 +839,8 @@ def check_light_reduced_motion(page, base, width, *, system):
 def check_light_shot_audio(page, base, width):
     page.emulate_media(reduced_motion="reduce")
     # Valida quando o app pede áudio, não sintetiza nem mede o volume do dispositivo.
-    page.add_init_script("""(() => {
+    page.add_init_script(
+        """(() => {
         window.shotAudioProbe = { contexts: 0, tones: 0 };
         const param = { setValueAtTime() {}, linearRampToValueAtTime() {},
                         exponentialRampToValueAtTime() {} };
@@ -771,7 +854,9 @@ def check_light_shot_audio(page, base, width):
             }
             createGain() { return { gain: param, connect() {}, disconnect() {} }; }
         };
-    })()""")
+    })()"""
+    )
+
     def activate(control, key="Enter"):
         if width < 500:
             control.tap()
@@ -779,7 +864,10 @@ def check_light_shot_audio(page, base, width):
             control.press(key)
 
     def probe(contexts, tones):
-        assert page.evaluate("() => window.shotAudioProbe") == {"contexts": contexts, "tones": tones}
+        assert page.evaluate("() => window.shotAudioProbe") == {
+            "contexts": contexts,
+            "tones": tones,
+        }
 
     page.goto(urljoin(base, "?game=light"))
     activate(page.locator("#light-first-phase"))
@@ -867,16 +955,23 @@ def check_elo_first_phase_guide(page, base, width):
     assert first.locator(".elo-token-player").is_visible()
     links = board.locator(".elo-edge-enter")
     assert links.count() == 2
-    assert links.first.evaluate("(line) => getComputedStyle(line).animationName") == "elo-link-enter"
+    assert (
+        links.first.evaluate("(line) => getComputedStyle(line).animationName") == "elo-link-enter"
+    )
     old_links = links.evaluate_all("(lines) => lines.map(line => line.dataset.eloLink)")
     page.emulate_media(reduced_motion="reduce")
     second.click()
     for link in old_links:
-        assert "elo-edge-enter" not in board.locator(f"[data-elo-link='{link}']").get_attribute("class")
+        assert "elo-edge-enter" not in board.locator(f"[data-elo-link='{link}']").get_attribute(
+            "class"
+        )
     assert board.locator(".elo-edge-enter").count() == 2
-    assert board.locator(".elo-edge-enter").first.evaluate(
-        "(line) => getComputedStyle(line).animationName"
-    ) == "none"
+    assert (
+        board.locator(".elo-edge-enter").first.evaluate(
+            "(line) => getComputedStyle(line).animationName"
+        )
+        == "none"
+    )
     assert "Confirmar resposta" in status.inner_text()
     page.locator("#c-confirm").click()
     assert "Correto!" in status.inner_text()
@@ -889,11 +984,16 @@ def check_elo_dense_board(page, base, path, width):
     assert board.is_visible()
     labels = board.locator(".is-region-label")
     assert labels.count() > 4
-    assert board.locator(".elo-forbidden, .elo-exclusive, .elo-passage, .elo-board-label").count() > 0
+    assert (
+        board.locator(".elo-forbidden, .elo-exclusive, .elo-passage, .elo-board-label").count() > 0
+    )
     assert labels.first.evaluate("(label) => getComputedStyle(label).visibility") == "visible"
-    assert board.locator(".elo-region-top").first.evaluate(
-        "(cell) => getComputedStyle(cell).borderTopWidth"
-    ) == "2px"
+    assert (
+        board.locator(".elo-region-top").first.evaluate(
+            "(cell) => getComputedStyle(cell).borderTopWidth"
+        )
+        == "2px"
+    )
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     capture(page, path / f"elo-denso-{width}.png")
 
@@ -933,6 +1033,7 @@ def check_light_resume(page, base, width):
     page.locator(".level-tile:visible").first.wait_for()
     assert "fase=" not in page.url
 
+
 def check_light_daily(page, base, width):
     page.goto(base)
     entry = page.get_by_role("link", name="Desafio de hoje")
@@ -946,7 +1047,9 @@ def check_light_daily(page, base, width):
         page.keyboard.press("Enter")
     page.wait_for_url(lambda url: url == direct)
     marker = page.locator("#stage-label")
-    page.wait_for_function("document.querySelector('#stage-label').textContent.includes('Desafio diário')")
+    page.wait_for_function(
+        "document.querySelector('#stage-label').textContent.includes('Desafio diário')"
+    )
     assert "Desafio diário" in marker.text_content()
     board = page.locator("#scene")
     mirror = board.get_by_role("button", name="Espelho", exact=False).first
@@ -990,15 +1093,19 @@ def check_light_share(page, base, width):
             page.keyboard.press("Enter")
 
     # Controle o resultado da API de clipboard sem depender de permissões do runner.
-    page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+    page.evaluate(
+        """() => Object.defineProperty(navigator, 'clipboard', {
       configurable: true, value: {writeText: async value => { window.copiedPhase = value; }}
-    })""")
+    })"""
+    )
     activate()
     page.get_by_text("Link da fase copiado.", exact=True).wait_for()
     assert page.evaluate("window.copiedPhase") == direct
-    page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+    page.evaluate(
+        """() => Object.defineProperty(navigator, 'clipboard', {
       configurable: true, value: {writeText: async () => { throw Error('bloqueado'); }}
-    })""")
+    })"""
+    )
     activate()
     page.get_by_label("Endereço da fase").wait_for()
     assert page.get_by_label("Endereço da fase").input_value() == direct
@@ -1008,7 +1115,12 @@ def check_light_share(page, base, width):
         other = recipient.new_page()
         other.goto(direct)
         other.locator("#scene").get_by_role("button", name="Espelho", exact=False).first.wait_for()
-        assert other.locator("#scene").get_by_role("button", name="Espelho", exact=False).first.get_attribute("aria-label") == original
+        assert (
+            other.locator("#scene")
+            .get_by_role("button", name="Espelho", exact=False)
+            .first.get_attribute("aria-label")
+            == original
+        )
         assert "Desafio diário" in other.locator("#stage-label").text_content()
     finally:
         recipient.close()
@@ -1018,15 +1130,20 @@ def check_light_share(page, base, width):
 
 def check_catalog_cards(page, base, width, output):
     page.goto(base)
-    ids = ", ".join(f"#main > .games > button:is({selector})" for selector in (
-        "[data-game],[data-collection],[data-logic],[data-versus]",
-        "[data-sintonia],[data-repasse],[data-orbita],[data-broto],[data-cerco]",
-    ))
+    ids = ", ".join(
+        f"#main > .games > button:is({selector})"
+        for selector in (
+            "[data-game],[data-collection],[data-logic],[data-versus]",
+            "[data-sintonia],[data-repasse],[data-orbita],[data-broto],[data-cerco]",
+        )
+    )
     cards = page.locator(ids)
     assert cards.count() == len(SCREENS)
     assert cards.locator(".game-nav-icon").count() == len(SCREENS)
     assert cards.locator("img, .game-card-mode, button, a").count() == 0
-    assert not page.evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/assets/tabuleiros/'))")
+    assert not page.evaluate(
+        "performance.getEntriesByType('resource').some(entry => entry.name.includes('/assets/tabuleiros/'))"
+    )
     rules = page.locator('#main > .games > [data-info-game="light"]')
     star = page.get_by_role("button", name="Favorito: Reflexos", exact=True)
     card = page.locator('[data-game="light"]')
@@ -1058,16 +1175,15 @@ def check_catalog_cards(page, base, width, output):
         page.keyboard.press("Escape")
         assert rules.evaluate("(button) => button === document.activeElement")
     page.get_by_role("button", name="Minha mesa").click()
-    assert page.locator('#library-visible-count').inner_text() == '1 jogo'
+    assert page.locator("#library-visible-count").inner_text() == "1 jogo"
     star.click()
-    assert page.locator('#library-visible-count').inner_text() == '0 jogos'
+    assert page.locator("#library-visible-count").inner_text() == "0 jogos"
     assert page.locator("#favorites-edit").evaluate("(button) => button === document.activeElement")
     page.locator("[data-app-tab=jogos]").click()
     if width < 500:
         card.tap()
         page.locator(".level-tile:visible").first.wait_for()
         page.locator('#selection-title [data-info-game="light"]').wait_for()
-
 
 
 def check_library_desk(page, base, width):
@@ -1081,7 +1197,9 @@ def check_library_desk(page, base, width):
         desk.focus()
         desk.press("Enter")
     favorites.click()
-    page.locator("#favorites-dialog label").filter(has_text="Reflexos").get_by_role("checkbox").check()
+    page.locator("#favorites-dialog label").filter(has_text="Reflexos").get_by_role(
+        "checkbox"
+    ).check()
     page.get_by_role("button", name="Concluir").click()
     assert page.locator("#library-visible-count").inner_text() == "1 jogo"
     page.locator('[data-game="light"]').click()
@@ -1102,17 +1220,19 @@ def check_library_desk(page, base, width):
     page.locator("#category-back").click()
     page.wait_for_function("(y) => Math.abs(scrollY - y) < 3", arg=before)
     assert page.locator("[data-app-tab=jogos]").get_attribute("aria-current") == "page"
-    assert page.locator('.game-section-title:visible').count() == 3
+    assert page.locator(".game-section-title:visible").count() == 3
 
 
 def wait_for_full_catalog(page):
     # Após um redirecionamento estático, a grade pode aparecer antes de
     # decoração e roteamento. Aguarde o estado final, não apenas o container.
-    page.wait_for_function("""()=>document.body.dataset.mainPage==='jogos'
+    page.wait_for_function(
+        """()=>document.body.dataset.mainPage==='jogos'
       && document.querySelector('[data-app-tab=jogos][aria-current=page]')
       && !new URL(location.href).searchParams.has('category')
       && [...document.querySelectorAll('.games .has-game-nav-icon')]
-         .filter(card=>card.getClientRects().length).length===15""")
+         .filter(card=>card.getClientRects().length).length===15"""
+    )
     assert page.locator(".games .has-game-nav-icon:visible").count() == 15
     assert "category=" not in page.url
 
@@ -1123,8 +1243,10 @@ def check_cached_public_session(page, base, out):
     # O mesmo contexto já abriu a biblioteca e os quinze jogos; não iniciamos
     # outro worker que teria de baixar novamente centenas de arquivos.
     page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=120000)
-    page.wait_for_function("document.querySelector('#app-offline-status')?.textContent.includes('preparados')",
-                           timeout=120000)
+    page.wait_for_function(
+        "document.querySelector('#app-offline-status')?.textContent.includes('preparados')",
+        timeout=120000,
+    )
     page.context.set_offline(True)
     try:
         page.reload(wait_until="domcontentloaded")
@@ -1145,31 +1267,51 @@ def check_site(browser, base, out, label):
     for width, height in [(1280, 900), (390, 844)]:
         path = out / label / str(width)
         path.mkdir(parents=True, exist_ok=True)
-        with new_context(browser, width, height, service_workers="allow" if label == "pages" else "block") as context:
+        with new_context(
+            browser, width, height, service_workers="allow" if label == "pages" else "block"
+        ) as context:
             page = context.new_page()
             page.set_default_timeout(12000)
             page.clock.set_fixed_time("2026-11-16T12:00:00Z")
             page.on("pageerror", lambda exc: errors.append(str(exc)))
+
             def response(r):
                 if urlsplit(r.url).netloc == origin and r.status >= 400:
                     errors.append(f"{r.status} {r.url}")
+
             page.on("response", response)
-            page.on("requestfailed", lambda req: errors.append(f"{req.failure} {req.url}")
-                    if req.failure != "net::ERR_ABORTED" else None)
+            page.on(
+                "requestfailed",
+                lambda req: (
+                    errors.append(f"{req.failure} {req.url}")
+                    if req.failure != "net::ERR_ABORTED"
+                    else None
+                ),
+            )
             if label == "pages":
                 # Uma instalação antiga pode ter preferências clássicas persistidas.
-                context.add_init_script("""for (const game of ['pacto','sintonia','repasse'])
+                context.add_init_script(
+                    """for (const game of ['pacto','sintonia','repasse'])
                     localStorage.setItem('intuicao.visual.'+game+'.v1', 'classic');
-                    localStorage.setItem('intuicao:refugio:skin:v1', 'normal');""")
+                    localStorage.setItem('intuicao:refugio:skin:v1', 'normal');"""
+                )
                 # Na cópia de teste, desligue a origem antiga. No site real, observe
                 # as requisições sem interceptar: interceptação desativa o cache HTTP.
                 if urlsplit(base).hostname == "127.0.0.1":
                     context.route("**/*.chatgpt.site/**", lambda route: route.abort())
-                page.on("request", lambda req: errors.append(f"Dependência do Sites: {req.url}")
-                        if (urlsplit(req.url).hostname or "").endswith(".chatgpt.site") else None)
+                page.on(
+                    "request",
+                    lambda req: (
+                        errors.append(f"Dependência do Sites: {req.url}")
+                        if (urlsplit(req.url).hostname or "").endswith(".chatgpt.site")
+                        else None
+                    ),
+                )
             page.goto(base)
             page.locator("#preferences-open").wait_for()
-            ids = page.evaluate("""async () => (await import(new URL('game-catalog.mjs', document.baseURI))).ACTIVE_GAME_IDS""")
+            ids = page.evaluate(
+                """async () => (await import(new URL('game-catalog.mjs', document.baseURI))).ACTIVE_GAME_IDS"""
+            )
             if label == "pages":
                 assert set(ids) == set(SCREENS), f"Atualize a matriz de jogos: {ids}"
             else:
@@ -1196,21 +1338,37 @@ def check_site(browser, base, out, label):
                 button = page.locator(start + ":visible").first
                 button.wait_for()
                 if label == "pages":
-                    assert page.locator(".game-appearance-control, .refugio-skin-picker").count() == 0
+                    assert (
+                        page.locator(".game-appearance-control, .refugio-skin-picker").count() == 0
+                    )
                 capture(page, path / f"{game}-selecao.png")
                 button.click()
                 page.locator(board).wait_for()
                 if label == "pages":
                     # A aparência atual é única; opções históricas não podem reaparecer.
-                    assert page.locator('.game-appearance-control, .refugio-skin-picker').count() == 0
+                    assert (
+                        page.locator(".game-appearance-control, .refugio-skin-picker").count() == 0
+                    )
                     assert page.get_by_role("combobox", name="Visual do jogo").count() == 0
                     if game in {"pacto", "sintonia", "repasse"}:
                         selector = "#collection" if game == "pacto" else "#" + game
-                        assert page.locator(selector).get_attribute("data-game-appearance") == "updated"
-                        assert page.evaluate("(game) => localStorage.getItem('intuicao.visual.'+game+'.v1')", game) == "classic"
+                        assert (
+                            page.locator(selector).get_attribute("data-game-appearance")
+                            == "updated"
+                        )
+                        assert (
+                            page.evaluate(
+                                "(game) => localStorage.getItem('intuicao.visual.'+game+'.v1')",
+                                game,
+                            )
+                            == "classic"
+                        )
                     if game == "refugio":
                         assert page.locator(".refugio-leaf-marker:visible").count() > 0
-                        assert page.evaluate("localStorage.getItem('intuicao:refugio:skin:v1')") == "normal"
+                        assert (
+                            page.evaluate("localStorage.getItem('intuicao:refugio:skin:v1')")
+                            == "normal"
+                        )
                 table_objective = page.locator(".table-shell-objective:visible")
                 if label == "pages":
                     table_objective.wait_for()
@@ -1219,7 +1377,8 @@ def check_site(browser, base, out, label):
                         # Em janela baixa, o painel não disputa largura com o tabuleiro.
                         page.set_viewport_size({"width": 390, "height": 480})
                         try:
-                            page.wait_for_function("""() => {
+                            page.wait_for_function(
+                                """() => {
                               const active = [...document.querySelectorAll(".table-shell-objective")]
                                 .find(node => node.getClientRects().length);
                               const table = active?.parentElement;
@@ -1229,20 +1388,34 @@ def check_site(browser, base, out, label):
                               const board = surface.getBoundingClientRect();
                               const panel = actions.getBoundingClientRect();
                               return board.width >= 300 && panel.top >= board.bottom && panel.width >= 300;
-                            }""")
+                            }"""
+                            )
                         finally:
                             page.set_viewport_size({"width": width, "height": height})
                 if game == "light":
                     # O título editorial segue o sistema compartilhado, fora do tabuleiro.
-                    title = page.locator(".approved-game-heading .approved-game-title:visible").first
+                    title = page.locator(
+                        ".approved-game-heading .approved-game-title:visible"
+                    ).first
                     title.wait_for()
                     if page.locator('link[href="v11-play-header.css"]').count():
                         # Cabeçalho claro aprovado: título verde sobre papel creme.
-                        assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(40, 75, 54)"
-                        assert title.evaluate("(el) => getComputedStyle(el.closest('.approved-game-heading')).backgroundColor") == "rgb(255, 253, 245)"
+                        assert (
+                            title.evaluate("(el) => getComputedStyle(el).color")
+                            == "rgb(40, 75, 54)"
+                        )
+                        assert (
+                            title.evaluate(
+                                "(el) => getComputedStyle(el.closest('.approved-game-heading')).backgroundColor"
+                            )
+                            == "rgb(255, 253, 245)"
+                        )
                     else:
                         # Revisões anteriores mantêm o contrato de título branco.
-                        assert title.evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 253, 245)"
+                        assert (
+                            title.evaluate("(el) => getComputedStyle(el).color")
+                            == "rgb(255, 253, 245)"
+                        )
                 if game == "desvio":
                     selected = page.locator("#c-board .grid-cell.legal").first
                     selected.click()
@@ -1252,13 +1425,22 @@ def check_site(browser, base, out, label):
                     lane = page.locator("#c-board .desvio-legal-row, #c-board .desvio-legal-col")
                     assert lane.count() > 0
                     assert lane.count() == page.locator("#c-board .grid-cell.legal").count()
-                    assert lane.first.evaluate("(tile) => getComputedStyle(tile).backgroundImage").startswith("linear-gradient")
+                    assert lane.first.evaluate(
+                        "(tile) => getComputedStyle(tile).backgroundImage"
+                    ).startswith("linear-gradient")
                 if game == "foz":
                     channel = page.locator(".foz-water-channel path").last
                     assert channel.get_attribute("stroke-width") == "8"
                 if game == "refugio":
-                    assert page.locator(".refugio-board pattern").first.get_attribute("width") == "10"
-                    assert page.locator(".refugio-board pattern path").first.get_attribute("stroke-opacity") == ".64"
+                    assert (
+                        page.locator(".refugio-board pattern").first.get_attribute("width") == "10"
+                    )
+                    assert (
+                        page.locator(".refugio-board pattern path").first.get_attribute(
+                            "stroke-opacity"
+                        )
+                        == ".64"
+                    )
                 if game == "renovo":
                     first_frame = page.locator("#lg-board g[data-cell] > rect").first
                     assert first_frame.get_attribute("stroke") == "#c6d1c5"
@@ -1291,15 +1473,21 @@ def check_site(browser, base, out, label):
                     check_light_result_announcements(announcement.new_page(), base, width)
                 with new_context(browser, width, height) as audio:
                     check_light_shot_audio(audio.new_page(), base, width)
-                with diagnosed_scenario(browser, base, width, height, "Cerco, exemplo e movimento reduzido") as motion:
+                with diagnosed_scenario(
+                    browser, base, width, height, "Cerco, exemplo e movimento reduzido"
+                ) as motion:
                     check_rules_example_motion(motion, base, width)
                 for system in (False, True):
                     name = "Reflexos, movimento reduzido " + ("do sistema" if system else "do site")
                     with diagnosed_scenario(browser, base, width, height, name) as scenario:
                         check_light_reduced_motion(scenario, base, width, system=system)
-                with diagnosed_scenario(browser, base, width, height, "Foz, ação ignorada") as scenario:
+                with diagnosed_scenario(
+                    browser, base, width, height, "Foz, ação ignorada"
+                ) as scenario:
                     check_foz_ignored_action(scenario, base, width)
-                with diagnosed_scenario(browser, base, width, height, "Quinhão, anúncio de turno") as scenario:
+                with diagnosed_scenario(
+                    browser, base, width, height, "Quinhão, anúncio de turno"
+                ) as scenario:
                     check_versus_turn_announcement(scenario, base, width)
                 if width >= 500:
                     with new_context(browser, width, height) as foz:
@@ -1320,7 +1508,12 @@ def check_site(browser, base, out, label):
                 page.goto(urljoin(base, "?screen=achievements"))
                 page.wait_for_url(base)
                 page.locator("#library-feature").wait_for()
-                assert page.locator("#achievements-open, #achievements-dialog, #achievements, .mission-notice").count() == 0
+                assert (
+                    page.locator(
+                        "#achievements-open, #achievements-dialog, #achievements, .mission-notice"
+                    ).count()
+                    == 0
+                )
                 settings = page.get_by_role("button", name="Configurações")
                 assert settings.is_visible()
                 if width < 500:
@@ -1341,13 +1534,27 @@ def check_site(browser, base, out, label):
                         page.goto(urljoin(base, alias))
                         page.locator("#main>.games:visible").wait_for()
                         wait_for_full_catalog(page)
-                        assert page.locator(f'[data-collection="{retired}"], [data-logic="{retired}"]').count() == 0
-                        assert page.locator("#collection, #logic-games").filter(visible=True).count() == 0
+                        assert (
+                            page.locator(
+                                f'[data-collection="{retired}"], [data-logic="{retired}"]'
+                            ).count()
+                            == 0
+                        )
+                        assert (
+                            page.locator("#collection, #logic-games").filter(visible=True).count()
+                            == 0
+                        )
             if label == "pages" and width == 1280:
-                for alias, category in [("trama","versus"), ("vertice","versus"),
-                                        ("orbita","logica"), ("divisa","logica"),
-                                        ("enlace","versus"), ("lastro","versus"),
-                                        ("dobra","versus"), ("vazante","versus")]:
+                for alias, category in [
+                    ("trama", "versus"),
+                    ("vertice", "versus"),
+                    ("orbita", "logica"),
+                    ("divisa", "logica"),
+                    ("enlace", "versus"),
+                    ("lastro", "versus"),
+                    ("dobra", "versus"),
+                    ("vazante", "versus"),
+                ]:
                     page.goto(urljoin(base, alias + "/"))
                     page.locator("#main>.games:visible").wait_for()
                     wait_for_full_catalog(page)
@@ -1364,12 +1571,16 @@ def check_site(browser, base, out, label):
     if errors:
         raise AssertionError("\n".join(sorted(set(errors))))
 
+
 def backup_panel(page):
     page.locator("#preferences-open").click()
     page.locator(".progress-backup > summary").click()
 
+
 def check_backup(browser, source, target):
-    with TemporaryDirectory() as tmp, new_context(browser, 1280, 900) as before, new_context(browser, 1280, 900) as after:
+    with TemporaryDirectory() as tmp, new_context(browser, 1280, 900) as before, new_context(
+        browser, 1280, 900
+    ) as after:
         old = before.new_page()
         new = after.new_page()
         old.goto(urljoin(source, "?game=broto"))
@@ -1378,7 +1589,8 @@ def check_backup(browser, source, target):
         cell = chosen.get_attribute("data-b-cell")
         chosen.click()
         old.locator(f'[data-b-cell="{cell}"]').click()
-        old.evaluate("""async () => {
+        old.evaluate(
+            """async () => {
           const { lightLevels } = await import(new URL('light-levels.mjs',document.baseURI));
           const { ACTION_MISSION_IDS } = await import(new URL('achievements/catalog.mjs',document.baseURI));
           const id = lightLevels[0].id;
@@ -1386,7 +1598,8 @@ def check_backup(browser, source, target):
           localStorage.setItem('intuicao.campaign.light.progress.v1',JSON.stringify({version:1,completedIds:[id],lastLevelId:id}));
           localStorage.setItem('intuicao.missions.v1',JSON.stringify({version:1,unlocked:{[[...ACTION_MISSION_IDS][0]]:{unlockedAt:'2026-11-16T12:00:00Z'}}}));
           localStorage.setItem('intuicao.advanced-hidden','true');
-        }""")
+        }"""
+        )
         backup_panel(old)
         file = Path(tmp) / "controlado.json"
         with old.expect_download() as download:
@@ -1419,14 +1632,21 @@ def check_backup(browser, source, target):
         new.goto(urljoin(target, "?game=broto"))
         new.locator("#b-resume").click()
         new.locator("#b-board").wait_for()
-        assert new.evaluate("""async () => {
+        assert new.evaluate(
+            """async () => {
           const {readMissionLedger}=await import(new URL('achievements/mission-store.mjs', document.baseURI));
           return Object.keys(readMissionLedger().unlocked).length > 0;
-        }""")
-        print(f"Backup: {len(records)} registros conferidos após recarga; campanha, missão e duelo reconhecidos.", flush=True)
+        }"""
+        )
+        print(
+            f"Backup: {len(records)} registros conferidos após recarga; campanha, missão e duelo reconhecidos.",
+            flush=True,
+        )
+
 
 def compare(out):
     from PIL import Image, ImageChops
+
     metrics = {}
     for ref in sorted((out / "referencia").rglob("*.png")):
         name = ref.relative_to(out / "referencia")
@@ -1434,11 +1654,17 @@ def compare(out):
             diff = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
             mask = diff.convert("L", matrix=(0.299, 0.587, 0.114, 0))
             histogram = mask.histogram()
-            metrics[str(name)] = {"total": a.width*a.height, "acima_de_8": sum(histogram[9:]),
-                                  "caixa": diff.getbbox()}
+            metrics[str(name)] = {
+                "total": a.width * a.height,
+                "acima_de_8": sum(histogram[9:]),
+                "caixa": diff.getbbox(),
+            }
     (out / "diferencas.json").write_text(json.dumps(metrics, indent=2))
     for name, result in sorted(metrics.items(), key=lambda item: -item[1]["acima_de_8"]):
-        print(f'Imagem {name}: {result["acima_de_8"]}/{result["total"]} pixels com diferença de luminância > 8; caixa {result["caixa"]}')
+        print(
+            f'Imagem {name}: {result["acima_de_8"]}/{result["total"]} pixels com diferença de luminância > 8; caixa {result["caixa"]}'
+        )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1447,7 +1673,9 @@ if __name__ == "__main__":
     parser.add_argument("--reference")
     args = parser.parse_args()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get("CHROME_BIN", "/usr/bin/google-chrome"))
+        browser = pw.chromium.launch(
+            executable_path=os.environ.get("CHROME_BIN", "/usr/bin/google-chrome")
+        )
         if args.reference:
             check_site(browser, args.reference, args.evidencias, "referencia")
         measure_first_play(browser, args.site, args.evidencias)

@@ -1,19 +1,19 @@
 // Testes e verificações de componentes compartilhados do Intuição.
-import assert from 'node:assert/strict';
+import assert from "node:assert/strict";
 import {
   selectionSelector,
   selectionScrollTop,
   easeNavigation,
   initGameNavScroll,
-} from '../dist/game-nav-scroll.mjs';
+} from "../dist/game-nav-scroll.mjs";
 
-for (const game of ['light', 'cut'])
-  assert.equal(selectionSelector({ dataset: { game } }), '#selection');
-for (const collection of ['elo', 'prumo', 'pacto', 'desvio'])
-  assert.equal(selectionSelector({ dataset: { collection } }), '#collection > .level-screen');
-assert.equal(selectionSelector({ dataset: { infoGame: 'elo' } }), null);
-assert.equal(selectionSelector({ dataset: { game: 'light', infoGame: 'light' } }), null);
-assert.equal(selectionSelector({ dataset: { game: 'unknown' } }), null);
+for (const game of ["light", "cut"])
+  assert.equal(selectionSelector({ dataset: { game } }), "#selection");
+for (const collection of ["elo", "prumo", "pacto", "desvio"])
+  assert.equal(selectionSelector({ dataset: { collection } }), "#collection > .level-screen");
+assert.equal(selectionSelector({ dataset: { infoGame: "elo" } }), null);
+assert.equal(selectionSelector({ dataset: { game: "light", infoGame: "light" } }), null);
+assert.equal(selectionSelector({ dataset: { game: "unknown" } }), null);
 assert.equal(selectionScrollTop(500, 100, 2000), 588);
 assert.equal(selectionScrollTop(-500, 100, 2000), 0);
 assert.equal(selectionScrollTop(2000, 100, 1800), 1800);
@@ -35,8 +35,8 @@ function fixture({ reduce = false } = {}) {
   let next = 0,
     now = 0,
     hidden = false,
-    pressed = 'true';
-  const button = { dataset: { game: 'light' }, getAttribute: () => pressed };
+    pressed = "true";
+  const button = { dataset: { game: "light" }, getAttribute: () => pressed };
   const nav = { contains: (b) => b === button };
   const target = {
     closest: () => (hidden ? {} : null),
@@ -45,7 +45,7 @@ function fixture({ reduce = false } = {}) {
   };
   const doc = {
     scrollingElement: { scrollHeight: 3000 },
-    querySelector: (s) => (s === '#main > .games' ? nav : target),
+    querySelector: (s) => (s === "#main > .games" ? nav : target),
     addEventListener: (t, f) => listeners.set(t, f),
     removeEventListener: (t) => listeners.delete(t),
   };
@@ -78,7 +78,7 @@ function fixture({ reduce = false } = {}) {
     frames.clear();
     for (const f of current) f(now);
   };
-  const click = (b = button) => listeners.get('click')({ target: { closest: () => b }, button: 0 });
+  const click = (b = button) => listeners.get("click")({ target: { closest: () => b }, button: 0 });
   const finish = () => {
     flush();
     for (let i = 0; i < 100 && frames.size; i++) tick();
@@ -112,7 +112,7 @@ function fixture({ reduce = false } = {}) {
   f.finish();
   assert.equal(f.win.scrollY, 888);
   assert.ok(f.moves.length > 10);
-  assert.ok(f.moves.every((m) => m.behavior === 'instant')); // Custom easing, independent of CSS scroll behavior.
+  assert.ok(f.moves.every((m) => m.behavior === "instant")); // Custom easing, independent of CSS scroll behavior.
   f.cleanup();
   assert.equal(f.listeners.size, 0);
 }
@@ -123,7 +123,7 @@ function fixture({ reduce = false } = {}) {
   assert.equal(f.win.scrollY, 888);
   assert.equal(f.moves.length, 1);
 }
-for (const type of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown']) {
+for (const type of ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"]) {
   const f = fixture();
   f.click();
   f.flush();
@@ -140,7 +140,7 @@ for (const type of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'
 {
   const f = fixture();
   f.click();
-  f.listeners.get('wheel')({});
+  f.listeners.get("wheel")({});
   f.win.scrollY = 160;
   f.finish();
   assert.equal(f.win.scrollY, 160);
@@ -153,7 +153,7 @@ for (const type of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'
   assert.equal(f.win.scrollY, 888);
   assert.equal(f.moves.filter((m) => m.top === 888).length, 1); // Only latest click completes.
 }
-for (const change of [(f) => f.setHidden(true), (f) => f.setPressed('false')]) {
+for (const change of [(f) => f.setHidden(true), (f) => f.setPressed("false")]) {
   const f = fixture();
   f.click();
   change(f);
@@ -173,4 +173,4 @@ for (const change of [(f) => f.setHidden(true), (f) => f.setPressed('false')]) {
   f.finish();
   assert.equal(f.moves.length, 0);
 }
-console.log('game-nav-scroll: all tests passed');
+console.log("game-nav-scroll: all tests passed");

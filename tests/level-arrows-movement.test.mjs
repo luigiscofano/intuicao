@@ -7,7 +7,13 @@ import { CAMPAIGN as repasse } from "../dist/repasse/campaign.mjs";
 import { CAMPAIGN as orbita } from "../dist/orbita/campaign.mjs";
 import { MISSION_STORAGE_ID } from "../dist/achievements/mission-store.mjs";
 import { APPROVED_ATTEMPTS_STORAGE_ID } from "../dist/achievements/approved-store.mjs";
-import { DAILY_CAMPAIGNS, civilDay, dateLabel, dailyRecord, resolveCampaignDaily } from "../dist/daily-archive.mjs";
+import {
+  DAILY_CAMPAIGNS,
+  civilDay,
+  dateLabel,
+  dailyRecord,
+  resolveCampaignDaily,
+} from "../dist/daily-archive.mjs";
 import { initSintonia } from "../dist/sintonia/ui.mjs";
 import { initRepasse } from "../dist/repasse/ui.mjs";
 import { initOrbita } from "../dist/orbita/ui.mjs";
@@ -34,8 +40,7 @@ Object.defineProperty(Element.prototype, "viewBox", {
   },
 });
 const settle = async () => {
-  for (let n = 0; n < 100; n++)
-    await new Promise((resolve) => setImmediate(resolve));
+  for (let n = 0; n < 100; n++) await new Promise((resolve) => setImmediate(resolve));
 };
 for (const [game, p, campaign, init] of [
   ["sintonia", "s", sintonia, () => initSintonia({ hideOtherGames() {} })],
@@ -59,19 +64,12 @@ for (const [game, p, campaign, init] of [
   assert.equal(next.attrs.type, "button");
   assert.equal(next.attrs["aria-label"], "Próximo nível");
   assert.ok(next.attrs["aria-controls"]);
-  if (game === "sintonia")
-    host.querySelector(`[data-s-direction="${first.solution[0]}"]`).click();
+  if (game === "sintonia") host.querySelector(`[data-s-direction="${first.solution[0]}"]`).click();
   else if (game === "repasse")
-    $(
-      `r-piece-${first.pieces.findIndex((x) => x.id === first.solution[0])}`,
-    ).click();
+    $(`r-piece-${first.pieces.findIndex((x) => x.id === first.solution[0])}`).click();
   else {
-    host
-      .querySelector(`[data-o-command="${first.solution[0].command}"]`)
-      .click();
-    $(
-      `o-${first.solution[0].direction === 1 ? "clockwise" : "counterclockwise"}`,
-    ).click();
+    host.querySelector(`[data-o-command="${first.solution[0].command}"]`).click();
+    $(`o-${first.solution[0].direction === 1 ? "clockwise" : "counterclockwise"}`).click();
   }
   await settle();
   const draft = structuredClone(read().campaign.sessions[first.id]),
@@ -90,7 +88,10 @@ for (const [game, p, campaign, init] of [
   assert.match(host.innerHTML, /79 \/ 80/);
   $(`${p}-back`).click();
   const normalBeforeDaily = structuredClone(read().campaign);
-  const missionsBeforeDaily = [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)];
+  const missionsBeforeDaily = [
+    store.get(MISSION_STORAGE_ID),
+    store.get(APPROVED_ATTEMPTS_STORAGE_ID),
+  ];
   const day = civilDay(game);
   $(`${p}-daily`).click();
   assert.match(host.innerHTML, /DESAFIO DO DIA/);
@@ -108,14 +109,14 @@ for (const [game, p, campaign, init] of [
       arrow.onclick(); // chamada direta também não pode trocar a fase datada
     }
     assert.deepEqual(dailyRecord(game, day), record);
-    assert.deepEqual([store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)], missionsBeforeDaily);
+    assert.deepEqual(
+      [store.get(MISSION_STORAGE_ID), store.get(APPROVED_ATTEMPTS_STORAGE_ID)],
+      missionsBeforeDaily,
+    );
     assert.deepEqual(read().campaign, normalBeforeDaily);
     assert.match(host.innerHTML, /DESAFIO DO DIA/);
   } else {
-    ($(`${p}-level-next`).disabled
-      ? $(`${p}-level-prev`)
-      : $(`${p}-level-next`)
-    ).click();
+    ($(`${p}-level-next`).disabled ? $(`${p}-level-prev`) : $(`${p}-level-next`)).click();
     assert.doesNotMatch(host.innerHTML, /DESAFIO DO DIA/);
   }
   $(`${p}-back`).click();

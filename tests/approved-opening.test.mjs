@@ -1,23 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import {
-  initApprovedOpening,
-} from "../dist/approved-opening.mjs";
+import { initApprovedOpening } from "../dist/approved-opening.mjs";
 import { FAUNA_ART } from "../dist/fauna-art.mjs";
 import { CATEGORY_GAMES } from "../dist/category-navigation.mjs";
-const html = readFileSync(
-  new URL("../dist/index.html", import.meta.url),
-  "utf8",
-);
-const css = readFileSync(
-  new URL("../dist/approved-opening.css", import.meta.url),
-  "utf8",
-);
+const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+const css = readFileSync(new URL("../dist/approved-opening.css", import.meta.url), "utf8");
 function harness() {
   const node = () => ({
     dataset: {},
-    remove() { this.removed = true; },
+    remove() {
+      this.removed = true;
+    },
     attrs: {},
     children: [],
     events: {},
@@ -30,7 +24,9 @@ function harness() {
     },
     append(...nodes) {
       this.children.push(...nodes);
-      this.textContent = (this.textContent || "") + nodes.map(node => typeof node === "string" ? node : node.textContent || "").join("");
+      this.textContent =
+        (this.textContent || "") +
+        nodes.map((node) => (typeof node === "string" ? node : node.textContent || "")).join("");
     },
     addEventListener(k, fn) {
       this.events[k] = fn;
@@ -45,13 +41,21 @@ function harness() {
     },
   };
   const gallery = Object.assign(node(), {
-    remove() { this.removed = true; },
+    remove() {
+      this.removed = true;
+    },
     querySelectorAll: () => animals,
     querySelector: () => hint,
   });
   const title = node();
-  const subtitle = {remove() { this.removed = true; }};
-  const intro = Object.assign(node(), { querySelector: (s) => s === 'h1' ? title : s === ':scope > p' ? subtitle : gallery });
+  const subtitle = {
+    remove() {
+      this.removed = true;
+    },
+  };
+  const intro = Object.assign(node(), {
+    querySelector: (s) => (s === "h1" ? title : s === ":scope > p" ? subtitle : gallery),
+  });
   const headings = Object.fromEntries(
     Object.keys(CATEGORY_GAMES).map((id) => [`games-${id}`, node()]),
   );
@@ -76,32 +80,28 @@ test("as três categorias permanecem contadas pelo catálogo vigente", () => {
   initApprovedOpening(h.doc);
   assert.deepEqual(
     Object.values(h.headings).map((h) => h.children[0].textContent),
-    Object.values(CATEGORY_GAMES).map(games => `${games.length} jogos`),
+    Object.values(CATEGORY_GAMES).map((games) => `${games.length} jogos`),
   );
   assert.equal(Object.values(CATEGORY_GAMES).flat().length, 15);
 });
 test("gatilhos de rota ficam ocultos, com categorias apenas como títulos", () => {
-  assert.match(
-    html,
-    /<div id="library-controls" hidden>\s*<nav\s+id="categories"/,
-  );
+  assert.match(html, /<div id="library-controls" hidden>\s*<nav\s+id="categories"/);
   assert.match(html, /<div class="library-heading-row">\s*<div class="category-heading">/);
   assert.ok(
-    html.indexOf('src="approved-opening.mjs"') <
-      html.indexOf('src="approved-game-shell.mjs"'),
+    html.indexOf('src="approved-opening.mjs"') < html.indexOf('src="approved-game-shell.mjs"'),
   );
   assert.match(html, /id="preferences-open"/);
   assert.doesNotMatch(html, /id="achievements-open"/);
   assert.doesNotMatch(html, /id="library-navigation"/);
 });
-test('abertura removida sem perder o acesso aos mascotes em Sobre', () => {
+test("abertura removida sem perder o acesso aos mascotes em Sobre", () => {
   const h = harness();
   initApprovedOpening(h.doc);
   assert.equal(h.intro.removed, true);
-  const module = readFileSync(new URL('../dist/approved-opening.mjs', import.meta.url), 'utf8');
+  const module = readFileSync(new URL("../dist/approved-opening.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(module, /Conheça os|opening-fauna-toggle|faunaGroup|primeira lição/);
-  assert.ok(module.indexOf('initFaunaInfo(doc)') < module.indexOf('intro.remove()'));
-  const mascots = readFileSync(new URL('../dist/mascots-dialog.mjs', import.meta.url), 'utf8');
+  assert.ok(module.indexOf("initFaunaInfo(doc)") < module.indexOf("intro.remove()"));
+  const mascots = readFileSync(new URL("../dist/mascots-dialog.mjs", import.meta.url), "utf8");
   assert.match(mascots, /Conhecer os mascotes/);
   assert.match(css, /#main > \.intro \{ display: none !important; \}/);
 });

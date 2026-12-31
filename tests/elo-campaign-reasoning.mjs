@@ -1,14 +1,14 @@
 // Testes e verificações de ELO.
 /** Reproducible bounded reasoning certificates. No answer data is used. */
-import fs from 'node:fs';
-import { createHash } from 'node:crypto';
-export const reasoningEngineHash = createHash('sha256')
-  .update(fs.readFileSync(new URL('../dist/elo-rules.mjs', import.meta.url)))
-  .digest('hex');
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+export const reasoningEngineHash = createHash("sha256")
+  .update(fs.readFileSync(new URL("../dist/elo-rules.mjs", import.meta.url)))
+  .digest("hex");
 export const reasoningMethodVersion =
-  'bounded-proof-v2-local-candidate-tests-plus-explicit-hypotheses';
+  "bounded-proof-v2-local-candidate-tests-plus-explicit-hypotheses";
 export const levelHash = (l) =>
-  createHash('sha256')
+  createHash("sha256")
     .update(
       JSON.stringify({
         rows: l.rows,
@@ -18,8 +18,8 @@ export const levelHash = (l) =>
         constraints: l.constraints || {},
       }),
     )
-    .digest('hex');
-import { analyzeEloLocal, validateElo } from '../dist/elo-rules.mjs';
+    .digest("hex");
+import { analyzeEloLocal, validateElo } from "../dist/elo-rules.mjs";
 const copy = (d) => d.map((a) => a.slice());
 export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
   let evaluations = 0,
@@ -45,14 +45,14 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
       solved: a.solved,
       diagnostic: a.diagnostic,
       step: {
-        kind: 'local-propagation',
+        kind: "local-propagation",
         rounds: a.rounds,
         eliminations: a.eliminations,
         forced: a.forced,
       },
       proof: a.contradiction
         ? {
-            kind: 'local-contradiction',
+            kind: "local-contradiction",
             diagnostic: a.diagnostic,
             eliminations: a.eliminations,
             domains: a.candidates,
@@ -80,13 +80,13 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
           const trial = reduce(hypothesis, depth - 1, false);
           if (trial.contradiction) {
             const rejected = {
-              kind: 'hypothesis-refutation',
+              kind: "hypothesis-refutation",
               region: r,
               cell,
               maxSimultaneousHypotheses: depth,
               explanation: `Suponha a região ${r + 1} em L${Math.floor(cell / l.cols) + 1}C${(cell % l.cols) + 1}. As regras levam à contradição registrada; portanto esta posição pode ser excluída.`,
               proof: trial.proof || {
-                kind: 'propagated-refutation',
+                kind: "propagated-refutation",
                 steps: trial.steps,
                 diagnostic: trial.diagnostic,
               },
@@ -107,7 +107,7 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
     }
     if (result.contradiction)
       result.proof = {
-        kind: 'bounded-hypothesis-contradiction',
+        kind: "bounded-hypothesis-contradiction",
         steps,
         diagnostic: result.diagnostic,
       };
@@ -122,13 +122,13 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
   ) {
     const next = reduce(result.domains, depth, true);
     result = { ...next, steps: [...result.steps, ...next.steps] };
-    if (next.steps.some((s) => s.kind === 'hypothesis-refutation')) depthUsed = depth;
+    if (next.steps.some((s) => s.kind === "hypothesis-refutation")) depthUsed = depth;
   }
   const eliminations = result.steps.reduce(
-      (n, s) => n + (s.eliminations?.length || 0) + (s.kind === 'hypothesis-refutation' ? 1 : 0),
+      (n, s) => n + (s.eliminations?.length || 0) + (s.kind === "hypothesis-refutation" ? 1 : 0),
       0,
     ),
-    hypotheses = result.steps.filter((s) => s.kind === 'hypothesis-refutation').length,
+    hypotheses = result.steps.filter((s) => s.kind === "hypothesis-refutation").length,
     techniques = {};
   for (const step of result.steps)
     for (const e of step.eliminations || [])
@@ -140,7 +140,7 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
     evaluations,
     maxSimultaneousHypotheses: depthUsed,
     rounds: result.steps
-      .filter((s) => s.kind === 'local-propagation')
+      .filter((s) => s.kind === "local-propagation")
       .reduce((n, s) => n + s.rounds, 0),
     eliminations,
     refutations: hypotheses,
@@ -149,13 +149,13 @@ export function explainElo(l, { maxDepth = 2, maxEvaluations = 5000 } = {}) {
     remainingDomains: result.domains,
     humanCalibration: false,
     method:
-      'Propagação de regras com refutações registradas de até duas hipóteses encadeadas além dos testes diretos de candidatas das regras locais; sem consulta a gabarito ou busca global.',
+      "Propagação de regras com refutações registradas de até duas hipóteses encadeadas além dos testes diretos de candidatas das regras locais; sem consulta a gabarito ou busca global.",
   };
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const path = process.argv[2] || '/tmp/elo-campaign-a.json',
+  const path = process.argv[2] || "/tmp/elo-campaign-a.json",
     data = JSON.parse(fs.readFileSync(path));
-  const out = path.replace('.json', '-reasoning.json'),
+  const out = path.replace(".json", "-reasoning.json"),
     records = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : {};
   for (const l of data.levels) {
     if (
@@ -179,13 +179,13 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
       l.id,
       r.solved,
       r.limited,
-      'depth',
+      "depth",
       r.maxSimultaneousHypotheses,
-      'eval',
+      "eval",
       r.evaluations,
-      'refutes',
+      "refutes",
       r.refutations,
-      'ms',
+      "ms",
       Math.round(performance.now() - t),
     );
   }

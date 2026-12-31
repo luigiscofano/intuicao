@@ -18,8 +18,7 @@ function assertConservation(state) {
   );
   for (let player = 0; player < 2; player += 1) {
     assert.equal(
-      state.tiles.reduce((sum, tile) => sum + tile.seals[player], 0) +
-        state.reserves[player],
+      state.tiles.reduce((sum, tile) => sum + tile.seals[player], 0) + state.reserves[player],
       4,
     );
   }
@@ -82,24 +81,13 @@ test("DOBRA: as quatro bordas somam pilhas sem modificar o estado recebido", () 
     assert.equal(state.tiles.filter((tile) => tile.seals[0] > 0).length, 1);
   }
   assert.equal(initial.tiles.length, 36);
-  assert.ok(
-    initial.tiles.every((tile) => tile.area === 1 && tile.seals[0] === 0),
-  );
+  assert.ok(initial.tiles.every((tile) => tile.area === 1 && tile.seals[0] === 0));
   assert.deepEqual(initial.reserves, [4, 4]);
 });
 
 test("DOBRA: oito dobras encerram o atlas com áreas 25 a 1", () => {
   let state = engine.createState();
-  for (const edge of [
-    "west",
-    "west",
-    "west",
-    "west",
-    "north",
-    "north",
-    "north",
-    "north",
-  ]) {
+  for (const edge of ["west", "west", "west", "west", "north", "north", "north", "north"]) {
     const cell = state.player === 0 ? 0 : state.tiles.length - 1;
     state = engine.applyMove(freeze(state), { type: "fold", cell, edge });
     assertConservation(state);
@@ -111,23 +99,12 @@ test("DOBRA: oito dobras encerram o atlas com áreas 25 a 1", () => {
   assert.deepEqual(engine.getScores(state), [25, 1]);
   assert.equal(state.result.winner, 0);
   assert.deepEqual(engine.getLegalMoves(state), []);
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: 0, edge: "north" }),
-  );
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: 0, edge: "north" }));
 });
 
 test("DOBRA: igualdade local mantém o distrito neutro e pode empatar o atlas", () => {
   let state = engine.createState();
-  for (const edge of [
-    "west",
-    "west",
-    "west",
-    "west",
-    "north",
-    "north",
-    "north",
-    "north",
-  ]) {
+  for (const edge of ["west", "west", "west", "west", "north", "north", "north", "north"]) {
     state = engine.applyMove(state, { type: "fold", cell: 0, edge });
   }
   assert.deepEqual(state.tiles[0], { area: 25, seals: [4, 4] });
@@ -137,34 +114,21 @@ test("DOBRA: igualdade local mantém o distrito neutro e pode empatar o atlas", 
 
 test("DOBRA: dimensão mínima, painéis ausentes e ações incompletas são rejeitados", () => {
   let state = engine.createState();
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: -1, edge: "north" }),
-  );
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: 36, edge: "north" }),
-  );
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: 0, edge: "middle" }),
-  );
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: -1, edge: "north" }));
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: 36, edge: "north" }));
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: 0, edge: "middle" }));
   assert.throws(() => engine.applyMove(state, { type: "pass" }));
   for (let index = 0; index < 4; index += 1) {
     state = engine.applyMove(state, { type: "fold", cell: 0, edge: "west" });
   }
   assert.deepEqual(engine.getAvailableEdges(state), ["north", "south"]);
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: 0, edge: "west" }),
-  );
-  assert.throws(() =>
-    engine.applyMove(state, { type: "fold", cell: 0, edge: "east" }),
-  );
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: 0, edge: "west" }));
+  assert.throws(() => engine.applyMove(state, { type: "fold", cell: 0, edge: "east" }));
 });
 
 test("DOBRA: marcar e escolher borda gera a prévia reindexada sem gastar o selo", () => {
   const state = freeze(engine.createState());
-  assert.equal(
-    view.interact(state, null, { type: "edge", edge: "north" }).move,
-    null,
-  );
+  assert.equal(view.interact(state, null, { type: "edge", edge: "north" }).move, null);
   const selected = view.interact(state, null, { type: "cell", cell: 2 });
   assert.equal(selected.move, null);
   const folded = view.interact(state, selected.selection, {
@@ -197,12 +161,6 @@ test("DOBRA: a dica preserva o painel original quando se troca a borda da prévi
   assert.deepEqual(alternative.move, { type: "fold", cell: 7, edge: "north" });
   const next = engine.applyMove(state, alternative.move);
   assert.deepEqual(next.tiles[1], { area: 2, seals: [1, 0] });
-  assert.equal(
-    view.selectionForMove(state, { type: "fold", cell: 36, edge: "north" }),
-    null,
-  );
-  assert.equal(
-    view.selectionForMove(state, { type: "fold", cell: 7, edge: "middle" }),
-    null,
-  );
+  assert.equal(view.selectionForMove(state, { type: "fold", cell: 36, edge: "north" }), null);
+  assert.equal(view.selectionForMove(state, { type: "fold", cell: 7, edge: "middle" }), null);
 });

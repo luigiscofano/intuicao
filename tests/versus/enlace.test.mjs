@@ -10,14 +10,9 @@ import {
   getLitNodes,
   getScores,
 } from "../../dist/versus/games/enlace/engine.mjs";
-import {
-  interact,
-  renderBoard,
-  selectionForMove,
-} from "../../dist/versus/games/enlace/view.mjs";
+import { interact, renderBoard, selectionForMove } from "../../dist/versus/games/enlace/view.mjs";
 
-const cell = (value) =>
-  (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
+const cell = (value) => (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
 const place = (center, green, amber) => ({
   type: "place",
   center: cell(center),
@@ -58,9 +53,7 @@ test("o exemplo aprovado acende cinco novos pinos sem misturar as duas redes", (
   assert.deepEqual(getScores(next), [10, 6]);
   assert.deepEqual(
     getLitNodes(next, 0),
-    ["A1", "A2", "B2", "C2", "D2", "A3", "B3", "C3", "A4", "A5"]
-      .map(cell)
-      .sort((a, b) => a - b),
+    ["A1", "A2", "B2", "C2", "D2", "A3", "B3", "C3", "A4", "A5"].map(cell).sort((a, b) => a - b),
   );
   assert.equal(next.result, null);
   const response = applyMove(next, place("E2", "E3", "D2"));
@@ -144,14 +137,8 @@ test("partidas determinísticas conservam dois fios por lance e terminam em até
     while (!state.result) {
       const moves = getLegalMoves(state);
       assert.ok(moves.length > 0);
-      state = applyMove(
-        freeze(state),
-        moves[(seed * 19 + state.moveCount * 37) % moves.length],
-      );
-      assert.equal(
-        state.edges.filter((owner) => owner !== null).length,
-        state.moveCount * 2,
-      );
+      state = applyMove(freeze(state), moves[(seed * 19 + state.moveCount * 37) % moves.length]);
+      assert.equal(state.edges.filter((owner) => owner !== null).length, state.moveCount * 2);
       assert.ok(state.moveCount <= 20);
     }
   }

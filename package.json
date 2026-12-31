@@ -6,7 +6,9 @@
   "scripts": {
     "format:code": "node scripts/code-quality.mjs --write",
     "check:code": "node scripts/code-quality.mjs --check",
-    "compare:code": "node scripts/code-quality.mjs --compare"
+    "compare:code": "node scripts/code-quality.mjs --compare",
+    "audit:code": "node scripts/audit-code.mjs",
+    "verify:integral": "node scripts/verify-integral-refactor.mjs"
   },
   "devDependencies": {
     "acorn": "8.15.0",

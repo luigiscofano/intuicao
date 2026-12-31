@@ -1,16 +1,16 @@
 // Testes e verificações de ELO.
 /** Recompute complete explanation proofs from puzzle rules, never answer data. */
-import fs from 'node:fs';
-import assert from 'node:assert/strict';
-import { ELO_CAMPAIGN as levels } from '../dist/elo-campaign.mjs';
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { ELO_CAMPAIGN as levels } from "../dist/elo-campaign.mjs";
 import {
   explainElo,
   levelHash,
   reasoningEngineHash,
   reasoningMethodVersion,
-} from './elo-campaign-reasoning.mjs';
-import { validateElo } from '../dist/elo-rules.mjs';
-const path = new URL('./elo80-proof-replay-results.json', import.meta.url),
+} from "./elo-campaign-reasoning.mjs";
+import { validateElo } from "../dist/elo-rules.mjs";
+const path = new URL("./elo80-proof-replay-results.json", import.meta.url),
   records = [];
 const save = () =>
   fs.writeFileSync(
@@ -27,7 +27,7 @@ const save = () =>
       },
       null,
       2,
-    ) + '\n',
+    ) + "\n",
   );
 for (const l of levels) {
   const start = performance.now(),
@@ -47,7 +47,7 @@ for (const l of levels) {
     elapsedMs: Math.round(performance.now() - start),
   });
   save();
-  console.log(solved ? 'PASS' : 'FAIL', l.campaignNumber, l.id, records.at(-1).elapsedMs + 'ms');
+  console.log(solved ? "PASS" : "FAIL", l.campaignNumber, l.id, records.at(-1).elapsedMs + "ms");
 }
 assert.equal(records.length, 80);
 assert.ok(records.every((r) => r.solved));

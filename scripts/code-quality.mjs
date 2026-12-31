@@ -6,9 +6,7 @@ import postcss from "postcss";
 import { canonicalSource, sameRuntime } from "./code-equivalence.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const scope = JSON.parse(
-  readFileSync(new URL("./code-scope.json", import.meta.url), "utf8"),
-);
+const scope = JSON.parse(readFileSync(new URL("./code-scope.json", import.meta.url), "utf8"));
 const generated = new Set(scope.generatedAssets);
 const textualContracts = new Set(scope.textualContracts);
 const manualMarkup = new Set(scope.manualMarkup);
@@ -22,17 +20,9 @@ const options = {
   trailingComma: "all",
   embeddedLanguageFormatting: "off",
 };
-const git = (...args) =>
-  execFileSync("git", args, { cwd: root, encoding: "utf8" });
-const read = (path) =>
-  readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const sourceFiles = git(
-  "ls-files",
-  "-z",
-  "dist/*.mjs",
-  "dist/*.js",
-  "dist/*.css",
-)
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const sourceFiles = git("ls-files", "-z", "dist/*.mjs", "dist/*.js", "dist/*.css")
   .split("\0")
   .filter((path) => path && !path.startsWith("dist/development/"));
 
@@ -45,8 +35,7 @@ function conservativeCSS(source) {
     if (nodes.at(-1)?.type === "decl") parent.raws.semicolon = true;
     for (const [index, node] of nodes.entries()) {
       if (node.raws.before === undefined || /^\s*$/.test(node.raws.before)) {
-        node.raws.before =
-          parent.type === "root" && index === 0 ? "" : `\n${indent(depth)}`;
+        node.raws.before = parent.type === "root" && index === 0 ? "" : `\n${indent(depth)}`;
       }
       if (
         node.type === "decl" &&
@@ -75,25 +64,16 @@ async function format(path, source) {
     ...options,
     parser: "css",
   });
-  return sameRuntime(source, formatted, path)
-    ? formatted
-    : conservativeCSS(source);
+  return sameRuntime(source, formatted, path) ? formatted : conservativeCSS(source);
 }
 
 function compare(ref) {
-  const changed = git("diff", "--name-only", ref, "--", "dist")
-    .trim()
-    .split("\n")
-    .filter(Boolean);
+  const changed = git("diff", "--name-only", ref, "--", "dist").trim().split("\n").filter(Boolean);
   let count = 0;
   for (const path of changed) {
     if (path.endsWith(".md")) continue; // Documentação não faz parte da distribuição pública.
     if (path === "dist/app-cache-list.js") continue; // Regenerado e validado pelo gerador oficial de cache.
-    if (
-      !sourceFiles.includes(path) ||
-      generated.has(path) ||
-      textualContracts.has(path)
-    ) {
+    if (!sourceFiles.includes(path) || generated.has(path) || textualContracts.has(path)) {
       throw Error(`Alteração fora do escopo da refatoração: ${path}`);
     }
     if (!sameRuntime(git("show", `${ref}:${path}`), read(path), path)) {
@@ -101,9 +81,7 @@ function compare(ref) {
     }
     count++;
   }
-  console.log(
-    `${count} arquivos de produção com árvores e conteúdos equivalentes a ${ref}.`,
-  );
+  console.log(`${count} arquivos de produção com árvores e conteúdos equivalentes a ${ref}.`);
 }
 
 async function validate(write) {
@@ -134,6 +112,5 @@ async function validate(write) {
 
 const [mode, reference] = process.argv.slice(2);
 if (mode === "--compare" && reference) compare(reference);
-else if (mode === "--write" || mode === "--check")
-  await validate(mode === "--write");
+else if (mode === "--write" || mode === "--check") await validate(mode === "--write");
 else throw Error("Use --check, --write ou --compare <commit>.");

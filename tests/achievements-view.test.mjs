@@ -1,14 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  ACHIEVEMENT_ICON_IDS,
-  renderAchievementIcon,
-} from "../dist/achievements/icons.mjs";
+import { ACHIEVEMENT_ICON_IDS, renderAchievementIcon } from "../dist/achievements/icons.mjs";
 import { MISSION_CATALOG } from "../dist/achievements/catalog.mjs";
-import {
-  filterAchievements,
-  renderAchievementView,
-} from "../dist/achievements/view.mjs";
+import { filterAchievements, renderAchievementView } from "../dist/achievements/view.mjs";
 
 const GENERAL_IDS = [
   "first",
@@ -122,10 +116,7 @@ function host() {
 }
 
 test("todas as 64 missões e dez conquistas gerais possuem símbolos vetoriais distintos", () => {
-  const expectedIds = [
-    ...GENERAL_IDS,
-    ...MISSION_CATALOG.map((mission) => mission.icon),
-  ];
+  const expectedIds = [...GENERAL_IDS, ...MISSION_CATALOG.map((mission) => mission.icon)];
   assert.equal(MISSION_CATALOG.length, 64);
   assert.equal(new Set(expectedIds).size, 74);
   assert.deepEqual([...ACHIEVEMENT_ICON_IDS].sort(), expectedIds.sort());
@@ -172,18 +163,9 @@ test("filtros combinam jogo e estado sem alterar conquistas ou progresso", () =>
 test("a primeira renderização apresenta missões, progresso acessível e links de jogo", () => {
   const container = { innerHTML: "" };
   renderAchievementView(container, sampleData());
-  assert.match(
-    container.innerHTML,
-    /data-achievement-kind="missions" aria-pressed="true"/,
-  );
-  assert.equal(
-    (container.innerHTML.match(/data-achievement-id=/g) ?? []).length,
-    3,
-  );
-  assert.match(
-    container.innerHTML,
-    /<label for="achievement-enlace-travessia">/,
-  );
+  assert.match(container.innerHTML, /data-achievement-kind="missions" aria-pressed="true"/);
+  assert.equal((container.innerHTML.match(/data-achievement-id=/g) ?? []).length, 3);
+  assert.match(container.innerHTML, /<label for="achievement-enlace-travessia">/);
   assert.match(
     container.innerHTML,
     /<progress id="achievement-enlace-travessia" value="0" max="1"/,
@@ -210,28 +192,16 @@ test("atualizar progresso preserva filtros e não duplica ouvintes", () => {
   assert.equal(container.listeners.get("change").length, 1);
 
   container.select("status", "unlocked");
-  assert.match(
-    container.innerHTML,
-    /data-achievement-id="lastro-volta-ao-centro"/,
-  );
+  assert.match(container.innerHTML, /data-achievement-id="lastro-volta-ao-centro"/);
   assert.equal(container.focused, '[data-achievement-filter="status"]');
   container.changeKind("general");
   assert.match(container.innerHTML, /data-achievement-id="first"/);
-  assert.doesNotMatch(
-    container.innerHTML,
-    /data-achievement-id="lastro-volta-ao-centro"/,
-  );
+  assert.doesNotMatch(container.innerHTML, /data-achievement-id="lastro-volta-ao-centro"/);
   assert.equal(container.focused, '[data-achievement-kind="general"]');
   container.changeKind("missions");
   assert.match(container.innerHTML, /value="lastro" selected/);
-  assert.match(
-    container.innerHTML,
-    /data-achievement-id="lastro-volta-ao-centro"/,
-  );
-  assert.doesNotMatch(
-    container.innerHTML,
-    /data-achievement-id="enlace-corrente-acesa"/,
-  );
+  assert.match(container.innerHTML, /data-achievement-id="lastro-volta-ao-centro"/);
+  assert.doesNotMatch(container.innerHTML, /data-achievement-id="enlace-corrente-acesa"/);
 });
 
 test("valores desconhecidos e conteúdo textual não viram controles ou HTML", () => {
@@ -250,7 +220,6 @@ test("valores desconhecidos e conteúdo textual não viram controles ou HTML", (
   container.changeKind("unknown-kind");
   assert.equal(container.innerHTML, previousMarkup);
 });
-
 
 test("cabeçalho de conquistas mantém título sem frases decorativas", () => {
   const container = host();

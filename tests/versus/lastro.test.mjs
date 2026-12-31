@@ -30,8 +30,7 @@ const LOSING_FINISH = [
 
 function play(moves, initial = engine.createState()) {
   return moves.reduce(
-    (state, [piece, to]) =>
-      engine.applyMove(state, { type: "advance", piece, to }),
+    (state, [piece, to]) => engine.applyMove(state, { type: "advance", piece, to }),
     initial,
   );
 }
@@ -65,10 +64,7 @@ test("LASTRO começa com seis pesos compartilhados, cargas 10/10 e sete ajustes"
     { type: "advance", piece: "D2", to: 3 },
     { type: "advance", piece: "D3", to: 2 },
   ]);
-  assert.deepEqual(
-    engine.getLegalMoves({ ...state, player: 1 }),
-    engine.getLegalMoves(state),
-  );
+  assert.deepEqual(engine.getLegalMoves({ ...state, player: 1 }), engine.getLegalMoves(state));
 });
 
 test("LASTRO reconstitui as seis distâncias do exemplo e a resposta única", () => {
@@ -99,9 +95,7 @@ test("LASTRO reconstitui as seis distâncias do exemplo e a resposta única", ()
   });
   assert.deepEqual(engine.getLoads(next), { left: 24, right: 25, delta: 1 });
   assert.equal(next.player, 1);
-  assert.deepEqual(engine.getLegalMoves(next), [
-    { type: "advance", piece: "E2", to: 4 },
-  ]);
+  assert.deepEqual(engine.getLegalMoves(next), [{ type: "advance", piece: "E2", to: 4 }]);
 });
 
 test("LASTRO respeita a diferença estratégica entre avançar uma e duas marcas", () => {
@@ -138,9 +132,7 @@ test("LASTRO rejeita recuo, salto, peça inexistente, desvio proibido e passe", 
   assert.equal(JSON.stringify(state), snapshot);
   assert.notEqual(next.positions, state.positions);
   assert.notEqual(next.roundScores, state.roundScores);
-  assert.throws(() =>
-    engine.applyMove(next, { type: "advance", piece: "E2", to: 2 }),
-  );
+  assert.throws(() => engine.applyMove(next, { type: "advance", piece: "E2", to: 2 }));
 });
 
 test("LASTRO pausa após a primeira rodada, preserva o ponto e inverte o início", () => {
@@ -189,9 +181,7 @@ test("LASTRO percorre 1.214 aparelhos alcançáveis, conserva a faixa e encontra
   let terminal = 0;
   while (pending.length) {
     const state = pending.pop();
-    const key = engine.TRACKS.map((track) => state.positions[track.id]).join(
-      ",",
-    );
+    const key = engine.TRACKS.map((track) => state.positions[track.id]).join(",");
     if (visited.has(key)) continue;
     visited.add(key);
     assert.equal(engine.validateState(JSON.parse(JSON.stringify(state))), true);
@@ -200,16 +190,10 @@ test("LASTRO percorre 1.214 aparelhos alcançáveis, conserva a faixa e encontra
       assert.equal(state.roundScores[0] + state.roundScores[1], 1);
       continue;
     }
-    const sum = Object.values(state.positions).reduce(
-      (total, value) => total + value,
-      0,
-    );
+    const sum = Object.values(state.positions).reduce((total, value) => total + value, 0);
     for (const move of engine.getLegalMoves(state)) {
       const next = engine.applyMove(freeze(state), move);
-      const after = Object.values(next.positions).reduce(
-        (total, value) => total + value,
-        0,
-      );
+      const after = Object.values(next.positions).reduce((total, value) => total + value, 0);
       assert.ok(after - sum === 1 || after - sum === 2);
       assert.ok(after <= 24);
       assert.ok(Math.abs(engine.getLoads(next).delta) <= 4);
@@ -243,9 +227,7 @@ test("LASTRO rejeita posição, contagem, fase e resultado de duelo inconsistent
       result: { winner: 0, reason: "Inventado" },
     }),
   );
-  assert.throws(() =>
-    engine.validateState({ ...state, phase: "between-rounds" }),
-  );
+  assert.throws(() => engine.validateState({ ...state, phase: "between-rounds" }));
 });
 
 test("LASTRO seleção e prévia mostram seis pesos e contas, sem alterar o aparelho", () => {
@@ -261,15 +243,11 @@ test("LASTRO seleção e prévia mostram seis pesos e contas, sem alterar o apar
   assert.deepEqual(view.selectionForMove(state, prepared.move), {
     piece: "E2",
   });
-  const alternative = view.interact(
-    state,
-    view.selectionForMove(state, prepared.move),
-    {
-      type: "destination",
-      piece: "E2",
-      to: 4,
-    },
-  );
+  const alternative = view.interact(state, view.selectionForMove(state, prepared.move), {
+    type: "destination",
+    piece: "E2",
+    to: 4,
+  });
   assert.deepEqual(alternative.move, { type: "advance", piece: "E2", to: 4 });
   const preview = engine.applyMove(state, prepared.move);
   const html = view.renderBoard(state, {

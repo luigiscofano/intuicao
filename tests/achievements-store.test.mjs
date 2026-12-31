@@ -11,10 +11,7 @@ import {
   previewProgressRestore,
   applyProgressRestore,
 } from "../dist/progress-backup.mjs";
-import {
-  ACTION_MISSIONS,
-  MISSION_CATALOG,
-} from "../dist/achievements/catalog.mjs";
+import { ACTION_MISSIONS, MISSION_CATALOG } from "../dist/achievements/catalog.mjs";
 
 function createStorage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -68,10 +65,7 @@ test("registra uma vez e conserva a data original depois de repetir a jogada", (
   assert.deepEqual(recordMissionUnlocks([id, id], storage, firstDate), [id]);
   assert.deepEqual(recordMissionUnlocks([id], storage, laterDate), []);
   assert.equal(storage.writes.length, 1);
-  assert.equal(
-    readMissionLedger(storage).unlocked[id].unlockedAt,
-    firstDate.toISOString(),
-  );
+  assert.equal(readMissionLedger(storage).unlocked[id].unlockedAt, firstDate.toISOString());
 });
 
 test("relê o estado antes de gravar e mantém conquistas feitas em outra aba", () => {
@@ -90,16 +84,10 @@ test("relê o estado antes de gravar e mantém conquistas feitas em outra aba", 
 });
 
 test("identificadores desconhecidos e missões retroativas não entram no registro de ações", () => {
-  const campaignId = MISSION_CATALOG.find(
-    (mission) => !ACTION_MISSIONS.includes(mission),
-  ).id;
+  const campaignId = MISSION_CATALOG.find((mission) => !ACTION_MISSIONS.includes(mission)).id;
   const storage = createStorage();
   assert.deepEqual(
-    recordMissionUnlocks(
-      ["__proto__", "unknown", campaignId, null],
-      storage,
-      firstDate,
-    ),
+    recordMissionUnlocks(["__proto__", "unknown", campaignId, null], storage, firstDate),
     [],
   );
   assert.equal(storage.writes.length, 0);
@@ -113,10 +101,7 @@ test("versão futura, JSON inválido e envelope inválido são preservados sem s
   ]) {
     const storage = createStorage({ [MISSION_STORAGE_ID]: raw });
     assert(readMissionLedger(storage).warning);
-    assert.deepEqual(
-      recordMissionUnlocks([firstMission()], storage, firstDate),
-      [],
-    );
+    assert.deepEqual(recordMissionUnlocks([firstMission()], storage, firstDate), []);
     assert.equal(storage.getItem(MISSION_STORAGE_ID), raw);
     assert.equal(storage.writes.length, 0);
   }
@@ -155,10 +140,7 @@ test("armazenamento indisponível e falta de espaço não interrompem a partida"
     },
   };
   assert(readMissionLedger(unavailable).warning);
-  assert.deepEqual(
-    recordMissionUnlocks([firstMission()], unavailable, firstDate),
-    [],
-  );
+  assert.deepEqual(recordMissionUnlocks([firstMission()], unavailable, firstDate), []);
   assert.deepEqual(recordMissionUnlocks([firstMission()], full, firstDate), []);
   assert.deepEqual(recordMissionUnlocks([firstMission()], null, firstDate), []);
 });
@@ -166,25 +148,17 @@ test("armazenamento indisponível e falta de espaço não interrompem a partida"
 test("entrada inválida e data inválida não produzem escrita", () => {
   const storage = createStorage();
   assert.deepEqual(recordMissionUnlocks(null, storage, firstDate), []);
-  assert.deepEqual(
-    recordMissionUnlocks([firstMission()], storage, new Date("invalid")),
-    [],
-  );
+  assert.deepEqual(recordMissionUnlocks([firstMission()], storage, new Date("invalid")), []);
   assert.equal(storage.writes.length, 0);
 });
 
 test("backup transporta o registro de missões e mantém sua data original", () => {
   const source = createStorage();
   recordMissionUnlocks([firstMission(), secondMission()], source, firstDate);
-  const backup = parseProgressBackup(
-    JSON.stringify(createProgressBackup(source, firstDate)),
-  );
+  const backup = parseProgressBackup(JSON.stringify(createProgressBackup(source, firstDate)));
   const target = createStorage();
   applyProgressRestore(backup, previewProgressRestore(backup, target), target);
-  assert.equal(
-    target.getItem(MISSION_STORAGE_ID),
-    source.getItem(MISSION_STORAGE_ID),
-  );
+  assert.equal(target.getItem(MISSION_STORAGE_ID), source.getItem(MISSION_STORAGE_ID));
   assert.equal(Object.keys(readMissionLedger(target).unlocked).length, 2);
 });
 

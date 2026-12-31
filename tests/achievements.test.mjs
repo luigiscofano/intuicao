@@ -1,28 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  ACHIEVEMENT_GAMES,
-  readAchievements,
-  renderAchievements,
-} from "../dist/achievements.mjs";
+import { ACHIEVEMENT_GAMES, readAchievements, renderAchievements } from "../dist/achievements.mjs";
 import { CONTENT_REVISION } from "../dist/sintonia/campaign.mjs";
 import { CAMPAIGN_VERSION, CAMPAIGN as ORBITA_CAMPAIGN } from "../dist/orbita/campaign.mjs";
 import { CAMPAIGN as DIVISA_CAMPAIGN } from "../dist/logica/games/divisa/campaign.mjs";
-const LOGIC_IDS = [ "foz", "refugio", "renovo"];
-const ORIGINAL_CAMPAIGNS = [
-  "light",
-  "cut",
-  "pacto",
-  "sintonia",
-  "repasse",
-];
+const LOGIC_IDS = ["foz", "refugio", "renovo"];
+const ORIGINAL_CAMPAIGNS = ["light", "cut", "pacto", "sintonia", "repasse"];
 const game = (id) => ACHIEVEMENT_GAMES.find((g) => g.id === id);
 function storage(data = {}) {
   const map = new Map(
-    Object.entries(data).map(([k, v]) => [
-      k,
-      typeof v === "string" ? v : JSON.stringify(v),
-    ]),
+    Object.entries(data).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)]),
   );
   return {
     getItem: (k) => map.get(k) ?? null,
@@ -149,9 +136,7 @@ test("as três campanhas lógicas ativas contam apenas a identidade e a versão 
     assert.equal(result.games.find((item) => item.id === id).completed, 1);
   assert.deepEqual([...store.map], before);
   assert.equal(
-    readAchievements(
-      storage({ "intuicao.logica.v1": { version: 2, games: savedGames } }),
-    ).total,
+    readAchievements(storage({ "intuicao.logica.v1": { version: 2, games: savedGames } })).total,
     0,
   );
 });
@@ -265,24 +250,20 @@ test("UI includes labelled progress, honest criteria, empty state and every camp
   const host = { innerHTML: "" };
   renderAchievements(host, storage());
   assert.match(host.innerHTML, /id="achievements-title" tabindex="-1"/);
-  assert.equal((host.innerHTML.match(/<progress /g) || [] ).length, 42);
+  assert.equal((host.innerHTML.match(/<progress /g) || []).length, 42);
   const campaignSection = host.innerHTML.match(
     /<details class="achievement-campaigns">([\s\S]*?)<\/details>/,
   )[1];
-  const campaignLinks = [
-    ...campaignSection.matchAll(/href="\?game=([^"]+)"/g),
-  ].map((match) => match[1]);
-  assert.deepEqual(
-    campaignLinks.sort(),
-    [...ORIGINAL_CAMPAIGNS, ...LOGIC_IDS].sort(),
+  const campaignLinks = [...campaignSection.matchAll(/href="\?game=([^"]+)"/g)].map(
+    (match) => match[1],
   );
+  assert.deepEqual(campaignLinks.sort(), [...ORIGINAL_CAMPAIGNS, ...LOGIC_IDS].sort());
   assert.match(host.innerHTML, /nível das 8 campanhas atuais/);
   assert.match(host.innerHTML, /0<span> \/ 640<\/span>/);
   assert.match(host.innerHTML, /Conclusões assistidas também contam/);
   assert.match(host.innerHTML, /Modo Sem Parar/);
   assert.match(host.innerHTML, /A descobrir/);
-  for (const g of ACHIEVEMENT_GAMES)
-    assert(host.innerHTML.includes(`href="?game=${g.id}"`));
+  for (const g of ACHIEVEMENT_GAMES) assert(host.innerHTML.includes(`href="?game=${g.id}"`));
 });
 
 test("varied milestones use current completion evidence only", () => {
@@ -305,24 +286,34 @@ test("varied milestones use current completion evidence only", () => {
   assert.equal(one.exploredTiers, 1);
 });
 
-
 // A aposentadoria altera a projeção da biblioteca, nunca o registro histórico.
 test("saves válidos de Divisa e Órbita permanecem intactos sem inflar campanhas ativas", () => {
   const level = DIVISA_CAMPAIGN[0];
   const store = storage({
     "intuicao.orbita.v1": {
-      version: 1, catalogVersion: CAMPAIGN_VERSION,
+      version: 1,
+      catalogVersion: CAMPAIGN_VERSION,
       campaign: { completed: { [ORBITA_CAMPAIGN[0].id]: { assisted: false } } },
     },
-    "intuicao.logica.v1": { version: 1, games: { divisa: {
-      completed: { [level.id]: { version: level.version, assisted: false } }, sessions: {},
-    } } },
+    "intuicao.logica.v1": {
+      version: 1,
+      games: {
+        divisa: {
+          completed: { [level.id]: { version: level.version, assisted: false } },
+          sessions: {},
+        },
+      },
+    },
   });
   const before = [...store.map];
   const result = readAchievements(store);
   assert.equal(result.total, 0);
   assert.equal(result.explored, 0);
-  assert(!result.games.some(game => ["divisa", "orbita"].includes(game.id)));
-  assert(!result.missions.some(mission => mission.gameIds.some(id => ["divisa", "orbita"].includes(id))));
+  assert(!result.games.some((game) => ["divisa", "orbita"].includes(game.id)));
+  assert(
+    !result.missions.some((mission) =>
+      mission.gameIds.some((id) => ["divisa", "orbita"].includes(id)),
+    ),
+  );
   assert.deepEqual([...store.map], before);
 });

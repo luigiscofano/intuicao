@@ -1,33 +1,33 @@
 // Testes e verificações de Corte certo.
-import test, { after } from 'node:test';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
-import { performance } from 'node:perf_hooks';
-import { cutFaunaData } from '../dist/cut-fauna-data.mjs';
-import { cutFaunaArea, getFaunaGeometry, isFaunaShape } from '../dist/cut-fauna-geometry.mjs';
-import { cutFaunaLevels } from '../dist/cut-fauna-levels.mjs';
-import { basicCutState } from '../dist/curves.mjs';
-import { area } from '../dist/math.mjs';
-const root = fileURLToPath(new URL('../', import.meta.url)),
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cut-fauna-oracle-'));
+import test, { after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { inflateSync } from "node:zlib";
+import { performance } from "node:perf_hooks";
+import { cutFaunaData } from "../dist/cut-fauna-data.mjs";
+import { cutFaunaArea, getFaunaGeometry, isFaunaShape } from "../dist/cut-fauna-geometry.mjs";
+import { cutFaunaLevels } from "../dist/cut-fauna-levels.mjs";
+import { basicCutState } from "../dist/curves.mjs";
+import { area } from "../dist/math.mjs";
+const root = fileURLToPath(new URL("../", import.meta.url)),
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cut-fauna-oracle-"));
 // Motor congelado anterior à integração: não exporta auxiliares na produção.
-for (const name of ['curves.mjs', 'math.mjs'])
+for (const name of ["curves.mjs", "math.mjs"])
   fs.writeFileSync(
     path.join(tmp, name),
-    execFileSync('git', ['show', `ff222574:dist/${name}`], { cwd: root }),
+    execFileSync("git", ["show", `ff222574:dist/${name}`], { cwd: root }),
   );
-fs.appendFileSync(path.join(tmp, 'curves.mjs'), '\nexport {cutSolid};\n');
-const { cutSolid: oracle } = await import(pathToFileURL(path.join(tmp, 'curves.mjs')));
+fs.appendFileSync(path.join(tmp, "curves.mjs"), "\nexport {cutSolid};\n");
+const { cutSolid: oracle } = await import(pathToFileURL(path.join(tmp, "curves.mjs")));
 const report = {
   source: cutFaunaData.source,
   sha256: cutFaunaData.sha256,
-  baselineCommit: 'ff222574',
+  baselineCommit: "ff222574",
   geometry: [],
   solutionCases: 0,
   randomCases: 0,
@@ -37,10 +37,10 @@ const report = {
 };
 after(() => {
   fs.rmSync(tmp, { recursive: true, force: true });
-  if (process.env.CUT_FAUNA_WRITE_CERTS === '1')
+  if (process.env.CUT_FAUNA_WRITE_CERTS === "1")
     fs.writeFileSync(
-      path.join(root, 'docs/cut-fauna-certificates.json'),
-      JSON.stringify(report, null, 2) + '\n',
+      path.join(root, "docs/cut-fauna-certificates.json"),
+      JSON.stringify(report, null, 2) + "\n",
     );
 });
 // Decoder independente mínimo para o PNG indexado original (PNG filters0–4).
@@ -54,17 +54,17 @@ function decodePNG(bytes) {
   const packed = [];
   while (pos < bytes.length) {
     const n = bytes.readUInt32BE(pos),
-      kind = bytes.toString('ascii', pos + 4, pos + 8),
+      kind = bytes.toString("ascii", pos + 4, pos + 8),
       data = bytes.subarray(pos + 8, pos + 8 + n);
-    if (kind === 'IHDR') {
+    if (kind === "IHDR") {
       w = data.readUInt32BE(0);
       h = data.readUInt32BE(4);
       depth = data[8];
       type = data[9];
       assert.equal(data[12], 0);
     }
-    if (kind === 'PLTE') palette = data;
-    if (kind === 'IDAT') packed.push(data);
+    if (kind === "PLTE") palette = data;
+    if (kind === "IDAT") packed.push(data);
     pos += n + 12;
   }
   assert.equal(type, 3);
@@ -104,14 +104,14 @@ function decodePNG(bytes) {
     },
   };
 }
-const bytes = fs.readFileSync(path.join(root, 'dist', cutFaunaData.source)),
+const bytes = fs.readFileSync(path.join(root, "dist", cutFaunaData.source)),
   png = decodePNG(bytes);
-test('Fonte original íntegra e exatamente duas cores', () => {
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), cutFaunaData.sha256);
+test("Fonte original íntegra e exatamente duas cores", () => {
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), cutFaunaData.sha256);
   const colors = new Set();
   for (let y = 0; y < png.h; y++)
-    for (let x = 0; x < png.w; x++) colors.add(png.rgb(x, y).join(','));
-  assert.deepEqual([...colors].sort(), ['255,255,255', '29,102,88']);
+    for (let x = 0; x < png.w; x++) colors.add(png.rgb(x, y).join(","));
+  assert.deepEqual([...colors].sort(), ["255,255,255", "29,102,88"]);
 });
 function signed(loop) {
   return (
@@ -130,16 +130,16 @@ for (const [i, s] of cutFaunaData.shapes.entries())
     let count = 0;
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
-        let green = png.rgb(cx + x, cy + y).join(',') === '29,102,88';
-        if (s.animal === 'tucano' && x + 0.5 >= 0.78 * w && y + 0.5 >= 0.355 * h) green = false;
-        if (s.animal === 'tamandua' && x + 0.5 < 0.109 * w && y + 0.5 < 0.19 * h) green = false;
+        let green = png.rgb(cx + x, cy + y).join(",") === "29,102,88";
+        if (s.animal === "tucano" && x + 0.5 >= 0.78 * w && y + 0.5 >= 0.355 * h) green = false;
+        if (s.animal === "tamandua" && x + 0.5 < 0.109 * w && y + 0.5 < 0.19 * h) green = false;
         mask[y * w + x] = +green;
         count += +green;
       }
     for (const [x, y, rw, rh] of s.rects)
       for (let yy = y; yy < y + rh; yy++)
         for (let xx = x; xx < x + rw; xx++) {
-          assert.equal(rectMask[yy * w + xx], 0, 'partes não se sobrepõem');
+          assert.equal(rectMask[yy * w + xx], 0, "partes não se sobrepõem");
           rectMask[yy * w + xx] = 1;
         }
     for (const loop of s.loops)
@@ -205,10 +205,10 @@ for (const [i, s] of cutFaunaData.shapes.entries())
       maxErrorPP,
     });
   });
-test('600 estados de controles: valores finitos, conservação e erro certificado', () => {
+test("600 estados de controles: valores finitos, conservação e erro certificado", () => {
   let seed = 20261031;
   const random = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 2 ** 32,
-    families = ['Reta', 'Parábola', 'Seno', 'Cúbica', 'Cosseno', 'Dupla curva'];
+    families = ["Reta", "Parábola", "Seno", "Cúbica", "Cosseno", "Dupla curva"];
   for (let i = 0; i < 600; i++) {
     const s = cutFaunaData.shapes[i % 15],
       state = {
@@ -223,19 +223,19 @@ test('600 estados de controles: valores finitos, conservação e erro certificad
     const start = performance.now(),
       r = cutFaunaArea(s.id, state),
       ms = performance.now() - start;
-    for (const key of ['ratio', 'errorPP', 'selectedArea', 'totalArea'])
+    for (const key of ["ratio", "errorPP", "selectedArea", "totalArea"])
       assert(Number.isFinite(r[key]), key);
     assert(r.ratio >= 0 && r.ratio <= 1);
     assert(r.errorPP >= 0 && r.errorPP <= 0.010001);
     assert(r.selectedArea >= -1e-6 && r.selectedArea <= r.totalArea + 1e-6);
-    assert(ms < 1000, 'avaliação não deve bloquear por um segundo');
+    assert(ms < 1000, "avaliação não deve bloquear por um segundo");
     report.maxErrorPP = Math.max(report.maxErrorPP, r.errorPP);
     report.maxEvaluationMs = Math.max(report.maxEvaluationMs, ms);
     report.randomCases++;
   }
 });
-test('Identificador desconhecido rejeitado', () => {
-  assert(!isFaunaShape('unknown'));
-  assert.throws(() => getFaunaGeometry('unknown'));
-  assert.throws(() => cutFaunaArea('unknown', {}));
+test("Identificador desconhecido rejeitado", () => {
+  assert(!isFaunaShape("unknown"));
+  assert.throws(() => getFaunaGeometry("unknown"));
+  assert.throws(() => cutFaunaArea("unknown", {}));
 });

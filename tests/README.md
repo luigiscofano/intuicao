@@ -194,3 +194,7 @@ As entradas dos jogos reutilizam seus pictogramas lineares clássicos junto do t
 ### Modularização preservando comportamento
 
 `node --test tests/modularization.test.mjs` compara corpos e fragmentos transferidos com a revisão de referência (requer histórico Git completo). As comparações não substituem as suítes de motor, persistência, navegação e integração nem capturas de navegador.
+
+### Formatação da suíte
+
+A auditoria integral padroniza arquivos executáveis mantendo a AST, inclusive valores, expressões regulares, expectativas e ordem de execução. Testes históricos com snapshots e testemunhas ficam preservados. A verificação de equivalência é adicional aos testes; nenhuma asserção de produto foi removida ou afrouxada.

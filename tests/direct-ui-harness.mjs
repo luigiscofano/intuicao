@@ -2,22 +2,22 @@
 // Minimal deterministic DOM/timer harness. Not a layout/browser substitute.
 const registry = new Map();
 class Element {
-  constructor(tag = 'div', attrs = {}) {
+  constructor(tag = "div", attrs = {}) {
     this.tag = tag;
     this.attrs = attrs;
     this.id = attrs.id;
     this.parentElement = null;
     this.dataset = {};
     for (const [k, v] of Object.entries(attrs))
-      if (k.startsWith('data-'))
+      if (k.startsWith("data-"))
         this.dataset[k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v;
     this.hidden = false;
     this.disabled = false;
-    this.value = attrs.value ?? '';
+    this.value = attrs.value ?? "";
     this.style = { setProperty() {} };
     this.classList = { add() {}, remove() {}, toggle() {} };
     this.nodes = [];
-    this.textContent = '';
+    this.textContent = "";
     if (this.id) registry.set(this.id, this);
   }
   set id(value) {
@@ -37,20 +37,20 @@ class Element {
     this.nodes = [];
     const stack = [this],
       voidTags = new Set([
-        'area',
-        'base',
-        'br',
-        'col',
-        'embed',
-        'hr',
-        'img',
-        'input',
-        'link',
-        'meta',
-        'param',
-        'source',
-        'track',
-        'wbr',
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
       ]);
     for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9-]*)([^>]*)>/gi)) {
       const tag = m[2].toLowerCase();
@@ -60,21 +60,21 @@ class Element {
         continue;
       }
       const attrs = {};
-      for (const a of m[3].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = a[2] ?? '';
+      for (const a of m[3].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = a[2] ?? "";
       const node = new Element(tag, attrs);
       stack.at(-1).appendChild(node);
-      if (!voidTags.has(tag) && !m[3].trim().endsWith('/')) stack.push(node);
+      if (!voidTags.has(tag) && !m[3].trim().endsWith("/")) stack.push(node);
     }
   }
   get innerHTML() {
-    return this.html ?? '';
+    return this.html ?? "";
   }
   querySelectorAll(selector) {
     const parts = selector.trim().match(/(?:\[[^\]]*\]|[^\s])+/g) ?? [];
     const matches = (n, s) => {
-      if (s.startsWith('.'))
-        return (n.attrs.class ?? n.className ?? '').split(' ').includes(s.slice(1));
-      if (s.startsWith('#')) return n.id === s.slice(1);
+      if (s.startsWith("."))
+        return (n.attrs.class ?? n.className ?? "").split(" ").includes(s.slice(1));
+      if (s.startsWith("#")) return n.id === s.slice(1);
       const m = s.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
       return m ? m[1] in n.attrs && (m[2] === undefined || n.attrs[m[1]] === m[2]) : n.tag === s;
     };
@@ -107,13 +107,13 @@ class Element {
     if (!this.disabled) this.onclick?.();
   }
 }
-const host = new Element('div', { id: 'collection' }),
+const host = new Element("div", { id: "collection" }),
   root = new Element(),
-  nav = new Element('button', { 'data-collection': 'desvio' });
+  nav = new Element("button", { "data-collection": "desvio" });
 globalThis.document = {
   getElementById: (id) => registry.get(id) ?? null,
   querySelectorAll: (s) =>
-    root.nodes.length ? root.querySelectorAll(s) : s === '[data-collection]' ? [nav] : [],
+    root.nodes.length ? root.querySelectorAll(s) : s === "[data-collection]" ? [nav] : [],
   querySelector: (s) => root.querySelector(s),
   createElement: (tag) => new Element(tag),
   addEventListener() {},
@@ -142,10 +142,10 @@ globalThis.requestAnimationFrame = (fn) => setTimeout(fn);
 export { registry, Element, host, root, store, timers, $, flush };
 // Additional event-capable deterministic simulation; not native browser/layout QA.
 Element.prototype.matches = function (selector) {
-  return selector.split(',').some((s) => {
+  return selector.split(",").some((s) => {
     s = s.trim();
-    if (s[0] === '#') return this.id === s.slice(1);
-    if (s[0] === '.') return (this.attrs.class || '').split(' ').includes(s.slice(1));
+    if (s[0] === "#") return this.id === s.slice(1);
+    if (s[0] === ".") return (this.attrs.class || "").split(" ").includes(s.slice(1));
     const m = s.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
     return m
       ? m[1] in this.attrs && (m[2] === undefined || this.attrs[m[1]] === m[2])
@@ -174,13 +174,13 @@ Element.prototype.removeEventListener = function (type, fn) {
 Element.prototype.focus = function () {
   if (document.activeElement === this) return;
   document.activeElement = this;
-  this.dispatch('focusin');
+  this.dispatch("focusin");
 };
 Element.prototype.setPointerCapture = function () {};
 Element.prototype.getBoundingClientRect = function () {
   let l;
   try {
-    l = JSON.parse($('c-editor-json')?.value);
+    l = JSON.parse($("c-editor-json")?.value);
   } catch {}
   const width = (l?.cols || 4) * 100,
     height = (l?.rows || 4) * 100;
@@ -192,11 +192,11 @@ Element.prototype.dispatch = function (type, opts = {}) {
     target: this,
     button: 0,
     pointerId: 1,
-    pointerType: 'mouse',
+    pointerType: "mouse",
     detail: 1,
     clientX: 50,
     clientY: 50,
-    key: '',
+    key: "",
     preventDefault() {
       this.defaultPrevented = true;
     },
@@ -208,16 +208,16 @@ Element.prototype.dispatch = function (type, opts = {}) {
   for (let n = this; n && !event.stopped; n = n.parentElement) {
     event.currentTarget = n;
     for (const fn of [...(n.listeners?.get(type) || [])]) fn(event);
-    if (type === 'click' && !n.disabled) n.onclick?.(event);
-    else if (type !== 'click') n['on' + type]?.(event);
+    if (type === "click" && !n.disabled) n.onclick?.(event);
+    else if (type !== "click") n["on" + type]?.(event);
   }
   if (!event.stopped) for (const fn of document.listeners?.get(type) || []) fn(event);
   return event;
 };
 Element.prototype.click = function () {
-  if (!this.disabled) this.dispatch('click', { detail: 0 });
+  if (!this.disabled) this.dispatch("click", { detail: 0 });
 };
-Object.defineProperty(Element.prototype, 'ownerDocument', {
+Object.defineProperty(Element.prototype, "ownerDocument", {
   get() {
     return document;
   },
@@ -232,9 +232,9 @@ document.defaultView = {
 };
 globalThis.confirm = () => true;
 // Dialog API simulation. Native top-layer/inert layout is checked separately in browser QA.
-document.body = new Element('body');
+document.body = new Element("body");
 document.body.appendChild(host);
-Object.defineProperty(Element.prototype, 'isConnected', {
+Object.defineProperty(Element.prototype, "isConnected", {
   get() {
     return document.body.contains(this) || root.contains(this);
   },

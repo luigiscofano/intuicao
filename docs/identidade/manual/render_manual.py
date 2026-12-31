@@ -1,4 +1,5 @@
 """Renderiza a fonte editorial local; não modifica o runtime do site."""
+
 from pathlib import Path
 from weasyprint import HTML
 

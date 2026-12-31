@@ -1,31 +1,31 @@
 // Testes e verificações de componentes compartilhados do Intuição.
-import { restoreGreenSparklesFile } from './green-sparkles-history.mjs';
-import { restoreEloV3File } from './elo-v3-history.mjs';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
-import crypto from 'node:crypto';
-import { restoreAboutDialogHTML } from './about-dialog-history.mjs';
-const read = (n) => fs.readFileSync(new URL('../dist/' + n, import.meta.url), 'utf8');
-const html = read('index.html'),
-  css = restoreGreenSparklesFile('about-dialog.css', read('about-dialog.css')),
-  source = restoreGreenSparklesFile('about-dialog.mjs', read('about-dialog.mjs'));
+import { restoreGreenSparklesFile } from "./green-sparkles-history.mjs";
+import { restoreEloV3File } from "./elo-v3-history.mjs";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import crypto from "node:crypto";
+import { restoreAboutDialogHTML } from "./about-dialog-history.mjs";
+const read = (n) => fs.readFileSync(new URL("../dist/" + n, import.meta.url), "utf8");
+const html = read("index.html"),
+  css = restoreGreenSparklesFile("about-dialog.css", read("about-dialog.css")),
+  source = restoreGreenSparklesFile("about-dialog.mjs", read("about-dialog.mjs"));
 restoreAboutDialogHTML(html);
 const manifest = JSON.parse(
-  fs.readFileSync(new URL('./about-dialog-authorized-change.json', import.meta.url), 'utf8'),
+  fs.readFileSync(new URL("./about-dialog-authorized-change.json", import.meta.url), "utf8"),
 );
 for (const [file, hash] of Object.entries({
   ...manifest.preservedDistSHA256,
   ...manifest.newFilesSHA256,
 })) {
-  const bytes = restoreEloV3File(file, fs.readFileSync(new URL('../' + file, import.meta.url)));
+  const bytes = restoreEloV3File(file, fs.readFileSync(new URL("../" + file, import.meta.url)));
   assert.equal(
-    crypto.createHash('sha256').update(bytes).digest('hex'),
+    crypto.createHash("sha256").update(bytes).digest("hex"),
     hash,
-    'Exact protected/new artifact ' + file,
+    "Exact protected/new artifact " + file,
   );
 }
-const markup = html.slice(html.indexOf('<dialog id="about-dialog"'), html.indexOf('</dialog>') + 9);
+const markup = html.slice(html.indexOf('<dialog id="about-dialog"'), html.indexOf("</dialog>") + 9);
 assert.match(markup, /aria-modal="true" aria-labelledby="about-title"/);
 assert.match(markup, /Luigi Scofano de Araujo/);
 assert.match(markup, /Porque a curiosidade é a primeira lição\./);
@@ -46,7 +46,7 @@ function run(reducedMotion) {
       this.open = false;
       this.isConnected = true;
       this.style = { setProperty() {} };
-      this.textContent = '';
+      this.textContent = "";
     }
     addEventListener(t, fn) {
       (this.listeners[t] ??= []).push(fn);
@@ -75,7 +75,7 @@ function run(reducedMotion) {
     }
     close() {
       this.open = false;
-      this.fire('close');
+      this.fire("close");
     }
     replaceChildren() {
       this.children = [];
@@ -99,15 +99,15 @@ function run(reducedMotion) {
   media.matches = reducedMotion;
   dialog.querySelector = (s) =>
     ({
-      '#about-title': title,
-      '.about-sparkles': sparks,
-      '.about-status': status,
-      '.about-celebrate': celebrate,
+      "#about-title": title,
+      ".about-sparkles": sparks,
+      ".about-status": status,
+      ".about-celebrate": celebrate,
     })[s];
   dialog.querySelectorAll = (s) =>
-    s === '[data-about-close]' ? [x, close] : [x, celebrate, close];
+    s === "[data-about-close]" ? [x, close] : [x, celebrate, close];
   const document = {
-    querySelector: (s) => (s === '#about-open' ? trigger : dialog),
+    querySelector: (s) => (s === "#about-open" ? trigger : dialog),
     get activeElement() {
       return active;
     },
@@ -125,48 +125,48 @@ function run(reducedMotion) {
     Math,
   });
   trigger.focus();
-  trigger.fire('click');
+  trigger.fire("click");
   assert.ok(dialog.open);
   assert.equal(active, title);
-  trigger.fire('click');
+  trigger.fire("click");
   assert.equal(trigger.listeners.click.length, 1);
   title.focus();
-  let key = dialog.fire('keydown', { key: 'Tab', shiftKey: true });
+  let key = dialog.fire("keydown", { key: "Tab", shiftKey: true });
   assert.equal(active, close);
   assert.ok(key.defaultPrevented);
-  assert.ok(key.stopped, 'Modal keyboard events stay isolated');
+  assert.ok(key.stopped, "Modal keyboard events stay isolated");
   close.focus();
-  dialog.fire('keydown', { key: 'Tab' });
+  dialog.fire("keydown", { key: "Tab" });
   assert.equal(active, x);
-  for (let i = 0; i < 12; i++) celebrate.fire('click');
+  for (let i = 0; i < 12; i++) celebrate.fire("click");
   assert.equal(sparks.children.length, reducedMotion ? 18 : 60);
   assert.equal(timers.size, 1);
   const cb = [...timers.values()][0];
   cb();
   assert.equal(sparks.children.length, 0);
   assert.equal(timers.size, 0);
-  celebrate.fire('click');
-  dialog.fire('keydown', { key: 'Escape' });
+  celebrate.fire("click");
+  dialog.fire("keydown", { key: "Escape" });
   assert.ok(!dialog.open);
   assert.equal(active, trigger);
   assert.equal(sparks.children.length, 0);
   assert.equal(timers.size, 0);
   for (const b of [x, close]) {
-    trigger.fire('click');
-    b.fire('click');
+    trigger.fire("click");
+    b.fire("click");
     assert.ok(!dialog.open);
     assert.equal(active, trigger);
   }
-  trigger.fire('click');
-  dialog.fire('pointerdown', { clientX: 50 });
-  dialog.fire('click', { clientX: 200 });
-  assert.ok(dialog.open, 'Dragging from inside must not dismiss');
-  dialog.fire('pointerdown', { clientX: 200 });
-  dialog.fire('click', { clientX: 200 });
+  trigger.fire("click");
+  dialog.fire("pointerdown", { clientX: 50 });
+  dialog.fire("click", { clientX: 200 });
+  assert.ok(dialog.open, "Dragging from inside must not dismiss");
+  dialog.fire("pointerdown", { clientX: 200 });
+  dialog.fire("click", { clientX: 200 });
   assert.ok(!dialog.open);
-  trigger.fire('click');
-  celebrate.fire('click');
-  media.fire('change');
+  trigger.fire("click");
+  celebrate.fire("click");
+  media.fire("change");
   assert.equal(sparks.children.length, 0);
   assert.equal(timers.size, 0);
   dialog.close();
@@ -176,5 +176,5 @@ function run(reducedMotion) {
 run(false);
 run(true);
 console.log(
-  'PASS About dialog exact HTML isolation, six approved paragraphs, focus/Tab/Escape/X/Fechar/backdrop, repeated lifecycle, bounded sparkle cleanup and reduced-motion simulation. Native top-layer/mobile layout QA remains separate.',
+  "PASS About dialog exact HTML isolation, six approved paragraphs, focus/Tab/Escape/X/Fechar/backdrop, repeated lifecycle, bounded sparkle cleanup and reduced-motion simulation. Native top-layer/mobile layout QA remains separate.",
 );

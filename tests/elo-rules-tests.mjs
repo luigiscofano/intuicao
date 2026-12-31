@@ -1,33 +1,33 @@
 // Testes e verificações de ELO.
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   eloEdges,
   eloPointAllowed,
   validateElo,
   solveElo,
   analyzeEloLocal,
-} from '../dist/elo-rules.mjs';
+} from "../dist/elo-rules.mjs";
 import {
   validateGeometry,
   solveGeometry,
   geometryLocalAnalysis,
   geometryHint,
-} from '../dist/geometry-games.mjs';
+} from "../dist/geometry-games.mjs";
 let checks = 0;
 const test = (name, fn) => {
   fn();
   checks++;
-  console.log('PASS', name);
+  console.log("PASS", name);
 };
-const base = { game: 'elo', rows: 3, cols: 3, regions: [0, 0, 1, 0, 0, 1, 3, 3, 2], fixed: {} },
+const base = { game: "elo", rows: 3, cols: 3, regions: [0, 0, 1, 0, 0, 1, 3, 3, 2], fixed: {} },
   answer = [0, 2, 8, 6];
-const straight = { game: 'elo', rows: 3, cols: 3, regions: [0, 4, 1, 0, 4, 1, 3, 3, 2], fixed: {} },
+const straight = { game: "elo", rows: 3, cols: 3, regions: [0, 4, 1, 0, 4, 1, 3, 3, 2], fixed: {} },
   straightAnswer = [0, 2, 8, 6, 1];
 const withRules = (rules, l = base) => ({ ...l, constraints: rules });
 const has = (l, p, code) => validateElo(l, p).violations.some((v) => v.code === code);
 
-test('Classical visibility, straight points, region boundaries and alternative solutions', () => {
+test("Classical visibility, straight points, region boundaries and alternative solutions", () => {
   assert.ok(validateElo(base, answer).complete);
   assert.ok(validateGeometry(base, answer).complete);
   assert.ok(validateElo(straight, straightAnswer).complete);
@@ -42,31 +42,31 @@ test('Classical visibility, straight points, region boundaries and alternative s
   assert.ok(validateElo(base, alt).complete);
   assert.notDeepEqual(alt, answer);
   const trap = { ...base };
-  Object.defineProperty(trap, 'solution', {
+  Object.defineProperty(trap, "solution", {
     get() {
-      throw Error('Read answer');
+      throw Error("Read answer");
     },
   });
   assert.ok(validateElo(trap, answer).complete);
   assert.ok(solveElo(trap, {}, 2).count);
 });
-test('Curves and straight clues constrain directions, not point positions', () => {
+test("Curves and straight clues constrain directions, not point positions", () => {
   assert.ok(
-    validateElo(withRules({ shapes: { 0: 'turn', 4: 'straight' } }, straight), straightAnswer)
+    validateElo(withRules({ shapes: { 0: "turn", 4: "straight" } }, straight), straightAnswer)
       .complete,
   );
-  assert.ok(has(withRules({ shapes: { 0: 'straight' } }), answer, 'shape'));
-  assert.equal(validateElo(withRules({ shapes: { 0: 'turn' } }), [0, -1, -1, -1]).valid, true);
+  assert.ok(has(withRules({ shapes: { 0: "straight" } }), answer, "shape"));
+  assert.equal(validateElo(withRules({ shapes: { 0: "turn" } }), [0, -1, -1, -1]).valid, true);
 });
-test('Passages are strict interiors, never point positions or visibility walls', () => {
+test("Passages are strict interiors, never point positions or visibility walls", () => {
   const l = withRules({ passages: [1, 7] });
   assert.ok(validateElo(l, answer).complete);
   assert.equal(eloPointAllowed(l, 1), false);
-  assert.equal(has(l, [1, 2, 8, 6], 'passage-point'), true);
+  assert.equal(has(l, [1, 2, 8, 6], "passage-point"), true);
   assert.deepEqual(eloEdges(l, answer), eloEdges(base, answer));
   const partial = validateElo(l, [0, -1, -1, -1]);
   assert.ok(partial.valid);
-  assert.ok(partial.pending.some((v) => v.code === 'passage'));
+  assert.ok(partial.pending.some((v) => v.code === "passage"));
   assert.equal(
     eloPointAllowed({ ...base, regions: [...base.regions.slice(0, 8), null] }, 8),
     false,
@@ -74,36 +74,36 @@ test('Passages are strict interiors, never point positions or visibility walls',
   assert.equal(eloPointAllowed(l, -1), false);
   assert.equal(eloPointAllowed(l, 0.5), false);
 });
-test('Forbidden unit intervals invalidate traversal without changing connections', () => {
+test("Forbidden unit intervals invalidate traversal without changing connections", () => {
   const l = withRules({ forbiddenEdges: [[0, 1]] });
-  assert.ok(has(l, answer, 'forbidden-edge'));
+  assert.ok(has(l, answer, "forbidden-edge"));
   assert.deepEqual(eloEdges(l, answer), eloEdges(base, answer));
-  assert.ok(has(l, [0, 2, -1, -1], 'forbidden-edge'));
-  assert.ok(has(withRules({ forbiddenEdges: [[0, 2]] }), answer, 'constraint'));
+  assert.ok(has(l, [0, 2, -1, -1], "forbidden-edge"));
+  assert.ok(has(withRules({ forbiddenEdges: [[0, 2]] }), answer, "constraint"));
 });
-test('Counts include fixed points but not traversing segments', () => {
+test("Counts include fixed points but not traversing segments", () => {
   const l = {
     ...withRules({ rowCounts: { 0: 2, 1: 0, 2: 2 }, colCounts: { 0: 2, 1: 0, 2: 2 } }),
     fixed: { 0: 0 },
   };
   assert.ok(validateElo(l, answer).complete);
-  assert.ok(has({ ...l, constraints: { rowCounts: { 0: 1 } } }, [0, 2, -1, -1], 'row-count'));
+  assert.ok(has({ ...l, constraints: { rowCounts: { 0: 1 } } }, [0, 2, -1, -1], "row-count"));
   const d = analyzeEloLocal(l, {}, { maxMs: Infinity });
   assert.equal(d.contradiction, false);
   assert.ok(d.candidates[0].includes(0));
 });
-test('Distance uses interval lengths and may shrink after subdivision', () => {
+test("Distance uses interval lengths and may shrink after subdivision", () => {
   const l = withRules({ distances: { 0: 3, 4: 2 } }, straight);
   assert.ok(validateElo(l, straightAnswer).complete);
   const partial = validateElo(l, [0, 2, 8, 6, -1]);
   assert.ok(partial.valid);
-  assert.ok(partial.pending.some((v) => v.code === 'distance'));
+  assert.ok(partial.pending.some((v) => v.code === "distance"));
   const a = analyzeEloLocal(l, [0, 2, 8, 6, -1], { maxMs: Infinity });
   assert.equal(a.contradiction, false);
   assert.deepEqual(a.candidates[4], [1]);
-  assert.ok(has(withRules({ distances: { 0: 5 } }), answer, 'distance'));
+  assert.ok(has(withRules({ distances: { 0: 5 } }), answer, "distance"));
 });
-test('Mandatory neighbors require direct visibility, not merely a path', () => {
+test("Mandatory neighbors require direct visibility, not merely a path", () => {
   assert.ok(
     validateElo(
       withRules({
@@ -115,59 +115,59 @@ test('Mandatory neighbors require direct visibility, not merely a path', () => {
       answer,
     ).complete,
   );
-  assert.ok(has(withRules({ neighbors: [[0, 2]] }), answer, 'neighbor'));
-  assert.ok(has(withRules({ neighbors: [[0, 1]] }, straight), straightAnswer, 'neighbor'));
+  assert.ok(has(withRules({ neighbors: [[0, 2]] }), answer, "neighbor"));
+  assert.ok(has(withRules({ neighbors: [[0, 1]] }, straight), straightAnswer, "neighbor"));
 });
-test('Order accepts rotations and reversal and ignores insertion order', () => {
+test("Order accepts rotations and reversal and ignores insertion order", () => {
   for (const order of [
     [0, 1, 2, 3],
     [2, 3, 0, 1],
     [3, 2, 1, 0],
   ])
     assert.ok(validateElo(withRules({ order }), answer).complete);
-  assert.ok(has(withRules({ order: [0, 2, 1, 3] }), answer, 'order'));
+  assert.ok(has(withRules({ order: [0, 2, 1, 3] }), answer, "order"));
   const l = withRules({ order: [0, 1, 2, 3] }, straight);
   assert.ok(validateElo(l, straightAnswer).complete);
   assert.ok(validateElo(l, [0, -1, 8, -1, 1]).valid);
 });
-test('Cuts lie between adjacent rows or columns and need even traversal counts', () => {
+test("Cuts lie between adjacent rows or columns and need even traversal counts", () => {
   assert.ok(
     validateElo(
       withRules({
         cuts: [
-          { axis: 'row', index: 0, count: 2 },
-          { axis: 'col', index: 1, count: 2 },
+          { axis: "row", index: 0, count: 2 },
+          { axis: "col", index: 1, count: 2 },
         ],
       }),
       answer,
     ).complete,
   );
-  assert.ok(has(withRules({ cuts: [{ axis: 'row', index: 0, count: 0 }] }), answer, 'cut-count'));
-  assert.ok(has(withRules({ cuts: [{ axis: 'col', index: 1, count: 1 }] }), answer, 'constraint'));
-  const l = withRules({ cuts: [{ axis: 'row', index: 0, count: 2 }] });
+  assert.ok(has(withRules({ cuts: [{ axis: "row", index: 0, count: 0 }] }), answer, "cut-count"));
+  assert.ok(has(withRules({ cuts: [{ axis: "col", index: 1, count: 1 }] }), answer, "constraint"));
+  const l = withRules({ cuts: [{ axis: "row", index: 0, count: 2 }] });
   assert.ok(validateElo(l, [0, 2, -1, -1]).valid);
 });
-test('Exactly one exclusive passage is traversed and every option remains empty', () => {
-  const l = withRules({ exclusivePassages: [{ id: 'A', cells: [1, 4] }] });
+test("Exactly one exclusive passage is traversed and every option remains empty", () => {
+  const l = withRules({ exclusivePassages: [{ id: "A", cells: [1, 4] }] });
   assert.ok(validateElo(l, answer).complete);
   assert.equal(eloPointAllowed(l, 1), false);
   assert.equal(eloPointAllowed(l, 4), false);
   assert.ok(
     has(
-      withRules({ exclusivePassages: [{ id: 'A', cells: [1, 7] }] }),
+      withRules({ exclusivePassages: [{ id: "A", cells: [1, 7] }] }),
       answer,
-      'exclusive-passage',
+      "exclusive-passage",
     ),
   );
   assert.ok(
     has(
-      withRules({ exclusivePassages: [{ id: 'A', cells: [3, 4] }] }),
+      withRules({ exclusivePassages: [{ id: "A", cells: [3, 4] }] }),
       [0, 2, 8, 7],
-      'exclusive-passage',
+      "exclusive-passage",
     ),
   );
 });
-test('A partial cycle is not rejected if remaining regions can subdivide it', () => {
+test("A partial cycle is not rejected if remaining regions can subdivide it", () => {
   const state = [0, 2, 8, 6, -1];
   assert.ok(validateElo(straight, state).valid);
   const a = analyzeEloLocal(straight, state, { maxMs: Infinity });
@@ -178,7 +178,7 @@ test('A partial cycle is not rejected if remaining regions can subdivide it', ()
   assert.equal(s.exhaustive, true);
   assert.deepEqual(s.solutions[0], straightAnswer);
 });
-test('Annotations do not alter truth, deductions or visibility', () => {
+test("Annotations do not alter truth, deductions or visibility", () => {
   const l = withRules({ passages: [1] }),
     state = { positions: [0, -1, -1, -1], discarded: [...Array(9).keys()] };
   assert.deepEqual(validateElo(l, state), validateElo(l, state.positions));
@@ -187,17 +187,17 @@ test('Annotations do not alter truth, deductions or visibility', () => {
   assert.deepEqual(a.candidates, b.candidates);
   assert.deepEqual(a.eliminations, b.eliminations);
 });
-test('Search budgets are inconclusive, not a proof of zero solutions', () => {
+test("Search budgets are inconclusive, not a proof of zero solutions", () => {
   const s = solveElo(base, {}, 2, { maxNodes: 0, maxMs: Infinity });
   assert.equal(s.count, 0);
   assert.equal(s.exhaustive, false);
-  assert.equal(s.cutoffReason, 'maxNodes');
+  assert.equal(s.cutoffReason, "maxNodes");
   const timed = solveElo(base, {}, 2, { maxMs: 0 });
   assert.equal(timed.exhaustive, false);
-  assert.equal(timed.cutoffReason, 'maxMs');
+  assert.equal(timed.cutoffReason, "maxMs");
   const operations = solveElo(base, {}, 2, { maxMs: Infinity, maxOperations: 0 });
   assert.equal(operations.exhaustive, false);
-  assert.equal(operations.cutoffReason, 'maxOperations');
+  assert.equal(operations.cutoffReason, "maxOperations");
   const local = analyzeEloLocal(base, {}, { maxOperations: 0, maxMs: Infinity });
   assert.equal(local.budgetExhausted, true);
   assert.equal(local.contradiction, false);
@@ -205,9 +205,9 @@ test('Search budgets are inconclusive, not a proof of zero solutions', () => {
   const limited = solveElo(base, {}, 1, { maxMs: Infinity });
   assert.equal(limited.count, 1);
   assert.equal(limited.exhaustive, false);
-  assert.equal(limited.cutoffReason, 'solutionLimit');
+  assert.equal(limited.cutoffReason, "solutionLimit");
 });
-test('Offline domain assumptions are explicit and never taken from player X marks', () => {
+test("Offline domain assumptions are explicit and never taken from player X marks", () => {
   const domains = [[0], [2], [8], [6]];
   const assumed = analyzeEloLocal(base, {}, { domains, maxMs: Infinity });
   assert.equal(assumed.solved, true);
@@ -225,15 +225,15 @@ test('Offline domain assumptions are explicit and never taken from player X mark
   assert.equal(impossible.contradiction, true);
   assert.throws(() => analyzeEloLocal(base, {}, { domains: {} }), TypeError);
 });
-test('Geometry facade delegates ELO and local hints never search', () => {
+test("Geometry facade delegates ELO and local hints never search", () => {
   const l = withRules({ passages: [1] });
   assert.deepEqual(validateGeometry(l, answer), validateElo(l, answer));
   const a = solveGeometry(l, {}, 2, { maxNodes: 0, maxMs: Infinity });
   assert.equal(a.exhaustive, false);
   assert.deepEqual(geometryLocalAnalysis(l, {}).candidates, analyzeEloLocal(l, {}).candidates);
   const hint = geometryHint(base, {}, 3);
-  assert.ok(!String(hint.proof).startsWith('exhaustive'));
-  const source = readFileSync(new URL('../dist/elo-rules.mjs', import.meta.url), 'utf8');
+  assert.ok(!String(hint.proof).startsWith("exhaustive"));
+  const source = readFileSync(new URL("../dist/elo-rules.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(source, /GEOMETRY_ANSWERS|\.solution\b/);
 });
 
@@ -268,7 +268,7 @@ function oracle(l, p) {
     const points = p.filter((cell) => cell % l.cols === col).sort((a, b) => a - b);
     for (let i = 1; i < points.length; i++) add(pointAt.get(points[i - 1]), pointAt.get(points[i]));
   }
-  const links = [...edges].map((key) => key.split(',').map(Number));
+  const links = [...edges].map((key) => key.split(",").map(Number));
   for (const [a, b] of links) {
     adj[a].push(b);
     adj[b].push(a);
@@ -315,7 +315,7 @@ function oracle(l, p) {
     const [a, b] = adj[r],
       sameRow = Math.floor(p[a] / l.cols) === Math.floor(p[b] / l.cols),
       sameCol = p[a] % l.cols === p[b] % l.cols;
-    if ((type === 'straight') !== (sameRow || sameCol)) return false;
+    if ((type === "straight") !== (sameRow || sameCol)) return false;
   }
   if ((c.passages || []).some((cell) => !used(cell))) return false;
   if (
@@ -352,7 +352,7 @@ function oracle(l, p) {
   }
   for (const cut of c.cuts || []) {
     const side = (cell) =>
-      (cut.axis === 'row' ? Math.floor(cell / l.cols) : cell % l.cols) <= cut.index;
+      (cut.axis === "row" ? Math.floor(cell / l.cols) : cell % l.cols) <= cut.index;
     if (links.filter(([a, b]) => side(p[a]) !== side(p[b])).length !== cut.count) return false;
   }
   if ((c.exclusivePassages || []).some((group) => group.cells.filter(used).length !== 1))
@@ -398,30 +398,30 @@ function checkOracle(l) {
     }
   return all.length;
 }
-test('Independent exhaustive oracle agrees on all mechanics and partial solution subsets', () => {
+test("Independent exhaustive oracle agrees on all mechanics and partial solution subsets", () => {
   const configurations = [
     {},
-    { shapes: { 0: 'turn' } },
-    { shapes: { 4: 'straight' } },
+    { shapes: { 0: "turn" } },
+    { shapes: { 4: "straight" } },
     { passages: [7] },
     { forbiddenEdges: [[3, 4]] },
     { rowCounts: { 0: 3 }, colCounts: { 1: 1 } },
     { distances: { 0: 3, 4: 2 } },
     { neighbors: [[0, 4]] },
     { order: [0, 1, 2, 3] },
-    { cuts: [{ axis: 'col', index: 0, count: 2 }] },
-    { exclusivePassages: [{ id: 'A', cells: [3, 4] }] },
-    { shapes: { 4: 'straight' }, passages: [7], distances: { 0: 3 }, order: [0, 1, 2, 3] },
+    { cuts: [{ axis: "col", index: 0, count: 2 }] },
+    { exclusivePassages: [{ id: "A", cells: [3, 4] }] },
+    { shapes: { 4: "straight" }, passages: [7], distances: { 0: 3 }, order: [0, 1, 2, 3] },
   ];
   let solutions = 0;
   for (const rules of configurations) solutions += checkOracle(withRules(rules, straight));
   assert.ok(solutions > 0);
   // Deliberately inconsistent combinations must be proved zero, not pruned by an answer.
   checkOracle(withRules({ neighbors: [[0, 2]], rowCounts: { 0: 3 } }, straight));
-  checkOracle(withRules({ shapes: { 0: 'straight' }, passages: [7] }, straight));
+  checkOracle(withRules({ shapes: { 0: "straight" }, passages: [7] }, straight));
 });
 
-test('Seeded connected region boards preserve every oracle solution under local deductions', () => {
+test("Seeded connected region boards preserve every oracle solution under local deductions", () => {
   let seed = 904371,
     positiveBoards = 0,
     fullComparisons = 0,
@@ -453,7 +453,7 @@ test('Seeded connected region boards preserve every oracle solution under local 
       regions[cell] = r;
       pool.splice(pool.indexOf(cell), 1);
     }
-    const l = { game: 'elo', rows, cols, regions, fixed: {} },
+    const l = { game: "elo", rows, cols, regions, fixed: {} },
       all = enumerate(l),
       result = solveElo(l, {}, 100000, { maxNodes: 1000000, maxMs: Infinity });
     assert.equal(result.exhaustive, true);
@@ -520,12 +520,12 @@ test('Seeded connected region boards preserve every oracle solution under local 
           Math.abs(Math.floor(solution[r] / cols) - Math.floor(solution[1] / cols)),
         0,
       ),
-      cut = { axis: sample % 2 ? 'row' : 'col', index: 1 };
+      cut = { axis: sample % 2 ? "row" : "col", index: 1 };
     const side = (cell) =>
-      (cut.axis === 'row' ? Math.floor(cell / cols) : cell % cols) <= cut.index;
+      (cut.axis === "row" ? Math.floor(cell / cols) : cell % cols) <= cut.index;
     cut.count = edges.filter(([a, b]) => side(solution[a]) !== side(solution[b])).length;
     const constraints = {
-      shapes: { 0: isStraight ? 'straight' : 'turn' },
+      shapes: { 0: isStraight ? "straight" : "turn" },
       distances: { 1: target },
       neighbors: [edges[0]],
       rowCounts: { 1: solution.filter((cell) => Math.floor(cell / cols) === 1).length },
@@ -535,7 +535,7 @@ test('Seeded connected region boards preserve every oracle solution under local 
       ...(forbidden ? { forbiddenEdges: [forbidden] } : {}),
       ...(used.length ? { passages: [used[0]] } : {}),
       ...(used.length > 1 && empty.length
-        ? { exclusivePassages: [{ id: 'A', cells: [used[1], empty[0]] }] }
+        ? { exclusivePassages: [{ id: "A", cells: [used[1], empty[0]] }] }
         : {}),
     };
     const constrained = { ...l, constraints };

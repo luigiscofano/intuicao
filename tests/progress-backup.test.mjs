@@ -8,10 +8,7 @@ import {
   previewProgressRestore,
   applyProgressRestore,
 } from "../dist/progress-backup.mjs";
-import {
-  RESTORE_REVISION_KEY,
-  writeProgress,
-} from "../dist/progress-write-guard.mjs";
+import { RESTORE_REVISION_KEY, writeProgress } from "../dist/progress-write-guard.mjs";
 import { LOGIC_GAME_IDS, loadLogicGame } from "../dist/logica/metadata.mjs";
 import { LOGIC_STORAGE_KEY } from "../dist/logica/storage.mjs";
 
@@ -36,8 +33,7 @@ const key = "intuicao.campaign.light.progress.v1";
 const envelope = (records) => ({ format: BACKUP_FORMAT, version: 1, records });
 
 test("export preserves raw unicode, archives and extra fields without writes", () => {
-  const raw =
-    '{ "version": 1, "completedIds": ["luz"], "archive": {"ação":"✓"}, "extra": true }';
+  const raw = '{ "version": 1, "completedIds": ["luz"], "archive": {"ação":"✓"}, "extra": true }';
   const store = storage({ [key]: raw, unrelated: "private" });
   const backup = createProgressBackup(store);
   assert.deepEqual(backup.records, [{ key, raw }]);
@@ -97,8 +93,7 @@ test("rejects incompatible, duplicate, foreign, malformed, polluted and nested i
     envelope([{ key: "intuicao.advanced-hidden", raw: "1" }]),
     envelope([{ key, raw: '{"a":'.repeat(82) + "{}" + "}".repeat(82) }]),
   ];
-  for (const value of invalid)
-    assert.throws(() => parseProgressBackup(JSON.stringify(value)));
+  for (const value of invalid) assert.throws(() => parseProgressBackup(JSON.stringify(value)));
 });
 
 test("preflight race aborts without writing", () => {
@@ -146,17 +141,10 @@ test("recovery snapshot reverses additions and replacements exactly", () => {
     { key, raw: '{"new":true}' },
     { key: "intuicao.answers.v1", raw: "{}" },
   ]);
-  const { recovery } = applyProgressRestore(
-    backup,
-    previewProgressRestore(backup, store),
-    store,
-  );
+  const { recovery } = applyProgressRestore(backup, previewProgressRestore(backup, store), store);
   const decoded = parseProgressBackup(JSON.stringify(recovery));
   const preview = previewProgressRestore(decoded, store);
-  assert.equal(
-    preview.find((item) => item.key === "intuicao.answers.v1").action,
-    "remover",
-  );
+  assert.equal(preview.find((item) => item.key === "intuicao.answers.v1").action, "remover");
   applyProgressRestore(decoded, preview, store);
   assert.deepEqual(
     [...store.values].filter(([name]) => name !== RESTORE_REVISION_KEY),
@@ -170,8 +158,7 @@ test("old document writers cannot overwrite imported data on pagehide or BFCache
     value: store,
     configurable: true,
   });
-  const guard =
-    await import("../dist/progress-write-guard.mjs?independent-tab");
+  const guard = await import("../dist/progress-write-guard.mjs?independent-tab");
   guard.writeProgress(store, key, '{"before":true}');
   store.setItem(RESTORE_REVISION_KEY, "restored-in-other-tab");
   store.setItem(key, '{"restored":true}');
@@ -207,10 +194,7 @@ test("rollback failures retain a complete downloadable recovery in the error", (
     () => applyProgressRestore(backup, preview, store),
     (error) => {
       assert.deepEqual(error.rollbackFailures, [key]);
-      assert.equal(
-        error.recovery.records.find((item) => item.key === key).raw,
-        '{"old":true}',
-      );
+      assert.equal(error.recovery.records.find((item) => item.key === key).raw, '{"old":true}');
       return true;
     },
   );
@@ -234,29 +218,21 @@ test("backup sintético das 18 chaves preserva Órbita v3 e lógica v1 no round-
           ),
   }));
   const backup = parseProgressBackup(JSON.stringify(envelope(records)));
-  const orbita = backup.records.find(
-    (record) => record.key === "intuicao.orbita.v1",
-  );
+  const orbita = backup.records.find((record) => record.key === "intuicao.orbita.v1");
   assert.equal(JSON.parse(orbita.raw).version, 3);
   assert.equal(
-    JSON.parse(
-      backup.records.find((record) => record.key === LOGIC_STORAGE_KEY).raw,
-    ).version,
+    JSON.parse(backup.records.find((record) => record.key === LOGIC_STORAGE_KEY).raw).version,
     1,
   );
   const store = storage();
   applyProgressRestore(backup, previewProgressRestore(backup, store), store);
-  for (const record of backup.records)
-    assert.equal(store.getItem(record.key), record.raw);
+  for (const record of backup.records) assert.equal(store.getItem(record.key), record.raw);
   const roundtrip = createProgressBackup(store);
   assert.deepEqual(roundtrip.records, backup.records);
 });
 
 test("os seis jogos lógicos preservam sessões reais, pistas, histórico e conclusões no backup compartilhado", async () => {
-  assert.deepEqual(
-    [...LOGIC_GAME_IDS],
-    ["divisa", "pulso", "foz", "refugio", "mirante", "renovo"],
-  );
+  assert.deepEqual([...LOGIC_GAME_IDS], ["divisa", "pulso", "foz", "refugio", "mirante", "renovo"]);
   const adapters = new Map(),
     games = {};
   for (const id of LOGIC_GAME_IDS) {
@@ -322,20 +298,14 @@ test("os seis jogos lógicos preservam sessões reais, pistas, histórico e conc
     assert.equal(session.cursor, 0);
     assert.equal(session.failures, 3);
     assert.equal(session.assisted, true);
-    assert.ok(
-      session.states.every((state) => adapter.isStateValid(level, state)),
-    );
+    assert.ok(session.states.every((state) => adapter.isStateValid(level, state)));
     assert.equal(adapter.checkState(level, session.states[1]).valid, true);
     assert.deepEqual(session.states[0], adapter.initialState(level));
     assert.equal(restored.games[id].completed[level.id].version, level.version);
   }
   assert.equal(recovery.records.length, 18);
   const decoded = parseProgressBackup(JSON.stringify(recovery));
-  applyProgressRestore(
-    decoded,
-    previewProgressRestore(decoded, target),
-    target,
-  );
+  applyProgressRestore(decoded, previewProgressRestore(decoded, target), target);
   assert.deepEqual(
     [...target.values].filter(([name]) => name !== RESTORE_REVISION_KEY),
     before,
@@ -344,9 +314,7 @@ test("os seis jogos lógicos preservam sessões reais, pistas, histórico e conc
 
 test("o store lógico aceita versão 1 e rejeita versões futuras e chaves separadas inventadas", () => {
   const raw = '{"version":1,"games":{}}';
-  const backup = parseProgressBackup(
-    JSON.stringify(envelope([{ key: LOGIC_STORAGE_KEY, raw }])),
-  );
+  const backup = parseProgressBackup(JSON.stringify(envelope([{ key: LOGIC_STORAGE_KEY, raw }])));
   assert.equal(backup.records[0].raw, raw);
   for (const version of [0, 2, 99, "1", null]) {
     assert.throws(() =>
@@ -364,9 +332,7 @@ test("o store lógico aceita versão 1 e rejeita versões futuras e chaves separ
   }
   for (const id of LOGIC_GAME_IDS) {
     assert.throws(() =>
-      parseProgressBackup(
-        JSON.stringify(envelope([{ key: `intuicao.${id}.v1`, raw }])),
-      ),
+      parseProgressBackup(JSON.stringify(envelope([{ key: `intuicao.${id}.v1`, raw }]))),
     );
   }
 });
@@ -385,9 +351,7 @@ test("Orbita historical store versions remain raw and future versions are reject
   }
   assert.throws(() =>
     parseProgressBackup(
-      JSON.stringify(
-        envelope([{ key: "intuicao.orbita.v1", raw: '{"version":4}' }]),
-      ),
+      JSON.stringify(envelope([{ key: "intuicao.orbita.v1", raw: '{"version":4}' }])),
     ),
   );
 });

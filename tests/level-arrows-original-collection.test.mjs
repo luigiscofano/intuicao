@@ -5,10 +5,7 @@ import { createAnswerProgress } from "../dist/answer-progress.mjs";
 import { cutLevels } from "../dist/levels.mjs";
 import { initCollection } from "../dist/collection-ui.mjs";
 import { GEOMETRY_LEVELS } from "../dist/geometry-levels.mjs";
-root.innerHTML = fs.readFileSync(
-  new URL("../dist/index.html", import.meta.url),
-  "utf8",
-);
+root.innerHTML = fs.readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 document.body = root;
 globalThis.cancelAnimationFrame = (id) => timers.delete(id);
 globalThis.matchMedia = () => ({ matches: false });
@@ -53,9 +50,7 @@ for (const game of ["light", "cut"]) {
   const initial = $("drawing").innerHTML;
   middle(
     $("scene"),
-    $("drawing").querySelector(
-      game === "cut" ? '[data-item="basic-cut"]' : '[data-item="0"]',
-    ),
+    $("drawing").querySelector(game === "cut" ? '[data-item="basic-cut"]' : '[data-item="0"]'),
   );
   if (game === "cut") {
     assert.equal(answers.get("cut:" + cutLevels[0].id).failures, 1);
@@ -105,10 +100,7 @@ for (const game of ["elo", "prumo", "pacto"]) {
   }
   $("collection").querySelector('[data-new-level="0"]').click();
   assert.equal($("c-level-prev").parentElement.attrs.class, "board-navigation");
-  assert.equal(
-    $("c-level-next").parentElement,
-    $("c-level-prev").parentElement,
-  );
+  assert.equal($("c-level-next").parentElement, $("c-level-prev").parentElement);
   assert.ok(!$("c-board-surface").contains($("c-level-prev")));
   assert.equal(root.querySelectorAll("#c-level-prev").length, 1);
   assert.equal($("c-level-prev").disabled, true);
@@ -124,9 +116,7 @@ for (const game of ["elo", "prumo", "pacto"]) {
     assert.deepEqual(saved().sessions[key].history.present, before);
     const l = GEOMETRY_LEVELS.elo[0],
       i = l.regions.findIndex((r) => l.fixed?.[r] === undefined);
-    $("c-board")
-      .querySelector(`[data-cell="${i}"]`)
-      .dispatch("keydown", { key: "Enter" });
+    $("c-board").querySelector(`[data-cell="${i}"]`).dispatch("keydown", { key: "Enter" });
   } else {
     const n = store.get("intuicao.answers.v1");
     middle($("c-board"));
@@ -163,8 +153,7 @@ for (const game of ["elo", "prumo", "pacto"]) {
   assert.equal(dailyKey, last);
   assert.deepEqual(saved().sessions[key].history.present, draft);
   $("c-mode-endless").click();
-  for (let n = 0; n < 100; n++)
-    await new Promise((resolve) => setImmediate(resolve));
+  for (let n = 0; n < 100; n++) await new Promise((resolve) => setImmediate(resolve));
   assert.equal($("c-level-prev"), undefined);
   assert.equal($("c-level-next"), undefined);
   assert.equal($("c-next").textContent, "Novo desafio →");
@@ -192,8 +181,6 @@ root.querySelector('[data-collection="desvio"]').click();
 $("c-start-duel").click();
 assert.equal($("c-level-next"), undefined);
 assert.equal($("c-level-prev"), undefined);
-console.log(
-  "APROVADO: DESVIO sem setas de nível; navegação de Reflexos cancela a animação",
-);
+console.log("APROVADO: DESVIO sem setas de nível; navegação de Reflexos cancela a animação");
 
 console.log("APROVADAS: cinco campanhas originais e da coleção");

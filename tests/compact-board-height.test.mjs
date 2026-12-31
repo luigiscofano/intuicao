@@ -1,12 +1,12 @@
 // Testes e verificações de componentes compartilhados do Intuição.
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { CAMPAIGN } from '../dist/orbita/campaign.mjs';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { CAMPAIGN } from "../dist/orbita/campaign.mjs";
 import {
   projectOrbita,
   presentationBadges,
   presentationRingLabels,
-} from '../dist/orbita/presentation-fit.mjs';
+} from "../dist/orbita/presentation-fit.mjs";
 const before = JSON.stringify(CAMPAIGN);
 let maxMobile = 0,
   maxDesktop = 0;
@@ -33,10 +33,10 @@ for (const width of [265, 335, 680])
   }
 assert.equal(JSON.stringify(CAMPAIGN), before);
 for (const [game, prefix] of [
-  ['repasse', 'r'],
-  ['orbita', 'o'],
+  ["repasse", "r"],
+  ["orbita", "o"],
 ]) {
-  const src = readFileSync(new URL(`../dist/${game}/ui.mjs`, import.meta.url), 'utf8');
+  const src = readFileSync(new URL(`../dist/${game}/ui.mjs`, import.meta.url), "utf8");
   assert.ok(
     src.includes(
       `host.querySelector('.${prefix}-board-navigation').after(host.querySelector('.level-actions'))`,
@@ -46,8 +46,8 @@ for (const [game, prefix] of [
 }
 console.log({ levels: 80, widths: 3, maxMobile, maxDesktop, unchangedCanonical: true });
 
-const { CAMPAIGN: repasse } = await import('../dist/repasse/campaign.mjs');
-const { initialState, replay } = await import('../dist/repasse/engine.mjs');
+const { CAMPAIGN: repasse } = await import("../dist/repasse/campaign.mjs");
+const { initialState, replay } = await import("../dist/repasse/engine.mjs");
 let maxGrid = 0;
 for (const level of repasse) {
   const result = replay(level, level.solution);

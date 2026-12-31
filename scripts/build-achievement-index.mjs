@@ -3,27 +3,15 @@ import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CAMPAIGN_MISSIONS } from "../dist/achievements/campaign-missions.mjs";
 
-const LOGIC_GAME_IDS = Object.freeze([
-  "divisa",
-  "foz",
-  "mirante",
-  "pulso",
-  "refugio",
-  "renovo",
-]);
-const destination = new URL(
-  "../dist/achievements/logic-mission-index.mjs",
-  import.meta.url,
-);
+const LOGIC_GAME_IDS = Object.freeze(["divisa", "foz", "mirante", "pulso", "refugio", "renovo"]);
+const destination = new URL("../dist/achievements/logic-mission-index.mjs", import.meta.url);
 
 /** Os dados completos entram apenas na geração; o navegador recebe identidades. */
 export async function buildLogicMissionIndex() {
   const campaigns = new Map(
     await Promise.all(
       LOGIC_GAME_IDS.map(async (gameId) => {
-        const { CAMPAIGN } = await import(
-          `../dist/logica/games/${gameId}/campaign.mjs`
-        );
+        const { CAMPAIGN } = await import(`../dist/logica/games/${gameId}/campaign.mjs`);
         return [gameId, CAMPAIGN];
       }),
     ),
@@ -32,15 +20,10 @@ export async function buildLogicMissionIndex() {
   for (const mission of CAMPAIGN_MISSIONS) {
     if (!campaigns.has(mission.gameId)) continue;
     const levels = campaigns.get(mission.gameId).filter(mission.matchesLevel);
-    if (levels.length === 0)
-      throw new Error(`A missão ${mission.id} não possui fase comprovável.`);
+    if (levels.length === 0) throw new Error(`A missão ${mission.id} não possui fase comprovável.`);
     index[mission.id] = {};
     for (const level of levels) {
-      if (
-        typeof level.id !== "string" ||
-        !Number.isInteger(level.version) ||
-        level.version < 1
-      ) {
+      if (typeof level.id !== "string" || !Number.isInteger(level.version) || level.version < 1) {
         throw new Error(`Identidade inválida na missão ${mission.id}.`);
       }
       if (Object.hasOwn(index[mission.id], level.id)) {
@@ -94,18 +77,13 @@ async function main() {
         "O índice das missões está desatualizado. Execute node scripts/build-achievement-index.mjs.",
       );
     }
-    console.log(
-      `Índice conferido: ${Object.keys(index).length} missões de seis campanhas.`,
-    );
+    console.log(`Índice conferido: ${Object.keys(index).length} missões de seis campanhas.`);
     return;
   }
   await writeFile(destination, source);
   console.log(`Índice salvo em ${fileURLToPath(destination)}.`);
 }
 
-if (
-  process.argv[1] &&
-  pathToFileURL(resolve(process.argv[1])).href === import.meta.url
-) {
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   await main();
 }

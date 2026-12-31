@@ -9,14 +9,9 @@ import {
   getScores,
   getSeals,
 } from "../../dist/versus/games/mosaico/engine.mjs";
-import {
-  interact,
-  renderBoard,
-  selectionForMove,
-} from "../../dist/versus/games/mosaico/view.mjs";
+import { interact, renderBoard, selectionForMove } from "../../dist/versus/games/mosaico/view.mjs";
 
-const cell = (value) =>
-  (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
+const cell = (value) => (Number(value.slice(1)) - 1) * 5 + value.charCodeAt(0) - 65;
 const place = (position, orientation) => ({
   type: "place",
   cell: cell(position),
@@ -43,12 +38,7 @@ test("MOSAICO começa com cem escolhas e quatro giros coerentes da mesma peça",
 
 test("o exemplo aprovado fecha exatamente um selo verde de três cantos contra um", () => {
   let state = createState();
-  for (const move of [
-    place("A1", 2),
-    place("B1", 1),
-    place("A2", 1),
-    place("D4", 0),
-  ]) {
+  for (const move of [place("A1", 2), place("B1", 1), place("A2", 1), place("D4", 0)]) {
     state = applyMove(freeze(state), move);
   }
   assert.deepEqual(getScores(state), [0, 0]);
@@ -82,10 +72,7 @@ test("a colocação central resolve quatro selos e pode pontuar para ambas as eq
   const next = applyMove(freeze(state), place("B2", 0));
   assert.deepEqual(getScores(next), [1, 1]);
   assert.equal(next.lastMove.completed.length, 4);
-  assert.equal(
-    next.lastMove.completed.filter(({ owner }) => owner === -1).length,
-    2,
-  );
+  assert.equal(next.lastMove.completed.filter(({ owner }) => owner === -1).length, 2);
   const later = applyMove(next, place("E5", 3));
   assert.deepEqual(getScores(later), [1, 1]);
 });
@@ -96,9 +83,7 @@ test("não permite girar peças colocadas, passar, usar orientações extras ou 
   assert.throws(() => applyMove(state, place("B1", 4)));
   assert.throws(() => applyMove(state, place("B1", -1)));
   assert.throws(() => applyMove(state, { type: "pass" }));
-  assert.throws(() =>
-    applyMove(state, { type: "place", cell: 25, orientation: 0 }),
-  );
+  assert.throws(() => applyMove(state, { type: "place", cell: 25, orientation: 0 }));
 });
 
 test("vinte e cinco colocações iguais deixam todos os selos divididos e empatam", () => {
@@ -114,9 +99,7 @@ test("vinte e cinco colocações iguais deixam todos os selos divididos e empata
   assert.equal(state.moveCount, 25);
   assert.equal(state.result.winner, null);
   assert.deepEqual(getScores(state), [0, 0]);
-  assert.ok(
-    getSeals(state).every(({ complete, owner }) => complete && owner === -1),
-  );
+  assert.ok(getSeals(state).every(({ complete, owner }) => complete && owner === -1));
   assert.deepEqual(getLegalMoves(state), []);
 });
 
@@ -187,12 +170,8 @@ test("a sugestão de treino seleciona o giro mostrado e mantém a casa ao mudar 
       previewState: preview,
     });
     const buttons = html.match(/<button\b[^>]*>/g);
-    const down = buttons.find((button) =>
-      button.includes('aria-label="Verdes para baixo"'),
-    );
-    const up = buttons.find((button) =>
-      button.includes('aria-label="Verdes para cima"'),
-    );
+    const down = buttons.find((button) => button.includes('aria-label="Verdes para baixo"'));
+    const up = buttons.find((button) => button.includes('aria-label="Verdes para cima"'));
     assert.match(down, /aria-pressed="true"/);
     assert.match(up, /aria-pressed="false"/);
   }
