@@ -3,15 +3,15 @@
  * Inside arcs pair01,25,43; outside arcs pair12,54,30. Both matchings are
  * noncrossing; their union is a single simple closed orbit, not a mirrored cycle.
  */
-import { validateGeometryV2 } from './topology-v2.mjs';
+import { validateGeometryV2 } from "./topology-v2.mjs";
 export function createOrderedBraidTopology({ variant = 0 } = {}) {
   const TAU = Math.PI * 2,
     angle = (i) => (i * TAU) / 6,
     polar = (a, r) => ({ x: 500 + r * Math.cos(a), y: 500 + r * Math.sin(a) });
   const cells = Array.from({ length: 6 }, (_, i) => ({
-    id: 'j' + i,
+    id: "j" + i,
     ...polar(angle(i), 200),
-    rings: ['A', 'B'],
+    rings: ["A", "B"],
   }));
   const A = [],
     B = [],
@@ -20,14 +20,14 @@ export function createOrderedBraidTopology({ variant = 0 } = {}) {
     spans = [1, 1, 3, -1, -1, 3];
   for (let i = 0; i < 48; i++) {
     const p = polar((i * TAU) / 48, 200),
-      junction = i % 8 === 0 ? 'j' + i / 8 : null,
+      junction = i % 8 === 0 ? "j" + i / 8 : null,
       exclusive =
         i % 8 === 4 &&
         ([0, 3].includes((i / 8) | 0) || (Math.imul(variant + 1, 73) >>> (((i / 8) | 0) + 2)) & 1)
-          ? 'a' + i
+          ? "a" + i
           : null;
     const cell = junction ?? exclusive;
-    if (exclusive) cells.push({ id: cell, ...p, rings: ['A'] });
+    if (exclusive) cells.push({ id: cell, ...p, rings: ["A"] });
     A.push({ ...p, ...(cell ? { cell } : {}) });
   }
   for (let k = 0; k < 6; k++) {
@@ -41,24 +41,24 @@ export function createOrderedBraidTopology({ variant = 0 } = {}) {
         p = polar(a, r);
       const cell =
         t === 0
-          ? 'j' + from
+          ? "j" + from
           : t === parts / 2 && ([0, 3].includes(k) || (Math.imul(variant + 1, 191) >> (k + 3)) & 1)
-            ? 'b' + k
+            ? "b" + k
             : null;
-      if (cell?.startsWith('b')) cells.push({ id: cell, ...p, rings: ['B'] });
+      if (cell?.startsWith("b")) cells.push({ id: cell, ...p, rings: ["B"] });
       B.push({ ...p, ...(cell ? { cell } : {}) });
     }
   }
   const rings = [
     {
-      id: 'A',
+      id: "A",
       path: A,
       cells: A.filter((p) => p.cell).map((p) => p.cell),
       step: 1,
       labelPosition: { x: 500, y: 420 },
     },
     {
-      id: 'B',
+      id: "B",
       path: B,
       cells: B.filter((p) => p.cell).map((p) => p.cell),
       step: 1,
@@ -77,8 +77,8 @@ export function createOrderedBraidTopology({ variant = 0 } = {}) {
   cells.forEach(transform);
   rings.forEach((r) => transform(r.labelPosition));
   return {
-    family: 'inverted-order',
-    topologyRecipe: 'six-crossing-inverted-order',
+    family: "inverted-order",
+    topologyRecipe: "six-crossing-inverted-order",
     cells,
     rings,
     layout: {

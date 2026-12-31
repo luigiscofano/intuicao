@@ -21,8 +21,7 @@ export const GAME_NAV_ICONS = {
     '<path d="M3 23h13V5M10 29l12-12"/><circle cx="16" cy="4" r="2"/><path d="M2 20l3 3-3 3"/>',
   cut: '<rect x="4" y="5" width="24" height="22" rx="2"/><path d="M7 30L25 2M5 22l8 4M5 16l11 6M5 10l14 7"/>',
   elo: '<path d="M6 7h20v18H6z"/><circle cx="6" cy="7" r="3"/><circle cx="26" cy="7" r="3"/><circle cx="26" cy="25" r="3"/><circle cx="6" cy="25" r="3"/>',
-  prumo:
-    '<path d="M4 7h8v8h8V7h8v16H4zM16 24l-5 6h10z"/><path d="M12 15H4m16 0h8"/>',
+  prumo: '<path d="M4 7h8v8h8V7h8v16H4zM16 24l-5 6h10z"/><path d="M12 15H4m16 0h8"/>',
   pacto:
     '<rect x="3" y="5" width="26" height="22" rx="3"/><path d="M16 5v22"/><circle cx="9.5" cy="16" r="4"/><circle cx="22.5" cy="16" r="4"/>',
   sintonia:
@@ -57,8 +56,14 @@ export function initGameNavIcons(doc = document) {
     card.prepend(mark);
     card.classList.add("has-game-nav-icon");
     // A apresentação não altera o nome usado pelo catálogo.
-    const label = [...card.childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
-    if (label) label.textContent = label.textContent.trim().toLowerCase().replace(/^./, letter => letter.toUpperCase());
+    const label = [...card.childNodes].find(
+      (node) => node.nodeType === 3 && node.textContent.trim(),
+    );
+    if (label)
+      label.textContent = label.textContent
+        .trim()
+        .toLowerCase()
+        .replace(/^./, (letter) => letter.toUpperCase());
   }
 }
 if (typeof document !== "undefined") {

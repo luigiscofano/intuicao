@@ -24,7 +24,8 @@ export const game = {
   },
   maps: QUINHAO_MAPS,
   mapGroupLabel: "Distribuição dos frutos",
-  mapNote: "Todos os mapas têm 24 cestos e oito frutos de cada tipo. A ordem muda; regras e pontuação permanecem.",
+  mapNote:
+    "Todos os mapas têm 24 cestos e oito frutos de cada tipo. A ordem muda; regras e pontuação permanecem.",
   mapPreview: renderQuinhaoMapPreview,
   engine,
   view,

@@ -270,26 +270,69 @@ body.approved-game-view #main .approved-versus-surface .mosaico-key {
     grid-column: 1 / -1;
   }
 }
-
 /* No celular, ações essenciais ocupam três linhas sem reduzir seus alvos. */
-@media(max-width:540px){
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .approved-workspace { gap: 5px; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .approved-play-surface { padding: 4px !important; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar.action-sidebar { padding: 5px 5px 5px 12px; border-radius: 7px !important; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar::before { inset: 5px auto 5px 3px; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .sidebar-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) :is(.approved-primary-action,.approved-history-actions,.nv-move-controls) { display: contents !important; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action] { min-height: 44px; padding: 5px 6px; gap: 5px; border-radius: 6px !important; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action]::after { font-size: 11px; font-weight: 600; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action]::before { width: 16px; height: 16px; flex-basis: 16px; }
-  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) :is(.nv-repeat-help,.sidebar-signature) { display: none; }
-
+@media(max-width:540px) {
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .approved-workspace {
+    gap: 5px;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .approved-play-surface {
+    padding: 4px !important;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar.action-sidebar {
+    padding: 5px 5px 5px 12px;
+    border-radius: 7px !important;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar::before {
+    inset: 5px auto 5px 3px;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .sidebar-actions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 5px;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) :is(.approved-primary-action,.approved-history-actions,.nv-move-controls) {
+    display: contents !important;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action] {
+    min-height: 44px;
+    padding: 5px 6px;
+    gap: 5px;
+    border-radius: 6px !important;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action]::after {
+    font-size: 11px;
+    font-weight: 600;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) .action-sidebar [data-sidebar-action]::before {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+  body.approved-game-view #main .viewport-game:has(.approved-versus-surface) :is(.nv-repeat-help,.sidebar-signature) {
+    display: none;
+  }
 }
-@media(max-width:540px){
+@media(max-width:540px) {
   /* O status vivo já explica a seleção; evita repetir a mesma frase no painel. */
-  body.approved-game-view #main .approved-versus-surface .mosaico-instruction { display:none; }
-  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .nv-team { min-height:42px; padding:4px 6px; }
-  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .mosaico-tools { min-height:44px; margin:0; gap:5px; font-size:12px; }
-  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .mosaico-key { margin:2px 0; gap:3px 8px; line-height:1.2; }
-  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .nv-preview:not([hidden]) ~ .nv-feedback { display:none; }
+  body.approved-game-view #main .approved-versus-surface .mosaico-instruction {
+    display: none;
+  }
+  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .nv-team {
+    min-height: 42px;
+    padding: 4px 6px;
+  }
+  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .mosaico-tools {
+    min-height: 44px;
+    margin: 0;
+    gap: 5px;
+    font-size: 12px;
+  }
+  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .mosaico-key {
+    margin: 2px 0;
+    gap: 3px 8px;
+    line-height: 1.2;
+  }
+  body.approved-game-view #main .viewport-game:has(.mosaico-layout) .nv-preview:not([hidden]) ~ .nv-feedback {
+    display: none;
+  }
 }

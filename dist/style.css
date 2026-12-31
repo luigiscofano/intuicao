@@ -112,7 +112,7 @@ h1 {
   margin: 0 0 20px;
 }
 h1 em {
-  font-family:var(--font-title);
+  font-family: var(--font-title);
   font-weight: 400;
   color: var(--green);
 }
@@ -228,7 +228,7 @@ svg {
   user-select: none;
 }
 svg text {
-  font-family:var(--font-ui);
+  font-family: var(--font-ui);
   fill: var(--ink);
 }
 svg .handle {
@@ -2897,7 +2897,6 @@ button.action-hint:hover {
   min-width: 0;
   white-space: normal;
 }
-
 /* Compartilhamento fica fora da barra de ferramentas e não disputa espaço com o tabuleiro. */
 #light-phase-copy {
   min-height: 44px;
@@ -2917,10 +2916,20 @@ button.action-hint:hover {
 #light-phase-share-status:empty {
   margin: 0;
 }
-
 /* As quinas das casas se ajustam à borda do tabuleiro, sem clipar os eixos. */
-#c-board:is(.board-pacto,.board-desvio){--board-inner-radius:11px;border-radius:12px!important}
-#c-board:is(.board-pacto,.board-desvio)>.board-corner-tl{border-top-left-radius:var(--board-inner-radius)!important}
-#c-board:is(.board-pacto,.board-desvio)>.board-corner-tr{border-top-right-radius:var(--board-inner-radius)!important}
-#c-board:is(.board-pacto,.board-desvio)>.board-corner-bl{border-bottom-left-radius:var(--board-inner-radius)!important}
-#c-board:is(.board-pacto,.board-desvio)>.board-corner-br{border-bottom-right-radius:var(--board-inner-radius)!important}
+#c-board:is(.board-pacto,.board-desvio) {
+  --board-inner-radius:11px;
+  border-radius: 12px!important;
+}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-tl {
+  border-top-left-radius: var(--board-inner-radius)!important;
+}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-tr {
+  border-top-right-radius: var(--board-inner-radius)!important;
+}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-bl {
+  border-bottom-left-radius: var(--board-inner-radius)!important;
+}
+#c-board:is(.board-pacto,.board-desvio)>.board-corner-br {
+  border-bottom-right-radius: var(--board-inner-radius)!important;
+}

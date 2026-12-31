@@ -134,17 +134,17 @@ export function createPileDecoration({
   document: doc = globalThis.document,
   window: win = globalThis.window,
 } = {}) {
-  const layer = doc?.querySelector('body > .platform-leaf-layer'),
-    footer = doc?.querySelector('body > footer');
+  const layer = doc?.querySelector("body > .platform-leaf-layer"),
+    footer = doc?.querySelector("body > footer");
   if (!layer || !footer) return { destroy() {} };
-  const ns = 'http://www.w3.org/2000/svg',
+  const ns = "http://www.w3.org/2000/svg",
     abort = new AbortController(),
     signal = abort.signal;
-  const surface = doc.createElementNS(ns, 'svg');
-  surface.classList.add('platform-pile-surface');
-  surface.setAttribute('aria-hidden', 'true');
-  surface.setAttribute('focusable', 'false');
-  surface.setAttribute('preserveAspectRatio', 'none');
+  const surface = doc.createElementNS(ns, "svg");
+  surface.classList.add("platform-pile-surface");
+  surface.setAttribute("aria-hidden", "true");
+  surface.setAttribute("focusable", "false");
+  surface.setAttribute("preserveAspectRatio", "none");
   let destroyed = false,
     ready = false,
     visible = false,
@@ -156,7 +156,7 @@ export function createPileDecoration({
     height = 0,
     particles = [],
     templates = [];
-  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
   let activeMs = win.performance.now(),
     clock = win.performance.now(),
     clockRunning = !doc.hidden;
@@ -172,13 +172,13 @@ export function createPileDecoration({
     for (const p of particles) {
       const opacity = reduced.matches ? (p.stage < 0 ? 0.8 : 0.5) : growthOpacity(p.stage, age);
       p.opacity = opacity;
-      p.node.setAttribute('opacity', String(opacity));
+      p.node.setAttribute("opacity", String(opacity));
       if (p.moved)
         p.node.setAttribute(
-          'transform',
+          "transform",
           `translate(${p.dx.toFixed(2)} ${p.dy.toFixed(2)}) rotate(${p.angle.toFixed(2)} ${p.restX} ${p.restY})`,
         );
-      else p.node.removeAttribute('transform');
+      else p.node.removeAttribute("transform");
     }
   }
   function scheduleGrowth() {
@@ -244,7 +244,7 @@ export function createPileDecoration({
       previousParticles = new Map(particles.map((p) => [p.key, p]));
     width = nextWidth;
     height = nextHeight;
-    surface.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    surface.setAttribute("viewBox", `0 0 ${width} ${height}`);
     surface.replaceChildren();
     particles = [];
     const scale = height / 28,
@@ -256,10 +256,10 @@ export function createPileDecoration({
       const tileX = offset + tileIndex * tile,
         x = tileX + template.x * scale,
         y = template.y * scale,
-        key = tileIndex + ':' + template.id;
-      const wrapper = doc.createElementNS(ns, 'g'),
-        placement = doc.createElementNS(ns, 'g');
-      placement.setAttribute('transform', `translate(${tileX} 0) scale(${scale})`);
+        key = tileIndex + ":" + template.id;
+      const wrapper = doc.createElementNS(ns, "g"),
+        placement = doc.createElementNS(ns, "g");
+      placement.setAttribute("transform", `translate(${tileX} 0) scale(${scale})`);
       placement.append(template.node.cloneNode(true));
       wrapper.append(placement);
       surface.append(wrapper);
@@ -294,7 +294,7 @@ export function createPileDecoration({
       if (tileX + tile < 0) continue;
       for (const template of templates) {
         if (particles.length >= LIMITS.maxLeaves) break;
-        const key = tileIndex + ':' + template.id,
+        const key = tileIndex + ":" + template.id,
           x = tileX + template.x * scale;
         if (retained.has(key) || x < -60 || x > width + 60) continue;
         appendParticle(template, tileIndex, previousParticles.get(key));
@@ -305,7 +305,7 @@ export function createPileDecoration({
   }
   // Encaminha o movimento e atualiza histórico, progresso e apresentação.
   function move(event) {
-    if (event.pointerType !== 'mouse' || reduced.matches || !ready || !visible || doc.hidden)
+    if (event.pointerType !== "mouse" || reduced.matches || !ready || !visible || doc.hidden)
       return;
     const current = {
       x: event.clientX,
@@ -350,7 +350,7 @@ export function createPileDecoration({
         win.clearTimeout(timer);
       }
     },
-    { rootMargin: '80px' },
+    { rootMargin: "80px" },
   );
   observer.observe(footer);
   const resize = new win.ResizeObserver(() => {
@@ -359,24 +359,24 @@ export function createPileDecoration({
   });
   resize.observe(footer);
   win.addEventListener(
-    'resize',
+    "resize",
     () => {
       build();
       wake();
     },
     { passive: true, signal },
   );
-  win.addEventListener('pointermove', move, { passive: true, signal });
+  win.addEventListener("pointermove", move, { passive: true, signal });
   win.addEventListener(
-    'scroll',
+    "scroll",
     () => {
       previous = null;
     },
     { passive: true, signal },
   );
-  doc.addEventListener('visibilitychange', visibility, { signal });
+  doc.addEventListener("visibilitychange", visibility, { signal });
   reduced.addEventListener(
-    'change',
+    "change",
     () => {
       previous = null;
       if (reduced.matches) rest();
@@ -389,22 +389,22 @@ export function createPileDecoration({
     },
     { signal },
   );
-  const files = ['leaf-piles-base.svg', ...GROWTH.map((_, i) => `leaf-pile-growth-${i + 1}.svg`)];
+  const files = ["leaf-piles-base.svg", ...GROWTH.map((_, i) => `leaf-pile-growth-${i + 1}.svg`)];
   const loading = Promise.all(
     files.map(async (file, index) => {
       const response = await win.fetch(new URL(`platform-assets/${file}`, import.meta.url), {
         signal,
       });
-      if (!response.ok) throw Error('Decorative foliage unavailable');
-      const xml = new win.DOMParser().parseFromString(await response.text(), 'image/svg+xml');
-      if (xml.querySelector('parsererror')) throw Error('Invalid decorative SVG');
+      if (!response.ok) throw Error("Decorative foliage unavailable");
+      const xml = new win.DOMParser().parseFromString(await response.text(), "image/svg+xml");
+      if (xml.querySelector("parsererror")) throw Error("Invalid decorative SVG");
       return [...xml.documentElement.children]
-        .filter((n) => n.tagName === 'g' && !n.hasAttribute('data-wrap-copy'))
+        .filter((n) => n.tagName === "g" && !n.hasAttribute("data-wrap-copy"))
         .map((node, leafIndex) => {
-          const transform = node.getAttribute('transform') || '',
+          const transform = node.getAttribute("transform") || "",
             match = transform.match(/translate\(([-.\d]+) ([-.\d]+)\)/);
           return {
-            id: index + ':' + leafIndex,
+            id: index + ":" + leafIndex,
             node: doc.importNode(node, true),
             stage: index - 1,
             x: +(match?.[1] || 0) + 5,
@@ -419,12 +419,12 @@ export function createPileDecoration({
       ready = true;
       layer.append(surface);
       build();
-      layer.classList.add('platform-piles-interactive');
+      layer.classList.add("platform-piles-interactive");
       wake();
     })
     .catch(() => {
       surface.remove();
-      layer.classList.remove('platform-piles-interactive');
+      layer.classList.remove("platform-piles-interactive");
     });
   // Encerra tarefas e libera os recursos associados à interface.
   function destroy() {
@@ -436,11 +436,11 @@ export function createPileDecoration({
     win.cancelAnimationFrame(raf);
     win.clearTimeout(timer);
     surface.remove();
-    layer.classList.remove('platform-piles-interactive');
+    layer.classList.remove("platform-piles-interactive");
     particles = [];
   }
   win.addEventListener(
-    'pagehide',
+    "pagehide",
     (event) => {
       if (!event.persisted) destroy();
     },
@@ -448,4 +448,4 @@ export function createPileDecoration({
   );
   return { destroy, loading };
 }
-if (typeof document !== 'undefined' && typeof window !== 'undefined') createPileDecoration();
+if (typeof document !== "undefined" && typeof window !== "undefined") createPileDecoration();

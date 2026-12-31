@@ -27,9 +27,7 @@ function validTimestamp(value) {
 
 export function readMissionLedger(storage = browserStorage()) {
   if (!storage) {
-    return emptyLedger(
-      "As missões não puderam acessar o progresso deste navegador.",
-    );
+    return emptyLedger("As missões não puderam acessar o progresso deste navegador.");
   }
   try {
     const raw = storage.getItem(MISSION_STORAGE_ID);
@@ -38,11 +36,7 @@ export function readMissionLedger(storage = browserStorage()) {
       throw new Error("Registro de missões inválido.");
     }
     const parsed = JSON.parse(raw);
-    if (
-      !isRecord(parsed) ||
-      parsed.version !== 1 ||
-      !isRecord(parsed.unlocked)
-    ) {
+    if (!isRecord(parsed) || parsed.version !== 1 || !isRecord(parsed.unlocked)) {
       throw new Error("Formato de missões incompatível.");
     }
     // Aceita somente identificadores conhecidos e a data da primeira conquista.
@@ -50,26 +44,18 @@ export function readMissionLedger(storage = browserStorage()) {
       Object.entries(parsed.unlocked)
         .filter(
           ([id, entry]) =>
-            ACTION_MISSION_IDS.has(id) &&
-            isRecord(entry) &&
-            validTimestamp(entry.unlockedAt),
+            ACTION_MISSION_IDS.has(id) && isRecord(entry) && validTimestamp(entry.unlockedAt),
         )
         .map(([id, entry]) => [id, { unlockedAt: entry.unlockedAt }]),
     );
     return { version: 1, unlocked, warning: null };
   } catch {
     // Um registro ilegível permanece intacto; jogar não o substitui silenciosamente.
-    return emptyLedger(
-      "O registro de missões não pôde ser lido. Ele foi preservado.",
-    );
+    return emptyLedger("O registro de missões não pôde ser lido. Ele foi preservado.");
   }
 }
 
-export function recordMissionUnlocks(
-  ids,
-  storage = browserStorage(),
-  date = new Date(),
-) {
+export function recordMissionUnlocks(ids, storage = browserStorage(), date = new Date()) {
   if (
     !Array.isArray(ids) ||
     !storage ||
@@ -100,10 +86,7 @@ export function recordMissionUnlocks(
     // Falha no salvamento de uma conquista não interrompe a partida.
     return [];
   }
-  if (
-    typeof globalThis.dispatchEvent === "function" &&
-    typeof CustomEvent === "function"
-  ) {
+  if (typeof globalThis.dispatchEvent === "function" && typeof CustomEvent === "function") {
     globalThis.dispatchEvent(
       new CustomEvent(MISSION_UNLOCK_EVENT, {
         detail: { ids: discovered },

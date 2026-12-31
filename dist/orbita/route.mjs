@@ -1,5 +1,5 @@
 import { isRetiredGame } from "../retired-games.mjs";
-import { writeProgress } from '../progress-write-guard.mjs';
+import { writeProgress } from "../progress-write-guard.mjs";
 // Carregamento de ÓRBITA sob demanda e retomada da tela solicitada.
 // The catalog, solver and game load only when ÓRBITA is opened or resumed.
 export function createOrbitaRoute({ hideOthers }) {
@@ -11,11 +11,11 @@ export function createOrbitaRoute({ hideOthers }) {
     loading = null,
     revision = 0,
     visible = false;
-  const host = document.getElementById('orbita'),
-    nav = document.querySelector('[data-orbita]');
-  const setActive = (active) => nav?.setAttribute('aria-pressed', String(active));
+  const host = document.getElementById("orbita"),
+    nav = document.querySelector("[data-orbita]");
+  const setActive = (active) => nav?.setAttribute("aria-pressed", String(active));
   const load = () =>
-    (loading ??= import('./ui.mjs')
+    (loading ??= import("./ui.mjs")
       .then(({ initOrbita }) => (ui = initOrbita({ hideOthers })))
       .catch((error) => {
         loading = null;
@@ -26,8 +26,8 @@ export function createOrbitaRoute({ hideOthers }) {
     visible = true;
     hideOthers();
     document
-      .querySelectorAll('[data-game],[data-collection],[data-sintonia],[data-repasse]')
-      .forEach((button) => button.setAttribute('aria-pressed', 'false'));
+      .querySelectorAll("[data-game],[data-collection],[data-sintonia],[data-repasse]")
+      .forEach((button) => button.setAttribute("aria-pressed", "false"));
     setActive(true);
     host.hidden = false;
     if (!ui)
@@ -41,7 +41,7 @@ export function createOrbitaRoute({ hideOthers }) {
       if (token !== revision || !visible) return;
       host.innerHTML =
         '<div class="level-screen"><h2 id="o-selection-title" tabindex="-1">ÓRBITA ·</h2><p role="status">Não foi possível abrir o jogo agora. Seu progresso continua guardado.</p><button id="o-load-retry" class="primary">Tentar novamente</button></div>';
-      host.querySelector('#o-load-retry').onclick = () => open(restore);
+      host.querySelector("#o-load-retry").onclick = () => open(restore);
     }
   }
   function hide() {
@@ -51,12 +51,12 @@ export function createOrbitaRoute({ hideOthers }) {
     else {
       host.hidden = true;
       try {
-        const raw = localStorage.getItem('intuicao.orbita.v1');
+        const raw = localStorage.getItem("intuicao.orbita.v1");
         if (raw) {
           const data = JSON.parse(raw);
           if (data?.lastView?.active) {
             data.lastView.active = false;
-            writeProgress(localStorage, 'intuicao.orbita.v1', JSON.stringify(data));
+            writeProgress(localStorage, "intuicao.orbita.v1", JSON.stringify(data));
           }
         }
       } catch {
@@ -67,8 +67,8 @@ export function createOrbitaRoute({ hideOthers }) {
   }
   function restoreOnLoad() {
     try {
-      const data = JSON.parse(localStorage.getItem('intuicao.orbita.v1') || 'null');
-      if (data?.lastView?.active === true && data.lastView.screen === 'play') {
+      const data = JSON.parse(localStorage.getItem("intuicao.orbita.v1") || "null");
+      if (data?.lastView?.active === true && data.lastView.screen === "play") {
         void open(true);
         return true;
       }
@@ -80,4 +80,3 @@ export function createOrbitaRoute({ hideOthers }) {
   if (nav) nav.onclick = () => open();
   return { open, hide, restoreOnLoad, isOpen: () => visible };
 }
-

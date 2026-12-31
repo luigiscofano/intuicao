@@ -1,9 +1,9 @@
-import { writeProgress } from './progress-write-guard.mjs';
+import { writeProgress } from "./progress-write-guard.mjs";
 // Persistência das conclusões e da última fase de Reflexos, por identidade.
 // Apenas conclusões e última fase da campanha Reflexos, sempre pela identidade.
 // Rascunhos, gabaritos, outros jogos, fases próprias e Endless têm stores próprios.
-export const LIGHT_CAMPAIGN_PROGRESS_KEY = 'intuicao.campaign.light.progress.v1';
-const validId = (id) => typeof id === 'string' && id.length > 0 && id.length <= 200;
+export const LIGHT_CAMPAIGN_PROGRESS_KEY = "intuicao.campaign.light.progress.v1";
+const validId = (id) => typeof id === "string" && id.length > 0 && id.length <= 200;
 
 export function createLightCampaignProgress(storage) {
   if (arguments.length === 0) {
@@ -31,7 +31,7 @@ export function createLightCampaignProgress(storage) {
       const saved = JSON.parse(raw);
       if (
         !saved ||
-        typeof saved !== 'object' ||
+        typeof saved !== "object" ||
         Array.isArray(saved) ||
         saved.version !== 1 ||
         !Array.isArray(saved.completedIds)

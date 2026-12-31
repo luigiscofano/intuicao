@@ -1,48 +1,131 @@
 /* Faixa compacta: mantém ferramentas específicas e feedback nos seus slots nativos. */
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-action-panel .approved-real-actions{
-  grid-template-columns:repeat(var(--v8-core-count,3),minmax(0,1fr))!important;
-  gap:7px!important;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-action-panel .approved-real-actions {
+  grid-template-columns: repeat(var(--v8-core-count,3),minmax(0,1fr))!important;
+  gap: 7px!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot){
-  grid-column:span 1!important;display:block!important;width:100%!important;min-width:0!important;order:1!important;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot) {
+  grid-column: span 1!important;
+  display: block!important;
+  width: 100%!important;
+  min-width: 0!important;
+  order: 1!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.v8-slot-empty,[hidden],.approved-secondary-actions:empty){display:none!important}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.v8-more,.sidebar-help,.approved-secondary-actions,.approved-primary-action,.viewport-endless-shortcuts){
-  grid-column:1/-1!important;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.v8-slot-empty,[hidden],.approved-secondary-actions:empty) {
+  display: none!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more{order:3!important;margin:0!important;min-width:0!important}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .sidebar-help{order:4!important}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot)>button[data-sidebar-action]{
-  min-height:50px!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;padding:5px 2px!important;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.v8-more,.sidebar-help,.approved-secondary-actions,.approved-primary-action,.viewport-endless-shortcuts) {
+  grid-column: 1/-1!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot)>button[data-sidebar-action]::after{
-  display:block!important;content:attr(aria-label)!important;font:700 11px/1.05 var(--font-ui)!important;white-space:normal;text-align:center;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more {
+  order: 3!important;
+  margin: 0!important;
+  min-width: 0!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] [data-sidebar-action=hint]{
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .sidebar-help {
+  order: 4!important;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot)>button[data-sidebar-action] {
+  min-height: 50px!important;
+  min-width: 0!important;
+  display: flex!important;
+  flex-direction: column!important;
+  justify-content: center!important;
+  align-items: center!important;
+  gap: 2px!important;
+  padding: 5px 2px!important;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .approved-real-actions>:is(.approved-history-actions,.approved-restart-action,.v8-hint-slot)>button[data-sidebar-action]::after {
+  display: block!important;
+  content: attr(aria-label)!important;
+  font: 700 11px/1.05 var(--font-ui)!important;
+  white-space: normal;
+  text-align: center;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] [data-sidebar-action=hint] {
   --sidebar-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8 17h8m-7 3h6M9 14c-2-1-3-3-3-5a6 6 0 1 1 12 0c0 2-1 4-3 5v2H9z'/%3E%3C/svg%3E");
-  background:var(--action-green,#315b46)!important;color:var(--surface-paper,#fffdf5)!important;border-color:var(--action-green,#315b46)!important;
+  background: var(--action-green,#315b46)!important;
+  color: var(--surface-paper,#fffdf5)!important;
+  border-color: var(--action-green,#315b46)!important;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more>summary{
-  display:flex!important;align-items:center;justify-content:space-between;min-height:44px;padding:9px 12px;gap:8px;
-  border:1px solid var(--v5-border,#c9c3ad);border-radius:10px;background:var(--surface-paper,#fffdf5);color:var(--editorial-ink,#254633);font-size:14px!important;font-weight:700;cursor:pointer;list-style:none;
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more>summary {
+  display: flex!important;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 9px 12px;
+  gap: 8px;
+  border: 1px solid var(--v5-border,#c9c3ad);
+  border-radius: 10px;
+  background: var(--surface-paper,#fffdf5);
+  color: var(--editorial-ink,#254633);
+  font-size: 14px!important;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
 }
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more>summary::after{content:'+';font-size:20px;line-height:1}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more[open]>summary::after{content:'−'}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body{display:grid;gap:7px;padding-top:7px;min-width:0}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more:not([open])>.v8-more-body{display:none}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body :is(button,summary){min-height:44px!important;width:100%!important;max-width:100%!important;min-width:0!important;border-radius:10px!important;white-space:normal!important}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body [data-sidebar-action]::after{display:block!important;content:attr(aria-label)!important;font-size:13px!important}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body .modes{display:flex;gap:5px}
-body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body input{max-width:100%}
-#main .v5-duel-guide>.v5-setup-shortcut[hidden]{display:none!important}
-#main .v8-more>summary:focus-visible{outline:3px solid #244b63;outline-offset:2px}
-
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more>summary::after {
+  content: '+';
+  font-size: 20px;
+  line-height: 1;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more[open]>summary::after {
+  content: '−';
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body {
+  display: grid;
+  gap: 7px;
+  padding-top: 7px;
+  min-width: 0;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more:not([open])>.v8-more-body {
+  display: none;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body :is(button,summary) {
+  min-height: 44px!important;
+  width: 100%!important;
+  max-width: 100%!important;
+  min-width: 0!important;
+  border-radius: 10px!important;
+  white-space: normal!important;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body [data-sidebar-action]::after {
+  display: block!important;
+  content: attr(aria-label)!important;
+  font-size: 13px!important;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body .modes {
+  display: flex;
+  gap: 5px;
+}
+body.board-first #main .approved-game-section.v8-compact-play[data-v7-game] .v8-more-body input {
+  max-width: 100%;
+}
+#main .v5-duel-guide>.v5-setup-shortcut[hidden] {
+  display: none!important;
+}
+#main .v8-more>summary:focus-visible {
+  outline: 3px solid #244b63;
+  outline-offset: 2px;
+}
 /* Só os avanços comprovadamente equivalentes são retirados da faixa. */
 /* A navegação direta entre fases permanece somente no seletor ou na vitória. */
-body.board-first #main .approved-game-section[data-v7-kind=campaign] .level-victory-next{display:none!important}
-body.board-first #main .approved-game-section[data-v7-kind=campaign] :is(#next,#c-next,#s-next,#r-next,#lg-victory-next)[hidden]{display:none!important}
-body.board-first #main .v8-compact-play[data-v7-game=pacto]>.lab-heading:not(:has(button:not([hidden]),input,select,summary)){display:none!important}
-body.board-first #main .v8-compact-play .approved-heading-actions>.game-info-trigger{
-  margin:0!important;min-height:36px!important;min-width:36px!important;width:36px!important;height:36px!important;align-self:center!important;
-  border-radius:50%!important;font:italic 700 18px/1 var(--font-title)!important;padding:0!important;
+body.board-first #main .approved-game-section[data-v7-kind=campaign] .level-victory-next {
+  display: none!important;
+}
+body.board-first #main .approved-game-section[data-v7-kind=campaign] :is(#next,#c-next,#s-next,#r-next,#lg-victory-next)[hidden] {
+  display: none!important;
+}
+body.board-first #main .v8-compact-play[data-v7-game=pacto]>.lab-heading:not(:has(button:not([hidden]),input,select,summary)) {
+  display: none!important;
+}
+body.board-first #main .v8-compact-play .approved-heading-actions>.game-info-trigger {
+  margin: 0!important;
+  min-height: 36px!important;
+  min-width: 36px!important;
+  width: 36px!important;
+  height: 36px!important;
+  align-self: center!important;
+  border-radius: 50%!important;
+  font: italic 700 18px/1 var(--font-title)!important;
+  padding: 0!important;
 }

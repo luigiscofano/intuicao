@@ -5,10 +5,7 @@ import {
   playerMark,
   playerName,
 } from "../../shared/markup.mjs";
-import {
-  versusFrontIcon,
-  VERSUS_FRONT_CROPS,
-} from "../../../versus-mascot-art.mjs";
+import { versusFrontIcon, VERSUS_FRONT_CROPS } from "../../../versus-mascot-art.mjs";
 import { getConvoy, getLegalMoves } from "./engine.mjs";
 
 const coord = (cell) => coordinate(cell, 5);
@@ -27,17 +24,20 @@ function mascotFor(config, player) {
 }
 
 function boatMarkup(player, config, options = {}) {
-  return `<span class="vazante-boat${options.selected ? " vazante-boat-selected" : ""}${options.towed ? " vazante-boat-towed" : ""}" data-player="${player}" aria-hidden="true">
+  return (
+    `<span class="vazante-boat${options.selected ? " vazante-boat-selected" : ""}${options.towed ? " vazante-boat-towed" : ""}" data-player="${player}" aria-hidden="true">
     <svg class="vazante-hull" viewBox="0 0 100 100" focusable="false">
       <ellipse cx="50" cy="91" rx="39" ry="6" class="vazante-boat-shadow"/>
       <path d="M50 6C75 10 94 28 94 51C94 74 75 90 50 96C25 90 6 74 6 51C6 28 25 10 50 6Z" class="vazante-boat-body"/>
       <ellipse cx="50" cy="48" rx="33" ry="31" class="vazante-cockpit"/>
       <path d="M17 69Q50 89 83 69" class="vazante-bow"/>
-      <circle cx="50" cy="7" r="3.2" class="vazante-tie"/><circle cx="93" cy="51" r="3.2" class="vazante-tie"/><circle cx="50" cy="94" r="3.2" class="vazante-tie"/><circle cx="7" cy="51" r="3.2" class="vazante-tie"/>
+      <circle cx="50" cy="7" r="3.2" class="vazante-tie"/><circle cx="93" cy="51" r="3.2" class="vazante-tie"/>` +
+    `<circle cx="50" cy="94" r="3.2" class="vazante-tie"/><circle cx="7" cy="51" r="3.2" class="vazante-tie"/>
     </svg>
     <span class="vazante-passenger">${versusFrontIcon(mascotFor(config, player))}</span>
     <span class="vazante-team-mark">${playerMark(player)}</span>
-  </span>`;
+  </span>`
+  );
 }
 
 /** Preserva a origem da remada sugerida para que o jogador possa mudar o destino. */
@@ -45,9 +45,7 @@ export function selectionForMove(state, move) {
   if (move?.type !== "move") return null;
   const legal = getLegalMoves(state).find(
     (candidate) =>
-      candidate.type === "move" &&
-      candidate.from === move.from &&
-      candidate.to === move.to,
+      candidate.type === "move" && candidate.from === move.from && candidate.to === move.to,
   );
   return legal ? { from: legal.from, to: legal.to } : null;
 }
@@ -71,10 +69,7 @@ export function interact(state, selection, action) {
   const from = selection?.from;
   if (Number.isInteger(from) && state.board[from] === state.player) {
     const move = legal.find(
-      (candidate) =>
-        candidate.type === "move" &&
-        candidate.from === from &&
-        candidate.to === cell,
+      (candidate) => candidate.type === "move" && candidate.from === from && candidate.to === cell,
     );
     if (move) return { selection: { from, to: cell }, move };
     if (cell === from) return { selection: null, move: null };
@@ -100,53 +95,43 @@ function trailMarkup(convoy, activePlayer, preview) {
       return `<path d="M${x1} ${y1}L${x2} ${y2}" class="vazante-trail vazante-trail-${player}" marker-end="url(#vazante-arrow-${player})"/>`;
     })
     .join("");
-  return `<svg class="vazante-trails ${preview ? "vazante-preview-trails" : "vazante-last-trails"}" viewBox="0 0 500 500" aria-hidden="true" focusable="false"><defs><marker id="vazante-arrow-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39674a"/></marker><marker id="vazante-arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#967a2d"/></marker></defs>${paths}</svg>`;
+  return (
+    `<svg class="vazante-trails ${preview ? "vazante-preview-trails" : "vazante-last-trails"}" viewBox="0 0 500 500" aria-hidden="true" focusable="false"><defs><marker id="vazante-arrow-0" viewBox="0` +
+    ` 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z"` +
+    ` fill="#39674a"/></marker><marker id="vazante-arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5"` +
+    ` markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#967a2d"/></marker></defs>${paths}</svg>`
+  );
 }
 
 function instruction(state, selection, pendingMove, forcedPass) {
-  if (state.result)
-    return "A travessia terminou. Os barcos que chegaram descansam no cais.";
+  if (state.result) return "A travessia terminou. Os barcos que chegaram descansam no cais.";
   if (forcedPass)
     return "Nenhum dos seus barcos pode remar. Prepare o passe e confirme para continuar.";
-  if (pendingMove)
-    return "Prévia da remada: confira todos os barcos rebocados antes de confirmar.";
+  if (pendingMove) return "Prévia da remada: confira todos os barcos rebocados antes de confirmar.";
   if (Number.isInteger(selection?.from))
     return `Barco em ${coord(selection.from)} selecionado. Escolha uma casa vizinha destacada.`;
   return "Selecione um barco seu. Uma remada pode levar um comboio inteiro.";
 }
 
 export function renderBoard(state, context = {}) {
-  const {
-    pendingMove = null,
-    previewState = null,
-    config = {},
-    disabled = false,
-  } = context;
+  const { pendingMove = null, previewState = null, config = {}, disabled = false } = context;
   const selection = context.selection ?? selectionForMove(state, pendingMove);
   const legalMoves = context.legalMoves ?? getLegalMoves(state);
   const visible = previewState ?? state;
   const forcedPass = legalMoves.length === 1 && legalMoves[0].type === "pass";
   const from =
-    Number.isInteger(selection?.from) &&
-    state.board[selection.from] === state.player
+    Number.isInteger(selection?.from) && state.board[selection.from] === state.player
       ? selection.from
       : null;
   const destinations = new Set(
-    legalMoves
-      .filter((move) => move.type === "move" && move.from === from)
-      .map((move) => move.to),
+    legalMoves.filter((move) => move.type === "move" && move.from === from).map((move) => move.to),
   );
   const convoy =
-    pendingMove?.type === "move"
-      ? getConvoy(state, pendingMove)
-      : (state.lastMove?.convoy ?? []);
-  const towedCells = new Set(
-    pendingMove ? convoy.slice(1).map(({ to }) => to) : [],
-  );
+    pendingMove?.type === "move" ? getConvoy(state, pendingMove) : (state.lastMove?.convoy ?? []);
+  const towedCells = new Set(pendingMove ? convoy.slice(1).map(({ to }) => to) : []);
   const cells = visible.board
     .map((owner, cell) => {
-      const selected =
-        pendingMove?.type === "move" ? pendingMove.to === cell : from === cell;
+      const selected = pendingMove?.type === "move" ? pendingMove.to === cell : from === cell;
       const wasOrigin =
         pendingMove?.type === "move" &&
         convoy.some(({ from: origin }) => origin === cell) &&
@@ -165,9 +150,11 @@ export function renderBoard(state, context = {}) {
         `<section class="vazante-delivery-row" data-player="${player}" aria-label="Entregas de ${playerName(player)}"><div><strong>${playerMark(player)} ${playerName(player)}</strong><small>${visible.delivered[player]} de 2 chegadas${pendingMove && visible.delivered[player] > state.delivered[player] ? " · prévia" : ""}</small></div><div class="vazante-delivery-slots">${[0, 1].map((slot) => `<span class="vazante-delivery-slot${slot < visible.delivered[player] ? " vazante-arrived" : ""}${slot >= state.delivered[player] && slot < visible.delivered[player] ? " vazante-arrival-preview" : ""}">${slot < visible.delivered[player] ? boatMarkup(player, config) : '<span aria-hidden="true">⌑</span>'}</span>`).join("")}</div></section>`,
     )
     .join("");
-  return `<div class="vazante-layout">
+  return (
+    `<div class="vazante-layout">
     <div class="vazante-river-frame">
-      <div class="vazante-bank" data-player="1"><strong>◆ Cais Âmbar</strong><span>Linha 1 · qualquer coluna</span>${ticks}</div>
+      <div class="vazante-bank" data-player="1"><strong>◆ Cais Âmbar</strong><span>Linha 1 · qualquer` +
+    ` coluna</span>${ticks}</div>
       <div class="vazante-coordinate-area"><div class="vazante-column-labels" aria-hidden="true">${["A", "B", "C", "D", "E"].map((letter) => `<span>${letter}</span>`).join("")}</div><div class="vazante-row-labels" aria-hidden="true">${[1, 2, 3, 4, 5].map((row) => `<span>${row}</span>`).join("")}</div><div class="vazante-board"><div class="vazante-grid">${cells}</div>${trailMarkup(convoy, pendingMove ? state.player : state.lastMove?.player, Boolean(pendingMove))}</div></div>
       <div class="vazante-bank vazante-bank-south" data-player="0">${ticks}<strong>● Cais Verde</strong><span>Linha 5 · qualquer coluna</span></div>
     </div>
@@ -175,7 +162,8 @@ export function renderBoard(state, context = {}) {
     <div class="vazante-tools">${forcedPass ? `<button type="button" ${actionAttributes({ type: "pass" })} ${disabled ? "disabled" : ""}>Preparar passe obrigatório</button>` : from !== null ? `<button type="button" ${actionAttributes({ type: "reset" })} ${disabled ? "disabled" : ""}>Escolher outro barco</button>` : "<span>A esteira inclui aliados e adversários.</span>"}<span>Turno ${Math.min(state.moveCount + 1, 80)} de 80</span></div>
     <div class="vazante-deliveries">${deliveryRows}</div>
     <p class="vazante-key">Uma casa vazia encerra o comboio. Todos os barcos têm o mesmo movimento.</p>
-  </div>`;
+  </div>`
+  );
 }
 
 export function describeMove(state, move, nextState) {

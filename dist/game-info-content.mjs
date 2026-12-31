@@ -7,10 +7,8 @@ export const GAME_INFO = {
   ...VERSUS_GAME_INFO,
   light: {
     name: "Reflexos",
-    description:
-      "Um puzzle de luz e espelhos em que você constrói percursos para raios coloridos.",
-    summary:
-      "Leve cada raio ao alvo da mesma cor e símbolo.",
+    description: "Um puzzle de luz e espelhos em que você constrói percursos para raios coloridos.",
+    summary: "Leve cada raio ao alvo da mesma cor e símbolo.",
     rules: [
       "Gire os espelhos. Eles mudam a direção da luz, mas não saem do lugar.",
       "Clique em uma fonte para disparar ou use Disparar raios. Todos os raios precisam chegar aos seus alvos.",
@@ -24,10 +22,8 @@ export const GAME_INFO = {
   },
   cut: {
     name: "Corte certo",
-    description:
-      "Um puzzle de estimativa de áreas em que uma linha ou curva divide uma figura.",
-    summary:
-      "Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.",
+    description: "Um puzzle de estimativa de áreas em que uma linha ou curva divide uma figura.",
+    summary: "Deixe no lado roxo a porcentagem pedida. Por exemplo: 50% é metade da figura.",
     rules: [
       "Confira a meta. Mova a linha ou ajuste a curva para mudar o tamanho da parte roxa.",
       "Conte só a parte preenchida da figura. Buracos e espaços vazios não entram na conta.",
@@ -42,8 +38,7 @@ export const GAME_INFO = {
     name: "ELO",
     description:
       "Um puzzle de lógica em que pontos de regiões diferentes formam um circuito fechado.",
-    summary:
-      "Coloque um ponto em cada região e forme um único caminho fechado.",
+    summary: "Coloque um ponto em cada região e forme um único caminho fechado.",
     rules: [
       "Coloque exatamente um ponto em cada região. Os pontos fixos não podem ser movidos.",
       "As ligações aparecem sozinhas: cada ponto se liga ao primeiro que encontra em cada direção horizontal ou vertical. Fronteiras e anotações X não bloqueiam as ligações.",
@@ -58,10 +53,8 @@ export const GAME_INFO = {
   },
   prumo: {
     name: "PRUMO",
-    description:
-      "Um puzzle de equilíbrio em que você desenha peças ao redor de seus apoios.",
-    summary:
-      "Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.",
+    description: "Um puzzle de equilíbrio em que você desenha peças ao redor de seus apoios.",
+    summary: "Pinte uma peça para cada apoio. Todas precisam se equilibrar sobre ele.",
     rules: [
       "Escolha um apoio e pinte sua peça. Preencha toda a grade, sem sobrepor peças. As casas da mesma peça se ligam pelos lados.",
       "O apoio pertence à sua peça. Se ele fica entre casas, todas as casas que o tocam entram nessa peça.",
@@ -76,8 +69,7 @@ export const GAME_INFO = {
     name: "PACTO",
     description:
       "Um puzzle de dedução em que quatro símbolos precisam formar parcerias numa grade.",
-    summary:
-      "Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.",
+    summary: "Forme duplas iguais e deixe dois de cada símbolo em toda linha e coluna.",
     rules: [
       "Preencha a grade com círculo, triângulo, quadrado e losango. Não altere as pistas fixas.",
       "Cada linha e cada coluna precisam ter exatamente dois de cada símbolo.",
@@ -92,8 +84,7 @@ export const GAME_INFO = {
     name: "SINTONIA",
     description:
       "Um puzzle de coordenação em que um único comando move vários animais, cada um no seu tabuleiro.",
-    summary:
-      "Leve todos os animais aos seus destinos ao mesmo tempo.",
+    summary: "Leve todos os animais aos seus destinos ao mesmo tempo.",
     rules: [
       "Use as setas, WASD ou o controle na tela. O mesmo comando faz todos tentarem andar uma casa.",
       "Quem encontra uma parede ou bloqueio fica parado; os outros podem avançar. Use isso para ajustar os caminhos.",
@@ -109,8 +100,7 @@ export const GAME_INFO = {
     name: "REPASSE",
     description:
       "Um puzzle de planejamento em que retirar uma peça transforma os valores e os caminhos das próximas.",
-    summary:
-      "Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.",
+    summary: "Retire todas as peças e faça cada caixa da borda receber o valor exato da meta.",
     rules: [
       "Toque em uma peça para retirá-la. O valor inteiro dela segue uma vez por cada seta, sem ser dividido.",
       "O valor atravessa casas vazias e soma na primeira peça que encontra. Essa peça espera sua vez com o novo valor; as setas dela não mudam o recebimento.",
@@ -144,8 +134,7 @@ export const GAME_INFO = {
     name: "DESVIO",
     description:
       "Um duelo de estratégia por turnos em que cada escolha limita as opções do adversário.",
-    summary:
-      "Deixe o adversário sem casa disponível para escolher.",
+    summary: "Deixe o adversário sem casa disponível para escolher.",
     rules: [
       "Na partida comum, a primeira escolha é livre. Depois, escolha uma casa disponível na linha ou coluna destacada e confirme.",
       "A seta ↔ manda o adversário para a mesma linha. A seta ↕ manda para a mesma coluna.",
@@ -162,16 +151,15 @@ export const GAME_INFO = {
 GAME_INFO.broto = {
   name: "BROTO",
   description: "Plante sementes, complete estímulos e escolha quem floresce.",
-  summary:
-    "Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.",
+  summary: "Faça suas sementes florescerem. Vence quem colher mais flores nas duas rodadas.",
   rules: [
-      "Escolha uma casa vazia, veja a prévia e confirme o plantio. Cada pessoa tem oito sementes por rodada.",
-      "A semente nova estimula o primeiro broto que encontra para cima, baixo, esquerda e direita. O estímulo atravessa espaços vazios, mas não vai na diagonal nem volta para a semente nova.",
-      "Para florescer, um broto precisa receber estímulo dos dois eixos: horizontal ↔ e vertical ↕. Receber duas vezes o mesmo eixo não basta.",
-      "A flor vale um ponto para o dono do broto, mesmo quando foi o adversário que a completou. Depois, ela sai do tabuleiro, sem devolver uma semente à reserva.",
-      "Os brotos atingidos são definidos antes da colheita. Uma passagem aberta pela retirada de uma flor só ajuda a partir da próxima jogada.",
-      "Após os 16 plantios, brotos que não floresceram não pontuam. Na segunda rodada, o outro jogador começa. Some as flores das duas rodadas: mais flores vence; totais iguais empatam.",
-    ],
+    "Escolha uma casa vazia, veja a prévia e confirme o plantio. Cada pessoa tem oito sementes por rodada.",
+    "A semente nova estimula o primeiro broto que encontra para cima, baixo, esquerda e direita. O estímulo atravessa espaços vazios, mas não vai na diagonal nem volta para a semente nova.",
+    "Para florescer, um broto precisa receber estímulo dos dois eixos: horizontal ↔ e vertical ↕. Receber duas vezes o mesmo eixo não basta.",
+    "A flor vale um ponto para o dono do broto, mesmo quando foi o adversário que a completou. Depois, ela sai do tabuleiro, sem devolver uma semente à reserva.",
+    "Os brotos atingidos são definidos antes da colheita. Uma passagem aberta pela retirada de uma flor só ajuda a partir da próxima jogada.",
+    "Após os 16 plantios, brotos que não floresceram não pontuam. Na segunda rodada, o outro jogador começa. Some as flores das duas rodadas: mais flores vence; totais iguais empatam.",
+  ],
   purpose:
     "Praticar antecipação e planejamento por turnos, acompanhando os efeitos imediatos de um plantio e as possibilidades que ele deixa para a próxima pessoa.",
   why: "A proposta é explorar decisões com consequências compartilhadas: uma semente pode preparar um broto próprio, completar uma flor adversária ou abrir passagem para uma jogada futura.",
@@ -180,16 +168,15 @@ GAME_INFO.broto = {
 // CERCO: conteúdo local, sem modificar as descrições dos jogos anteriores.
 GAME_INFO.cerco = {
   name: "CERCO",
-  description:
-    "Mova suas peças, feche caminhos e deixe o adversário sem saída.",
+  description: "Mova suas peças, feche caminhos e deixe o adversário sem saída.",
   summary: "Feche os caminhos do rival sem deixar suas próprias peças presas.",
   rules: [
-      "Escolha uma das suas três peças e uma casa vizinha vazia, sem barreira. Mova uma casa para cima, baixo, esquerda ou direita e confirme.",
-      "A casa que você deixou vira uma barreira permanente para os dois times. O destino não vira barreira.",
-      "Não vale mover na diagonal, saltar, empurrar, capturar ou passar a vez. Todas as peças continuam no tabuleiro.",
-      "Quem não consegue mover nenhuma das três peças na sua vez perde. Uma peça presa não encerra a partida se outra ainda puder sair.",
-      "Na preparação, escolha a grade e o mapa. O Verde começa a primeira partida; a revanche alterna quem começa. Os mascotes mudam só o visual, não os movimentos.",
-    ],
+    "Escolha uma das suas três peças e uma casa vizinha vazia, sem barreira. Mova uma casa para cima, baixo, esquerda ou direita e confirme.",
+    "A casa que você deixou vira uma barreira permanente para os dois times. O destino não vira barreira.",
+    "Não vale mover na diagonal, saltar, empurrar, capturar ou passar a vez. Todas as peças continuam no tabuleiro.",
+    "Quem não consegue mover nenhuma das três peças na sua vez perde. Uma peça presa não encerra a partida se outra ainda puder sair.",
+    "Na preparação, escolha a grade e o mapa. O Verde começa a primeira partida; a revanche alterna quem começa. Os mascotes mudam só o visual, não os movimentos.",
+  ],
   purpose:
     "Praticar planejamento por turnos e leitura de caminhos, observando como a casa abandonada altera as opções de ambos os times.",
   why: "A proposta é tornar visíveis as consequências de uma decisão: mover uma peça também fecha uma passagem, e cada equipe precisa conservar alguma saída para sua próxima vez.",

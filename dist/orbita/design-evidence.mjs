@@ -1,6 +1,6 @@
 // Métricas de autoria das fases de ÓRBITA e evidências dos encontros entre anéis.
-import { createEngine } from './engine.mjs';
-import { encounterMatrix } from './diversity.mjs';
+import { createEngine } from "./engine.mjs";
+import { encounterMatrix } from "./diversity.mjs";
 
 /** All simple ring paths. Port multiplicity is structural, not a promise of legal transport. */
 export function graphRouteEvidence(level) {
@@ -32,7 +32,7 @@ export function graphRouteEvidence(level) {
     }
   return {
     interpretation:
-      'structural paths only; occupancy, steps and sensors may constrain legal transport',
+      "structural paths only; occupancy, steps and sensors may constrain legal transport",
     pairs,
     totalSimpleRingPaths: pairs.reduce((n, p) => n + p.simpleRingPaths, 0),
     totalPortDistinctRoutes: pairs.reduce((n, p) => n + p.portDistinctRoutes, 0),
@@ -114,13 +114,13 @@ export function referencePermutationEvidence(level, moves = level.solution) {
     ...permutationResult(tokens),
     localizedCertificates: localized.slice(0, 8),
     localizedSearch: {
-      method: 'contiguous windows of the legal reference route',
+      method: "contiguous windows of the legal reference route",
       maximumWindow: 12,
       found: localized.length,
       exhaustiveBeyondReference: false,
     },
     interpretation:
-      'Distinct shadow identities certify positional permutation; identical visible symbols remain interchangeable.',
+      "Distinct shadow identities certify positional permutation; identical visible symbols remain interchangeable.",
   };
 }
 function searchWithout(engine, excluded, { maxDepth, maxStates }) {
@@ -128,7 +128,7 @@ function searchWithout(engine, excluded, { maxDepth, maxStates }) {
     nodes = [{ state: initial, depth: 0, parent: -1, move: null }],
     seen = new Set([engine.key(initial)]);
   if (engine.isWon(initial))
-    return { status: 'solved', solution: [], visited: 1, minimumWithinRestriction: 0 };
+    return { status: "solved", solution: [], visited: 1, minimumWithinRestriction: 0 };
   let head = 0,
     depthTruncated = false,
     fullyExpandedDepth = -1;
@@ -155,8 +155,8 @@ function searchWithout(engine, excluded, { maxDepth, maxStates }) {
       if (seen.has(key)) continue;
       if (seen.size >= maxStates)
         return {
-          status: 'inconclusive',
-          reason: 'state-budget',
+          status: "inconclusive",
+          reason: "state-budget",
           visited: seen.size,
           completeDepth: Math.max(0, fullyExpandedDepth),
           necessityProven: false,
@@ -166,7 +166,7 @@ function searchWithout(engine, excluded, { maxDepth, maxStates }) {
       seen.add(key);
       if (engine.isWon(next.state))
         return {
-          status: 'solved',
+          status: "solved",
           solution: path(child),
           visited: seen.size,
           minimumWithinRestriction: node.depth + 1,
@@ -176,14 +176,14 @@ function searchWithout(engine, excluded, { maxDepth, maxStates }) {
   }
   return depthTruncated
     ? {
-        status: 'inconclusive',
-        reason: 'depth-budget',
+        status: "inconclusive",
+        reason: "depth-budget",
         visited: seen.size,
         completeDepth: maxDepth,
         necessityProven: false,
       }
     : {
-        status: 'unreachable-without-command',
+        status: "unreachable-without-command",
         visited: seen.size,
         reachableGraphExhausted: true,
         necessityProven: true,
@@ -198,7 +198,7 @@ export function commandAblationEvidence(
   maxStates = Math.max(1, Math.min(50000, Math.floor(maxStates)));
   const engine = createEngine(level);
   return {
-    method: 'breadth-first search with one command disabled; all other engine rules unchanged',
+    method: "breadth-first search with one command disabled; all other engine rules unchanged",
     bounds: { maxDepth, maxStates },
     commands: commands.map((command) => ({
       command,

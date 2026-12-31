@@ -7,14 +7,14 @@ export function migrateEloProgress(data, levels, storage = globalThis.localStora
   const oldId = data.lastSessions?.elo;
   let answers = {};
   try {
-    answers = JSON.parse(storage?.getItem('intuicao.answers.v1') || '{}') ?? {};
+    answers = JSON.parse(storage?.getItem("intuicao.answers.v1") || "{}") ?? {};
   } catch {}
   const retired = [
     ...new Set([
       ...Object.keys(data.sessions ?? {}),
       ...(data.completed ?? []),
       ...Object.keys(answers)
-        .filter((k) => k.startsWith('elo:'))
+        .filter((k) => k.startsWith("elo:"))
         .map((k) => k.slice(4)),
       ...(oldId ? [oldId] : []),
     ]),
@@ -27,7 +27,7 @@ export function migrateEloProgress(data, levels, storage = globalThis.localStora
       version: 1,
       records: {},
       policy:
-        'Original IDs retained; no conclusions, attempts, assistance or undo transferred by position.',
+        "Original IDs retained; no conclusions, attempts, assistance or undo transferred by position.",
     };
     const archive = data.eloLegacy.campaign80.records;
     for (const id of retired)
@@ -36,7 +36,7 @@ export function migrateEloProgress(data, levels, storage = globalThis.localStora
           id,
           completed: (data.completed ?? []).includes(id),
           ...(data.sessions?.[id] ? { session: structuredClone(data.sessions[id]) } : {}),
-          ...(answers['elo:' + id] ? { answer: structuredClone(answers['elo:' + id]) } : {}),
+          ...(answers["elo:" + id] ? { answer: structuredClone(answers["elo:" + id]) } : {}),
         };
         changed = true;
       }

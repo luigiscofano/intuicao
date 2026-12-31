@@ -1,14 +1,14 @@
 // Composição da campanha de Corte certo e seleção das geometrias de cada etapa.
-import { cutMasterLevels } from './cut-fauna-master-levels.mjs';
-import { cutFaunaLevels } from './cut-fauna-levels.mjs';
+import { cutMasterLevels } from "./cut-fauna-master-levels.mjs";
+import { cutFaunaLevels } from "./cut-fauna-levels.mjs";
 // Curated 80-level campaign. Geometry engine and interaction controls are unchanged.
 export const cutCampaignTiers = [
-  { 'name': 'Básico', 'start': 1, 'end': 15, 'count': 15 },
-  { 'name': 'Aprendiz', 'start': 16, 'end': 30, 'count': 15 },
-  { 'name': 'Intermediário', 'start': 31, 'end': 45, 'count': 15 },
-  { 'name': 'Avançado', 'start': 46, 'end': 60, 'count': 15 },
-  { 'name': 'Mestre', 'start': 61, 'end': 75, 'count': 15 },
-  { 'name': 'Modo Sábio', 'start': 76, 'end': 80, 'count': 5 },
+  { "name": "Básico", "start": 1, "end": 15, "count": 15 },
+  { "name": "Aprendiz", "start": 16, "end": 30, "count": 15 },
+  { "name": "Intermediário", "start": 31, "end": 45, "count": 15 },
+  { "name": "Avançado", "start": 46, "end": 60, "count": 15 },
+  { "name": "Mestre", "start": 61, "end": 75, "count": 15 },
+  { "name": "Modo Sábio", "start": 76, "end": 80, "count": 5 },
 ];
 // Dados materializados: valores e ordem preservados.
 // prettier-ignore
@@ -17,49 +17,49 @@ export const cutLevels = [...originalCutLevels.slice(0, 45), ...cutFaunaLevels, 
 // Selection alias only: never migrate wins, answers or geometric drafts.
 // Identidades v2 permanecem arquivadas; o alias só destaca a seleção atual.
 const previousMasterIds = [
-  'corte-fauna-v2-mestre-tuiuiu-side',
-  'corte-fauna-v2-mestre-capivara-front',
-  'corte-fauna-v2-mestre-bemtevi-side',
-  'corte-fauna-v2-mestre-mico-front',
-  'corte-fauna-v2-mestre-micoLeao-side',
-  'corte-fauna-v2-mestre-tatu-front',
-  'corte-fauna-v2-mestre-onca-side',
-  'corte-fauna-v2-mestre-lobo-front',
-  'corte-fauna-v2-mestre-coral-side',
-  'corte-fauna-v2-mestre-jacare-front',
-  'corte-fauna-v2-mestre-arara-side',
-  'corte-fauna-v2-mestre-peixeBoi-front',
-  'corte-fauna-v2-mestre-piranha-side',
-  'corte-fauna-v2-mestre-tucano-front',
-  'corte-fauna-v2-mestre-tamandua-side',
-  'corte-fauna-v2-sabio-capivara-side', // gitleaks:allow -- Identificador público de uma fase.
-  'corte-fauna-v2-sabio-onca-front',
-  'corte-fauna-v2-sabio-peixeBoi-side',
-  'corte-fauna-v2-sabio-jacare-front',
-  'corte-fauna-v2-sabio-tamandua-side',
+  "corte-fauna-v2-mestre-tuiuiu-side",
+  "corte-fauna-v2-mestre-capivara-front",
+  "corte-fauna-v2-mestre-bemtevi-side",
+  "corte-fauna-v2-mestre-mico-front",
+  "corte-fauna-v2-mestre-micoLeao-side",
+  "corte-fauna-v2-mestre-tatu-front",
+  "corte-fauna-v2-mestre-onca-side",
+  "corte-fauna-v2-mestre-lobo-front",
+  "corte-fauna-v2-mestre-coral-side",
+  "corte-fauna-v2-mestre-jacare-front",
+  "corte-fauna-v2-mestre-arara-side",
+  "corte-fauna-v2-mestre-peixeBoi-front",
+  "corte-fauna-v2-mestre-piranha-side",
+  "corte-fauna-v2-mestre-tucano-front",
+  "corte-fauna-v2-mestre-tamandua-side",
+  "corte-fauna-v2-sabio-capivara-side", // gitleaks:allow -- Identificador público de uma fase.
+  "corte-fauna-v2-sabio-onca-front",
+  "corte-fauna-v2-sabio-peixeBoi-side",
+  "corte-fauna-v2-sabio-jacare-front",
+  "corte-fauna-v2-sabio-tamandua-side",
 ];
 // Identidades v3 também são somente aliases de seleção, nunca de conclusão.
 const previousVariedMasterIds = [
-  'corte-fauna-v3-mestre-tuiuiu-side',
-  'corte-fauna-v3-mestre-capivara-front',
-  'corte-fauna-v3-mestre-bemtevi-side',
-  'corte-fauna-v3-mestre-mico-front',
-  'corte-fauna-v3-mestre-micoLeao-side',
-  'corte-fauna-v3-mestre-tatu-front',
-  'corte-fauna-v3-mestre-onca-side',
-  'corte-fauna-v3-mestre-lobo-front',
-  'corte-fauna-v3-mestre-coral-side',
-  'corte-fauna-v3-mestre-jacare-front',
-  'corte-fauna-v3-mestre-arara-side',
-  'corte-fauna-v3-mestre-peixeBoi-front',
-  'corte-fauna-v3-mestre-piranha-side',
-  'corte-fauna-v3-mestre-tucano-front',
-  'corte-fauna-v3-mestre-tamandua-side',
-  'corte-fauna-v3-sabio-capivara-side', // gitleaks:allow -- Identificador público de uma fase.
-  'corte-fauna-v3-sabio-onca-front',
-  'corte-fauna-v3-sabio-peixeBoi-side',
-  'corte-fauna-v3-sabio-jacare-front',
-  'corte-fauna-v3-sabio-tamandua-side',
+  "corte-fauna-v3-mestre-tuiuiu-side",
+  "corte-fauna-v3-mestre-capivara-front",
+  "corte-fauna-v3-mestre-bemtevi-side",
+  "corte-fauna-v3-mestre-mico-front",
+  "corte-fauna-v3-mestre-micoLeao-side",
+  "corte-fauna-v3-mestre-tatu-front",
+  "corte-fauna-v3-mestre-onca-side",
+  "corte-fauna-v3-mestre-lobo-front",
+  "corte-fauna-v3-mestre-coral-side",
+  "corte-fauna-v3-mestre-jacare-front",
+  "corte-fauna-v3-mestre-arara-side",
+  "corte-fauna-v3-mestre-peixeBoi-front",
+  "corte-fauna-v3-mestre-piranha-side",
+  "corte-fauna-v3-mestre-tucano-front",
+  "corte-fauna-v3-mestre-tamandua-side",
+  "corte-fauna-v3-sabio-capivara-side", // gitleaks:allow -- Identificador público de uma fase.
+  "corte-fauna-v3-sabio-onca-front",
+  "corte-fauna-v3-sabio-peixeBoi-side",
+  "corte-fauna-v3-sabio-jacare-front",
+  "corte-fauna-v3-sabio-tamandua-side",
 ];
 export const legacyCutSelectionIds = Object.fromEntries([
   ...originalCutLevels

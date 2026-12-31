@@ -40,8 +40,8 @@ const inside = (l, c, a, b) =>
   direction(l, b, c) === direction(l, b, a);
 const onSegment = (l, c, a, b) => c === a || c === b || inside(l, c, a, b);
 const crossedCut = (l, a, b, cut) => {
-  const p = cut.axis === 'row' ? Math.floor(a / l.cols) : a % l.cols,
-    q = cut.axis === 'row' ? Math.floor(b / l.cols) : b % l.cols;
+  const p = cut.axis === "row" ? Math.floor(a / l.cols) : a % l.cols,
+    q = cut.axis === "row" ? Math.floor(b / l.cols) : b % l.cols;
   return Math.min(p, q) <= cut.index && Math.max(p, q) > cut.index;
 };
 const numericEntries = (object) =>
@@ -110,7 +110,7 @@ function compile(l) {
     regions.length !== n ||
     !k
   )
-    errors.push(issue('region', 'A grade precisa de dimensões e regiões válidas.'));
+    errors.push(issue("region", "A grade precisa de dimensões e regiões válidas."));
   for (let r = 0; r < k; r++) {
     const available = new Set(cells[r]),
       seen = new Set(cells[r].slice(0, 1)),
@@ -122,7 +122,7 @@ function compile(l) {
           queue.push(next);
         }
     if (!cells[r].length || seen.size !== cells[r].length)
-      errors.push(issue('region', `A região ${r + 1} precisa ser conectada.`, cells[r]));
+      errors.push(issue("region", `A região ${r + 1} precisa ser conectada.`, cells[r]));
   }
   const cfg = {
     shapes: numericEntries(c.shapes),
@@ -136,17 +136,17 @@ function compile(l) {
     cuts: c.cuts || [],
     exclusivePassages: c.exclusivePassages || [],
   };
-  const bad = (message, where = []) => errors.push(issue('constraint', message, where));
+  const bad = (message, where = []) => errors.push(issue("constraint", message, where));
   for (const [r, type] of cfg.shapes)
-    if (!cells[r] || !['turn', 'straight'].includes(type))
-      bad('A pista de curva ou reta precisa indicar uma região válida.');
-  for (const cell of cfg.passages) if (!validCell(l, cell)) bad('Passagem fora da grade.');
+    if (!cells[r] || !["turn", "straight"].includes(type))
+      bad("A pista de curva ou reta precisa indicar uma região válida.");
+  for (const cell of cfg.passages) if (!validCell(l, cell)) bad("Passagem fora da grade.");
   for (const edge of cfg.forbiddenEdges)
     if (!Array.isArray(edge) || edge.length !== 2 || !adjacent(l, ...edge))
-      bad('Um trecho vedado deve ligar centros de casas vizinhas.');
+      bad("Um trecho vedado deve ligar centros de casas vizinhas.");
   for (const [axis, entries, size] of [
-    ['linha', cfg.rowCounts, l.rows],
-    ['coluna', cfg.colCounts, l.cols],
+    ["linha", cfg.rowCounts, l.rows],
+    ["coluna", cfg.colCounts, l.cols],
   ])
     for (const [index, count] of entries)
       if (
@@ -160,7 +160,7 @@ function compile(l) {
         bad(`Contagem de ${axis} inválida.`);
   for (const [r, total] of cfg.distances)
     if (!cells[r] || !Number.isInteger(total) || total < 2)
-      bad('A distância deve indicar uma região e uma soma inteira de pelo menos dois intervalos.');
+      bad("A distância deve indicar uma região e uma soma inteira de pelo menos dois intervalos.");
   for (const pair of cfg.neighbors)
     if (
       !Array.isArray(pair) ||
@@ -168,34 +168,34 @@ function compile(l) {
       pair[0] === pair[1] ||
       pair.some((r) => !cells[r])
     )
-      bad('Vizinhança deve indicar duas regiões distintas.');
+      bad("Vizinhança deve indicar duas regiões distintas.");
   if (
     cfg.order.length &&
     (cfg.order.length < 4 ||
       new Set(cfg.order).size !== cfg.order.length ||
       cfg.order.some((r) => !cells[r]))
   )
-    bad('A ordem precisa de pelo menos quatro regiões distintas.');
+    bad("A ordem precisa de pelo menos quatro regiões distintas.");
   for (const cut of cfg.cuts)
     if (
-      !['row', 'col'].includes(cut.axis) ||
+      !["row", "col"].includes(cut.axis) ||
       !Number.isInteger(cut.index) ||
       cut.index < 0 ||
-      cut.index >= (cut.axis === 'row' ? l.rows : l.cols) - 1 ||
+      cut.index >= (cut.axis === "row" ? l.rows : l.cols) - 1 ||
       !Number.isInteger(cut.count) ||
       cut.count < 0 ||
       cut.count % 2
     )
-      bad('Um corte interno exige uma quantidade par e não negativa de travessias.');
+      bad("Um corte interno exige uma quantidade par e não negativa de travessias.");
   for (const group of cfg.exclusivePassages)
     if (
-      typeof group.id !== 'string' ||
+      typeof group.id !== "string" ||
       !Array.isArray(group.cells) ||
       group.cells.length < 2 ||
       new Set(group.cells).size !== group.cells.length ||
       group.cells.some((cell) => !validCell(l, cell))
     )
-      bad('Um grupo exclusivo precisa de identificador e pelo menos duas casas distintas.');
+      bad("Um grupo exclusivo precisa de identificador e pelo menos duas casas distintas.");
   const prohibited = new Set([
       ...cfg.passages,
       ...cfg.exclusivePassages.flatMap((group) => group.cells || []),
@@ -203,7 +203,7 @@ function compile(l) {
     allowed = cells.map((list) => list.filter((cell) => !prohibited.has(cell)));
   for (const [r, cell] of numericEntries(l.fixed))
     if (!cells[r] || !allowed[r].includes(cell))
-      bad('A pista fixa precisa ocupar uma casa permitida da própria região.', [cell]);
+      bad("A pista fixa precisa ocupar uma casa permitida da própria região.", [cell]);
   const requiredNeighbors = Array.from({ length: k }, () => new Set());
   for (const pair of cfg.neighbors) {
     if (!Array.isArray(pair)) continue;
@@ -255,7 +255,7 @@ function orderConflict(cfg, p, g) {
         if (marked.has(current)) {
           if (!adjacentMarks(start, current))
             return issue(
-              'order',
+              "order",
               `As regiões ${start + 1} e ${current + 1} já são consecutivas no circuito, mas a ordem marcada exige outra região entre elas.`,
               [p[start], p[current]],
               { markedRegions: marks },
@@ -292,20 +292,20 @@ function evaluate(comp, p, extra = 0) {
   for (let r = 0; r < k; r++) {
     const cell = p[r];
     if (cell === -1)
-      pending.push(issue('missing', `Falta posicionar a peça da região ${r + 1}.`, comp.cells[r]));
+      pending.push(issue("missing", `Falta posicionar a peça da região ${r + 1}.`, comp.cells[r]));
     else if (!validCell(l, cell) || l.regions[cell] !== r)
-      v.push(issue('position', 'Peça fora da própria região.', [cell]));
+      v.push(issue("position", "Peça fora da própria região.", [cell]));
     else if (!comp.allowed[r].includes(cell))
-      v.push(issue('passage-point', 'Casas de passagem permanecem sem ponto.', [cell]));
+      v.push(issue("passage-point", "Casas de passagem permanecem sem ponto.", [cell]));
     if (l.fixed?.[r] !== undefined && cell !== l.fixed[r])
-      v.push(issue('fixed', 'A pista fixa não pode mudar.', [l.fixed[r]]));
+      v.push(issue("fixed", "A pista fixa não pode mudar.", [l.fixed[r]]));
   }
-  if (extra > 0) v.push(issue('extra', 'Há peças além das regiões.'));
+  if (extra > 0) v.push(issue("extra", "Há peças além das regiões."));
   for (let r = 0; r < k; r++)
     if (validPositions[r] >= 0 && g.degree[r] !== 2)
       push(
         filled || g.degree[r] > 2,
-        issue('degree', `A peça tem ${g.degree[r]} conexões; precisa de duas.`, [p[r]], {
+        issue("degree", `A peça tem ${g.degree[r]} conexões; precisa de duas.`, [p[r]], {
           region: r,
           degree: g.degree[r],
         }),
@@ -315,8 +315,8 @@ function evaluate(comp, p, extra = 0) {
       if (eloCrossing(l, p, g.edges[i], g.edges[j]))
         v.push(
           issue(
-            'crossing',
-            'Conexões se cruzam fora de uma peça.',
+            "crossing",
+            "Conexões se cruzam fora de uma peça.",
             [...g.edges[i], ...g.edges[j]].map((r) => p[r]),
           ),
         );
@@ -330,22 +330,22 @@ function evaluate(comp, p, extra = 0) {
           queue.push(other);
         }
     if (seen.size !== k)
-      v.push(issue('circuits', 'Todas as peças devem formar um único circuito.'));
+      v.push(issue("circuits", "Todas as peças devem formar um único circuito."));
   }
   for (const [r, shape] of cfg.shapes)
     if (p[r] >= 0) {
       const dirs = g.adj[r].map((s) => direction(l, p[r], p[s])),
         matches =
           dirs.length === 2 &&
-          (shape === 'straight'
+          (shape === "straight"
             ? Math.floor(dirs[0] / 2) === Math.floor(dirs[1] / 2)
             : Math.floor(dirs[0] / 2) !== Math.floor(dirs[1] / 2));
       if (!matches)
         push(
           filled || dirs.length >= 2,
           issue(
-            'shape',
-            `A região ${r + 1} precisa formar ${shape === 'straight' ? 'um trecho reto' : 'uma curva'}.`,
+            "shape",
+            `A região ${r + 1} precisa formar ${shape === "straight" ? "um trecho reto" : "uma curva"}.`,
             [p[r]],
             { region: r, shape },
           ),
@@ -356,30 +356,30 @@ function evaluate(comp, p, extra = 0) {
       push(
         filled,
         issue(
-          'passage',
+          "passage",
           `Uma ligação precisa atravessar o centro de ${coordinate(l, cell)}, sem ponto nessa casa.`,
           [cell],
         ),
       );
   for (const [u, w] of cfg.forbiddenEdges)
     if (g.edges.some(([a, b]) => onSegment(l, u, p[a], p[b]) && onSegment(l, w, p[a], p[b])))
-      v.push(issue('forbidden-edge', 'Uma conexão automática atravessa um trecho vedado.', [u, w]));
+      v.push(issue("forbidden-edge", "Uma conexão automática atravessa um trecho vedado.", [u, w]));
   for (const [axis, entries] of [
-    ['row', cfg.rowCounts],
-    ['col', cfg.colCounts],
+    ["row", cfg.rowCounts],
+    ["col", cfg.colCounts],
   ])
     for (const [index, target] of entries) {
       const selected = p.filter(
           (cell) =>
-            cell >= 0 && (axis === 'row' ? Math.floor(cell / l.cols) : cell % l.cols) === index,
+            cell >= 0 && (axis === "row" ? Math.floor(cell / l.cols) : cell % l.cols) === index,
         ),
         count = selected.length;
       if (count !== target)
         push(
           filled || count > target,
           issue(
-            axis + '-count',
-            `A ${axis === 'row' ? 'linha' : 'coluna'} ${index + 1} precisa de ${target} ponto${target === 1 ? '' : 's'}; há ${count}.`,
+            axis + "-count",
+            `A ${axis === "row" ? "linha" : "coluna"} ${index + 1} precisa de ${target} ponto${target === 1 ? "" : "s"}; há ${count}.`,
             selected,
             { axis, index, target, count },
           ),
@@ -392,7 +392,7 @@ function evaluate(comp, p, extra = 0) {
         push(
           filled,
           issue(
-            'distance',
+            "distance",
             `As duas ligações da região ${r + 1} precisam somar ${target} intervalos entre centros.`,
             [p[r]],
             { region: r, target, total },
@@ -404,7 +404,7 @@ function evaluate(comp, p, extra = 0) {
       push(
         p[a] >= 0 && p[b] >= 0,
         issue(
-          'neighbor',
+          "neighbor",
           `As regiões ${a + 1} e ${b + 1} precisam se conectar diretamente, sem ponto intermediário.`,
           [p[a], p[b]].filter((cell) => cell >= 0),
           { regions: [a, b] },
@@ -432,14 +432,14 @@ function evaluate(comp, p, extra = 0) {
       )
         v.push(
           issue(
-            'order',
-            'A ordem relativa das regiões marcadas não corresponde ao circuito, em nenhum dos dois sentidos.',
+            "order",
+            "A ordem relativa das regiões marcadas não corresponde ao circuito, em nenhum dos dois sentidos.",
             cfg.order.map((r) => p[r]),
           ),
         );
     } else
       pending.push(
-        issue('order', 'Complete o circuito respeitando a ordem relativa das regiões marcadas.'),
+        issue("order", "Complete o circuito respeitando a ordem relativa das regiões marcadas."),
       );
   }
   for (const cut of cfg.cuts) {
@@ -448,8 +448,8 @@ function evaluate(comp, p, extra = 0) {
       push(
         filled || count > cut.count,
         issue(
-          'cut-count',
-          `O corte entre ${cut.axis === 'row' ? 'linhas' : 'colunas'} ${cut.index + 1} e ${cut.index + 2} exige ${cut.count} travessias; há ${count}.`,
+          "cut-count",
+          `O corte entre ${cut.axis === "row" ? "linhas" : "colunas"} ${cut.index + 1} e ${cut.index + 2} exige ${cut.count} travessias; há ${count}.`,
           [],
           { ...cut, actual: count },
         ),
@@ -461,7 +461,7 @@ function evaluate(comp, p, extra = 0) {
       push(
         filled || used.length > 1,
         issue(
-          'exclusive-passage',
+          "exclusive-passage",
           `Exatamente uma passagem do grupo ${group.id} deve ser atravessada; há ${used.length}.`,
           group.cells,
           { group: group.id, used },
@@ -484,7 +484,7 @@ export function validateElo(l, state) {
   return evaluate(comp, p, a.length - comp.k);
 }
 
-const BUDGET = Symbol('ELO work budget');
+const BUDGET = Symbol("ELO work budget");
 function makeBudget(options = {}, defaults = { maxOperations: 500000, maxMs: 150 }) {
   const start = performance.now(),
     maxOperations = options.maxOperations ?? defaults.maxOperations,
@@ -524,11 +524,11 @@ function restrictDomains(domains, provided) {
   const assumptions = [],
     assumedSingles = new Set();
   if (provided !== undefined && !Array.isArray(provided))
-    throw new TypeError('options.domains deve ser um array de candidatas por região.');
+    throw new TypeError("options.domains deve ser um array de candidatas por região.");
   for (let r = 0; r < domains.length; r++)
     if (provided?.[r] !== undefined) {
       if (!Array.isArray(provided[r]))
-        throw new TypeError('Cada domínio informado deve ser um array de casas.');
+        throw new TypeError("Cada domínio informado deve ser um array de casas.");
       const before = domains[r];
       domains[r] = before.filter((cell) => provided[r].includes(cell));
       if (domains[r].length !== before.length) {
@@ -574,7 +574,7 @@ function pointSupport(comp, domains, p, r, budget) {
     requiredRegions = requiredNeighbors[r];
   if (required.size > 2)
     return issue(
-      'third-direction',
+      "third-direction",
       `A peça da região ${r + 1} em ${coordinate(l, cell)} teria conexões em pelo menos três direções, quaisquer que sejam as casas restantes.`,
       [cell],
       { region: r, requiredDirections: [...required] },
@@ -582,7 +582,7 @@ function pointSupport(comp, domains, p, r, budget) {
   for (let d = 0; d < 4; d++)
     for (let e = d + 1; e < 4; e++) {
       if ([...required].some((dir) => dir !== d && dir !== e)) continue;
-      if (shape && (shape === 'straight') !== (Math.floor(d / 2) === Math.floor(e / 2))) continue;
+      if (shape && (shape === "straight") !== (Math.floor(d / 2) === Math.floor(e / 2))) continue;
       for (const a of rays[d])
         for (const b of rays[e]) {
           budget.tick();
@@ -597,17 +597,17 @@ function pointSupport(comp, domains, p, r, budget) {
     }
   const code =
     target !== undefined
-      ? 'distance-bounds'
+      ? "distance-bounds"
       : shape
-        ? 'shape-directions'
+        ? "shape-directions"
         : requiredRegions.size
-          ? 'neighbor-alignment'
-          : 'two-directions';
+          ? "neighbor-alignment"
+          : "two-directions";
   const message =
     target !== undefined
       ? `Em ${coordinate(l, cell)}, nenhum par de primeiras conexões possíveis soma ${target} intervalos para a região ${r + 1}.`
       : shape
-        ? `Em ${coordinate(l, cell)}, a região ${r + 1} não dispõe de duas direções ${shape === 'straight' ? 'opostas' : 'perpendiculares'} compatíveis com os pontos restantes.`
+        ? `Em ${coordinate(l, cell)}, a região ${r + 1} não dispõe de duas direções ${shape === "straight" ? "opostas" : "perpendiculares"} compatíveis com os pontos restantes.`
         : requiredRegions.size
           ? `Em ${coordinate(l, cell)}, a região ${r + 1} não pode ter duas conexões e atender às suas vizinhanças obrigatórias.`
           : `Em ${coordinate(l, cell)}, a região ${r + 1} não pode obter duas direções de conexão fornecidas por regiões distintas.`;
@@ -654,23 +654,23 @@ function feasible(comp, domains, budget) {
   const { l, k, cfg } = comp,
     p = domains.map((d) => (d.length === 1 ? d[0] : -1));
   if (domains.some((d) => !d.length))
-    return issue('empty-domain', 'Uma região ficou sem posição permitida.');
+    return issue("empty-domain", "Uma região ficou sem posição permitida.");
   const check = evaluate(comp, p);
   if (!check.valid) return check.violations[0];
   if (p.every((cell) => cell >= 0)) return null;
   for (const [axis, entries] of [
-    ['row', cfg.rowCounts],
-    ['col', cfg.colCounts],
+    ["row", cfg.rowCounts],
+    ["col", cfg.colCounts],
   ])
     for (const [index, target] of entries) {
       const matches = (cell) =>
-        (axis === 'row' ? Math.floor(cell / l.cols) : cell % l.cols) === index;
+        (axis === "row" ? Math.floor(cell / l.cols) : cell % l.cols) === index;
       const minimum = domains.filter((d) => d.every(matches)).length,
         maximum = domains.filter((d) => d.some(matches)).length;
       if (target < minimum || target > maximum)
         return issue(
-          'count-bounds',
-          `A ${axis === 'row' ? 'linha' : 'coluna'} ${index + 1} exige ${target} pontos, mas as regiões ainda disponíveis permitem de ${minimum} a ${maximum}.`,
+          "count-bounds",
+          `A ${axis === "row" ? "linha" : "coluna"} ${index + 1} exige ${target} pontos, mas as regiões ainda disponíveis permitem de ${minimum} a ${maximum}.`,
           [],
           { axis, index, target, minimum, maximum },
         );
@@ -684,7 +684,7 @@ function feasible(comp, domains, budget) {
   for (const cell of cfg.passages)
     if (!onCurrent(cell) && !passagePossible(comp, domains, p, cell, budget))
       return issue(
-        'passage-alignment',
+        "passage-alignment",
         `Nenhum alinhamento entre duas regiões ainda pode atravessar a passagem ${coordinate(l, cell)} sem um ponto intermediário ou trecho vedado.`,
         [cell],
         { passage: cell },
@@ -695,14 +695,14 @@ function feasible(comp, domains, budget) {
       !group.cells.some((cell) => passagePossible(comp, domains, p, cell, budget))
     )
       return issue(
-        'exclusive-choice',
+        "exclusive-choice",
         `Nenhuma das passagens do grupo ${group.id} pode ser atravessada pelas posições restantes.`,
         group.cells,
         { group: group.id },
       );
   for (const cut of cfg.cuts) {
     const left = (cell) =>
-        (cut.axis === 'row' ? Math.floor(cell / l.cols) : cell % l.cols) <= cut.index,
+        (cut.axis === "row" ? Math.floor(cell / l.cols) : cell % l.cols) <= cut.index,
       forcedLeft = domains.filter((d) => d.every(left)).length,
       forcedRight = domains.filter((d) => d.every((cell) => !left(cell))).length,
       maxLeft = domains.filter((d) => d.some(left)).length,
@@ -711,7 +711,7 @@ function feasible(comp, domains, budget) {
       maximum = 2 * Math.min(maxLeft, maxRight);
     if (cut.count < minimum || cut.count > maximum)
       return issue(
-        'cut-bounds',
+        "cut-bounds",
         `O corte exige ${cut.count} travessias; a distribuição restante dos pontos permite entre ${minimum} e ${maximum}.`,
         [],
         { ...cut, minimum, maximum },
@@ -741,7 +741,7 @@ function feasible(comp, domains, budget) {
           );
         if (outside >= 0)
           return issue(
-            'closed-circuit',
+            "closed-circuit",
             `O circuito fechado não pode incorporar a região ${outside + 1}: nenhuma de suas casas restantes subdivide um segmento desse circuito.`,
             domains[outside],
             { component, excludedRegion: outside },
@@ -751,30 +751,30 @@ function feasible(comp, domains, budget) {
   return null;
 }
 export const ELO_TECHNIQUES = {
-  'shape-directions': 'Duas direções compatíveis com a curva ou reta',
-  'shape': 'Orientação obrigatória da região',
-  'passage-alignment': 'Alinhamentos possíveis para a passagem',
-  'passage': 'Passagem obrigatória',
-  'passage-point': 'Passagens permanecem sem ponto',
-  'forbidden-edge': 'Nenhuma ligação pode percorrer o trecho vedado',
-  'count-bounds': 'Limites da contagem de pontos',
-  'row-count': 'Quantidade de pontos na linha',
-  'col-count': 'Quantidade de pontos na coluna',
-  'distance-bounds': 'Somas possíveis dos comprimentos das duas conexões',
-  'distance': 'Distância entre centros de células',
-  'neighbor-alignment': 'Alinhamento direto entre regiões vizinhas',
-  'neighbor': 'Vizinhança direta obrigatória',
-  'order': 'Ordem relativa dos marcos, nos dois sentidos',
-  'cut-bounds': 'Distribuição dos pontos dos dois lados do corte',
-  'cut-count': 'Quantidade de travessias do corte',
-  'exclusive-choice': 'Uma única passagem utilizável no grupo',
-  'exclusive-passage': 'Exatamente uma passagem atravessada',
-  'two-directions': 'Pelo menos duas direções viáveis',
-  'third-direction': 'Evitar uma terceira direção conectada',
-  'degree': 'Duas conexões por ponto',
-  'crossing': 'Evitar cruzamentos fora de pontos',
-  'closed-circuit': 'Subdivisão possível de um circuito parcial',
-  'single-candidate': 'Única candidata após deduções locais',
+  "shape-directions": "Duas direções compatíveis com a curva ou reta",
+  "shape": "Orientação obrigatória da região",
+  "passage-alignment": "Alinhamentos possíveis para a passagem",
+  "passage": "Passagem obrigatória",
+  "passage-point": "Passagens permanecem sem ponto",
+  "forbidden-edge": "Nenhuma ligação pode percorrer o trecho vedado",
+  "count-bounds": "Limites da contagem de pontos",
+  "row-count": "Quantidade de pontos na linha",
+  "col-count": "Quantidade de pontos na coluna",
+  "distance-bounds": "Somas possíveis dos comprimentos das duas conexões",
+  "distance": "Distância entre centros de células",
+  "neighbor-alignment": "Alinhamento direto entre regiões vizinhas",
+  "neighbor": "Vizinhança direta obrigatória",
+  "order": "Ordem relativa dos marcos, nos dois sentidos",
+  "cut-bounds": "Distribuição dos pontos dos dois lados do corte",
+  "cut-count": "Quantidade de travessias do corte",
+  "exclusive-choice": "Uma única passagem utilizável no grupo",
+  "exclusive-passage": "Exatamente uma passagem atravessada",
+  "two-directions": "Pelo menos duas direções viáveis",
+  "third-direction": "Evitar uma terceira direção conectada",
+  "degree": "Duas conexões por ponto",
+  "crossing": "Evitar cruzamentos fora de pontos",
+  "closed-circuit": "Subdivisão possível de um circuito parcial",
+  "single-candidate": "Única candidata após deduções locais",
 };
 /** Constraint propagation only: each tested candidate is checked against
  * necessary local bounds and visible connections, never recursively searched.
@@ -816,11 +816,11 @@ export function analyzeEloLocal(l, state, options = {}) {
         !assumedSingles.has(r)
       ) {
         seenForced.add(r);
-        techniqueCounts['single-candidate'] = (techniqueCounts['single-candidate'] || 0) + 1;
+        techniqueCounts["single-candidate"] = (techniqueCounts["single-candidate"] || 0) + 1;
         forced.push({
           index: r,
           value: domains[r][0],
-          technique: 'single-candidate',
+          technique: "single-candidate",
           explanation: `A região ${r + 1} só pode ocupar ${coordinate(l, domains[r][0])}, após conferir as posições permitidas e as restrições.`,
           premises: eliminations.filter((item) => item.index === r),
         });
@@ -828,7 +828,7 @@ export function analyzeEloLocal(l, state, options = {}) {
   };
   try {
     if (input.length > comp.k) {
-      diagnostic = issue('extra', 'Há peças além das regiões.');
+      diagnostic = issue("extra", "Há peças além das regiões.");
       contradiction = true;
     } else {
       diagnostic = feasible(comp, domains, budget);
@@ -864,7 +864,7 @@ export function analyzeEloLocal(l, state, options = {}) {
     recordSingles();
   }
   return {
-    kind: 'regions',
+    kind: "regions",
     assumptions,
     candidates: domains,
     eliminations,
@@ -911,11 +911,11 @@ export function solveElo(l, state, limit = 2, options = {}) {
   function dfs(domains, depth) {
     if (cutoffReason) return;
     if (stats.nodes >= maxNodes) {
-      cutoffReason = 'maxNodes';
+      cutoffReason = "maxNodes";
       return;
     }
     if (performance.now() - start >= maxMs) {
-      cutoffReason = 'maxMs';
+      cutoffReason = "maxMs";
       return;
     }
     stats.nodes++;
@@ -929,7 +929,7 @@ export function solveElo(l, state, limit = 2, options = {}) {
       const p = domains.map((d) => d[0]);
       if (evaluate(comp, p).complete) {
         solutions.push(p);
-        if (solutions.length >= limit) cutoffReason = 'solutionLimit';
+        if (solutions.length >= limit) cutoffReason = "solutionLimit";
       }
       return;
     }
@@ -945,7 +945,7 @@ export function solveElo(l, state, limit = 2, options = {}) {
     if (initial.input.length <= comp.k) dfs(initial.domains, 0);
   } catch (error) {
     if (error !== BUDGET) throw error;
-    cutoffReason = budget.operations > maxOperations ? 'maxOperations' : 'maxMs';
+    cutoffReason = budget.operations > maxOperations ? "maxOperations" : "maxMs";
   }
   stats.operations = budget.operations;
   stats.elapsedMs = performance.now() - start;

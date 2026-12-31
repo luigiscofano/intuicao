@@ -9,7 +9,7 @@ import {
   preview,
   replay,
   solve,
-} from './engine.mjs';
+} from "./engine.mjs";
 
 // A certificate is useful only after replaying it against the complete state.
 export function certifiedSuffix(level, state) {
@@ -29,7 +29,7 @@ export function certifiedSuffix(level, state) {
   const solution = level.solution.slice(at),
     check = replay(level, solution, { state });
   if (!check.valid || !check.solved) return null;
-  return { status: 'solved', solution, visited: 0, source: 'replayed-witness' };
+  return { status: "solved", solution, visited: 0, source: "replayed-witness" };
 }
 
 export function analyzePosition(
@@ -40,46 +40,46 @@ export function analyzePosition(
   const definition = validateLevel(level);
   if (!definition.valid)
     return {
-      status: 'inconclusive',
+      status: "inconclusive",
       solution: null,
       visited: 0,
-      reason: 'invalid-level',
+      reason: "invalid-level",
       errors: definition.errors,
     };
   const validation = validateState(level, state);
   if (!validation.valid)
     return {
-      status: 'inconclusive',
+      status: "inconclusive",
       solution: null,
       visited: 0,
-      reason: 'invalid-state',
+      reason: "invalid-state",
       errors: validation.errors,
     };
   const current = evaluateState(level, state);
-  if (current.won) return { status: 'solved', solution: [], visited: 0, source: 'already-won' };
+  if (current.won) return { status: "solved", solution: [], visited: 0, source: "already-won" };
   if (current.overruns.length)
     return {
-      status: 'unsolvable',
+      status: "unsolvable",
       solution: null,
       visited: 0,
-      reason: 'target-overrun',
+      reason: "target-overrun",
       overruns: current.overruns,
     };
   if (current.remaining === 0)
-    return { status: 'unsolvable', solution: null, visited: 0, reason: 'empty-with-wrong-targets' };
+    return { status: "unsolvable", solution: null, visited: 0, reason: "empty-with-wrong-targets" };
   const suffix = certifiedSuffix(level, state);
   if (suffix) return suffix;
   if (!allowSearch)
-    return { status: 'inconclusive', solution: null, visited: 0, reason: 'worker-unavailable' };
+    return { status: "inconclusive", solution: null, visited: 0, reason: "worker-unavailable" };
   const result = solve(level, state, { maxStates, timeoutMs });
-  if (result.status === 'solved') {
+  if (result.status === "solved") {
     const check = replay(level, result.solution, { state });
     if (!check.valid || !check.solved)
       return {
-        status: 'inconclusive',
+        status: "inconclusive",
         solution: null,
         visited: result.visited,
-        reason: 'verification-failed',
+        reason: "verification-failed",
       };
   }
   return result;
@@ -93,33 +93,33 @@ const borderName = (to) =>
     left: `caixa à esquerda da linha ${to.index + 1}`,
     right: `caixa à direita da linha ${to.index + 1}`,
   })[to.side];
-const destinationName = (to) => (to.kind === 'piece' ? pieceName(to) : borderName(to));
+const destinationName = (to) => (to.kind === "piece" ? pieceName(to) : borderName(to));
 const join = (values) =>
-  values.length < 2 ? (values[0] ?? '') : `${values.slice(0, -1).join('; ')}; e ${values.at(-1)}`;
+  values.length < 2 ? (values[0] ?? "") : `${values.slice(0, -1).join("; ")}; e ${values.at(-1)}`;
 
 export function hintFromSolution(level, state, solution, tier = 1) {
   if (!validateLevel(level).valid || !validateState(level, state).valid)
     return {
-      text: 'Não foi possível verificar esta posição. Reabra a fase para recuperar um estado válido.',
+      text: "Não foi possível verificar esta posição. Reabra a fase para recuperar um estado válido.",
       recipients: [],
     };
   const checked = replay(level, solution, { state });
   if (!checked.valid || !checked.solved)
     return {
-      text: 'Não há uma continuação confirmada para mostrar. Peça uma nova análise ou use Desfazer para revisar sua hipótese.',
+      text: "Não há uma continuação confirmada para mostrar. Peça uma nova análise ou use Desfazer para revisar sua hipótese.",
       recipients: [],
     };
   if (!solution.length)
     return {
-      text: 'O tabuleiro está vazio e todas as caixas atingiram exatamente suas metas.',
+      text: "O tabuleiro está vazio e todas as caixas atingiram exatamente suas metas.",
       recipients: [],
     };
   const pieceId = solution[0],
     piece = level.pieces.find((p) => p.id === pieceId);
   const transfers = preview(level, state, pieceId),
     value = transfers[0].value;
-  const receiver = transfers.find((t) => t.to.kind === 'piece'),
-    border = transfers.find((t) => t.to.kind === 'box');
+  const receiver = transfers.find((t) => t.to.kind === "piece"),
+    border = transfers.find((t) => t.to.kind === "box");
   const recipients = transfers.map((t) => t.to);
   if (tier <= 1) {
     if (receiver)
@@ -157,9 +157,9 @@ export function hintFromSolution(level, state, solution, tier = 1) {
     }
     if (!border)
       parts.push(
-        'Cada direção recebe o valor inteiro; os receptores só enviam quando você os retira.',
+        "Cada direção recebe o valor inteiro; os receptores só enviam quando você os retira.",
       );
-    return { text: parts.join(' '), recipients };
+    return { text: parts.join(" "), recipients };
   }
   const effects = join(transfers.map((t) => `+${value} para a ${destinationName(t.to)}`));
   return {
@@ -172,11 +172,11 @@ export function hintFromSolution(level, state, solution, tier = 1) {
 // Confere o desafio gerado antes de aceitá-lo na sessão.
 export function verifyGenerated(result) {
   if (!result?.level || !validateLevel(result.level).valid)
-    throw new Error('A fase gerada não passou pela validação.');
+    throw new Error("A fase gerada não passou pela validação.");
   const solution = result.level.solution;
   const check = replay(result.level, solution);
   if (!check.valid || !check.solved)
-    throw new Error('A solução da fase gerada não pôde ser confirmada.');
+    throw new Error("A solução da fase gerada não pôde ser confirmada.");
   return {
     ...result,
     level: { ...result.level, solution: [...solution] },

@@ -1,20 +1,47 @@
 // Cada pictograma preserva a ação da conquista dentro da roseta aprovada.
 // A moldura é compartilhada pelos cartões e pelos avisos de descoberta.
 const ICON_DRAWINGS = {
-  "light-light-jump": `<ellipse cx="15" cy="31" rx="7" ry="20" class="ai-tint"/><ellipse cx="49" cy="31" rx="7" ry="20" class="ai-tint"/><path d="M3 45h12l8-26 12 26 14-26h12M18 15l10 8M30 49l10-8M44 15l10 8"/><circle cx="59" cy="19" r="3" class="ai-accent"/>`,
-  "prumo-unlikely-balance": `<path d="M5 22h18v-9h12v22h24v9H5Z" class="ai-tint"/><path d="m30 46-9 13h18Z" class="ai-accent"/><path d="M9 50h9M43 50h12M30 26v13"/><circle cx="30" cy="42" r="3" class="ai-fill"/>`,
-  "pacto-quartet": `<circle cx="14" cy="14" r="7" class="ai-tint"/><circle cx="14" cy="34" r="7" class="ai-tint"/><path d="m33 7 7 14H26Zm0 20 7 14H26Z" class="ai-accent"/><path d="m51 9 6 6-6 6-6-6Zm0 20 6 6-6 6-6-6Z" class="ai-fill"/><path d="M9 48h11v11H9Zm21 0h11v11H30ZM14 22v4M33 22v4M51 22v5M21 53h8M44 53h13l-5-5m5 5-5 5"/>`,
-  "sintonia-baton-pass": `<path d="M6 49h20V15h30v34H38" class="ai-tint"/><path d="M27 15v34M43 22v20M3 34h18m-6-6 6 6-6 6M34 34h26m-6-6 6 6-6 6"/><circle cx="10" cy="20" r="5" class="ai-fill"/><circle cx="42" cy="54" r="5" class="ai-accent"/>`,
-  "repasse-chain-inheritance": `<path d="M4 12h15v15H4Zm21 12h15v15H25Zm20 12h15v15H45Z" class="ai-tint"/><path d="M11 19h12v12h21v12h12M56 54v6H7M17 56l-6 4 6 4"/><circle cx="11" cy="19" r="3" class="ai-fill"/><circle cx="33" cy="31" r="3" class="ai-accent"/>`,
-  "cerco-last-exit": `<path d="M8 8h48v48H38M8 8v48h16M16 16h32v32H34M16 16v32h10M24 24h16v16H24Z"/><path d="M32 32v29m-5-6 5 6 5-6" class="ai-highlight"/><circle cx="32" cy="32" r="4" class="ai-fill"/><path d="M7 61h3m5 0h3m5 0h3"/>`,
+  "light-light-jump":
+    `<ellipse cx="15" cy="31" rx="7" ry="20" class="ai-tint"/><ellipse cx="49" cy="31" rx="7" ry="20" class="ai-tint"/>` +
+    `<path d="M3 45h12l8-26 12 26 14-26h12M18 15l10 8M30 49l10-8M44 15l10 8"/><circle cx="59" cy="19" r="3"` +
+    ` class="ai-accent"/>`,
+  "prumo-unlikely-balance":
+    `<path d="M5 22h18v-9h12v22h24v9H5Z" class="ai-tint"/><path d="m30 46-9 13h18Z" class="ai-accent"/><path` +
+    ` d="M9 50h9M43 50h12M30 26v13"/><circle cx="30" cy="42" r="3" class="ai-fill"/>`,
+  "pacto-quartet":
+    `<circle cx="14" cy="14" r="7" class="ai-tint"/><circle cx="14" cy="34" r="7" class="ai-tint"/><path d="m33` +
+    ` 7 7 14H26Zm0 20 7 14H26Z" class="ai-accent"/><path d="m51 9 6 6-6 6-6-6Zm0 20 6 6-6 6-6-6Z" class="ai-fill"/>` +
+    `<path d="M9 48h11v11H9Zm21 0h11v11H30ZM14 22v4M33 22v4M51 22v5M21 53h8M44 53h13l-5-5m5 5-5 5"/>`,
+  "sintonia-baton-pass":
+    `<path d="M6 49h20V15h30v34H38" class="ai-tint"/><path d="M27 15v34M43 22v20M3 34h18m-6-6 6 6-6 6M34 34h26m-6-6` +
+    ` 6 6-6 6"/><circle cx="10" cy="20" r="5" class="ai-fill"/><circle cx="42" cy="54" r="5" class="ai-accent"/>`,
+  "repasse-chain-inheritance":
+    `<path d="M4 12h15v15H4Zm21 12h15v15H25Zm20 12h15v15H45Z" class="ai-tint"/><path d="M11 19h12v12h21v12h12M56` +
+    ` 54v6H7M17 56l-6 4 6 4"/><circle cx="11" cy="19" r="3" class="ai-fill"/><circle cx="33" cy="31" r="3"` +
+    ` class="ai-accent"/>`,
+  "cerco-last-exit":
+    `<path d="M8 8h48v48H38M8 8v48h16M16 16h32v32H34M16 16v32h10M24 24h16v16H24Z"/><path d="M32 32v29m-5-6` +
+    ` 5 6 5-6" class="ai-highlight"/><circle cx="32" cy="32" r="4" class="ai-fill"/><path d="M7 61h3m5 0h3m5` +
+    ` 0h3"/>`,
   "precision-first-try": `<path d="M7 48h25V19h10"/><path d="m47 8 4 10 11 1-9 7 3 11-9-6-10 6 3-11-9-7 11-1Z" class="ai-accent"/><path d="m8 36 7-6v26M9 56h12"/>`,
   "precision-three-first-tries": `<path d="M5 48h54M10 41V18h10v23M27 41V10h10v31M44 41V18h10v23" class="ai-tint"/><path d="m11 29 3 3 5-7m10-4 3 3 5-7m9 12 3 3 5-7" class="ai-highlight"/><path d="M12 56h40"/>`,
   "sintonia-four-command-plan": `<path d="M7 56V44h12V32h12V20h12V8h14v48Z" class="ai-tint"/><path d="M10 52h9V40h12V28h12V16h11m-5-5 5 5-5 5" class="ai-highlight"/>`,
-  "efficiency-proven-minimum": `<path d="M9 47V15h46v32H9" stroke-dasharray="3 5"/><path d="M9 47h46m-7-7 7 7-7 7"/><circle cx="9" cy="47" r="5" class="ai-fill"/><circle cx="55" cy="47" r="5" class="ai-accent"/><path d="m25 27 6 6 12-14" class="ai-highlight"/>`,
-  "orbita-personal-best": `<path d="M6 50V14h17v20h18V14h17v36" stroke-dasharray="3 4"/><path d="M6 50h52m-7-7 7 7-7 7"/><circle cx="6" cy="50" r="4" class="ai-fill"/><path d="M25 8h11v8H25Zm0 19h11v8H25Z" class="ai-accent"/>`,
-  "efficiency-clean-plan": `<path d="M12 49V18q0-9 9-9h22q9 0 9 9v28q0 9-9 9H23q-8 0-8-8t8-8h16V25H25v8" class="ai-tint"/><path d="m22 29 3 4 4-4M35 21l4 4 4-4" class="ai-highlight"/><circle cx="12" cy="49" r="3" class="ai-accent"/>`,
-  "cut-millimetric-eye": `<path d="M7 32q25-30 50 0-25 30-50 0Z" class="ai-tint"/><circle cx="32" cy="32" r="10"/><path d="M32 4v56M25 9h14M25 55h14M13 28v8M51 28v8"/><circle cx="32" cy="32" r="3" class="ai-accent"/>`,
-  "repasse-arrival-account": `<path d="M6 8v16l26 14M32 8v30M58 8v16L32 38M16 42h32v16H16Z" class="ai-tint"/><path d="M32 38v12m-5-6 5 6 5-6"/><circle cx="6" cy="8" r="4" class="ai-fill"/><circle cx="32" cy="8" r="4" class="ai-accent"/><circle cx="58" cy="8" r="4" class="ai-fill"/>`,
+  "efficiency-proven-minimum":
+    `<path d="M9 47V15h46v32H9" stroke-dasharray="3 5"/><path d="M9 47h46m-7-7 7 7-7 7"/><circle cx="9" cy="47"` +
+    ` r="5" class="ai-fill"/><circle cx="55" cy="47" r="5" class="ai-accent"/><path d="m25 27 6 6 12-14" class="ai-highlight"/>`,
+  "orbita-personal-best":
+    `<path d="M6 50V14h17v20h18V14h17v36" stroke-dasharray="3 4"/><path d="M6 50h52m-7-7 7 7-7 7"/><circle` +
+    ` cx="6" cy="50" r="4" class="ai-fill"/><path d="M25 8h11v8H25Zm0 19h11v8H25Z" class="ai-accent"/>`,
+  "efficiency-clean-plan":
+    `<path d="M12 49V18q0-9 9-9h22q9 0 9 9v28q0 9-9 9H23q-8 0-8-8t8-8h16V25H25v8" class="ai-tint"/><path d="m22` +
+    ` 29 3 4 4-4M35 21l4 4 4-4" class="ai-highlight"/><circle cx="12" cy="49" r="3" class="ai-accent"/>`,
+  "cut-millimetric-eye":
+    `<path d="M7 32q25-30 50 0-25 30-50 0Z" class="ai-tint"/><circle cx="32" cy="32" r="10"/><path d="M32` +
+    ` 4v56M25 9h14M25 55h14M13 28v8M51 28v8"/><circle cx="32" cy="32" r="3" class="ai-accent"/>`,
+  "repasse-arrival-account":
+    `<path d="M6 8v16l26 14M32 8v30M58 8v16L32 38M16 42h32v16H16Z" class="ai-tint"/><path d="M32 38v12m-5-6` +
+    ` 5 6 5-6"/><circle cx="6" cy="8" r="4" class="ai-fill"/><circle cx="32" cy="8" r="4" class="ai-accent"/>` +
+    `<circle cx="58" cy="8" r="4" class="ai-fill"/>`,
   first: `
     <path d="M32 53V29M32 38C16 40 12 29 13 22c13-1 20 5 19 16Z" class="ai-tint"/>
     <path d="M32 29C31 16 40 11 51 13c0 11-7 18-19 16Z" class="ai-fill"/>
@@ -44,9 +71,11 @@ const ICON_DRAWINGS = {
     <path d="m17 31 7-14 7 14-7-4Zm19 4 6-11 6 11-6-3Z" class="ai-paper"/>
     <path d="M9 53h46M39 9h12m-6-6v12" class="ai-highlight"/>
   `,
-  "all-games": `
+  "all-games":
+    `
     <path d="M32 57V27M32 43 15 32M32 35l17-11"/>
-    <path d="M31 29C20 20 22 9 32 5c10 6 11 16-1 24ZM18 35C7 36 3 28 7 19c11 0 17 8 11 16ZM44 29c-4-11 2-19 14-19 4 11-3 19-14 19Z" class="ai-tint"/>
+    <path d="M31 29C20 20 22 9 32 5c10 6 11 16-1 24ZM18 35C7 36 3 28 7 19c11 0 17 8 11 16ZM44 29c-4-11` +
+    ` 2-19 14-19 4 11-3 19-14 19Z" class="ai-tint"/>
     <path d="M24 57h16M10 49l6-5 6 5M42 49l6-5 6 5"/>
   `,
   campaign: `
@@ -196,11 +225,15 @@ const ICON_DRAWINGS = {
     <circle cx="19" cy="47" r="4" class="ai-accent"/>
     <circle cx="46" cy="47" r="4" class="ai-fill"/>
   `,
-  "pulso-three-intervals": `
+  "pulso-three-intervals":
+    `
     <path d="M6 13h52M6 32h52M6 51h52"/>
-    <circle cx="23" cy="13" r="4" class="ai-fill"/><circle cx="32" cy="13" r="4" class="ai-fill"/><circle cx="41" cy="13" r="4" class="ai-fill"/>
-    <circle cx="15" cy="32" r="4" class="ai-accent"/><circle cx="32" cy="32" r="4" class="ai-accent"/><circle cx="49" cy="32" r="4" class="ai-accent"/>
-    <circle cx="7" cy="51" r="4" class="ai-tint"/><circle cx="32" cy="51" r="4" class="ai-tint"/><circle cx="57" cy="51" r="4" class="ai-tint"/>
+    <circle cx="23" cy="13" r="4" class="ai-fill"/><circle cx="32" cy="13" r="4" class="ai-fill"/><circle` +
+    ` cx="41" cy="13" r="4" class="ai-fill"/>
+    <circle cx="15" cy="32" r="4" class="ai-accent"/><circle cx="32" cy="32" r="4" class="ai-accent"/>` +
+    `<circle cx="49" cy="32" r="4" class="ai-accent"/>
+    <circle cx="7" cy="51" r="4" class="ai-tint"/><circle cx="32" cy="51" r="4" class="ai-tint"/><circle` +
+    ` cx="57" cy="51" r="4" class="ai-tint"/>
   `,
   "pulso-wide-beat": `
     <path d="M7 31h50M9 18v-6h46v6M9 45v7h46v-7"/>
@@ -209,15 +242,21 @@ const ICON_DRAWINGS = {
     <circle cx="56" cy="31" r="6" class="ai-tint"/>
     <path d="M20 27v8M44 27v8" stroke-dasharray="1 4"/>
   `,
-  "foz-long-course": `
+  "foz-long-course":
+    `
     <path d="M10 7v14h19v15h24v21" stroke-width="10" class="ai-highlight"/>
     <path d="M10 7v14h19v15h24v21"/>
-    <circle cx="10" cy="7" r="4" class="ai-tint"/><circle cx="10" cy="21" r="4" class="ai-tint"/><circle cx="29" cy="21" r="4" class="ai-tint"/><circle cx="29" cy="36" r="4" class="ai-tint"/><circle cx="42" cy="36" r="4" class="ai-tint"/><circle cx="53" cy="43" r="4" class="ai-tint"/><circle cx="53" cy="57" r="4" class="ai-accent"/>
+    <circle cx="10" cy="7" r="4" class="ai-tint"/><circle cx="10" cy="21" r="4" class="ai-tint"/><circle` +
+    ` cx="29" cy="21" r="4" class="ai-tint"/><circle cx="29" cy="36" r="4" class="ai-tint"/><circle cx="42"` +
+    ` cy="36" r="4" class="ai-tint"/><circle cx="53" cy="43" r="4" class="ai-tint"/><circle cx="53" cy="57"` +
+    ` r="4" class="ai-accent"/>
   `,
-  "foz-confluence": `
+  "foz-confluence":
+    `
     <path d="M9 9v16q0 11 23 11M32 6v48M55 9v16q0 11-23 11" stroke-width="5"/>
     <path d="M7 55q6-4 12 0t12 0t12 0t12 0"/>
-    <circle cx="9" cy="9" r="4" class="ai-tint"/><circle cx="32" cy="6" r="4" class="ai-tint"/><circle cx="55" cy="9" r="4" class="ai-tint"/>
+    <circle cx="9" cy="9" r="4" class="ai-tint"/><circle cx="32" cy="6" r="4" class="ai-tint"/><circle` +
+    ` cx="55" cy="9" r="4" class="ai-tint"/>
     <path d="m26 44 6 7 6-7" class="ai-highlight"/>
   `,
   "refugio-interior": `
@@ -232,10 +271,13 @@ const ICON_DRAWINGS = {
     <circle cx="20" cy="45" r="6" class="ai-accent"/>
     <path d="M39 39h12v12H39Z" class="ai-fill"/>
   `,
-  "mirante-four-witnesses": `
+  "mirante-four-witnesses":
+    `
     <rect x="19" y="19" width="26" height="26" rx="4" class="ai-tint"/>
-    <path d="M19 9q13-12 26 0-13 12-26 0ZM19 55q13-12 26 0-13 12-26 0ZM9 19q-12 13 0 26 12-13 0-26ZM55 19q-12 13 0 26 12-13 0-26Z"/>
-    <circle cx="32" cy="9" r="3" class="ai-fill"/><circle cx="32" cy="55" r="3" class="ai-fill"/><circle cx="9" cy="32" r="3" class="ai-fill"/><circle cx="55" cy="32" r="3" class="ai-fill"/>
+    <path d="M19 9q13-12 26 0-13 12-26 0ZM19 55q13-12 26 0-13 12-26 0ZM9 19q-12 13 0 26 12-13 0-26ZM55` +
+    ` 19q-12 13 0 26 12-13 0-26Z"/>
+    <circle cx="32" cy="9" r="3" class="ai-fill"/><circle cx="32" cy="55" r="3" class="ai-fill"/><circle` +
+    ` cx="9" cy="32" r="3" class="ai-fill"/><circle cx="55" cy="32" r="3" class="ai-fill"/>
     <circle cx="32" cy="32" r="5" class="ai-accent"/>
   `,
   "mirante-witness-rule": `
@@ -257,14 +299,18 @@ const ICON_DRAWINGS = {
     <path d="M25 34c0-11 11-14 17-10 0 10-8 16-17 10Z" class="ai-tint"/>
     <path d="m25 40 10-11"/>
   `,
-  "broto-double-harvest": `
+  "broto-double-harvest":
+    `
     <path d="M19 52V27M45 52V27M8 54h48"/>
     <path d="M19 38C8 39 5 32 7 27c8-1 13 4 12 11ZM45 38c11 1 14-6 12-11-8-1-13 4-12 11Z" class="ai-tint"/>
-    <path d="M19 7q7 0 7 7 7 0 7 7-4 8-14 7-10 1-14-7 0-7 7-7 0-7 7-7ZM45 7q7 0 7 7 7 0 7 7-4 8-14 7-10 1-14-7 0-7 7-7 0-7 7-7Z" class="ai-tint"/>
+    <path d="M19 7q7 0 7 7 7 0 7 7-4 8-14 7-10 1-14-7 0-7 7-7 0-7 7-7ZM45 7q7 0 7 7 7 0 7 7-4 8-14 7-10` +
+    ` 1-14-7 0-7 7-7 0-7 7-7Z" class="ai-tint"/>
     <circle cx="19" cy="20" r="4" class="ai-accent"/><circle cx="45" cy="20" r="4" class="ai-accent"/>
   `,
-  "broto-four-winds": `
-    <path d="M32 10v10M32 44v10M10 32h10M44 32h10M28 14l4-4 4 4M28 50l4 4 4-4M14 28l-4 4 4 4M50 28l4 4-4 4"/>
+  "broto-four-winds":
+    `
+    <path d="M32 10v10M32 44v10M10 32h10M44 32h10M28 14l4-4 4 4M28 50l4 4 4-4M14 28l-4 4 4 4M50 28l4` +
+    ` 4-4 4"/>
     <path d="M31 39V29m0 5c-9 0-12-7-9-12 8 0 12 5 9 12Zm0-5c-1-9 7-13 13-10 0 7-5 11-13 10Z" class="ai-tint"/>
     <circle cx="32" cy="32" r="22" stroke-dasharray="2 7"/>
   `,
@@ -328,10 +374,12 @@ const ICON_DRAWINGS = {
     <path d="m23 24 8 8-8 8-8-8Zm18 0 8 8-8 8-8-8Z" class="ai-accent"/>
     <path d="m20 32 2 2 4-4m12 2 2 2 4-4"/>
   `,
-  "mosaico-unanimidade": `
+  "mosaico-unanimidade":
+    `
     <rect x="9" y="9" width="46" height="46" rx="6" class="ai-tint"/>
     <path d="M32 9v46M9 32h46"/>
-    <path d="M32 32H18a14 14 0 0 1 14-14Zm0 0V18a14 14 0 0 1 14 14Zm0 0h14a14 14 0 0 1-14 14Zm0 0v14a14 14 0 0 1-14-14Z" class="ai-fill"/>
+    <path d="M32 32H18a14 14 0 0 1 14-14Zm0 0V18a14 14 0 0 1 14 14Zm0 0h14a14 14 0 0 1-14 14Zm0 0v14a14` +
+    ` 14 0 0 1-14-14Z" class="ai-fill"/>
     <circle cx="32" cy="32" r="6" class="ai-accent"/>
   `,
   "quinhao-fruto-que-faltava": `
@@ -348,14 +396,18 @@ const ICON_DRAWINGS = {
     <path d="M48 30c-3-7 5-11 9-7 3 6-3 12-9 7Z" class="ai-fill"/>
     <path d="M11 55q21 8 42 0M12 15l9-7m22 0 9 7"/>
   `,
-  "estalo-cadeia-longa": `
+  "estalo-cadeia-longa":
+    `
     <path d="M11 15h21v18h21v17"/>
-    <path d="M5 10q12-5 12 8-12 5-12-8ZM26 10q12-5 12 8-12 5-12-8ZM26 28q12-5 12 8-12 5-12-8ZM47 28q12-5 12 8-12 5-12-8ZM47 46q12-5 12 8-12 5-12-8Z" class="ai-tint"/>
+    <path d="M5 10q12-5 12 8-12 5-12-8ZM26 10q12-5 12 8-12 5-12-8ZM26 28q12-5 12 8-12 5-12-8ZM47 28q12-5` +
+    ` 12 8-12 5-12-8ZM47 46q12-5 12 8-12 5-12-8Z" class="ai-tint"/>
     <path d="m10 12 4 3-4 3m21-6 3 3-3 3m0 12 3 3-3 3m18-6 4 3-4 3m0 12 4 3-4 3"/>
   `,
-  "estalo-cadeia-limpa": `
+  "estalo-cadeia-limpa":
+    `
     <path d="M8 46 23 31l15 0 17-17"/>
-    <path d="M4 48q-1-17 17-18 1 17-17 18ZM23 33q-1-17 17-18 1 17-17 18ZM41 18q-1-15 16-15 1 15-16 15Z" class="ai-tint"/>
+    <path d="M4 48q-1-17 17-18 1 17-17 18ZM23 33q-1-17 17-18 1 17-17 18ZM41 18q-1-15 16-15 1 15-16 15Z"` +
+    ` class="ai-tint"/>
     <path d="m8 42 5-5m15-10 5-5m13-10 5-5M36 49l6 6 13-16" class="ai-highlight"/>
   `,
   "dobra-distrito-reunido": `
@@ -372,8 +424,10 @@ const ICON_DRAWINGS = {
     <path d="M8 29c4-5 0-12 7-16 7 4 3 11 7 16l2 4H6Zm26 0c4-5 0-12 7-16 7 4 3 11 7 16l2 4H32Z" class="ai-tint"/>
     <path d="M12 38h6M38 38h6M15 9V5M41 9V5M20 48h14M28 43l6 5-6 5M46 45l11 11m0-11L46 56"/>
   `,
-  "acorde-tres-vozes": `
-    <path d="M5 25q5-5 5-11t6 0q0 6 5 11ZM24 25q5-5 5-11t6 0q0 6 5 11ZM43 25q5-5 5-11t6 0q0 6 5 11ZM5 48q5-5 5-11t6 0q0 6 5 11ZM24 48q5-5 5-11t6 0q0 6 5 11ZM43 48q5-5 5-11t6 0q0 6 5 11Z" class="ai-tint"/>
+  "acorde-tres-vozes":
+    `
+    <path d="M5 25q5-5 5-11t6 0q0 6 5 11ZM24 25q5-5 5-11t6 0q0 6 5 11ZM43 25q5-5 5-11t6 0q0 6 5 11ZM5` +
+    ` 48q5-5 5-11t6 0q0 6 5 11ZM24 48q5-5 5-11t6 0q0 6 5 11ZM43 48q5-5 5-11t6 0q0 6 5 11Z" class="ai-tint"/>
     <circle cx="13" cy="21" r="2" class="ai-fill"/><circle cx="13" cy="44" r="2" class="ai-fill"/>
     <path d="m32 17 3 3-3 3-3-3Zm0 23 3 3-3 3-3-3Z" class="ai-accent"/>
     <path d="m48 23 6-6m-6 29 6-6M10 53h6M29 53h6M48 53h6"/>
@@ -396,7 +450,7 @@ export const ACHIEVEMENT_ICON_IDS = Object.freeze(Object.keys(ICON_DRAWINGS));
 // O grupo externo reduz tudo pela metade sem alterar o espaço ocupado no layout.
 function rosetteOutline(centerY, outerRadius, innerRadius) {
   const points = Array.from({ length: 32 }, (_, index) => {
-    const angle = -Math.PI / 2 + index * Math.PI / 16;
+    const angle = -Math.PI / 2 + (index * Math.PI) / 16;
     const radius = index % 2 === 0 ? outerRadius : innerRadius;
     const x = (64 + radius * Math.cos(angle)).toFixed(2);
     const y = (centerY + radius * Math.sin(angle)).toFixed(2);
@@ -407,7 +461,7 @@ function rosetteOutline(centerY, outerRadius, innerRadius) {
 
 function rosetteRays() {
   return Array.from({ length: 17 }, (_, index) => {
-    const angle = index * 22 * Math.PI / 180;
+    const angle = (index * 22 * Math.PI) / 180;
     const point = (radius) =>
       `${(64 + radius * Math.cos(angle)).toFixed(2)} ${(51 + radius * Math.sin(angle)).toFixed(2)}`;
     return `M${point(41)} L${point(46)}`;
@@ -438,10 +492,13 @@ const ROSETTE_FRAME = `
 export function renderAchievementIcon(id) {
   const drawing = ICON_DRAWINGS[id] ?? ICON_DRAWINGS.first;
 
-  return `<svg class="achievement-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  return (
+    `<svg class="achievement-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"` +
+    ` stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <g transform="scale(0.5)">
       ${ROSETTE_FRAME}
       <g class="ai-pictogram" transform="translate(40 27) scale(0.75)" stroke-width="3.1">${drawing}</g>
     </g>
-  </svg>`;
+  </svg>`
+  );
 }

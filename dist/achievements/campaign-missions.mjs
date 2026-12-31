@@ -3,10 +3,7 @@
  * Não inferimos velocidade, ausência de ajuda ou decisões que o save não registra.
  * O chamador fornece somente as fases atuais com conclusão já validada.
  */
-import {
-  LOGIC_MISSION_INDEX,
-  matchesIndexedMission,
-} from "./logic-mission-index.mjs";
+import { LOGIC_MISSION_INDEX, matchesIndexedMission } from "./logic-mission-index.mjs";
 
 const gameNames = Object.freeze({
   light: "REFLEXOS",
@@ -58,15 +55,8 @@ function hasNoGivenPair(level) {
   for (let index = 0; index < level.clues.length; index++) {
     const symbol = level.clues[index];
     if (symbol < 0) continue;
-    if (
-      index % level.cols < level.cols - 1 &&
-      level.clues[index + 1] === symbol
-    )
-      return false;
-    if (
-      index + level.cols < level.clues.length &&
-      level.clues[index + level.cols] === symbol
-    )
+    if (index % level.cols < level.cols - 1 && level.clues[index + 1] === symbol) return false;
+    if (index + level.cols < level.clues.length && level.clues[index + level.cols] === symbol)
       return false;
   }
   return true;
@@ -120,10 +110,7 @@ function hasInteriorRefuge(level) {
       const row = Math.floor(index / level.cols);
       const column = index % level.cols;
       touchesBorder ||=
-        row === 0 ||
-        row === level.rows - 1 ||
-        column === 0 ||
-        column === level.cols - 1;
+        row === 0 || row === level.rows - 1 || column === 0 || column === level.cols - 1;
       for (const neighbor of landNeighbors(index, level)) {
         if (!visited.has(neighbor)) pending.push(neighbor);
       }
@@ -154,9 +141,7 @@ function hasFourTurnDirections(level) {
       Math.sign((seed % level.width) - (bud % level.width)) +
       Math.sign((leaf % level.width) - (bud % level.width));
     const vertical =
-      Math.sign(
-        Math.floor(seed / level.width) - Math.floor(bud / level.width),
-      ) +
+      Math.sign(Math.floor(seed / level.width) - Math.floor(bud / level.width)) +
       Math.sign(Math.floor(leaf / level.width) - Math.floor(bud / level.width));
     return `${horizontal},${vertical}`;
   });
@@ -211,8 +196,7 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     "asymmetric",
     "Possibilidades assimétricas",
     "Conclua uma fase que admite uma partição equilibrada com pelo menos uma peça assimétrica.",
-    (level) =>
-      level.designEvidence?.pieces?.some((piece) => piece.asymmetric === true),
+    (level) => level.designEvidence?.pieces?.some((piece) => piece.asymmetric === true),
   ),
   mission(
     "prumo",
@@ -220,8 +204,7 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     "Quem fica com a ponte?",
     "Conclua uma fase em que duas formas equilibradas candidatas disputam o mesmo corredor.",
     (level) =>
-      level.designEvidence?.teachingWitness?.kind ===
-      "competing-connected-balanced-shapes",
+      level.designEvidence?.teachingWitness?.kind === "competing-connected-balanced-shapes",
   ),
   mission(
     "pacto",
@@ -264,8 +247,7 @@ export const CAMPAIGN_MISSIONS = Object.freeze([
     "Passar o bastão",
     "Conclua uma fase de troca de receptor: a retirada de uma peça prepara quem receberá o próximo repasse.",
     (level) =>
-      level.primaryConcept === "handoff" &&
-      level.validation?.trace?.evidence?.handoff?.length > 0,
+      level.primaryConcept === "handoff" && level.validation?.trace?.evidence?.handoff?.length > 0,
   ),
   mission(
     "orbita",

@@ -1,54 +1,54 @@
 // Construção de fases de ÓRBITA com anéis circulares e soluções certificadas.
 /** Circle-only authoring v3. Older generators remain available for historical saved definitions. */
-import { RULES_VERSION, createEngine, replay } from './engine.mjs';
-import { randomFor, invertMoves, shortSolutionSearch, describeReplay } from './generator.mjs';
-import { makeCircleTopologyV3 } from './topology-circles-v3.mjs';
-import { structuralSignature, structuralMetrics, canonicalEncounterMatrix } from './diversity.mjs';
-import { designEvidence } from './design-evidence.mjs';
-import { semanticFamilyEvidence } from './authored-patterns.mjs';
+import { RULES_VERSION, createEngine, replay } from "./engine.mjs";
+import { randomFor, invertMoves, shortSolutionSearch, describeReplay } from "./generator.mjs";
+import { makeCircleTopologyV3 } from "./topology-circles-v3.mjs";
+import { structuralSignature, structuralMetrics, canonicalEncounterMatrix } from "./diversity.mjs";
+import { designEvidence } from "./design-evidence.mjs";
+import { semanticFamilyEvidence } from "./authored-patterns.mjs";
 export const GENERATOR_VERSION_V3 = 3;
-export const EDITORIAL_BANDS = ['Intermediário', 'Avançado', 'Especialista', 'Expert', 'Mestre'];
-const SYMBOLS = ['★', '▲', '■', '◆', '✚', '♥'];
+export const EDITORIAL_BANDS = ["Intermediário", "Avançado", "Especialista", "Expert", "Mestre"];
+const SYMBOLS = ["★", "▲", "■", "◆", "✚", "♥"];
 const ROLES = [
-  'review',
-  'combine',
-  'variation',
-  'compact',
-  'combine',
-  'deep',
-  'variation',
-  'combine',
-  'review',
-  'compact',
-  'variation',
-  'combine',
-  'alternative',
-  'combine',
-  'deep',
-  'variation',
-  'compact',
-  'combine',
-  'review',
-  'variation',
-  'combine',
-  'deep',
-  'compact',
-  'combine',
-  'synthesis',
+  "review",
+  "combine",
+  "variation",
+  "compact",
+  "combine",
+  "deep",
+  "variation",
+  "combine",
+  "review",
+  "compact",
+  "variation",
+  "combine",
+  "alternative",
+  "combine",
+  "deep",
+  "variation",
+  "compact",
+  "combine",
+  "review",
+  "variation",
+  "combine",
+  "deep",
+  "compact",
+  "combine",
+  "synthesis",
 ];
 const lessons = {
   encounters:
-    'Nesta fase, o jogador precisa perceber que cada encontro permite uma transferência diferente; compare o conteúdo das portas antes de girar.',
+    "Nesta fase, o jogador precisa perceber que cada encontro permite uma transferência diferente; compare o conteúdo das portas antes de girar.",
   intermediate:
-    'Nesta fase, o jogador precisa perceber que um anel intermediário precisa ser preparado antes de receber a peça.',
+    "Nesta fase, o jogador precisa perceber que um anel intermediário precisa ser preparado antes de receber a peça.",
   restore:
-    'Nesta fase, o jogador precisa perceber que uma peça correta pode sair de seu alvo e retornar depois da transferência.',
-  step: 'Nesta fase, o jogador precisa perceber que o passo duplo muda a periodicidade; outra órbita permite trocar a classe de posições.',
-  gear: 'Nesta fase, o jogador precisa perceber que as duas regiões da engrenagem precisam ser preparadas em conjunto.',
+    "Nesta fase, o jogador precisa perceber que uma peça correta pode sair de seu alvo e retornar depois da transferência.",
+  step: "Nesta fase, o jogador precisa perceber que o passo duplo muda a periodicidade; outra órbita permite trocar a classe de posições.",
+  gear: "Nesta fase, o jogador precisa perceber que as duas regiões da engrenagem precisam ser preparadas em conjunto.",
   sensor:
-    'Nesta fase, o jogador precisa perceber que o símbolo no sensor libera um comando sem ser movido por ele.',
+    "Nesta fase, o jogador precisa perceber que o símbolo no sensor libera um comando sem ser movido por ele.",
   localized:
-    'Nesta fase, o jogador precisa perceber que uma sequência de ida e volta pode restaurar parte do tabuleiro.',
+    "Nesta fase, o jogador precisa perceber que uma sequência de ida e volta pode restaurar parte do tabuleiro.",
 };
 const ranges = [
   [201, 250, 2],
@@ -74,7 +74,7 @@ const ranges = [
 ];
 export function designForNumberV3(number) {
   if (!Number.isInteger(number) || number < 201 || number > 1000)
-    throw new RangeError('Catálogo circular v3: fase 201–1000.');
+    throw new RangeError("Catálogo circular v3: fase 201–1000.");
   const ringCount = ranges.find(([a, b]) => number >= a && number <= b)[2];
   let intersections =
     number <= 250 || (number >= 851 && number <= 900)
@@ -97,39 +97,39 @@ export function designForNumberV3(number) {
   const chapter = Math.ceil(number / 25),
     role = ROLES[(number - 201) % 25];
   let family = [
-    'chain',
-    'satellites',
-    'circuit',
-    'mesh',
-    'reserve',
-    'triangle',
-    'ladder',
-    'redundant',
-    'bottlenecks',
-    'unequal',
+    "chain",
+    "satellites",
+    "circuit",
+    "mesh",
+    "reserve",
+    "triangle",
+    "ladder",
+    "redundant",
+    "bottlenecks",
+    "unequal",
   ][(number + chapter) % 10];
-  if (ringCount === 2) family = 'lens';
+  if (ringCount === 2) family = "lens";
   let mechanic = null;
-  if (number >= 301 && (chapter === 13 || number % 11 === 0)) mechanic = 'step';
-  if (number >= 351 && (chapter === 15 || number % 13 === 0)) mechanic = 'gear';
-  if (number >= 401 && (chapter === 17 || chapter === 18 || number % 17 === 0)) mechanic = 'sensor';
-  if (chapter === 12) family = 'triangle';
-  if (ringCount >= 3 && intersections >= ringCount && number % 3 !== 0) family = 'circuit';
-  if (mechanic === 'gear' && ringCount === 3 && intersections >= 5) mechanic = 'step';
+  if (number >= 301 && (chapter === 13 || number % 11 === 0)) mechanic = "step";
+  if (number >= 351 && (chapter === 15 || number % 13 === 0)) mechanic = "gear";
+  if (number >= 401 && (chapter === 17 || chapter === 18 || number % 17 === 0)) mechanic = "sensor";
+  if (chapter === 12) family = "triangle";
+  if (ringCount >= 3 && intersections >= ringCount && number % 3 !== 0) family = "circuit";
+  if (mechanic === "gear" && ringCount === 3 && intersections >= 5) mechanic = "step";
   const mechanics =
     chapter === 33 || number === 1000
-      ? ['step', 'gear', 'sensor']
+      ? ["step", "gear", "sensor"]
       : number >= 851 && number <= 900
         ? number % 3 === 0
-          ? ['step', 'sensor']
+          ? ["step", "sensor"]
           : number % 2 === 0
-            ? ['step']
-            : ['sensor']
+            ? ["step"]
+            : ["sensor"]
         : mechanic
           ? [mechanic]
           : [];
-  if (mechanics.includes('gear'))
-    family = ringCount >= 4 && intersections >= ringCount ? 'circuit' : 'chain';
+  if (mechanics.includes("gear"))
+    family = ringCount >= 4 && intersections >= ringCount ? "circuit" : "chain";
   return {
     number,
     ringCount,
@@ -148,16 +148,16 @@ export function designForNumberV3(number) {
 function configure(level, design, goal) {
   level.commands = level.rings.map((r) => ({
     id: r.id,
-    label: 'Anel ' + r.id,
+    label: "Anel " + r.id,
     turns: [{ ring: r.id, delta: 1 }],
     requires: [],
   }));
-  if (design.mechanics?.includes('step')) {
+  if (design.mechanics?.includes("step")) {
     const ring = level.rings.find((r) => r.cells.length % 2 === 0) ?? level.rings[0];
     ring.step = 2;
-    level.specialRules.push({ kind: 'step', ring: ring.id, text: lessons.step });
+    level.specialRules.push({ kind: "step", ring: ring.id, text: lessons.step });
   }
-  if (design.mechanics?.includes('gear')) {
+  if (design.mechanics?.includes("gear")) {
     let pair;
     for (let i = 0; i < level.rings.length; i++)
       for (let j = i + 1; j < level.rings.length; j++)
@@ -167,19 +167,19 @@ function configure(level, design, goal) {
       const ids = pair.map((r) => r.id);
       level.commands = level.commands.filter((c) => !ids.includes(c.id));
       level.commands.push({
-        id: 'G',
-        label: 'Anéis ' + ids.join(' + '),
+        id: "G",
+        label: "Anéis " + ids.join(" + "),
         turns: [
           { ring: ids[0], delta: 1 },
           { ring: ids[1], delta: -1 },
         ],
         requires: [],
       });
-      level.specialRules.push({ kind: 'gear', rings: ids, text: lessons.gear });
+      level.specialRules.push({ kind: "gear", rings: ids, text: lessons.gear });
     }
   }
-  if (design.mechanics?.includes('sensor')) {
-    const locked = level.commands.find((c) => c.id === 'G') ?? level.commands[0],
+  if (design.mechanics?.includes("sensor")) {
+    const locked = level.commands.find((c) => c.id === "G") ?? level.commands[0],
       affected = new Set(
         locked.turns.flatMap((t) => level.rings.find((r) => r.id === t.ring).cells),
       );
@@ -187,7 +187,7 @@ function configure(level, design, goal) {
     if (cell) {
       locked.requires = [{ cell: cell.id, type: goal[cell.id] }];
       level.specialRules.push({
-        kind: 'sensor',
+        kind: "sensor",
         command: locked.id,
         cell: cell.id,
         type: goal[cell.id],
@@ -206,16 +206,16 @@ export function createCandidateV3(seed, design) {
     });
   if (
     Math.max(topology.layout.width, topology.layout.height) >
-    (design.role === 'compact' && design.ringCount === 2 ? 1100 : 1800)
+    (design.role === "compact" && design.ringCount === 2 ? 1100 : 1800)
   )
     return null;
   const count = 4 + (design.band % 3),
     pieceTypes = [
-      { id: 'n', symbol: '·', name: 'Peça neutra' },
+      { id: "n", symbol: "·", name: "Peça neutra" },
       ...SYMBOLS.slice(0, count).map((symbol, i) => ({
         id: String(i + 1),
         symbol,
-        name: ['estrela', 'triângulo', 'quadrado', 'losango', 'cruz', 'coração'][i],
+        name: ["estrela", "triângulo", "quadrado", "losango", "cruz", "coração"][i],
       })),
     ];
   // Repeated symbols remain genuinely interchangeable. Targets are fixed throughout.
@@ -226,11 +226,11 @@ export function createCandidateV3(seed, design) {
   }
   const targetCount = Math.min(
     chosen.length,
-    design.role === 'compact'
+    design.role === "compact"
       ? 4 + (design.band % 2)
-      : 6 + design.band + (design.role === 'deep' ? 2 : 0),
+      : 6 + design.band + (design.role === "deep" ? 2 : 0),
   );
-  const goal = Object.fromEntries(topology.cells.map((c) => [c.id, 'n'])),
+  const goal = Object.fromEntries(topology.cells.map((c) => [c.id, "n"])),
     targets = {};
   chosen.slice(0, targetCount).forEach((c, i) => {
     targets[c.id] = goal[c.id] = String(1 + (i % count));
@@ -241,7 +241,7 @@ export function createCandidateV3(seed, design) {
     catalogVersion: 3,
     generatorVersion: 3,
     id: design.number,
-    name: 'Órbita · ' + design.number,
+    name: "Órbita · " + design.number,
     ...topology,
     pieceTypes,
     initial: { ...goal },
@@ -257,7 +257,7 @@ export function createCandidateV3(seed, design) {
     concepts: [],
     hints: [],
   };
-  if (design.mechanics?.includes('step') && !level.rings.some((r) => r.cells.length % 2 === 0))
+  if (design.mechanics?.includes("step") && !level.rings.some((r) => r.cells.length % 2 === 0))
     return null;
   configure(level, design, goal);
   if (design.mechanics.some((kind) => !level.specialRules.some((rule) => rule.kind === kind)))
@@ -266,7 +266,7 @@ export function createCandidateV3(seed, design) {
   let state = engine.initialState(),
     path = [],
     seen = new Set([engine.key(state)]);
-  const targetDepth = design.role === 'compact' ? 8 + design.band : 12 + design.band * 3;
+  const targetDepth = design.role === "compact" ? 8 + design.band : 12 + design.band * 3;
   for (let k = 0; k < targetDepth; k++) {
     let moves = engine.allowedMoves(state).filter((m) => m.command !== path.at(-1)?.command);
     if (!moves.length) moves = engine.allowedMoves(state);
@@ -322,7 +322,7 @@ export function createCandidateV3(seed, design) {
   const trace = describeReplay(level);
   if (trace.transferredPieces === 0) return null;
   if (
-    level.specialRules.some((r) => r.kind === 'step') &&
+    level.specialRules.some((r) => r.kind === "step") &&
     !path.some((m) =>
       level.commands
         .find((c) => c.id === m.command)
@@ -330,28 +330,28 @@ export function createCandidateV3(seed, design) {
     )
   )
     return null;
-  if (level.specialRules.some((r) => r.kind === 'gear') && !path.some((m) => m.command === 'G'))
+  if (level.specialRules.some((r) => r.kind === "gear") && !path.some((m) => m.command === "G"))
     return null;
   if (
-    level.specialRules.some((r) => r.kind === 'sensor') &&
+    level.specialRules.some((r) => r.kind === "sensor") &&
     (trace.sensorChanges === 0 ||
       !path.some((m) => level.commands.find((c) => c.id === m.command).requires.length))
   )
     return null;
   const concept =
     level.specialRules[0]?.kind ??
-    (trace.restoredTargets ? 'restore' : trace.intermediateRoutes ? 'intermediate' : 'encounters');
+    (trace.restoredTargets ? "restore" : trace.intermediateRoutes ? "intermediate" : "encounters");
   level.concepts = [
     concept,
-    ...(trace.intermediateRoutes ? ['intermediate'] : []),
-    ...(trace.restoredTargets ? ['restore'] : []),
+    ...(trace.intermediateRoutes ? ["intermediate"] : []),
+    ...(trace.restoredTargets ? ["restore"] : []),
   ].filter((x, i, a) => a.indexOf(x) === i);
   level.discovery =
-    'Nesta fase, o jogador precisa perceber que repetir apenas um comando não basta: é necessário combinar comandos distintos. ' +
-    lessons[concept].replace('Nesta fase, o jogador precisa perceber que', 'Observe como');
+    "Nesta fase, o jogador precisa perceber que repetir apenas um comando não basta: é necessário combinar comandos distintos. " +
+    lessons[concept].replace("Nesta fase, o jogador precisa perceber que", "Observe como");
   level.hints = [
-    lessons[concept].replace('Nesta fase, o jogador precisa perceber que', 'Observe como'),
-    'Observe as casas compartilhadas antes de cada giro; as marcas de destino permanecem fixas.',
+    lessons[concept].replace("Nesta fase, o jogador precisa perceber que", "Observe como"),
+    "Observe as casas compartilhadas antes de cada giro; as marcas de destino permanecem fixas.",
   ];
   level.authorship = {
     pattern: concept,
@@ -361,7 +361,7 @@ export function createCandidateV3(seed, design) {
     requestedFamily: design.family,
     primaryFamily: level.family,
     secondaryFamilies: level.topologyFamilies ?? [],
-    difficultyCalibration: 'editorial; not player-tested',
+    difficultyCalibration: "editorial; not player-tested",
   };
   const metrics = structuralMetrics(level),
     coupledTargets = level.commands.map((command) => ({
@@ -378,7 +378,7 @@ export function createCandidateV3(seed, design) {
       ),
     ),
     evidence = designEvidence(level, {
-      ablation: design.role === 'compact' || design.role === 'deep',
+      ablation: design.role === "compact" || design.role === "deep",
       maxDepth: 3,
       maxStates: 3000,
     });
@@ -387,8 +387,8 @@ export function createCandidateV3(seed, design) {
     secondary = [baseFamily];
   const semantic = semanticFamilyEvidence(level);
   evidence.semantic = semantic;
-  if (semantic.reserve.witnesses.length) secondary.push('reserve-orbit');
-  if (semantic.bottlenecks.multipleBottleneckWitness) secondary.push('multiple-bottlenecks');
+  if (semantic.reserve.witnesses.length) secondary.push("reserve-orbit");
+  if (semantic.bottlenecks.multipleBottleneckWitness) secondary.push("multiple-bottlenecks");
   if (
     level.rings.length === 4 &&
     metrics.intersectionMatrix.every((row) => row.filter((n) => n > 0).length === 2)
@@ -399,7 +399,7 @@ export function createCandidateV3(seed, design) {
           const sides = [level.rings[i].cells.length, level.rings[j].cells.length],
             rungs = level.rings.filter((_, k) => k !== i && k !== j).map((r) => r.cells.length);
           if (Math.min(...sides) >= Math.max(...rungs) + 2) {
-            secondary.push('orbital-ladder');
+            secondary.push("orbital-ladder");
             evidence.ladder = {
               sides: [level.rings[i].id, level.rings[j].id],
               rungs: level.rings.filter((_, k) => k !== i && k !== j).map((r) => r.id),
@@ -407,7 +407,7 @@ export function createCandidateV3(seed, design) {
           }
         }
   }
-  if (new Set(level.rings.map((r) => r.cells.length)).size > 1) secondary.push('mixed-lengths');
+  if (new Set(level.rings.map((r) => r.cells.length)).size > 1) secondary.push("mixed-lengths");
   const originalCorrect = Object.keys(level.targets).filter(
       (c) => level.initial[c] === level.targets[c],
     ),
@@ -432,17 +432,17 @@ export function createCandidateV3(seed, design) {
     (c) => disrupted.has(c) && visits.get(c).size >= 2 && walk.occupancy[c] === level.targets[c],
   );
   if (crossedRestorations.length) {
-    secondary.push('cross-restoration');
+    secondary.push("cross-restoration");
     evidence.crossRestoration = {
       initiallyCorrectTargets: crossedRestorations,
       interpretation:
-        'target disrupted and restored; its original piece traveled through at least two rings; equivalent pieces may exchange roles',
+        "target disrupted and restored; its original piece traveled through at least two rings; equivalent pieces may exchange roles",
     };
   }
-  if (evidence.permutation.localizedCertificates.length) secondary.push('localized-effect');
-  if (metrics.alternativeNetworkCycles > 0) secondary.push('redundant-circuit');
-  if (level.specialRules.some((s) => s.kind === 'step')) secondary.push('step-network');
-  if (level.specialRules.some((s) => s.kind === 'gear')) secondary.push('separate-gears');
+  if (evidence.permutation.localizedCertificates.length) secondary.push("localized-effect");
+  if (metrics.alternativeNetworkCycles > 0) secondary.push("redundant-circuit");
+  if (level.specialRules.some((s) => s.kind === "step")) secondary.push("step-network");
+  if (level.specialRules.some((s) => s.kind === "gear")) secondary.push("separate-gears");
   const sensorRoutes = level.commands.flatMap((command) =>
     (command.requires ?? []).flatMap((sensor) =>
       level.rings
@@ -460,7 +460,7 @@ export function createCandidateV3(seed, design) {
     ),
   );
   if (sensorRoutes.length) {
-    secondary.push('alternative-sensor');
+    secondary.push("alternative-sensor");
     evidence.alternativeSensorRoutes = sensorRoutes;
   }
   if (
@@ -470,8 +470,8 @@ export function createCandidateV3(seed, design) {
     Object.keys(level.targets).length <= 5 &&
     forcedFirstDisruptions > 0
   )
-    secondary.push('master-compact');
-  if (design.number === 885 && !secondary.includes('master-compact')) return null;
+    secondary.push("master-compact");
+  if (design.number === 885 && !secondary.includes("master-compact")) return null;
   level.authorship.secondaryFamilies = secondary.slice(1);
   level.authorship.baseTopologyFamily = baseFamily;
   // The primary alternates among evidenced physical/mechanical families only.
@@ -481,7 +481,7 @@ export function createCandidateV3(seed, design) {
   level.authorship.secondaryFamilies = secondary.filter((x) => x !== primary);
   level.validation = {
     verified: true,
-    method: 'same-engine-replay-and-bounded-trivial-search',
+    method: "same-engine-replay-and-bounded-trivial-search",
     rulesVersion: RULES_VERSION,
     generatorVersion: 3,
     minimumProven: false,
@@ -518,7 +518,7 @@ export function createCandidateV3(seed, design) {
         houseCount: level.cells.length,
         targetCount: Object.keys(level.targets).length,
         requiresContainedScrollAt320: level.layout.width > 320,
-        interpretation: 'geometric estimate; not player-calibrated',
+        interpretation: "geometric estimate; not player-calibrated",
       },
     },
   };

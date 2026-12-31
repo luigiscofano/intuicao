@@ -47,9 +47,7 @@ export function getLegalMoves(state) {
 }
 
 export function scoreInventory(inventory) {
-  const [minimum, middle] = [...inventory].sort(
-    (first, second) => first - second,
-  );
+  const [minimum, middle] = [...inventory].sort((first, second) => first - second);
   return minimum * 5 + (middle - minimum) * 2;
 }
 
@@ -115,10 +113,8 @@ function chooseBasket(state, move) {
 export function applyMove(state, move) {
   if (state.result) throw new Error("A partilha já terminou.");
   if (!move || typeof move !== "object") throw new Error("Jogada inválida.");
-  if (state.phase === "offer" && move.type === "offer")
-    return offerBaskets(state, move);
-  if (state.phase === "choose" && move.type === "choose")
-    return chooseBasket(state, move);
+  if (state.phase === "offer" && move.type === "offer") return offerBaskets(state, move);
+  if (state.phase === "choose" && move.type === "choose") return chooseBasket(state, move);
   throw new Error("A ação não corresponde à etapa atual da partilha.");
 }
 
@@ -132,7 +128,6 @@ export function evaluate(state, player) {
     (inventory) => inventory.filter((count) => count > 0).length,
   );
   return (
-    (scores[player] - scores[1 - player]) * 100 +
-    (diversity[player] - diversity[1 - player]) * 5
+    (scores[player] - scores[1 - player]) * 100 + (diversity[player] - diversity[1 - player]) * 5
   );
 }

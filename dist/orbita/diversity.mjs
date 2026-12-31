@@ -30,7 +30,7 @@ export function structuralSignature(level, { includeGoals = false } = {}) {
       // Explore their bijections, never depend on caller command ordering.
       if (unbound.length > 8)
         throw new RangeError(
-          'Authored canonicalization supports at most eight sensor-only equivalence classes.',
+          "Authored canonicalization supports at most eight sensor-only equivalence classes.",
         );
       function emit(rest, ids) {
         if (rest.length) {

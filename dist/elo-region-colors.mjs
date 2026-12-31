@@ -7,16 +7,16 @@
  */
 // Exact PRUMO tones, copied without tinting; the regression test checks its source palette.
 export const PRUMO_REGION_PALETTE = Object.freeze([
-  '#a9d69b',
-  '#c6b0e4',
-  '#f0bf80',
-  '#91cbd9',
-  '#e3d173',
-  '#e7a4a0',
-  '#aabfe3',
-  '#86cbbb',
-  '#d5b18b',
-  '#b9a4da',
+  "#a9d69b",
+  "#c6b0e4",
+  "#f0bf80",
+  "#91cbd9",
+  "#e3d173",
+  "#e7a4a0",
+  "#aabfe3",
+  "#86cbbb",
+  "#d5b18b",
+  "#b9a4da",
 ]);
 // Maximin quartet among all210 subsets: gold, salmon, sea-green and lilac.
 // Its weakest pair is ΔE76=37.140044; a45 threshold is impossible for four
@@ -29,24 +29,24 @@ export const ELO_REGION_BASE_PALETTE = Object.freeze(
 export const ELO_REGION_PALETTE = Object.freeze([
   ...ELO_REGION_BASE_PALETTE,
   ...PRUMO_REGION_PALETTE.filter((c) => !ELO_REGION_BASE_PALETTE.includes(c)),
-  '#f098c8',
-  '#f0c0d8',
-  '#80e8b8',
-  '#d8d8b0',
-  '#d8a0f0',
-  '#c8e088',
-  '#f0a080',
-  '#c8c080',
-  '#a0b890',
-  '#98b0f0',
-  '#b8e0c0',
-  '#80c8f0',
-  '#80c880',
-  '#80c098',
-  '#f0b8f0',
-  '#e8a0b8',
-  '#80e8e0',
-  '#f0c0b0',
+  "#f098c8",
+  "#f0c0d8",
+  "#80e8b8",
+  "#d8d8b0",
+  "#d8a0f0",
+  "#c8e088",
+  "#f0a080",
+  "#c8c080",
+  "#a0b890",
+  "#98b0f0",
+  "#b8e0c0",
+  "#80c8f0",
+  "#80c880",
+  "#80c098",
+  "#f0b8f0",
+  "#e8a0b8",
+  "#80e8e0",
+  "#f0c0b0",
 ]);
 export const ELO_REGION_MIN_DELTA_E = 37; // CIELAB 1976, D65; not a colour-blindness guarantee.
 const cache = new WeakMap();
@@ -69,7 +69,7 @@ export function eloColorDistance(a, b) {
     y = eloColorLab(b);
   return Math.hypot(...x.map((v, i) => v - y[i]));
 }
-export function eloTextContrast(color, text = '#344633') {
+export function eloTextContrast(color, text = "#344633") {
   const luminance = (hex) => {
     const [r, g, b] = rgb(hex).map(linear);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -220,7 +220,7 @@ function invalidGraphFallback(graph) {
   return colors;
 }
 export function eloRegionColorReport(level) {
-  const signature = `${level.rows}x${level.cols}:${level.regions.join(',')}`;
+  const signature = `${level.rows}x${level.cols}:${level.regions.join(",")}`;
   const old = cache.get(level);
   if (old?.signature === signature) return old.report;
   const graph = eloRegionAdjacency(level),
@@ -269,8 +269,15 @@ export function eloDisplayColors(level) {
   return eloRegionColors(level).map((color) => {
     const index = ELO_REGION_BASE_PALETTE.indexOf(color);
     if (index >= 0) return foundation[index];
-    return "#" + rgb(color).map((channel, i) =>
-      Math.round(channel * 0.3 + paper[i] * 0.7).toString(16).padStart(2, "0"),
-    ).join("");
+    return (
+      "#" +
+      rgb(color)
+        .map((channel, i) =>
+          Math.round(channel * 0.3 + paper[i] * 0.7)
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("")
+    );
   });
 }

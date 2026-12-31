@@ -9,7 +9,7 @@ export const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y });
 export const scale = (a, k) => ({ x: a.x * k, y: a.y * k });
 export function unit(v) {
   const n = Math.hypot(v.x, v.y);
-  if (n < EPS) throw Error('Vetor nulo');
+  if (n < EPS) throw Error("Vetor nulo");
   return scale(v, 1 / n);
 }
 export function torque(weights, g = 9.81) {
@@ -73,25 +73,25 @@ export function traceRay(
     { a: { x: width, y: height }, b: { x: 0, y: height } },
     { a: { x: 0, y: height }, b: { x: 0, y: 0 } },
   ];
-  const walls = objects.filter((o) => o.type === 'wall');
+  const walls = objects.filter((o) => o.type === "wall");
   for (const o of walls) {
     const r = (o.angle * Math.PI) / 180,
       q = sub(p, o),
       u = q.x * Math.cos(r) + q.y * Math.sin(r),
       v = -q.x * Math.sin(r) + q.y * Math.cos(r);
     if (Math.abs(u) <= o.length / 2 + EPS && Math.abs(v) <= (o.width ?? 12) / 2 + EPS)
-      return finish('wall');
+      return finish("wall");
   }
   const surfaces = [
-    ...border.map((s) => ({ ...s, type: 'wall' })),
+    ...border.map((s) => ({ ...s, type: "wall" })),
     ...walls.flatMap((o) => {
       const v = wallPolygon(o);
-      return v.map((a, i) => ({ a, b: v[(i + 1) % 4], type: 'wall' }));
+      return v.map((a, i) => ({ a, b: v[(i + 1) % 4], type: "wall" }));
     }),
     ...objects
       .map((o, index) => ({ ...o, index }))
-      .filter((o) => o.type === 'mirror')
-      .map((o) => ({ ...segment(o), type: 'mirror', index: o.index })),
+      .filter((o) => o.type === "mirror")
+      .map((o) => ({ ...segment(o), type: "mirror", index: o.index })),
   ];
   for (let i = 0; i <= maxBounces; i++) {
     let hit = null;
@@ -102,14 +102,14 @@ export function traceRay(
     const t = rayCircle(p, d, target, target.radius ?? 18);
     if (t !== null && (!hit || t < hit.t - EPS)) {
       points.push(add(p, scale(d, t)));
-      return finish('target');
+      return finish("target");
     }
-    if (!hit) return finish('escape');
+    if (!hit) return finish("escape");
     const last = points[points.length - 1];
     distance += Math.hypot(hit.point.x - last.x, hit.point.y - last.y);
     points.push(hit.point);
-    if (hit.type === 'wall') return finish('wall');
-    if (bounces >= maxBounces) return finish('limit');
+    if (hit.type === "wall") return finish("wall");
+    if (bounces >= maxBounces) return finish("limit");
     const tangent = unit(sub(hit.b, hit.a)),
       normal = { x: -tangent.y, y: tangent.x },
       outgoing = reflect(d, hit.a, hit.b);
@@ -151,21 +151,21 @@ export function regularPolygon(n, radius = 165, cx = 400, cy = 230) {
   }));
 }
 export function polygon(name) {
-  if (name === 'Retângulo')
+  if (name === "Retângulo")
     return [
       { x: 170, y: 110 },
       { x: 630, y: 110 },
       { x: 630, y: 350 },
       { x: 170, y: 350 },
     ];
-  if (name === 'Quadrado')
+  if (name === "Quadrado")
     return [
       { x: 250, y: 80 },
       { x: 550, y: 80 },
       { x: 550, y: 380 },
       { x: 250, y: 380 },
     ];
-  const sides = { 'Triângulo': 3, 'Pentágono': 5, 'Hexágono': 6, 'Octógono': 8 };
+  const sides = { "Triângulo": 3, "Pentágono": 5, "Hexágono": 6, "Octógono": 8 };
   return regularPolygon(sides[name] ?? 6);
 }
 export function cut(poly, angle, offset) {

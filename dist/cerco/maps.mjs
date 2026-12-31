@@ -1,7 +1,7 @@
 // Mapas versionados de CERCO, com dimensões, paredes e posições iniciais.
 /** Mapas imutáveis e versionados. Paredes não pertencem a nenhuma equipe. */
 const freeze = (x) => {
-  if (x && typeof x === 'object') {
+  if (x && typeof x === "object") {
     Object.values(x).forEach(freeze);
     Object.freeze(x);
   }
@@ -13,44 +13,44 @@ const starts = [
 ];
 const definitions = [
   {
-    id: 'classic',
-    name: 'Clássico',
-    description: 'O tabuleiro original, livre de paredes iniciais.',
+    id: "classic",
+    name: "Clássico",
+    description: "O tabuleiro original, livre de paredes iniciais.",
     walls: [],
     outside: [],
   },
   {
-    id: 'lago',
-    name: 'Lago central',
-    description: 'Uma parede central cria dois caminhos ao redor.',
+    id: "lago",
+    name: "Lago central",
+    description: "Uma parede central cria dois caminhos ao redor.",
     walls: [12],
     outside: [],
   },
   {
-    id: 'pilares',
-    name: 'Quatro pilares',
-    description: 'Quatro obstáculos deixam uma passagem em cruz.',
+    id: "pilares",
+    name: "Quatro pilares",
+    description: "Quatro obstáculos deixam uma passagem em cruz.",
     walls: [6, 8, 16, 18],
     outside: [],
   },
   {
-    id: 'portais',
-    name: 'Portais',
-    description: 'As laterais fechadas concentram a travessia no centro.',
+    id: "portais",
+    name: "Portais",
+    description: "As laterais fechadas concentram a travessia no centro.",
     walls: [10, 14],
     outside: [],
   },
   {
-    id: 'ampulheta',
-    name: 'Ampulheta',
-    description: 'As bordas recuam em duas fileiras, estreitando as passagens.',
+    id: "ampulheta",
+    name: "Ampulheta",
+    description: "As bordas recuam em duas fileiras, estreitando as passagens.",
     walls: [],
     outside: [5, 9, 15, 19],
   },
   {
-    id: 'cantos',
-    name: 'Cantos recortados',
-    description: 'Um tabuleiro sem cantos, com as equipes lado a lado.',
+    id: "cantos",
+    name: "Cantos recortados",
+    description: "Um tabuleiro sem cantos, com as equipes lado a lado.",
     walls: [],
     outside: [0, 4, 20, 24],
     starts: [
@@ -59,9 +59,9 @@ const definitions = [
     ],
   },
   {
-    id: 'canais',
-    name: 'Canais',
-    description: 'Pilares e um núcleo central separam pequenos corredores.',
+    id: "canais",
+    name: "Canais",
+    description: "Pilares e um núcleo central separam pequenos corredores.",
     walls: [6, 8, 12, 16, 18],
     outside: [],
   },
@@ -328,13 +328,13 @@ const largerPatterns = {
   },
 };
 const descriptions = {
-  classic: 'Mais espaço livre para construir caminhos e cercos.',
-  lago: 'Um núcleo de paredes divide a passagem em rotas laterais.',
-  pilares: 'Quatro pilares redesenhados criam passagens entre o centro e as bordas.',
-  portais: 'Paredes laterais formam portais largos em direção ao centro.',
-  ampulheta: 'O contorno recua em degraus até uma passagem central estreita.',
-  cantos: 'Cantos recortados deslocam as equipes para a faixa central.',
-  canais: 'Paredes desencontradas formam corredores e conexões transversais.',
+  classic: "Mais espaço livre para construir caminhos e cercos.",
+  lago: "Um núcleo de paredes divide a passagem em rotas laterais.",
+  pilares: "Quatro pilares redesenhados criam passagens entre o centro e as bordas.",
+  portais: "Paredes laterais formam portais largos em direção ao centro.",
+  ampulheta: "O contorno recua em degraus até uma passagem central estreita.",
+  cantos: "Cantos recortados deslocam as equipes para a faixa central.",
+  canais: "Paredes desencontradas formam corredores e conexões transversais.",
 };
 export const CERCO_GRID_SIZES = freeze([5, 6, 7, 8]);
 const largerMaps = CERCO_GRID_SIZES.slice(1).flatMap((size) =>
@@ -361,18 +361,44 @@ const largerMaps = CERCO_GRID_SIZES.slice(1).flatMap((size) =>
   }),
 );
 // Novas famílias conservam o giro de 180° e saídas iguais para ambas as equipes.
-const additionalMaps = CERCO_GRID_SIZES.flatMap(size => {
- const last = size * size - 1;
- const pair = cells => [...new Set(cells.flatMap(cell => [cell, last - cell]))].sort((a,b) => a-b);
- const columns = [0, Math.floor((size-1)/2), size-1];
- const starts = [columns, columns.map(c => last-c).sort((a,b) => a-b)];
- const plans = [
-  {family:'veredas',name:'Veredas',description:'Duas pedras internas desviam as rotas sem fechar o centro.',walls:pair([size+1])},
-  {family:'enseadas',name:'Enseadas',description:'Pequenas reentrâncias opostas abrem duas margens de disputa.',outside:pair([size])},
-  {family:'travessias',name:'Travessias',description:'Pedras fora do eixo central criam duas travessias escalonadas.',walls:pair([size+size-2]),outside:pair([2*size])},
- ];
- return plans.map(plan => ({...plan,id:size===5?plan.family:`${plan.family}-${size}`,rows:size,cols:size,version:1,
-  walls:plan.walls||[],outside:plan.outside||[],starts,maxMoves:size*size-(plan.walls?.length||0)-(plan.outside?.length||0)-6}));
+const additionalMaps = CERCO_GRID_SIZES.flatMap((size) => {
+  const last = size * size - 1;
+  const pair = (cells) =>
+    [...new Set(cells.flatMap((cell) => [cell, last - cell]))].sort((a, b) => a - b);
+  const columns = [0, Math.floor((size - 1) / 2), size - 1];
+  const starts = [columns, columns.map((c) => last - c).sort((a, b) => a - b)];
+  const plans = [
+    {
+      family: "veredas",
+      name: "Veredas",
+      description: "Duas pedras internas desviam as rotas sem fechar o centro.",
+      walls: pair([size + 1]),
+    },
+    {
+      family: "enseadas",
+      name: "Enseadas",
+      description: "Pequenas reentrâncias opostas abrem duas margens de disputa.",
+      outside: pair([size]),
+    },
+    {
+      family: "travessias",
+      name: "Travessias",
+      description: "Pedras fora do eixo central criam duas travessias escalonadas.",
+      walls: pair([size + size - 2]),
+      outside: pair([2 * size]),
+    },
+  ];
+  return plans.map((plan) => ({
+    ...plan,
+    id: size === 5 ? plan.family : `${plan.family}-${size}`,
+    rows: size,
+    cols: size,
+    version: 1,
+    walls: plan.walls || [],
+    outside: plan.outside || [],
+    starts,
+    maxMoves: size * size - (plan.walls?.length || 0) - (plan.outside?.length || 0) - 6,
+  }));
 });
 export const CERCO_MAPS = freeze([
   ...definitions.map((m) => ({
@@ -389,20 +415,20 @@ export const CERCO_MAPS = freeze([
 export function getCercoMapsForSize(size = 5) {
   return CERCO_MAPS.filter((m) => m.rows === size && m.cols === size);
 }
-export function getCercoMapVariant(idOrState = 'classic', size = 5) {
+export function getCercoMapVariant(idOrState = "classic", size = 5) {
   const current = getCercoMap(idOrState);
   if (!current || !CERCO_GRID_SIZES.includes(size)) return null;
   const family = current.family || current.id;
   return getCercoMap(size === 5 ? family : `${family}-${size}`);
 }
-export function getCercoMap(idOrState = 'classic') {
+export function getCercoMap(idOrState = "classic") {
   const id =
-    typeof idOrState === 'string'
+    typeof idOrState === "string"
       ? idOrState
-      : idOrState && typeof idOrState === 'object' && !Array.isArray(idOrState)
-        ? Object.hasOwn(idOrState, 'mapId')
+      : idOrState && typeof idOrState === "object" && !Array.isArray(idOrState)
+        ? Object.hasOwn(idOrState, "mapId")
           ? idOrState.mapId
-          : 'classic'
+          : "classic"
         : null;
   return CERCO_MAPS.find((m) => m.id === id) || null;
 }

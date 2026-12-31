@@ -278,7 +278,15 @@
 }
 
 /* Os selos permanecem nos mesmos cruzamentos da grade; só a forma externa muda. */
-#versus-games .mosaico-cell.board-corner-tl{border-top-left-radius:12px}
-#versus-games .mosaico-cell.board-corner-tr{border-top-right-radius:12px}
-#versus-games .mosaico-cell.board-corner-bl{border-bottom-left-radius:12px}
-#versus-games .mosaico-cell.board-corner-br{border-bottom-right-radius:12px}
+#versus-games .mosaico-cell.board-corner-tl {
+  border-top-left-radius: 12px;
+}
+#versus-games .mosaico-cell.board-corner-tr {
+  border-top-right-radius: 12px;
+}
+#versus-games .mosaico-cell.board-corner-bl {
+  border-bottom-left-radius: 12px;
+}
+#versus-games .mosaico-cell.board-corner-br {
+  border-bottom-right-radius: 12px;
+}

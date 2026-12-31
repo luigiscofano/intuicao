@@ -1,8 +1,8 @@
 // Coordenação de geração e análise de REPASSE, incluindo cancelamento do worker.
-import { certifyGenerated, certifyAnalysis } from './certification.mjs';
+import { certifyGenerated, certifyAnalysis } from "./certification.mjs";
 
 const abortError = () =>
-  Object.assign(new Error('Solicitação substituída.'), { name: 'AbortError' });
+  Object.assign(new Error("Solicitação substituída."), { name: "AbortError" });
 
 // Separate channels let a hint and an Endless prefetch run independently.
 export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) {
@@ -25,11 +25,11 @@ export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) 
       stop();
     }
     async function fallback(payload) {
-      if (type === 'generate') {
-        const { selectFallback } = await import('./fallback.mjs');
+      if (type === "generate") {
+        const { selectFallback } = await import("./fallback.mjs");
         return certifyGenerated(selectFallback(payload.seed, payload.options), payload.options);
       }
-      const { analyzePosition } = await import('./analysis.mjs');
+      const { analyzePosition } = await import("./analysis.mjs");
       return certifyAnalysis(
         payload.level,
         payload.state,
@@ -42,7 +42,7 @@ export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) 
       );
     }
     function run(payload) {
-      if (destroyed) return Promise.reject(new Error('O serviço foi encerrado.'));
+      if (destroyed) return Promise.reject(new Error("O serviço foi encerrado."));
       cancel();
       const id = serial;
       return new Promise((resolve, reject) => {
@@ -75,8 +75,8 @@ export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) 
           const make =
             workerFactory ??
             (() =>
-              new Worker(new URL('./worker.mjs', import.meta.url), {
-                type: 'module',
+              new Worker(new URL("./worker.mjs", import.meta.url), {
+                type: "module",
                 name: `repasse-${type}`,
               }));
           worker = make(type);
@@ -89,7 +89,7 @@ export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) 
             }
             try {
               const value =
-                type === 'generate'
+                type === "generate"
                   ? certifyGenerated(message.result, payload.options)
                   : certifyAnalysis(payload.level, payload.state, message.result);
               finish(null, value);
@@ -110,8 +110,8 @@ export function createRepasseService({ workerFactory, timeoutMs = 18000 } = {}) 
     }
     return { run, cancel };
   }
-  const generation = channel('generate'),
-    analysis = channel('analyze');
+  const generation = channel("generate"),
+    analysis = channel("analyze");
   return {
     generate(seed, options = {}) {
       return generation.run({ seed, options });

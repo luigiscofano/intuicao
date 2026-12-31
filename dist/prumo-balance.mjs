@@ -1,7 +1,7 @@
 // Apresentação dos momentos e do equilíbrio calculados pelo validador de PRUMO.
 // Presentation only. Moments come from the existing PRUMO validator.
 const number = (n) =>
-  Number.isInteger(n) ? String(n) : n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  Number.isInteger(n) ? String(n) : n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 export function prumoBalanceModel(level, state, selected, moment) {
   const cells = state.assignments.flatMap((value, i) => (value === selected ? [i] : [])),
     support = level.supports[selected];
@@ -34,24 +34,24 @@ export function prumoBalanceMarkup(level, state, selected, moment) {
     cy = m.count ? y(m.centerY) : sy;
   const direction = (value, horizontal) =>
     value === null
-      ? 'sem casas'
+      ? "sem casas"
       : value === 0
-        ? 'alinhado'
-        : `${horizontal ? (value > 0 ? '→ direita' : '← esquerda') : value > 0 ? '↓ abaixo' : '↑ acima'} · ${number(Math.abs(value))} ${Math.abs(value) === 1 ? 'casa' : 'casas'}`;
+        ? "alinhado"
+        : `${horizontal ? (value > 0 ? "→ direita" : "← esquerda") : value > 0 ? "↓ abaixo" : "↑ acima"} · ${number(Math.abs(value))} ${Math.abs(value) === 1 ? "casa" : "casas"}`;
   const title = m.count
     ? m.balanced
-      ? 'Centro alinhado ao apoio'
-      : 'Centro fora do apoio'
-    : 'Peça sem casas';
+      ? "Centro alinhado ao apoio"
+      : "Centro fora do apoio"
+    : "Peça sem casas";
   const cells = m.cells
     .map(
       (i) =>
         `<rect class="pb-cell" x="${left + (i % level.cols) * unit}" y="${top + Math.floor(i / level.cols) * unit}" width="${unit}" height="${unit}"/>`,
     )
-    .join('');
+    .join("");
   const guide = m.count
     ? `<path class="pb-projection" d="M${sx} ${sy}H${cx}V${cy}"/><path class="pb-offset" d="M${sx} ${sy}L${cx} ${cy}"/>`
-    : '';
-  const center = m.count ? `<circle class="pb-center" cx="${cx}" cy="${cy}" r="6"/>` : '';
-  return `<div class="prumo-balance${m.balanced ? ' is-balanced' : ''}" role="status" aria-live="polite" aria-atomic="true"><div class="pb-diagram"><svg viewBox="0 0 240 144" aria-hidden="true" focusable="false"><rect class="pb-board" x="${left}" y="${top}" width="${level.cols * unit}" height="${level.rows * unit}" rx="3"/>${cells}${guide}<path class="pb-support" d="M${sx} ${sy - 5}L${sx + 5} ${sy}L${sx} ${sy + 5}L${sx - 5} ${sy}Z"/>${center}</svg><div class="pb-key"><span>◆ apoio</span><span>○ centro da peça</span></div></div><div class="pb-reading"><strong>Peça ${name} · ${title}</strong><p class="pb-axis">Horizontal: ${direction(m.dx, true)}<br>Vertical: ${direction(m.dy, false)}</p><p>Momentos exatos da peça ${name}: horizontal ${moment.x}; vertical ${moment.y} (coordenadas duplicadas).</p><p class="pb-note">${m.count ? 'O círculo mostra a média das casas da peça. Os dois eixos precisam alinhar ao apoio; as demais regras continuam valendo.' : 'Sem casas, não há centro para comparar. Momentos zero não indicam uma peça concluída.'}</p></div></div>`;
+    : "";
+  const center = m.count ? `<circle class="pb-center" cx="${cx}" cy="${cy}" r="6"/>` : "";
+  return `<div class="prumo-balance${m.balanced ? " is-balanced" : ""}" role="status" aria-live="polite" aria-atomic="true"><div class="pb-diagram"><svg viewBox="0 0 240 144" aria-hidden="true" focusable="false"><rect class="pb-board" x="${left}" y="${top}" width="${level.cols * unit}" height="${level.rows * unit}" rx="3"/>${cells}${guide}<path class="pb-support" d="M${sx} ${sy - 5}L${sx + 5} ${sy}L${sx} ${sy + 5}L${sx - 5} ${sy}Z"/>${center}</svg><div class="pb-key"><span>◆ apoio</span><span>○ centro da peça</span></div></div><div class="pb-reading"><strong>Peça ${name} · ${title}</strong><p class="pb-axis">Horizontal: ${direction(m.dx, true)}<br>Vertical: ${direction(m.dy, false)}</p><p>Momentos exatos da peça ${name}: horizontal ${moment.x}; vertical ${moment.y} (coordenadas duplicadas).</p><p class="pb-note">${m.count ? "O círculo mostra a média das casas da peça. Os dois eixos precisam alinhar ao apoio; as demais regras continuam valendo." : "Sem casas, não há centro para comparar. Momentos zero não indicam uma peça concluída."}</p></div></div>`;
 }

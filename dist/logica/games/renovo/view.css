@@ -4,7 +4,6 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-
 .renovo-svg {
   display: block;
   max-width: 790px;
@@ -14,34 +13,27 @@
   background: #FFFAF0;
   border-radius: 12px;
 }
-
 .renovo-board--wide .renovo-svg {
   min-width: 540px;
 }
-
 .renovo-board [data-cell] {
   cursor: pointer;
   touch-action: none;
 }
-
 .renovo-board [data-cell]:focus-visible {
   outline: none;
 }
-
 .renovo-board [data-cell]:focus-visible .renovo-focus {
   stroke: #30412F;
   stroke-width: 3;
 }
-
 .renovo-board [data-cell]:hover .renovo-focus {
   stroke: #73965E;
   stroke-width: 2;
 }
-
 .renovo-board--very-wide .renovo-svg {
   min-width: 720px;
 }
-
 /* Em janelas estreitas e baixas, as ações ficam abaixo e não espremem a grade. */
 @media (max-width: 600px) and (max-height: 500px) {
   body.approved-game-view #main .viewport-game:has(.renovo-board) .approved-workspace {
@@ -52,8 +44,15 @@
     grid-row: 2 !important;
   }
 }
-
 /* A linha permanece inteira e o foco desta ação tem contorno próprio. */
-.renovo-board [data-renovo-link]{cursor:pointer;touch-action:none;}
-.renovo-board [data-renovo-link]:focus-visible{outline:none;}
-.renovo-board [data-renovo-link]:focus-visible .renovo-link-hit{stroke:#73965e;stroke-opacity:.42;}
+.renovo-board [data-renovo-link] {
+  cursor: pointer;
+  touch-action: none;
+}
+.renovo-board [data-renovo-link]:focus-visible {
+  outline: none;
+}
+.renovo-board [data-renovo-link]:focus-visible .renovo-link-hit {
+  stroke: #73965e;
+  stroke-opacity: .42;
+}

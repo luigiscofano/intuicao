@@ -2,6 +2,11 @@
 
 O repositório é privado. O código e a documentação autorais são disponibilizados sob a [licença MIT](LICENSE), com Copyright (c) 2026 Luigi Scofano de Araujo. Recursos visuais e materiais de terceiros seguem os direitos descritos no [guia dos recursos](dist/platform-assets/README.md). Este guia organiza o trabalho dos colaboradores autorizados.
 
+## Padrão de código
+
+Prefira nomes claros, responsabilidades focadas, dois espaços de indentação e comentários em português brasileiro que expliquem decisões. `npm ci --ignore-scripts` e `npm run check:code` conferem o escopo da formatação. Use `npm run compare:code -- <commit-base>` para mudanças exclusivamente de legibilidade e não altere dados certificados, recursos visuais, regras ou saves sem autorização. O [guia de qualidade](docs/qualidade/README.md#refatorações-que-preservam-o-comportamento) explica as exceções e a regeneração do cache.
+
+
 ## Antes de editar
 
 Leia o [README](README.md), o [manual do jogo](docs/jogos/README.md) e o estado de [qualidade](docs/qualidade/README.md). Confirme a branch-base e rode `git status --short`. Não misture esta preparação com uma cópia do site hospedado.

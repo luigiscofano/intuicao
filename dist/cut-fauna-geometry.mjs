@@ -1,16 +1,16 @@
 // Consulta das máscaras da fauna e cálculo da área de cada recorte.
-import { cutMasterShapes } from './cut-fauna-master-data.mjs';
+import { cutMasterShapes } from "./cut-fauna-master-data.mjs";
 // Partição exata da máscara original; somente figuras de fauna usam este caminho.
-import { cutFaunaData } from './cut-fauna-data.mjs';
-import { area, clipHalfPlane, cut } from './math.mjs';
-import { curveValue, secondBound } from './curves.mjs';
+import { cutFaunaData } from "./cut-fauna-data.mjs";
+import { area, clipHalfPlane, cut } from "./math.mjs";
+import { curveValue, secondBound } from "./curves.mjs";
 const entries = new Map([...cutFaunaData.shapes, ...cutMasterShapes].map((s) => [s.id, s])),
   cache = new Map();
 export const isFaunaShape = (id) => entries.has(id);
 export function getFaunaGeometry(id) {
   if (cache.has(id)) return cache.get(id);
   const source = entries.get(id);
-  if (!source) throw Error('Silhueta de fauna desconhecida');
+  if (!source) throw Error("Silhueta de fauna desconhecida");
   const { scale: k, x: tx, y: ty } = source.transform,
     point = ([x, y]) => ({ x: tx + x * k, y: ty + y * k });
   const pieces = source.rects.map(([x, y, w, h]) =>
@@ -29,7 +29,7 @@ export function getFaunaGeometry(id) {
       [0, source.height],
     ].map(point);
   const totalArea = source.pixelArea * k * k,
-    path = loops.map((l) => 'M' + l.map((p) => `${p.x},${p.y}`).join('L') + 'Z').join('');
+    path = loops.map((l) => "M" + l.map((p) => `${p.x},${p.y}`).join("L") + "Z").join("");
   const result = {
     id,
     source,
@@ -46,7 +46,7 @@ export function getFaunaGeometry(id) {
 export function cutFaunaArea(id, config) {
   const geometry = getFaunaGeometry(id),
     {
-      family = 'Reta',
+      family = "Reta",
       angle = 0,
       offset = 0,
       amplitude = 60,
@@ -59,7 +59,7 @@ export function cutFaunaArea(id, config) {
     t = { x: -n.y, y: n.x };
   let selectedArea = 0,
     errorArea = 0;
-  if (family === 'Reta') {
+  if (family === "Reta") {
     for (const p of geometry.pieces)
       selectedArea +=
         cut(p, angle, offset + n.x * (centerX - 400) + n.y * (centerY - 230)).ratio * area(p);

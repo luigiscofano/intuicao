@@ -966,7 +966,10 @@
     align-self: center;
   }
 }
-
 /* A última passagem fechada tem marca e contorno, além do tom mais escuro. */
-#cerco .ce-latest-barrier .ce-barrier-mark { color: #30412f; }
-#cerco .ce-latest-barrier::after { border-style: dashed; }
+#cerco .ce-latest-barrier .ce-barrier-mark {
+  color: #30412f;
+}
+#cerco .ce-latest-barrier::after {
+  border-style: dashed;
+}

@@ -34,13 +34,10 @@ export function initMissionNotifications() {
   };
   notice.querySelector("button").addEventListener("click", dismiss);
   window.addEventListener(MISSION_UNLOCK_EVENT, (event) => {
-    const missions = (event.detail?.ids ?? [])
-      .map((id) => MISSION_BY_ID.get(id))
-      .filter(Boolean);
+    const missions = (event.detail?.ids ?? []).map((id) => MISSION_BY_ID.get(id)).filter(Boolean);
     if (!missions.length) return;
     clearTimeout(dismissTimer);
-    notice.querySelector(".mission-notice-icon").innerHTML =
-      `<span class="mission-notice-emblem">
+    notice.querySelector(".mission-notice-icon").innerHTML = `<span class="mission-notice-emblem">
         ${renderAchievementIcon(missions[0].icon)}
         <svg class="mission-notice-light" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <circle cx="32" cy="25.5" r="23" pathLength="1" />

@@ -11,100 +11,100 @@ import {
   initialState,
   replay,
   createSimulator,
-} from './engine.mjs';
+} from "./engine.mjs";
 export const GENERATOR_VERSION = 1;
 export const DIFFICULTIES = Object.freeze([
-  'Descoberta',
-  'Muito fácil',
-  'Fácil',
-  'Básico consolidado',
-  'Intermediário',
-  'Avançado',
-  'Especialista',
-  'Mestre',
+  "Descoberta",
+  "Muito fácil",
+  "Fácil",
+  "Básico consolidado",
+  "Intermediário",
+  "Avançado",
+  "Especialista",
+  "Mestre",
 ]);
 export const CHAPTERS = Object.freeze([
-  'Primeiros repasses',
-  'Quem precisa esperar',
-  'Caminhos vazios',
-  'Juntar no lugar certo',
-  'A hora de sair',
-  'Os dois lados',
-  'Separar e reunir',
-  'Combinações do básico',
-  'Um destino por vez',
-  'Receptores compartilhados',
-  'Proteger e liberar',
-  'Duas direções em curva',
-  'Preparar o encerramento',
-  'Conectar regiões',
-  'Quatro destinos',
-  'Funções que mudam',
-  'Enigmas compactos',
-  'Diferenças decisivas',
-  'Conciliar condições',
-  'Domínio do REPASSE',
+  "Primeiros repasses",
+  "Quem precisa esperar",
+  "Caminhos vazios",
+  "Juntar no lugar certo",
+  "A hora de sair",
+  "Os dois lados",
+  "Separar e reunir",
+  "Combinações do básico",
+  "Um destino por vez",
+  "Receptores compartilhados",
+  "Proteger e liberar",
+  "Duas direções em curva",
+  "Preparar o encerramento",
+  "Conectar regiões",
+  "Quatro destinos",
+  "Funções que mudam",
+  "Enigmas compactos",
+  "Diferenças decisivas",
+  "Conciliar condições",
+  "Domínio do REPASSE",
 ]);
 export const CONCEPTS = Object.freeze({
-  receive: 'Receber antes de sair',
-  accumulate: 'Acumular contribuições',
-  passage: 'Abrir passagem',
-  timing: 'Retirar no momento certo',
-  handoff: 'Revezar receptores',
-  destinations: 'Preparar todos os destinos',
-  protect: 'Proteger metas',
-  reunite: 'Bifurcar e reunir',
-  unequal: 'Acumuladores diferentes',
-  shared: 'Peça compartilhada',
-  roles: 'Funções sucessivas',
-  linked: 'Momentos conectados',
-  asymmetry: 'Ler as assimetrias',
-  endgame: 'Planejar pelo final',
+  receive: "Receber antes de sair",
+  accumulate: "Acumular contribuições",
+  passage: "Abrir passagem",
+  timing: "Retirar no momento certo",
+  handoff: "Revezar receptores",
+  destinations: "Preparar todos os destinos",
+  protect: "Proteger metas",
+  reunite: "Bifurcar e reunir",
+  unequal: "Acumuladores diferentes",
+  shared: "Peça compartilhada",
+  roles: "Funções sucessivas",
+  linked: "Momentos conectados",
+  asymmetry: "Ler as assimetrias",
+  endgame: "Planejar pelo final",
 });
-const H = ['left', 'right'],
-  V = ['up', 'down'],
-  KINDS = ['original', 'single', 'corner', 'four'];
+const H = ["left", "right"],
+  V = ["up", "down"],
+  KINDS = ["original", "single", "corner", "four"];
 const VECTOR = { up: [-1, 0], right: [0, 1], down: [1, 0], left: [0, -1] };
-const SIDE = { up: 'top', right: 'right', down: 'bottom', left: 'left' };
+const SIDE = { up: "top", right: "right", down: "bottom", left: "left" };
 const DISCOVERIES = {
-  receive: 'um receptor pode esperar uma contribuição antes de fazer o próprio repasse.',
-  accumulate: 'as contribuições precisam se reunir na peça certa antes de ela sair.',
-  passage: 'retirar uma peça muda quem será o próximo receptor naquela linha.',
+  receive: "um receptor pode esperar uma contribuição antes de fazer o próprio repasse.",
+  accumulate: "as contribuições precisam se reunir na peça certa antes de ela sair.",
+  passage: "retirar uma peça muda quem será o próximo receptor naquela linha.",
   timing:
-    'uma peça recebe primeiro, sai e deixa uma contribuição posterior atravessar sua posição.',
+    "uma peça recebe primeiro, sai e deixa uma contribuição posterior atravessar sua posição.",
   handoff:
-    'depois que o receptor mais próximo sai, o próximo repasse pode alcançar outro receptor.',
-  destinations: 'as consequências de uma retirada precisam combinar com mais de um destino.',
+    "depois que o receptor mais próximo sai, o próximo repasse pode alcançar outro receptor.",
+  destinations: "as consequências de uma retirada precisam combinar com mais de um destino.",
   protect:
-    'uma peça pode interceptar um valor para proteger uma caixa que já não pode receber mais.',
+    "uma peça pode interceptar um valor para proteger uma caixa que já não pode receber mais.",
   reunite:
-    'uma contribuição pode se dividir e voltar a participar duas vezes de um valor posterior.',
-  unequal: 'dois acumuladores precisam encerrar suas contribuições em momentos diferentes.',
-  shared: 'contribuições vindas de regiões diferentes podem depender da mesma peça.',
-  roles: 'a mesma peça pode receber, interceptar e depois abrir passagem.',
-  linked: 'preparar a saída de uma peça altera as condições necessárias para outra.',
-  asymmetry: 'metas diferentes em lados opostos ajudam a decidir quem precisa esperar.',
-  endgame: 'o valor que falta nas caixas indica quais peças podem realizar o último repasse.',
+    "uma contribuição pode se dividir e voltar a participar duas vezes de um valor posterior.",
+  unequal: "dois acumuladores precisam encerrar suas contribuições em momentos diferentes.",
+  shared: "contribuições vindas de regiões diferentes podem depender da mesma peça.",
+  roles: "a mesma peça pode receber, interceptar e depois abrir passagem.",
+  linked: "preparar a saída de uma peça altera as condições necessárias para outra.",
+  asymmetry: "metas diferentes em lados opostos ajudam a decidir quem precisa esperar.",
+  endgame: "o valor que falta nas caixas indica quais peças podem realizar o último repasse.",
 };
 const NAMES = {
-  receive: ['Uma ajuda antes de sair', 'A espera necessária', 'Receber para continuar'],
-  accumulate: ['Encontro no centro', 'Contribuições reunidas', 'O valor que se prepara'],
-  passage: ['A passagem aberta', 'Depois do espaço vazio', 'O receptor seguinte'],
-  timing: ['Entre duas contribuições', 'A hora exata de sair', 'Receber e deixar passar'],
-  handoff: ['A vez do próximo', 'Troca de receptor', 'O segundo destino'],
-  destinations: ['Um clique, dois acordos', 'Destinos preparados', 'Consequências em conjunto'],
-  protect: ['Uma caixa protegida', 'Quem segura o repasse', 'O limite já chegou'],
+  receive: ["Uma ajuda antes de sair", "A espera necessária", "Receber para continuar"],
+  accumulate: ["Encontro no centro", "Contribuições reunidas", "O valor que se prepara"],
+  passage: ["A passagem aberta", "Depois do espaço vazio", "O receptor seguinte"],
+  timing: ["Entre duas contribuições", "A hora exata de sair", "Receber e deixar passar"],
+  handoff: ["A vez do próximo", "Troca de receptor", "O segundo destino"],
+  destinations: ["Um clique, dois acordos", "Destinos preparados", "Consequências em conjunto"],
+  protect: ["Uma caixa protegida", "Quem segura o repasse", "O limite já chegou"],
   reunite: [
-    'Caminhos que se reencontram',
-    'Duas voltas, um encontro',
-    'Uma origem em dois caminhos',
+    "Caminhos que se reencontram",
+    "Duas voltas, um encontro",
+    "Uma origem em dois caminhos",
   ],
-  unequal: ['Cada um até sua hora', 'Dois valores diferentes', 'Acumular sem exagerar'],
-  shared: ['O encontro das regiões', 'Uma peça em comum', 'O apoio compartilhado'],
-  roles: ['Três funções no caminho', 'A peça muda de papel', 'Esperar, receber, abrir'],
-  linked: ['Uma decisão prepara outra', 'A sequência das condições', 'Relações encadeadas'],
-  asymmetry: ['A diferença está na meta', 'Lados que pedem diferente', 'Um equilíbrio desigual'],
-  endgame: ['Comece pelo encerramento', 'A última contribuição', 'As caixas contam o final'],
+  unequal: ["Cada um até sua hora", "Dois valores diferentes", "Acumular sem exagerar"],
+  shared: ["O encontro das regiões", "Uma peça em comum", "O apoio compartilhado"],
+  roles: ["Três funções no caminho", "A peça muda de papel", "Esperar, receber, abrir"],
+  linked: ["Uma decisão prepara outra", "A sequência das condições", "Relações encadeadas"],
+  asymmetry: ["A diferença está na meta", "Lados que pedem diferente", "Um equilíbrio desigual"],
+  endgame: ["Comece pelo encerramento", "A última contribuição", "As caixas contam o final"],
 };
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const pick = (rng, items) => items[Math.floor(rng() * items.length)];
@@ -119,7 +119,7 @@ const shuffle = (rng, items) => {
 };
 export function seedNumber(seed) {
   if (Number.isInteger(seed)) return seed >>> 0;
-  if (typeof seed === 'string' && /^-?\d+$/.test(seed) && Number.isSafeInteger(Number(seed)))
+  if (typeof seed === "string" && /^-?\d+$/.test(seed) && Number.isSafeInteger(Number(seed)))
     return Number(seed) >>> 0;
   let h = 2166136261;
   for (const c of String(seed ?? 0)) {
@@ -173,7 +173,7 @@ function transform(level, rotation, mirror, { topology = false } = {}) {
     pieces = pieces.map((p) => ({
       ...p,
       col: C - 1 - p.col,
-      directions: p.directions.map((d) => (d === 'left' ? 'right' : d === 'right' ? 'left' : d)),
+      directions: p.directions.map((d) => (d === "left" ? "right" : d === "right" ? "left" : d)),
     }));
     boxes = {
       top: [...boxes.top].reverse(),
@@ -207,7 +207,7 @@ function transform(level, rotation, mirror, { topology = false } = {}) {
       p.directions
         .map((d) => DIRECTIONS.indexOf(d))
         .sort()
-        .join(''),
+        .join(""),
       ...(topology ? [] : [p.value / divisor]),
     ])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -242,10 +242,10 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
   if (n > 20)
     return {
       complete: false,
-      status: 'inconclusive',
+      status: "inconclusive",
       visited: 0,
       pruned: 0,
-      reason: 'editorial-piece-budget',
+      reason: "editorial-piece-budget",
     };
   const empty = () => ({ count: 0, before: Array(n).fill(0), last: 0 });
   function visit(state) {
@@ -253,7 +253,7 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
     if (memo.has(key)) return memo.get(key);
     if (visited >= maxStates) {
       interrupted = true;
-      throw new Error('budget');
+      throw new Error("budget");
     }
     visited++;
     const result = sim.evaluate(state);
@@ -285,7 +285,7 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
         out.count += child.count;
         if (!Number.isSafeInteger(out.count)) {
           interrupted = true;
-          throw new Error('count-limit');
+          throw new Error("count-limit");
         }
         for (let j = 0; j < n; j++) out.before[j] |= child.before[j];
         out.before[i] |= present & ~(1 << i);
@@ -299,7 +299,7 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
     root = visit(sim.initialState());
   } catch (error) {
     if (!interrupted) throw error;
-    return { complete: false, status: 'inconclusive', visited, pruned, reason: 'state-budget' };
+    return { complete: false, status: "inconclusive", visited, pruned, reason: "state-budget" };
   }
   const initial = sim.initialState(),
     firstMoves = [],
@@ -323,7 +323,7 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
   const totalOrders = factorial(n);
   return {
     complete: true,
-    status: root.count ? 'solved' : 'unsolvable',
+    status: root.count ? "solved" : "unsolvable",
     solutionCount: root.count,
     totalOrders,
     winningFraction: root.count / totalOrders,
@@ -342,7 +342,7 @@ export function analyzeAlternatives(level, { maxStates = 60000 } = {}) {
 function crossedPieces(level, state, from, transfer) {
   const [dr, dc] = VECTOR[transfer.direction];
   const distance =
-    transfer.to.kind === 'piece'
+    transfer.to.kind === "piece"
       ? Math.abs(transfer.to.row - from.row) + Math.abs(transfer.to.col - from.col)
       : Infinity;
   return level.pieces.flatMap((p, i) => {
@@ -355,7 +355,7 @@ function crossedPieces(level, state, from, transfer) {
 /** Evidence from one certified solution. It is explicitly not a uniqueness proof. */
 export function describeReplay(level) {
   const played = replay(level, level.solution);
-  if (!played.valid || !played.solved) throw new Error('Uncertified Repasse candidate');
+  if (!played.valid || !played.solved) throw new Error("Uncertified Repasse candidate");
   const n = level.pieces.length,
     received = Array.from({ length: n }, () => []),
     depth = Array(n).fill(1),
@@ -371,7 +371,7 @@ export function describeReplay(level) {
   for (const tr of played.steps) {
     const i = tr.removed.index,
       from = level.pieces[i],
-      pieceTransfers = tr.transfers.filter((t) => t.to.kind === 'piece');
+      pieceTransfers = tr.transfers.filter((t) => t.to.kind === "piece");
     maxValue = Math.max(
       maxValue,
       tr.removed.value,
@@ -397,7 +397,7 @@ export function describeReplay(level) {
             after: from.id,
             to: clone(transfer.to),
           });
-          if (transfer.to.kind === 'piece')
+          if (transfer.to.kind === "piece")
             evidence.handoff.push({
               before: received[gone][0].source,
               piece: blocker,
@@ -412,7 +412,7 @@ export function describeReplay(level) {
             });
         }
       }
-      if (transfer.to.kind === 'piece') {
+      if (transfer.to.kind === "piece") {
         interactions++;
         const j = transfer.to.index;
         received[j].push({ source: from.id, direction: transfer.direction, value: transfer.value });
@@ -426,7 +426,7 @@ export function describeReplay(level) {
         for (let k = 0; k < n; k++) lineage[j][k] += lineage[i][k];
         const side = SIDE[transfer.direction],
           index =
-            transfer.direction === 'up' || transfer.direction === 'down' ? from.col : from.row;
+            transfer.direction === "up" || transfer.direction === "down" ? from.col : from.row;
         if (level.targets[side][index] === previous.boxes[side][index])
           evidence.protect.push({
             source: from.id,
@@ -449,7 +449,7 @@ export function describeReplay(level) {
     if (
       new Set(
         received[i].map((x) =>
-          ['left', 'right'].includes(x.direction) ? 'horizontal' : 'vertical',
+          ["left", "right"].includes(x.direction) ? "horizontal" : "vertical",
         ),
       ).size > 1
     )
@@ -471,8 +471,8 @@ export function describeReplay(level) {
   if (maxDepth >= 3 && evidence.timing.length)
     evidence.linked.push({ depth: maxDepth, timing: clone(evidence.timing[0]) });
   for (const [a, b] of [
-    ['top', 'bottom'],
-    ['left', 'right'],
+    ["top", "bottom"],
+    ["left", "right"],
   ])
     for (let i = 0; i < level.targets[a].length; i++)
       if (level.targets[a][i] !== level.targets[b][i])
@@ -508,49 +508,49 @@ export function describeReplay(level) {
 
 function requiredEvidence(concept, trace, alternatives) {
   if (!alternatives?.complete) return false;
-  const before = new Set(alternatives.requiredPrecedences.map((p) => p.join('>'))),
-    need = (a, b) => before.has(a + '>' + b);
+  const before = new Set(alternatives.requiredPrecedences.map((p) => p.join(">"))),
+    need = (a, b) => before.has(a + ">" + b);
   switch (concept) {
-    case 'receive':
+    case "receive":
       return trace.evidence.receive.some((x) => need(x.source, x.receiver));
-    case 'accumulate':
+    case "accumulate":
       return trace.evidence.accumulate.some(
         (x) => x.sources.filter((s) => need(s, x.piece)).length >= 2,
       );
-    case 'passage':
+    case "passage":
       return trace.evidence.passage.some((x) => need(x.blocker, x.source));
-    case 'timing':
-    case 'handoff':
+    case "timing":
+    case "handoff":
       return trace.evidence[concept].some((x) => need(x.before, x.piece) && need(x.piece, x.after));
-    case 'roles':
+    case "roles":
       return trace.evidence.roles.some(
         (x) => x.sources.filter((s) => need(s, x.piece)).length >= 2 && need(x.piece, x.after),
       );
-    case 'destinations':
+    case "destinations":
       return trace.evidence.destinations.some(
         (x) => x.receivers.filter((r) => need(x.source, r)).length >= 2,
       );
-    case 'protect':
+    case "protect":
       return trace.evidence.protect.some((x) => need(x.source, x.receiver));
-    case 'shared':
+    case "shared":
       return trace.evidence.shared.some(
         (x) => x.sources.filter((s) => need(s, x.piece)).length >= 2,
       );
-    case 'unequal':
+    case "unequal":
       return trace.evidence.unequal.some((x) => need(x.first, x.second) || need(x.second, x.first));
-    case 'linked':
+    case "linked":
       return trace.evidence.linked.length > 0 && alternatives.requiredPrecedences.length >= 4;
-    case 'reunite':
+    case "reunite":
       return trace.evidence.reunite.some(
         (x) => x.origins.some((o) => need(o, x.receiver)) && need(x.source, x.receiver),
       );
-    case 'asymmetry':
+    case "asymmetry":
       return (
         trace.evidence.asymmetry.length > 0 &&
         alternatives.firstMoves.length < alternatives.safeFirstMoves.length + 1 &&
         alternatives.requiredPrecedences.length > 0
       );
-    case 'endgame':
+    case "endgame":
       return alternatives.lastMoves.length === 1;
     default:
       return false;
@@ -562,27 +562,27 @@ function piece(row, col, directions) {
 }
 function skeleton(family, rng) {
   switch (family) {
-    case 'accumulate':
+    case "accumulate":
       return { pieces: [piece(1, 0, H), piece(1, 1, V), piece(1, 2, H)], order: [0, 2, 1] };
-    case 'passage':
+    case "passage":
       return { pieces: [piece(1, 0, H), piece(1, 1, V), piece(1, 2, H)], order: [1, 0, 2] };
-    case 'timing':
+    case "timing":
       return { pieces: [piece(1, 0, H), piece(1, 1, V), piece(1, 2, H)], order: [0, 1, 2] };
-    case 'handoff':
+    case "handoff":
       return {
         pieces: [piece(1, 0, H), piece(1, 1, H), piece(1, 2, V), piece(1, 3, V)],
         order: [1, 2, 0, 3],
       };
-    case 'roles':
+    case "roles":
       return {
         pieces: [piece(1, 0, H), piece(1, 1, H), piece(1, 2, V), piece(1, 3, H)],
         order: [1, 3, 2, 0],
       };
-    case 'destinations':
+    case "destinations":
       return { pieces: [piece(1, 1, H), piece(1, 0, V), piece(1, 2, V)], order: [0, 1, 2] };
-    case 'shared':
+    case "shared":
       return { pieces: [piece(1, 1, H), piece(0, 1, V), piece(1, 0, H)], order: [1, 2, 0] };
-    case 'reunite':
+    case "reunite":
       return {
         pieces: [
           piece(1, 2, V),
@@ -594,7 +594,7 @@ function skeleton(family, rng) {
         ],
         order: [0, 1, 3, 2, 4, 5],
       };
-    case 'unequal':
+    case "unequal":
       return {
         pieces: [
           piece(0, 0, H),
@@ -606,23 +606,23 @@ function skeleton(family, rng) {
         ],
         order: [0, 2, 1, 3, 5, 4],
       };
-    case 'linked':
+    case "linked":
       return {
         pieces: [piece(0, 0, H), piece(0, 1, V), piece(1, 1, H), piece(1, 0, V), piece(1, 2, H)],
         order: [0, 1, 2, 3, 4],
       };
-    case 'protect':
+    case "protect":
       return {
         pieces: [piece(0, 1, V), piece(1, 1, H), piece(1, 0, V), piece(0, 0, H)],
         order: [0, 1, 2, 3],
       };
-    case 'asymmetry':
+    case "asymmetry":
       return {
         pieces: [piece(0, 0, H), piece(0, 1, V), piece(1, 0, V), piece(1, 1, H)],
         order: [0, 1, 3, 2],
       };
-    case 'endgame':
-    case 'receive':
+    case "endgame":
+    case "receive":
     default:
       return rng() < 0.5
         ? { pieces: [piece(0, 0, H), piece(0, 1, V), piece(1, 1, H)], order: [0, 1, 2] }
@@ -631,12 +631,12 @@ function skeleton(family, rng) {
 }
 
 function arrows(kind, rng) {
-  if (kind === 'single') return [pick(rng, DIRECTIONS)];
-  if (kind === 'corner') {
+  if (kind === "single") return [pick(rng, DIRECTIONS)];
+  if (kind === "corner") {
     const a = integer(rng, 0, 3);
     return [DIRECTIONS[a], DIRECTIONS[(a + 1) % 4]];
   }
-  if (kind === 'four') return [...DIRECTIONS];
+  if (kind === "four") return [...DIRECTIONS];
   return [...pick(rng, [H, V])];
 }
 
@@ -644,7 +644,7 @@ function draftFor(
   seed,
   {
     difficulty = 0,
-    family = 'receive',
+    family = "receive",
     pieceCount,
     requiredConfigurations = [],
     introduction,
@@ -684,7 +684,7 @@ function draftFor(
   }
   if (randomStructure) {
     for (let i = 0; i < pieces.length; i++)
-      if (rng() < 0.38) pieces[i].directions = arrows('original', rng);
+      if (rng() < 0.38) pieces[i].directions = arrows("original", rng);
     order = shuffle(rng, order);
   }
   const changeable = shuffle(
@@ -693,7 +693,7 @@ function draftFor(
   );
   const kinds = introduction
     ? [introduction]
-    : requiredConfigurations.filter((x) => x !== 'original');
+    : requiredConfigurations.filter((x) => x !== "original");
   for (const kind of kinds) {
     if (!changeable.length) break;
     const i = changeable.shift();
@@ -706,11 +706,11 @@ function draftFor(
   for (const p of pieces) {
     if (reflectR) {
       p.row = R - 1 - p.row;
-      p.directions = p.directions.map((d) => (d === 'up' ? 'down' : d === 'down' ? 'up' : d));
+      p.directions = p.directions.map((d) => (d === "up" ? "down" : d === "down" ? "up" : d));
     }
     if (reflectC) {
       p.col = C - 1 - p.col;
-      p.directions = p.directions.map((d) => (d === 'left' ? 'right' : d === 'right' ? 'left' : d));
+      p.directions = p.directions.map((d) => (d === "left" ? "right" : d === "right" ? "left" : d));
     }
     p.value = integer(rng, 1, maxInitial);
   }
@@ -721,7 +721,7 @@ function draftFor(
   const rows = keepGap ? R : occupiedRows.length,
     cols = keepGap ? C : occupiedCols.length;
   pieces.forEach((p, i) => {
-    p.id = 'p' + (i + 1);
+    p.id = "p" + (i + 1);
     if (!keepGap) {
       p.row = occupiedRows.indexOf(p.row);
       p.col = occupiedCols.indexOf(p.col);
@@ -729,7 +729,7 @@ function draftFor(
     p.directions = DIRECTIONS.filter((d) => p.directions.includes(d));
   });
   const unscored = {
-    id: 'generated-' + seedNumber(seed),
+    id: "generated-" + seedNumber(seed),
     version: 1,
     rulesVersion: RULES_VERSION,
     rows,
@@ -755,7 +755,7 @@ function draftFor(
   if (
     introduction &&
     (pieces.filter((p) => configurationOf(p.directions) === introduction).length !== 1 ||
-      pieces.some((p) => !['original', introduction].includes(configurationOf(p.directions))))
+      pieces.some((p) => !["original", introduction].includes(configurationOf(p.directions))))
   )
     return null;
   return level;
@@ -765,12 +765,12 @@ export function buildCandidate(seed, options = {}) {
   const level = draftFor(seed, options);
   if (!level) return null;
   const trace = describeReplay(level),
-    primary = options.family ?? 'receive';
+    primary = options.family ?? "receive";
   if (options.requireConcept !== false && !trace.concepts.includes(primary)) return null;
   if (level.pieces.length > 2 && !trace.interactions) return null;
   const alternatives =
     options.analyze === false
-      ? { complete: false, status: 'not-requested' }
+      ? { complete: false, status: "not-requested" }
       : analyzeAlternatives(level, { maxStates: options.maxStates ?? 40000 });
   if (options.requireComplete && (!alternatives.complete || !alternatives.solutionCount))
     return null;
@@ -778,17 +778,17 @@ export function buildCandidate(seed, options = {}) {
   if (options.requireNecessary && level.pieces.length > 2 && !necessary) return null;
   const metadata = {
     difficulty: Math.max(0, Math.min(7, options.difficulty ?? 0)),
-    primaryConcept: trace.concepts.includes(primary) ? primary : (trace.concepts[0] ?? 'endgame'),
+    primaryConcept: trace.concepts.includes(primary) ? primary : (trace.concepts[0] ?? "endgame"),
     secondaryConcepts: trace.concepts.filter((k) => k !== primary),
     family: primary,
   };
   Object.assign(level, metadata, {
     name: pick(randomFor(seedNumber(seed) ^ 0xf01f), NAMES[metadata.primaryConcept]),
-    discovery: 'Nesta fase, o jogador precisa perceber que ' + DISCOVERIES[metadata.primaryConcept],
+    discovery: "Nesta fase, o jogador precisa perceber que " + DISCOVERIES[metadata.primaryConcept],
     hints: [
       `Observe as metas ligadas a ${CONCEPTS[metadata.primaryConcept].toLowerCase()}.`,
-      'Compare quem recebe agora com quem receberia depois de abrir uma passagem.',
-      'As dicas da partida analisam a situação atual antes de indicar uma retirada.',
+      "Compare quem recebe agora com quem receberia depois de abrir uma passagem.",
+      "As dicas da partida analisam a situação atual antes de indicar uma retirada.",
     ],
     validation: {
       replayed: true,
@@ -811,22 +811,22 @@ export function buildCandidate(seed, options = {}) {
 }
 
 export function normalizeGeneratorOptions(options = {}) {
-  options = options && typeof options === 'object' && !Array.isArray(options) ? options : {};
+  options = options && typeof options === "object" && !Array.isArray(options) ? options : {};
   const strings = (value) =>
-    Array.isArray(value) ? value.filter((x) => typeof x === 'string') : [];
+    Array.isArray(value) ? value.filter((x) => typeof x === "string") : [];
   const difficulty = Math.max(
     0,
     Math.min(7, Number.isInteger(options.difficulty) ? options.difficulty : 0),
   );
   const allowed = KINDS.filter(
-    (k) => k === 'original' || strings(options.allowedConfigurations).includes(k),
+    (k) => k === "original" || strings(options.allowedConfigurations).includes(k),
   );
   const introduction = options.introduction ?? null;
   if (
     introduction &&
-    (!['single', 'corner', 'four'].includes(introduction) || !allowed.includes(introduction))
+    (!["single", "corner", "four"].includes(introduction) || !allowed.includes(introduction))
   )
-    throw new TypeError('A introdução precisa pertencer às configurações permitidas.');
+    throw new TypeError("A introdução precisa pertencer às configurações permitidas.");
   return {
     difficulty,
     allowedConfigurations: allowed,
@@ -842,10 +842,10 @@ export function generateRepasse(seed, options = {}) {
     numericSeed = seedNumber(seed),
     rng = randomFor(numericSeed ^ 0x7291c0de);
   const families = Object.keys(CONCEPTS).filter(
-    (k) => input.difficulty >= 4 || !['reunite', 'unequal', 'roles', 'linked'].includes(k),
+    (k) => input.difficulty >= 4 || !["reunite", "unequal", "roles", "linked"].includes(k),
   );
   const eligible = input.introduction
-    ? ['receive', 'accumulate', 'destinations', 'shared', 'asymmetry', 'endgame']
+    ? ["receive", "accumulate", "destinations", "shared", "asymmetry", "endgame"]
     : families;
   const counts = Object.fromEntries(
     eligible.map((f) => [f, input.recentFamilies.filter((x) => x === f).length]),
@@ -857,7 +857,7 @@ export function generateRepasse(seed, options = {}) {
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const family = familyOrder[attempt % familyOrder.length],
       candidateSeed = seedNumber(numericSeed + Math.imul(attempt + 1, 0x9e3779b9));
-    const expanded = input.allowedConfigurations.filter((k) => k !== 'original');
+    const expanded = input.allowedConfigurations.filter((k) => k !== "original");
     const requiredConfigurations = input.introduction
       ? [input.introduction]
       : expanded.length && rng() < 0.58
@@ -903,13 +903,13 @@ export function generateRepasse(seed, options = {}) {
     )
       break;
   }
-  if (!best) throw new Error('Nenhuma candidata legível foi certificada dentro do orçamento.');
+  if (!best) throw new Error("Nenhuma candidata legível foi certificada dentro do orçamento.");
   const level = best.level;
   level.id = `endless-${GENERATOR_VERSION}-${numericSeed}`;
-  level.category = 'Modo livre';
+  level.category = "Modo livre";
   level.stage = DIFFICULTIES[input.difficulty];
   level.chapter = 0;
-  level.role = input.introduction ? 'introdução' : 'combinação';
+  level.role = input.introduction ? "introdução" : "combinação";
   level.validation.authorshipSeed = level.validation.seed;
   level.validation.seed = numericSeed;
   level.generation = {
@@ -920,7 +920,7 @@ export function generateRepasse(seed, options = {}) {
   const checked = validateLevel(level),
     verified = replay(level, level.solution);
   if (!checked.valid || !verified.valid || !verified.solved)
-    throw new Error('A certificação final do desafio falhou.');
+    throw new Error("A certificação final do desafio falhou.");
   return {
     level,
     seed: numericSeed,
@@ -928,7 +928,7 @@ export function generateRepasse(seed, options = {}) {
     options: clone(input),
     signature: levelSignature(level),
     family: level.primaryConcept,
-    source: 'generated',
+    source: "generated",
     diagnostics: {
       replayed: true,
       maxValue: best.trace.maxValue,

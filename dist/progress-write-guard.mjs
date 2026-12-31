@@ -3,8 +3,7 @@ export const RESTORE_REVISION_KEY = "intuicao.restore-revision.v1";
 let frozen = false;
 let initialRevision = null;
 try {
-  initialRevision =
-    globalThis.localStorage?.getItem(RESTORE_REVISION_KEY) ?? null;
+  initialRevision = globalThis.localStorage?.getItem(RESTORE_REVISION_KEY) ?? null;
 } catch {}
 
 export function freezeProgressWrites() {
@@ -24,9 +23,7 @@ export function canWriteProgress(storage) {
 
 export function writeProgress(storage, key, raw) {
   if (!storage || !canWriteProgress(storage)) {
-    throw new Error(
-      "O progresso mudou em outra restauração. Recarregue a página antes de jogar.",
-    );
+    throw new Error("O progresso mudou em outra restauração. Recarregue a página antes de jogar.");
   }
   storage.setItem(key, raw);
 }

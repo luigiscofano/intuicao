@@ -19,11 +19,11 @@ export const APPROVED_GAME_ART = Object.freeze({
   "renovo": "platform-assets/renovo-aiij-c1.svg",
   "pulso": "platform-assets/pulso-aiij-azulejo.svg",
   "refugio": "platform-assets/refugio-aiij-folhas.svg",
-  "desvio": "assets/desvio-aiij.svg"
+  "desvio": "assets/desvio-aiij.svg",
 });
 export function updateGameArt(image, gameId) {
   const source = APPROVED_GAME_ART[gameId];
   image.hidden = !source;
-  if (source) image.setAttribute('src', source);
-  else image.removeAttribute('src');
+  if (source) image.setAttribute("src", source);
+  else image.removeAttribute("src");
 }

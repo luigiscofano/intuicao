@@ -5,10 +5,7 @@ import {
   previewProgressRestore,
   applyProgressRestore,
 } from "./progress-backup.mjs";
-import {
-  canWriteProgress,
-  RESTORE_REVISION_KEY,
-} from "./progress-write-guard.mjs";
+import { canWriteProgress, RESTORE_REVISION_KEY } from "./progress-write-guard.mjs";
 
 const RECORD_NAMES = Object.freeze({
   "intuicao.missions.v1": "Registros históricos dos jogos",
@@ -49,10 +46,12 @@ function downloadBackup(backup, prefix = "intuicao-progresso") {
 
 export function initProgressBackup(container) {
   if (!container) return;
-  container.innerHTML = `
+  container.innerHTML =
+    `
     <details class="progress-backup">
       <summary>Proteger ou restaurar meu progresso</summary>
-      <p>Os dados ficam neste navegador. Salve uma cópia antes de trocar de dispositivo ou limpar seus dados.</p>
+      <p>Os dados ficam neste navegador. Salve uma cópia antes de trocar de dispositivo ou limpar seus` +
+    ` dados.</p>
       <button type="button" data-backup-export>Baixar backup</button>
       <label class="backup-file">Selecionar backup para conferir
         <input type="file" data-backup-file accept=".json,application/json">
@@ -61,13 +60,18 @@ export function initProgressBackup(container) {
     </details>
     <dialog class="backup-dialog" aria-labelledby="backup-title">
       <h2 id="backup-title">Conferir restauração</h2>
-      <p>Feche outras abas do Intuição antes de continuar. Esta operação substitui os registros indicados abaixo, sem combinar campanhas. Substituir por um backup mais antigo pode reduzir seu progresso.</p>
-      <p>Registros ausentes no arquivo permanecem intactos. Uma cópia de recuperação pode indicar remoções explícitas para voltar ao estado anterior.</p>
+      <p>Feche outras abas do Intuição antes de continuar. Esta operação substitui os registros indicados` +
+    ` abaixo, sem combinar campanhas. Substituir por um backup mais antigo pode reduzir seu progresso.</p>
+      <p>Registros ausentes no arquivo permanecem intactos. Uma cópia de recuperação pode indicar remoções` +
+    ` explícitas para voltar ao estado anterior.</p>
       <ul data-backup-preview></ul>
-      <p>Primeiro baixe a cópia do estado atual e confirme que o arquivo foi salvo. Ela permite desfazer esta restauração.</p>
+      <p>Primeiro baixe a cópia do estado atual e confirme que o arquivo foi salvo. Ela permite desfazer` +
+    ` esta restauração.</p>
       <button type="button" data-backup-recovery>Baixar cópia de recuperação</button>
-      <label><input type="checkbox" data-backup-confirm disabled> Salvei a cópia e autorizo as alterações listadas.</label>
-      <div class="backup-actions"><button type="button" data-backup-cancel>Cancelar</button><button type="button" data-backup-apply disabled>Restaurar e recarregar</button></div>
+      <label><input type="checkbox" data-backup-confirm disabled> Salvei a cópia e autorizo as alterações` +
+    ` listadas.</label>
+      <div class="backup-actions"><button type="button" data-backup-cancel>Cancelar</button><button type="button"` +
+    ` data-backup-apply disabled>Restaurar e recarregar</button></div>
       <p data-backup-error role="alert"></p>
     </dialog>`;
   const find = (selector) => container.querySelector(selector);
@@ -98,8 +102,7 @@ export function initProgressBackup(container) {
     selected = null;
     if (!file) return;
     try {
-      if (file.size > MAX_BACKUP_BYTES)
-        throw new Error("O arquivo excede o limite de 16 MB.");
+      if (file.size > MAX_BACKUP_BYTES) throw new Error("O arquivo excede o limite de 16 MB.");
       const text = await file.text();
       if (revision !== fileRevision) return;
       selected = parseProgressBackup(text);

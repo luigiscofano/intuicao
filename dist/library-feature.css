@@ -11,16 +11,22 @@
   background: #23463c;
   color: #fffaea;
 }
-
-#library-feature[hidden] { display: none; }
+#library-feature[hidden] {
+  display: none;
+}
 .library-feature-copy h1 {
   margin: 0.125rem 0 0.25rem;
   color: inherit;
   font: 650 clamp(1.5rem, 4vw, 2.25rem)/1.15 var(--font-title, Georgia);
 }
-
-.library-feature-copy p { margin: 0; font: 400 1rem/1.4 var(--font-ui, sans-serif); }
-.library-feature-copy p:first-child { font-weight: 650; color: #f6d277; }
+.library-feature-copy p {
+  margin: 0;
+  font: 400 1rem/1.4 var(--font-ui, sans-serif);
+}
+.library-feature-copy p:first-child {
+  font-weight: 650;
+  color: #f6d277;
+}
 .library-feature-copy a {
   display: inline-flex;
   align-items: center;
@@ -34,20 +40,31 @@
   font: 700 1rem/1.25 var(--font-ui, sans-serif);
   text-decoration: none;
 }
-
-.library-feature-copy a:hover { background: #ffe399; }
-.library-feature-copy a:focus-visible { outline: 3px solid #fffaea; outline-offset: 3px; }
-.library-feature-board { display: block; width: 100%; }
-
-@media (max-width: 550px) {
-  #library-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 27%); }
+.library-feature-copy a:hover {
+  background: #ffe399;
 }
-
+.library-feature-copy a:focus-visible {
+  outline: 3px solid #fffaea;
+  outline-offset: 3px;
+}
+.library-feature-board {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 550px) {
+  #library-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27%);
+  }
+}
 /* O diário é uma entrada secundária; a retomada continua em destaque. */
 .library-feature-copy #light-daily-link {
   background: transparent;
   color: #fffaea;
   border: 1px solid #94a99a;
 }
-.library-feature-copy #light-daily-link:hover { background: #315a4c; }
-.library-feature-copy #light-daily-link[hidden] { display: none; }
+.library-feature-copy #light-daily-link:hover {
+  background: #315a4c;
+}
+.library-feature-copy #light-daily-link[hidden] {
+  display: none;
+}

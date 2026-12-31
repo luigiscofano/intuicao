@@ -1,19 +1,19 @@
 // Regras de REPASSE: retirada de peças, transferência de valores e metas das bordas.
 /** REPASSE: retirada determinística e atômica, sem desenho de interface ou persistência. */
 export const RULES_VERSION = 1;
-export const DIRECTIONS = Object.freeze(['up', 'right', 'down', 'left']);
-export const SIDES = Object.freeze(['top', 'right', 'bottom', 'left']);
+export const DIRECTIONS = Object.freeze(["up", "right", "down", "left"]);
+export const SIDES = Object.freeze(["top", "right", "bottom", "left"]);
 export const LIMITS = Object.freeze({
   rows: 12,
   cols: 12,
   pieces: 32,
   integer: Number.MAX_SAFE_INTEGER,
 });
-const SIDE = { up: 'top', right: 'right', down: 'bottom', left: 'left' };
+const SIDE = { up: "top", right: "right", down: "bottom", left: "left" };
 const SAFE = BigInt(Number.MAX_SAFE_INTEGER);
 const positive = (n) => Number.isSafeInteger(n) && n > 0;
 const natural = (n) => Number.isSafeInteger(n) && n >= 0;
-const boxSize = (level, side) => (side === 'top' || side === 'bottom' ? level.cols : level.rows);
+const boxSize = (level, side) => (side === "top" || side === "bottom" ? level.cols : level.rows);
 const copyBoxes = (boxes) => Object.fromEntries(SIDES.map((side) => [side, [...boxes[side]]]));
 const now = () => globalThis.performance?.now?.() ?? Date.now();
 
@@ -25,12 +25,12 @@ export function configurationOf(directions) {
     Array.from(directions).some((d) => !DIRECTIONS.includes(d))
   )
     return null;
-  if (dirs.size === 1) return 'single';
-  if (dirs.size === 4) return 'four';
+  if (dirs.size === 1) return "single";
+  if (dirs.size === 4) return "four";
   if (dirs.size !== 2) return null;
-  return (dirs.has('up') && dirs.has('down')) || (dirs.has('left') && dirs.has('right'))
-    ? 'original'
-    : 'corner';
+  return (dirs.has("up") && dirs.has("down")) || (dirs.has("left") && dirs.has("right"))
+    ? "original"
+    : "corner";
 }
 
 function arithmeticBound(pieces) {
@@ -46,37 +46,39 @@ function arithmeticBound(pieces) {
 // Confere a estrutura e os limites aceitos para uma fase.
 export function validateLevel(level) {
   const errors = [];
-  if (!level || typeof level !== 'object' || Array.isArray(level))
-    return { valid: false, errors: ['A fase deve ser um objeto.'] };
-  if (!(
-    positive(level.id) ||
-    (typeof level.id === 'string' && level.id.length > 0 && level.id.length <= 128)
-  ))
-    errors.push('ID de fase inválido.');
-  if (level.version !== 1) errors.push('Versão de fase incompatível.');
-  if (level.rulesVersion !== RULES_VERSION) errors.push('Versão das regras incompatível.');
+  if (!level || typeof level !== "object" || Array.isArray(level))
+    return { valid: false, errors: ["A fase deve ser um objeto."] };
+  if (
+    !(
+      positive(level.id) ||
+      (typeof level.id === "string" && level.id.length > 0 && level.id.length <= 128)
+    )
+  )
+    errors.push("ID de fase inválido.");
+  if (level.version !== 1) errors.push("Versão de fase incompatível.");
+  if (level.rulesVersion !== RULES_VERSION) errors.push("Versão das regras incompatível.");
   if (
     !positive(level.rows) ||
     level.rows > LIMITS.rows ||
     !positive(level.cols) ||
     level.cols > LIMITS.cols
   )
-    errors.push('A grade deve ter entre 1 e 12 linhas e colunas.');
+    errors.push("A grade deve ter entre 1 e 12 linhas e colunas.");
   const pieces = level.pieces;
   if (!Array.isArray(pieces) || !pieces.length || pieces.length > LIMITS.pieces)
-    errors.push('A fase deve ter entre 1 e 32 peças.');
+    errors.push("A fase deve ter entre 1 e 32 peças.");
   else {
     const ids = new Set(),
       cells = new Set();
     let arithmeticValid = true;
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i];
-      if (!p || typeof p !== 'object' || Array.isArray(p)) {
+      if (!p || typeof p !== "object" || Array.isArray(p)) {
         errors.push(`Peça ${i + 1} inválida.`);
         arithmeticValid = false;
         continue;
       }
-      if (typeof p.id !== 'string' || !p.id || p.id.length > 64 || ids.has(p.id))
+      if (typeof p.id !== "string" || !p.id || p.id.length > 64 || ids.has(p.id))
         errors.push(`ID inválido ou repetido na peça ${i + 1}.`);
       ids.add(p.id);
       if (!natural(p.row) || p.row >= level.rows || !natural(p.col) || p.col >= level.cols)
@@ -98,10 +100,10 @@ export function validateLevel(level) {
     // Este limite conservador também cobre ordens que perdem a partida. Nenhum valor
     // é arredondado ou truncado durante o jogo; definições inseguras são rejeitadas.
     if (arithmeticValid && arithmeticBound(pieces) > SAFE)
-      errors.push('A fase pode exceder o limite de inteiros exatos em uma ordem de retirada.');
+      errors.push("A fase pode exceder o limite de inteiros exatos em uma ordem de retirada.");
   }
-  if (!level.targets || typeof level.targets !== 'object' || Array.isArray(level.targets))
-    errors.push('Faltam as quatro séries de metas.');
+  if (!level.targets || typeof level.targets !== "object" || Array.isArray(level.targets))
+    errors.push("Faltam as quatro séries de metas.");
   else
     for (const side of SIDES) {
       const values = level.targets[side];
@@ -116,25 +118,25 @@ export function validateLevel(level) {
     level.solution !== undefined &&
     (!Array.isArray(level.solution) ||
       level.solution.length > LIMITS.pieces ||
-      Array.from(level.solution).some((id) => typeof id !== 'string'))
+      Array.from(level.solution).some((id) => typeof id !== "string"))
   )
-    errors.push('A solução deve ser uma lista de IDs de peças.');
+    errors.push("A solução deve ser uma lista de IDs de peças.");
   return { valid: errors.length === 0, errors };
 }
 
 function stateErrors(level, state) {
   const errors = [];
-  if (!state || typeof state !== 'object' || Array.isArray(state)) return ['Estado inválido.'];
+  if (!state || typeof state !== "object" || Array.isArray(state)) return ["Estado inválido."];
   if (!Array.isArray(state.values) || state.values.length !== level.pieces.length)
-    errors.push('Quantidade de valores incompatível com as peças.');
+    errors.push("Quantidade de valores incompatível com as peças.");
   else
     for (let i = 0; i < state.values.length; i++) {
       const value = state.values[i];
       if (!natural(value) || (value > 0 && value < level.pieces[i].value))
         errors.push(`Valor atual inválido na peça ${i + 1}.`);
     }
-  if (!state.boxes || typeof state.boxes !== 'object' || Array.isArray(state.boxes))
-    errors.push('Acumulados das bordas ausentes.');
+  if (!state.boxes || typeof state.boxes !== "object" || Array.isArray(state.boxes))
+    errors.push("Acumulados das bordas ausentes.");
   else
     for (const side of SIDES) {
       const values = state.boxes[side];
@@ -151,7 +153,7 @@ function stateErrors(level, state) {
       0n,
     );
     if (total > arithmeticBound(level.pieces))
-      errors.push('O estado excede o limite aritmético da definição.');
+      errors.push("O estado excede o limite aritmético da definição.");
   }
   return errors;
 }
@@ -166,11 +168,11 @@ export function validateState(level, state) {
 
 function assertLevel(level) {
   const checked = validateLevel(level);
-  if (!checked.valid) throw new TypeError(checked.errors.join(' '));
+  if (!checked.valid) throw new TypeError(checked.errors.join(" "));
 }
 function assertState(level, state) {
   const errors = stateErrors(level, state);
-  if (errors.length) throw new TypeError(errors.join(' '));
+  if (errors.length) throw new TypeError(errors.join(" "));
 }
 
 // Cria o estado inicial a partir da definição da fase.
@@ -188,8 +190,8 @@ function compile(level) {
   const rays = level.pieces.map((piece, index) =>
     Object.fromEntries(
       DIRECTIONS.map((direction) => {
-        const horizontal = direction === 'left' || direction === 'right';
-        const sign = direction === 'up' || direction === 'left' ? -1 : 1;
+        const horizontal = direction === "left" || direction === "right";
+        const sign = direction === "up" || direction === "left" ? -1 : 1;
         const aligned = level.pieces
           .flatMap((p, i) => {
             if (i === index || (horizontal ? p.row !== piece.row : p.col !== piece.col)) return [];
@@ -208,16 +210,16 @@ function compile(level) {
       Array.from({ length: boxSize(level, side) }, (_, line) =>
         level.pieces
           .flatMap((p, i) => {
-            if ((side === 'top' || side === 'bottom' ? p.col : p.row) !== line) return [];
+            if ((side === "top" || side === "bottom" ? p.col : p.row) !== line) return [];
             return [
               {
                 index: i,
                 distance:
-                  side === 'top'
+                  side === "top"
                     ? p.row
-                    : side === 'bottom'
+                    : side === "bottom"
                       ? level.rows - 1 - p.row
-                      : side === 'left'
+                      : side === "left"
                         ? p.col
                         : level.cols - 1 - p.col,
               },
@@ -246,16 +248,16 @@ function transfersFor(context, state, index) {
     const to =
       receiver !== undefined
         ? {
-            kind: 'piece',
+            kind: "piece",
             id: context.level.pieces[receiver].id,
             index: receiver,
             row: context.level.pieces[receiver].row,
             col: context.level.pieces[receiver].col,
           }
         : {
-            kind: 'box',
+            kind: "box",
             side: SIDE[direction],
-            index: direction === 'up' || direction === 'down' ? piece.col : piece.row,
+            index: direction === "up" || direction === "down" ? piece.col : piece.row,
           };
     return { direction, value, to };
   });
@@ -282,7 +284,7 @@ function classify(level, state) {
     }
   const won = remaining === 0 && exact;
   return {
-    status: won ? 'won' : overruns.length ? 'overrun' : remaining === 0 ? 'exhausted' : 'playing',
+    status: won ? "won" : overruns.length ? "overrun" : remaining === 0 ? "exhausted" : "playing",
     won,
     remaining,
     overruns,
@@ -300,7 +302,7 @@ export function isWon(level, state) {
 }
 // Produz uma chave do estado para comparação e controle da busca.
 export function stateKey(state) {
-  return `${state.values.join(',')}|${SIDES.map((s) => state.boxes[s].join(',')).join('|')}`;
+  return `${state.values.join(",")}|${SIDES.map((s) => state.boxes[s].join(",")).join("|")}`;
 }
 
 function step(context, state, index) {
@@ -314,10 +316,10 @@ function step(context, state, index) {
   const next = { values: [...state.values], boxes: copyBoxes(state.boxes) };
   next.values[index] = 0;
   for (const { to } of transfers) {
-    const values = to.kind === 'piece' ? next.values : next.boxes[to.side];
+    const values = to.kind === "piece" ? next.values : next.boxes[to.side];
     const sum = values[to.index] + value;
     if (!Number.isSafeInteger(sum))
-      throw new RangeError('O repasse excederia o limite de inteiros exatos.');
+      throw new RangeError("O repasse excederia o limite de inteiros exatos.");
     values[to.index] = sum;
   }
   return {
@@ -346,7 +348,7 @@ export function replay(level, order, { state } = {}) {
       solved: false,
       state: state ?? null,
       steps: [],
-      error: checked.errors.join(' '),
+      error: checked.errors.join(" "),
     };
   let current = state ?? initialState(level);
   const stateChecked = validateState(level, current);
@@ -356,7 +358,7 @@ export function replay(level, order, { state } = {}) {
       solved: false,
       state: current,
       steps: [],
-      error: stateChecked.errors.join(' '),
+      error: stateChecked.errors.join(" "),
     };
   if (!Array.isArray(order) || order.length > level.pieces.length)
     return {
@@ -364,7 +366,7 @@ export function replay(level, order, { state } = {}) {
       solved: false,
       state: current,
       steps: [],
-      error: 'Sequência de retiradas inválida.',
+      error: "Sequência de retiradas inválida.",
     };
   const context = compile(level),
     steps = [];
@@ -386,17 +388,17 @@ export function replay(level, order, { state } = {}) {
 
 // São condições necessárias: cada motivo abaixo prova que o estado não pode vencer.
 function impossibility(context, state, result = classify(context.level, state)) {
-  if (result.overruns.length) return 'target-overrun';
-  if (result.remaining === 0) return result.won ? null : 'empty-with-wrong-targets';
+  if (result.overruns.length) return "target-overrun";
+  if (result.remaining === 0) return result.won ? null : "empty-with-wrong-targets";
   const { level } = context;
   const remainingTotal = state.values.reduce((s, v) => s + v, 0);
   const boxesTotal = SIDES.flatMap((s) => state.boxes[s]).reduce((s, v) => s + v, 0);
   const deficit = context.targetTotal - BigInt(boxesTotal);
-  if (deficit < BigInt(remainingTotal)) return 'target-total-too-small';
+  if (deficit < BigInt(remainingTotal)) return "target-total-too-small";
   let maximum = BigInt(remainingTotal);
   for (let i = 0; i < state.values.length; i++)
     if (state.values[i]) maximum *= BigInt(level.pieces[i].directions.length);
-  if (deficit > maximum) return 'target-total-unreachable';
+  if (deficit > maximum) return "target-total-unreachable";
   for (const direction of DIRECTIONS) {
     const side = SIDE[direction];
     for (let index = 0; index < state.boxes[side].length; index++) {
@@ -406,14 +408,14 @@ function impossibility(context, state, result = classify(context.level, state)) 
         missing > 0 &&
         !line.some((i) => state.values[i] > 0 && level.pieces[i].directions.includes(direction))
       )
-        return 'no-future-emitter';
+        return "no-future-emitter";
       const nearest = line.find((i) => state.values[i] > 0);
       if (
         nearest !== undefined &&
         level.pieces[nearest].directions.includes(direction) &&
         state.values[nearest] > missing
       )
-        return 'unavoidable-border-overrun';
+        return "unavoidable-border-overrun";
     }
   }
   return null;
@@ -424,27 +426,27 @@ export function solve(level, state = undefined, options = {}) {
   const checked = validateLevel(level);
   if (!checked.valid)
     return {
-      status: 'inconclusive',
+      status: "inconclusive",
       solution: null,
       visited: 0,
-      reason: 'invalid-level',
+      reason: "invalid-level",
       errors: checked.errors,
     };
   state ??= initialState(level);
   const stateChecked = validateState(level, state);
   if (!stateChecked.valid)
     return {
-      status: 'inconclusive',
+      status: "inconclusive",
       solution: null,
       visited: 0,
-      reason: 'invalid-state',
+      reason: "invalid-state",
       errors: stateChecked.errors,
     };
   const context = compile(level),
     result = classify(level, state);
-  if (result.won) return { status: 'solved', solution: [], visited: 0, source: 'already-won' };
+  if (result.won) return { status: "solved", solution: [], visited: 0, source: "already-won" };
   const proven = impossibility(context, state, result);
-  if (proven) return { status: 'unsolvable', solution: null, visited: 0, reason: proven };
+  if (proven) return { status: "unsolvable", solution: null, visited: 0, reason: proven };
   const maxStates = Number.isFinite(options.maxStates)
     ? Math.max(0, Math.floor(options.maxStates))
     : 100000;
@@ -473,11 +475,11 @@ export function solve(level, state = undefined, options = {}) {
       return null;
     }
     if (visited >= maxStates) {
-      cutoff = 'state-limit';
+      cutoff = "state-limit";
       return null;
     }
     if (now() >= deadline) {
-      cutoff = 'time-limit';
+      cutoff = "time-limit";
       return null;
     }
     visited++;
@@ -504,9 +506,9 @@ export function solve(level, state = undefined, options = {}) {
   };
   const solution = search(state);
   const statistics = { visited, cacheHits, pruned };
-  if (solution !== null) return { status: 'solved', solution, ...statistics, source: 'search' };
-  if (cutoff) return { status: 'inconclusive', solution: null, ...statistics, reason: cutoff };
-  return { status: 'unsolvable', solution: null, ...statistics, reason: 'exhaustive-search' };
+  if (solution !== null) return { status: "solved", solution, ...statistics, source: "search" };
+  if (cutoff) return { status: "inconclusive", solution: null, ...statistics, reason: cutoff };
+  return { status: "unsolvable", solution: null, ...statistics, reason: "exhaustive-search" };
 }
 
 /** Simulador interno preparado para analisar catálogos. Aceita apenas initialState(),

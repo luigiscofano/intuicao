@@ -1,28 +1,36 @@
-import {createMovementAttempt,startMovementAttempt,serializeMovementAttempt,movementHistory,observeMovement,finishMovement,newlyFinishedMovementBest} from '../achievements/movement-missions.mjs';
-import {recordMissionUnlocks} from '../achievements/mission-store.mjs';
-import {solve as proveMinimum} from './analysis.mjs';
-import { writeProgress } from '../progress-write-guard.mjs';
+import {
+  createMovementAttempt,
+  startMovementAttempt,
+  serializeMovementAttempt,
+  movementHistory,
+  observeMovement,
+  finishMovement,
+  newlyFinishedMovementBest,
+} from "../achievements/movement-missions.mjs";
+import { recordMissionUnlocks } from "../achievements/mission-store.mjs";
+import { solve as proveMinimum } from "./analysis.mjs";
+import { writeProgress } from "../progress-write-guard.mjs";
 // Interface de ÓRBITA: sessões, anéis, animação, dicas, importação e progresso.
-import { pickOrbitaRing, commandForOrbitaRing } from './ring-selection.mjs';
-import { COMPACT_REPLACEMENT_REPORT } from './compact-catalog.mjs';
+import { pickOrbitaRing, commandForOrbitaRing } from "./ring-selection.mjs";
+import { COMPACT_REPLACEMENT_REPORT } from "./compact-catalog.mjs";
 import {
   projectOrbita,
   presentationBadges,
   presentationRingLabels,
   compactOrbitaAudit,
   orbitaColor,
-} from './presentation-fit.mjs';
-import { rulesPreviewMarkup } from '../rules-preview.mjs';
-import { validateCircleGeometryV3 } from './topology-circles-v3.mjs';
-import { validateGeometryV2 } from './topology-v2.mjs';
-import { topologyRecency, isCircularGeneration, ENDLESS_VERSION } from './endless-v2.mjs';
+} from "./presentation-fit.mjs";
+import { rulesPreviewMarkup } from "../rules-preview.mjs";
+import { validateCircleGeometryV3 } from "./topology-circles-v3.mjs";
+import { validateGeometryV2 } from "./topology-v2.mjs";
+import { topologyRecency, isCircularGeneration, ENDLESS_VERSION } from "./endless-v2.mjs";
 import {
   CAMPAIGN,
   CAMPAIGN_VERSION,
   CAMPAIGN_TIERS,
   campaignTier,
   DIFFICULTIES,
-} from './campaign.mjs';
+} from "./campaign.mjs";
 import {
   RULES_VERSION,
   initialState,
@@ -34,24 +42,24 @@ import {
   isWon,
   stateKey,
   replay,
-} from './engine.mjs';
-import { hintFromSolution } from './analysis.mjs';
-import { createOrbitaService } from './service.mjs';
-import { orbitaSymbol, orbitaTypeName, orbitaLesson } from './symbols.mjs';
-import { createRestartConfirmation } from '../restart-confirmation.mjs';
-import { createResultMotion } from '../result-motion.mjs';
-import { dailyIndex, recordEvent } from '../collection-state.mjs';
+} from "./engine.mjs";
+import { hintFromSolution } from "./analysis.mjs";
+import { createOrbitaService } from "./service.mjs";
+import { orbitaSymbol, orbitaTypeName, orbitaLesson } from "./symbols.mjs";
+import { createRestartConfirmation } from "../restart-confirmation.mjs";
+import { createResultMotion } from "../result-motion.mjs";
+import { dailyIndex, recordEvent } from "../collection-state.mjs";
 
-export const ORBITA_STORAGE_KEY = 'intuicao.orbita.v1';
+export const ORBITA_STORAGE_KEY = "intuicao.orbita.v1";
 const clone = (value) => structuredClone(value);
 const esc = (value) =>
-  String(value ?? '').replace(
+  String(value ?? "").replace(
     /[&<>"']/g,
-    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
   );
 const bounded = (value, min, max, fallback = min) =>
   Number.isSafeInteger(value) && value >= min && value <= max ? value : fallback;
-const record = (value) => value && typeof value === 'object' && !Array.isArray(value);
+const record = (value) => value && typeof value === "object" && !Array.isArray(value);
 const savedTopologyHistory = (level) => {
   try {
     return [topologyRecency(level)];
@@ -59,36 +67,36 @@ const savedTopologyHistory = (level) => {
     return [];
   }
 };
-const short = (value) => String(value).padStart(2, '0');
+const short = (value) => String(value).padStart(2, "0");
 const mod = (value, size) => ((value % size) + size) % size;
 const TAU = Math.PI * 2;
 const BASE_RULES =
-  'Gire os anéis para levar cada peça ao destino que mostra o mesmo símbolo: estrela com estrela, triângulo com triângulo, e assim por diante. Todas as peças do anel escolhido se movem juntas. Nas casas compartilhadas, uma peça pode passar de um anel para outro. Peças que já estão corretas continuam podendo se mover. Complete todos os alvos ao mesmo tempo.';
+  "Gire os anéis para levar cada peça ao destino que mostra o mesmo símbolo: estrela com estrela, triângulo com triângulo, e assim por diante. Todas as peças do anel escolhido se movem juntas. Nas casas compartilhadas, uma peça pode passar de um anel para outro. Peças que já estão corretas continuam podendo se mover. Complete todos os alvos ao mesmo tempo.";
 const MECHANICS = {
   step: [
-    'Dois passos em um giro',
-    'O anel marcado com passo 2 avança duas casas de uma vez. O sentido contrário desfaz o mesmo percurso.',
+    "Dois passos em um giro",
+    "O anel marcado com passo 2 avança duas casas de uma vez. O sentido contrário desfaz o mesmo percurso.",
   ],
   gear: [
-    'Anéis ligados',
-    'Este comando gira os anéis indicados ao mesmo tempo. Veja as setas junto de cada letra: um pode avançar enquanto o outro recua.',
+    "Anéis ligados",
+    "Este comando gira os anéis indicados ao mesmo tempo. Veja as setas junto de cada letra: um pode avançar enquanto o outro recua.",
   ],
   sensor: [
-    'Uma peça libera o giro',
-    'A casa marcada com um sensor precisa conter o símbolo indicado para liberar o comando. Prepare essa casa usando outro anel.',
+    "Uma peça libera o giro",
+    "A casa marcada com um sensor precisa conter o símbolo indicado para liberar o comando. Prepare essa casa usando outro anel.",
   ],
 };
 const TUTORIAL = [
-  'Escolha o anel e toque na seta curva. Um giro leva cada peça à próxima casa.',
-  'As duas setas fazem caminhos opostos. Compare onde a peça chegaria em cada sentido.',
-  'O alvo fica fixo. Todas as peças giram juntas, inclusive a peça neutra: ela ocupa uma casa e não é um vazio.',
-  'Agora há dois anéis. A casa compartilhada é uma única casa física; o outro anel pode levar sua peça adiante.',
-  'O símbolo pequeno é o alvo: ele fica na casa enquanto as peças circulam.',
-  'A casa com dois contornos pertence aos dois anéis. Leve a peça até ela.',
-  'Quando uma peça chega ao encontro, o outro anel pode levá-la adiante.',
-  'Prepare o anel que vai receber a peça antes de fazer a transferência.',
-  'Uma peça correta pode precisar sair do lugar por um momento. Você pode trazê-la de volta.',
-  'Prepare a chegada, transfira a peça e restaure o acerto que precisou sair do lugar.',
+  "Escolha o anel e toque na seta curva. Um giro leva cada peça à próxima casa.",
+  "As duas setas fazem caminhos opostos. Compare onde a peça chegaria em cada sentido.",
+  "O alvo fica fixo. Todas as peças giram juntas, inclusive a peça neutra: ela ocupa uma casa e não é um vazio.",
+  "Agora há dois anéis. A casa compartilhada é uma única casa física; o outro anel pode levar sua peça adiante.",
+  "O símbolo pequeno é o alvo: ele fica na casa enquanto as peças circulam.",
+  "A casa com dois contornos pertence aos dois anéis. Leve a peça até ela.",
+  "Quando uma peça chega ao encontro, o outro anel pode levá-la adiante.",
+  "Prepare o anel que vai receber a peça antes de fazer a transferência.",
+  "Uma peça correta pode precisar sair do lugar por um momento. Você pode trazê-la de volta.",
+  "Prepare a chegada, transfira a peça e restaure o acerto que precisou sair do lugar.",
 ];
 const definitionKey = (level) =>
   JSON.stringify([
@@ -104,9 +112,9 @@ const definitionKey = (level) =>
 const geometryKey = (level) =>
   JSON.stringify([level.cells, level.rings.map((ring) => [ring.id, ring.geometry]), level.layout]);
 const mechanics = (level) => [
-  ...(level.rings.some((ring) => (ring.step ?? 1) > 1) ? ['step'] : []),
-  ...(level.commands.some((command) => command.turns.length > 1) ? ['gear'] : []),
-  ...(level.commands.some((command) => command.requires?.length) ? ['sensor'] : []),
+  ...(level.rings.some((ring) => (ring.step ?? 1) > 1) ? ["step"] : []),
+  ...(level.commands.some((command) => command.turns.length > 1) ? ["gear"] : []),
+  ...(level.commands.some((command) => command.requires?.length) ? ["sensor"] : []),
 ];
 
 export function freshOrbitaData() {
@@ -118,12 +126,12 @@ export function freshOrbitaData() {
     campaign: { lastId: null, completed: {}, sessions: {} },
     endless: null,
     legacyCampaignArchive: [],
-    campaignMigrationNotice: '',
+    campaignMigrationNotice: "",
     legacyEndlessArchive: [],
     custom: null,
     learnedMechanics: [],
     events: [],
-    lastView: { active: false, screen: 'selection', mode: 'campaign', daily: false },
+    lastView: { active: false, screen: "selection", mode: "campaign", daily: false },
   };
 }
 export function normalizeOrbitaData(value) {
@@ -131,16 +139,16 @@ export function normalizeOrbitaData(value) {
   if (!record(value)) return data;
   if (record(value.prefs))
     for (const key of Object.keys(data.prefs))
-      if (typeof value.prefs[key] === 'boolean') data.prefs[key] = value.prefs[key];
+      if (typeof value.prefs[key] === "boolean") data.prefs[key] = value.prefs[key];
   if (record(value.campaign)) {
     const validIDs = new Set(CAMPAIGN.map((level) => level.id));
-    if (value.catalogVersion === 'orbita-campaign-80-v1')
+    if (value.catalogVersion === "orbita-campaign-80-v1")
       for (const item of COMPACT_REPLACEMENT_REPORT) validIDs.add(item.oldId);
     data.campaign.lastId =
       Number.isInteger(value.campaign.lastId) && validIDs.has(value.campaign.lastId)
         ? value.campaign.lastId
         : null;
-    for (const key of ['completed', 'sessions'])
+    for (const key of ["completed", "sessions"])
       if (record(value.campaign[key]))
         data.campaign[key] = Object.fromEntries(
           Object.entries(value.campaign[key]).filter(
@@ -152,15 +160,15 @@ export function normalizeOrbitaData(value) {
     ? value.legacyCampaignArchive.filter(record)
     : [];
   data.campaignMigrationNotice =
-    typeof value.campaignMigrationNotice === 'string' ? value.campaignMigrationNotice : '';
-  if (value.catalogVersion === 'orbita-campaign-80-v1' && record(value.campaign)) {
+    typeof value.campaignMigrationNotice === "string" ? value.campaignMigrationNotice : "";
+  if (value.catalogVersion === "orbita-campaign-80-v1" && record(value.campaign)) {
     const changed = new Set(COMPACT_REPLACEMENT_REPORT.map((item) => String(item.oldId))),
       archived = {
         lastId: changed.has(String(value.campaign.lastId)) ? value.campaign.lastId : null,
         completed: {},
         sessions: {},
       };
-    for (const key of ['completed', 'sessions'])
+    for (const key of ["completed", "sessions"])
       for (const id of changed)
         if (record(data.campaign[key][id])) {
           archived[key][id] = clone(data.campaign[key][id]);
@@ -170,10 +178,10 @@ export function normalizeOrbitaData(value) {
     data.legacyCampaignArchive.push({
       catalogVersion: value.catalogVersion,
       campaign: archived,
-      reason: 'compact-eight-layouts',
+      reason: "compact-eight-layouts",
     });
     data.campaignMigrationNotice =
-      'Oito fases ganharam tabuleiros compactos. As tentativas dessas fases foram arquivadas; seu progresso nas outras 72 foi preservado.';
+      "Oito fases ganharam tabuleiros compactos. As tentativas dessas fases foram arquivadas; seu progresso nas outras 72 foi preservado.";
   } else if (value.catalogVersion !== CAMPAIGN_VERSION && record(value.campaign)) {
     // Never assign an old completion/history to a recomposed level on ID alone.
     const previous = clone(value.campaign),
@@ -194,14 +202,14 @@ export function normalizeOrbitaData(value) {
       if (previous.lastId === candidate.id) kept.lastId = candidate.id;
     }
     data.legacyCampaignArchive.push({
-      catalogVersion: value.catalogVersion ?? 'legacy-unknown',
+      catalogVersion: value.catalogVersion ?? "legacy-unknown",
       campaign: previous,
       events: clone(Array.isArray(value.events) ? value.events : []),
-      reason: 'editorial-recomposition-80',
+      reason: "editorial-recomposition-80",
     });
     data.campaign = kept;
     data.campaignMigrationNotice =
-      'A campanha foi reorganizada em 80 níveis. As tentativas e conclusões anteriores foram arquivadas; somente definições idênticas com histórico verificável foram retomadas.';
+      "A campanha foi reorganizada em 80 níveis. As tentativas e conclusões anteriores foram arquivadas; somente definições idênticas com histórico verificável foram retomadas.";
   }
   if (record(value.endless)) {
     const run = value.endless;
@@ -212,10 +220,10 @@ export function normalizeOrbitaData(value) {
       number: bounded(run.number, 0, Number.MAX_SAFE_INTEGER),
       solved: bounded(run.solved, 0, Number.MAX_SAFE_INTEGER),
       recentSignatures: Array.isArray(run.recentSignatures)
-        ? run.recentSignatures.filter((x) => typeof x === 'string').slice(-30)
+        ? run.recentSignatures.filter((x) => typeof x === "string").slice(-30)
         : [],
       recentFamilies: Array.isArray(run.recentFamilies)
-        ? run.recentFamilies.filter((x) => typeof x === 'string').slice(-30)
+        ? run.recentFamilies.filter((x) => typeof x === "string").slice(-30)
         : [],
       recentTopologies: Array.isArray(run.recentTopologies)
         ? run.recentTopologies.filter(record).slice(-30)
@@ -234,16 +242,16 @@ export function normalizeOrbitaData(value) {
   if (record(value.lastView))
     data.lastView = {
       active: value.lastView.active === true,
-      screen: value.lastView.screen === 'play' ? 'play' : 'selection',
-      mode: ['campaign', 'endless', 'custom'].includes(value.lastView.mode)
+      screen: value.lastView.screen === "play" ? "play" : "selection",
+      mode: ["campaign", "endless", "custom"].includes(value.lastView.mode)
         ? value.lastView.mode
-        : 'campaign',
+        : "campaign",
       daily: value.lastView.daily === true,
     };
   return data;
 }
 export const CIRCULAR_RECOVERY_NOTICE =
-  'A tentativa antiga usava percursos não circulares e foi arquivada com sua seed e histórico. Este desafio circular usa uma nova seed; suas conclusões e seu progresso foram preservados.';
+  "A tentativa antiga usava percursos não circulares e foi arquivada com sua seed e histórico. Este desafio circular usa uma nova seed; suas conclusões e seu progresso foram preservados.";
 export function circularRecoverySeed(seed) {
   return (bounded(seed, 0, 0xffffffff) ^ 0x6f726233) >>> 0;
 }
@@ -252,7 +260,7 @@ export function recoverOrbitaEndless(data, result, parameters = {}) {
   const run = data.endless,
     old = run?.current;
   if (!old?.level || (isCircularGeneration(old.level) && compactOrbitaAudit(old.level).valid))
-    throw Error('Não há uma tentativa antiga para recuperar.');
+    throw Error("Não há uma tentativa antiga para recuperar.");
   if (
     result?.generatorVersion !== ENDLESS_VERSION ||
     !isCircularGeneration(result?.level) ||
@@ -264,16 +272,16 @@ export function recoverOrbitaEndless(data, result, parameters = {}) {
     isWon(result.level, initialState(result.level)) ||
     !replay(result.level, result.level.solution).solved
   )
-    throw Error('A recuperação circular não passou pela verificação.');
+    throw Error("A recuperação circular não passou pela verificação.");
   const compact = isCircularGeneration(old.level);
   const recovery = {
-    reason: compact ? 'compact-layout-v1' : 'circle-only-v3',
+    reason: compact ? "compact-layout-v1" : "circle-only-v3",
     originalSeed: old.seed,
     replacementSeed: result.seed,
     originalGeneratorVersion: old.generatorVersion,
     originalLevelId: old.level.id,
     notice: compact
-      ? 'Sua tentativa anterior foi arquivada com a seed e o histórico porque o tabuleiro era denso demais para o celular. O novo desafio compacto preserva seu total de conclusões.'
+      ? "Sua tentativa anterior foi arquivada com a seed e o histórico porque o tabuleiro era denso demais para o celular. O novo desafio compacto preserva seu total de conclusões."
       : CIRCULAR_RECOVERY_NOTICE,
   };
   data.legacyEndlessArchive = [
@@ -320,12 +328,12 @@ export function restoreOrbitaSession(level, saved) {
     failures: 0,
     winRecorded: false,
     restored: false,
-    restoreIssue: issue ?? '',
+    restoreIssue: issue ?? "",
   });
   if (!saved) return empty();
   const incompatible = () =>
     empty(
-      'A tentativa salva não corresponde a esta fase. As fases concluídas continuam guardadas.',
+      "A tentativa salva não corresponde a esta fase. As fases concluídas continuam guardadas.",
     );
   if (
     !record(saved) ||
@@ -395,7 +403,7 @@ export function commitOrbitaCommand(level, session, command) {
       commands: [...session.commands.slice(0, session.cursor), clone(command)],
       states: [...session.states.slice(0, session.cursor + 1), next.state],
       cursor: session.cursor + 1,
-      restoreIssue: '',
+      restoreIssue: "",
     },
     transition: next,
   };
@@ -403,36 +411,43 @@ export function commitOrbitaCommand(level, session, command) {
 export function recordOrbitaCompletion(data, level, session, mode, now = new Date().toISOString()) {
   if (!isWon(level, session.states[session.cursor])) return false;
   let recorded = session.winRecorded;
-  if (mode === 'campaign') {
+  if (mode === "campaign") {
     const previous = data.campaign.completed[level.id];
     recorded = recorded || !!previous;
     data.campaign.completed[level.id] = {
       ...(Number.isSafeInteger(previous?.humanBestMoves) && previous.humanBestMoves > 0
-        ? { humanBestMoves: previous.humanBestMoves } : {}),
+        ? { humanBestMoves: previous.humanBestMoves }
+        : {}),
       firstCompletedAt: previous?.firstCompletedAt ?? now,
       assisted: previous ? previous.assisted === true && session.assisted : session.assisted,
     };
   }
-  if (mode === 'endless' && data.endless?.current?.level?.id === level.id) {
+  if (mode === "endless" && data.endless?.current?.level?.id === level.id) {
     recorded = recorded || data.endless.current.completed === true;
     data.endless.current.completed = true;
   }
   session.winRecorded = true;
   if (recorded) return false;
-  if (mode === 'endless' && data.endless)
+  if (mode === "endless" && data.endless)
     data.endless.solved = Math.min(
       Number.MAX_SAFE_INTEGER,
       bounded(data.endless.solved, 0, Number.MAX_SAFE_INTEGER) + 1,
     );
   return true;
 }
-export function endlessOptions(startDifficulty, solved, recentSignatures = [], recentFamilies = [], recentTopologies = []) {
+export function endlessOptions(
+  startDifficulty,
+  solved,
+  recentSignatures = [],
+  recentFamilies = [],
+  recentTopologies = [],
+) {
   const difficulty = bounded(startDifficulty, 0, 4);
   return {
     difficulty,
-    recentSignatures: recentSignatures.filter(x => typeof x === 'string').slice(-30),
-    recentFamilies: recentFamilies.filter(x => typeof x === 'string').slice(-30),
-    recentTopologies: recentTopologies.filter(record).slice(-30)
+    recentSignatures: recentSignatures.filter((x) => typeof x === "string").slice(-30),
+    recentFamilies: recentFamilies.filter((x) => typeof x === "string").slice(-30),
+    recentTopologies: recentTopologies.filter(record).slice(-30),
   };
 }
 //# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJlbmRsZXNzT3B0aW9ucyIsInN0YXJ0RGlmZmljdWx0eSIsInNvbHZlZCIsInJlY2VudFNpZ25hdHVyZXMiLCJyZWNlbnRGYW1pbGllcyIsInJlY2VudFRvcG9sb2dpZXMiLCJkaWZmaWN1bHR5IiwiYm91bmRlZCIsImZpbHRlciIsIngiLCJzbGljZSIsInJlY29yZCJdLCJzb3VyY2VzIjpbImZ1bmN0aW9uLm1qcyJdLCJzb3VyY2VzQ29udGVudCI6WyJmdW5jdGlvbiBlbmRsZXNzT3B0aW9ucyhzdGFydERpZmZpY3VsdHksc29sdmVkLHJlY2VudFNpZ25hdHVyZXM9W10scmVjZW50RmFtaWxpZXM9W10scmVjZW50VG9wb2xvZ2llcz1bXSl7XHJcbiAgY29uc3QgZGlmZmljdWx0eT1ib3VuZGVkKHN0YXJ0RGlmZmljdWx0eSwwLDQpO1xyXG4gIHJldHVybiB7ZGlmZmljdWx0eSxyZWNlbnRTaWduYXR1cmVzOnJlY2VudFNpZ25hdHVyZXMuZmlsdGVyKHg9PnR5cGVvZiB4PT09J3N0cmluZycpLnNsaWNlKC0zMCkscmVjZW50RmFtaWxpZXM6cmVjZW50RmFtaWxpZXMuZmlsdGVyKHg9PnR5cGVvZiB4PT09J3N0cmluZycpLnNsaWNlKC0zMCkscmVjZW50VG9wb2xvZ2llczpyZWNlbnRUb3BvbG9naWVzLmZpbHRlcihyZWNvcmQpLnNsaWNlKC0zMCl9O1xyXG59Il0sIm1hcHBpbmdzIjoiQUFBQSxTQUFTQSxjQUFjQSxDQUFDQyxlQUFlLEVBQUNDLE1BQU0sRUFBQ0MsZ0JBQWdCLEdBQUMsRUFBRSxFQUFDQyxjQUFjLEdBQUMsRUFBRSxFQUFDQyxnQkFBZ0IsR0FBQyxFQUFFLEVBQUM7RUFDdkcsTUFBTUMsVUFBVSxHQUFDQyxPQUFPLENBQUNOLGVBQWUsRUFBQyxDQUFDLEVBQUMsQ0FBQyxDQUFDO0VBQzdDLE9BQU87SUFBQ0ssVUFBVTtJQUFDSCxnQkFBZ0IsRUFBQ0EsZ0JBQWdCLENBQUNLLE1BQU0sQ0FBQ0MsQ0FBQyxJQUFFLE9BQU9BLENBQUMsS0FBRyxRQUFRLENBQUMsQ0FBQ0MsS0FBSyxDQUFDLENBQUMsRUFBRSxDQUFDO0lBQUNOLGNBQWMsRUFBQ0EsY0FBYyxDQUFDSSxNQUFNLENBQUNDLENBQUMsSUFBRSxPQUFPQSxDQUFDLEtBQUcsUUFBUSxDQUFDLENBQUNDLEtBQUssQ0FBQyxDQUFDLEVBQUUsQ0FBQztJQUFDTCxnQkFBZ0IsRUFBQ0EsZ0JBQWdCLENBQUNHLE1BQU0sQ0FBQ0csTUFBTSxDQUFDLENBQUNELEtBQUssQ0FBQyxDQUFDLEVBQUU7RUFBQyxDQUFDO0FBQ3JPIiwiaWdub3JlTGlzdCI6W119
@@ -455,7 +470,7 @@ export function computeOrbitaBadgeLayout(level) {
   )
     return {
       valid: false,
-      errors: ['Não foi possível posicionar os marcadores sem um desenho válido.'],
+      errors: ["Não foi possível posicionar os marcadores sem um desenho válido."],
       targets,
       sensors,
     };
@@ -488,7 +503,7 @@ export function computeOrbitaBadgeLayout(level) {
     if (record(level.targets) && Object.prototype.hasOwnProperty.call(level.targets, cell.id)) {
       const badge = rectangle(cell.id, cell.x, cell.y + radius + 13, 36, 20);
       targets.push(badge);
-      if (!inside(badge)) errors.push('Um alvo ficaria cortado na borda do tabuleiro.');
+      if (!inside(badge)) errors.push("Um alvo ficaria cortado na borda do tabuleiro.");
     }
   if (
     targets.some(
@@ -496,7 +511,7 @@ export function computeOrbitaBadgeLayout(level) {
         overlapsHouse(target, 2) || targets.slice(i + 1).some((other) => overlap(target, other)),
     )
   )
-    errors.push('Os alvos precisam de espaço livre, sem cobrir outras fichas ou alvos.');
+    errors.push("Os alvos precisam de espaço livre, sem cobrir outras fichas ou alvos.");
   const byCell = new Map();
   for (const command of Array.isArray(level.commands) ? level.commands : [])
     for (const condition of Array.isArray(command.requires) ? command.requires : []) {
@@ -509,8 +524,8 @@ export function computeOrbitaBadgeLayout(level) {
       label =
         level.cells.indexOf(cell) +
         1 +
-        ' · ' +
-        types.map((type) => orbitaSymbol(level, type)).join('/'),
+        " · " +
+        types.map((type) => orbitaSymbol(level, type)).join("/"),
       w = Math.max(42, [...label].length * 7 + 10),
       h = 20;
     const vertical = radius + 21,
@@ -559,7 +574,7 @@ export function computeOrbitaBadgeLayout(level) {
     }
     if (!chosen) {
       errors.push(
-        'Um sensor não tem espaço livre para ser mostrado. Afaste as casas ou amplie o tabuleiro.',
+        "Um sensor não tem espaço livre para ser mostrado. Afaste as casas ou amplie o tabuleiro.",
       );
       continue;
     }
@@ -585,12 +600,12 @@ export function computeOrbitaBadgeLayout(level) {
 export function validateOrbitaPresentation(level) {
   const errors = [];
   if (!record(level) || !Array.isArray(level.cells) || !Array.isArray(level.rings))
-    return { valid: false, errors: ['A fase precisa definir as casas e o desenho dos anéis.'] };
+    return { valid: false, errors: ["A fase precisa definir as casas e o desenho dos anéis."] };
   if (
     level.rings.some(
       (r) =>
         r?.path !== undefined ||
-        r?.geometry?.type !== 'circle' ||
+        r?.geometry?.type !== "circle" ||
         !Number.isFinite(r.geometry.r) ||
         Math.abs((r.geometry.rx ?? r.geometry.r) - r.geometry.r) > 1e-7 ||
         Math.abs((r.geometry.ry ?? r.geometry.r) - r.geometry.r) > 1e-7,
@@ -599,7 +614,7 @@ export function validateOrbitaPresentation(level) {
     return {
       valid: false,
       errors: [
-        'Esta versão do ÓRBITA aceita apenas anéis circulares. A definição antiga foi preservada, mas não pode ser exibida como um novo desafio.',
+        "Esta versão do ÓRBITA aceita apenas anéis circulares. A definição antiga foi preservada, mas não pode ser exibida como um novo desafio.",
       ],
     };
   const layout = level.layout,
@@ -615,13 +630,13 @@ export function validateOrbitaPresentation(level) {
     width > 16384 ||
     height > 16384
   )
-    errors.push('O desenho precisa ter largura e altura válidas, entre 100 e 16384.');
+    errors.push("O desenho precisa ter largura e altura válidas, entre 100 e 16384.");
   if (!Number.isFinite(radius) || radius < 14 || radius > 28)
-    errors.push('O tamanho das fichas precisa estar entre 14 e 28.');
+    errors.push("O tamanho das fichas precisa estar entre 14 e 28.");
   const cells = new Map();
   for (const cell of level.cells) {
     if (!record(cell) || !Number.isFinite(cell.x) || !Number.isFinite(cell.y)) {
-      errors.push('Todas as casas precisam ter coordenadas numéricas finitas.');
+      errors.push("Todas as casas precisam ter coordenadas numéricas finitas.");
       continue;
     }
     cells.set(cell.id, cell);
@@ -631,17 +646,17 @@ export function validateOrbitaPresentation(level) {
       cell.x > width - radius - 8 ||
       cell.y > height - radius - 8
     )
-      errors.push('Uma casa está fora da área visível do tabuleiro.');
+      errors.push("Uma casa está fora da área visível do tabuleiro.");
     if (
       record(level.targets) &&
       Object.prototype.hasOwnProperty.call(level.targets, cell.id) &&
       cell.y + radius + 23 > height
     )
-      errors.push('Um alvo ficaria cortado na borda do tabuleiro.');
+      errors.push("Um alvo ficaria cortado na borda do tabuleiro.");
   }
   for (const ring of level.rings) {
     if (!record(ring) || !Array.isArray(ring.cells) || ring.cells.some((id) => !cells.has(id))) {
-      errors.push('Um anel referencia casas sem posição válida.');
+      errors.push("Um anel referencia casas sem posição válida.");
       continue;
     }
     if (
@@ -653,40 +668,40 @@ export function validateOrbitaPresentation(level) {
         ring.labelPosition.x > width - 13 ||
         ring.labelPosition.y > height - 13)
     )
-      errors.push('A identificação do anel precisa ter uma posição finita dentro do tabuleiro.');
+      errors.push("A identificação do anel precisa ter uma posição finita dentro do tabuleiro.");
     const g = ring.geometry;
     if (g === undefined) continue;
     const rx = g?.rx ?? g?.r,
       ry = g?.ry ?? g?.r;
     if (!record(g) || ![g.cx, g.cy, rx, ry].every(Number.isFinite) || rx <= 0 || ry <= 0) {
-      errors.push('O centro e os raios de cada anel precisam ser números finitos positivos.');
+      errors.push("O centro e os raios de cada anel precisam ser números finitos positivos.");
       continue;
     }
     if (g.cx - rx < 0 || g.cy - ry < 0 || g.cx + rx > width || g.cy + ry > height)
-      errors.push('Um trilho fica fora da área visível do tabuleiro.');
+      errors.push("Um trilho fica fora da área visível do tabuleiro.");
     const points = ring.cells.map((id) => cells.get(id));
     if (
       points.some(
         (cell) => Math.abs(((cell.x - g.cx) / rx) ** 2 + ((cell.y - g.cy) / ry) ** 2 - 1) > 0.005,
       )
     )
-      errors.push('As casas de um anel precisam estar sobre o seu trilho.');
+      errors.push("As casas de um anel precisam estar sobre o seu trilho.");
     const angles = points.map((cell) => Math.atan2((cell.y - g.cy) / ry, (cell.x - g.cx) / rx));
     const turn = angles.reduce(
       (sum, angle, index) => sum + mod(angles[(index + 1) % angles.length] - angle, TAU),
       0,
     );
     if (Math.abs(turn - TAU) > 0.001)
-      errors.push('A ordem das casas precisa acompanhar uma volta horária no desenho.');
+      errors.push("A ordem das casas precisa acompanhar uma volta horária no desenho.");
   }
   if (!errors.length) errors.push(...validateCircleGeometryV3(level).errors);
   else if (level.rings.every((ring) => !ring.geometry) && !errors.length)
     errors.push(...validateGeometryV2(level).errors);
   if (
     Array.isArray(level.pieceTypes) &&
-    level.pieceTypes.some((type) => typeof type?.symbol !== 'string' || [...type.symbol].length > 3)
+    level.pieceTypes.some((type) => typeof type?.symbol !== "string" || [...type.symbol].length > 3)
   )
-    errors.push('Use símbolos curtos, de até três caracteres, para que caibam nas fichas.');
+    errors.push("Use símbolos curtos, de até três caracteres, para que caibam nas fichas.");
   if (!errors.length) errors.push(...computeOrbitaBadgeLayout(level).errors);
   return { valid: errors.length === 0, errors: [...new Set(errors)] };
 }
@@ -706,7 +721,7 @@ export function ringPath(level, ring) {
     return `M ${g.cx + rx} ${g.cy} A ${rx} ${ry} 0 1 1 ${g.cx - rx} ${g.cy} A ${rx} ${ry} 0 1 1 ${g.cx + rx} ${g.cy}`;
   }
   const points = ring.path ?? ring.cells.map((id) => level.cells.find((cell) => cell.id === id));
-  return points.map((point, i) => (i ? 'L ' : 'M ') + point.x + ' ' + point.y).join(' ') + ' Z';
+  return points.map((point, i) => (i ? "L " : "M ") + point.x + " " + point.y).join(" ") + " Z";
 }
 export function movementPoint(level, movement, progress) {
   const ring = level.rings.find((item) => item.id === movement.ring),
@@ -813,7 +828,7 @@ export function renderOrbitaBoardMarkup(
         '<g class="o-rail-group"><path class="o-rail-base" d="' +
         ringPath(level, r) +
         '"/><path class="o-rail ' +
-        (active.has(r.id) ? 'o-active-rail' : '') +
+        (active.has(r.id) ? "o-active-rail" : "") +
         '" data-o-ring="' +
         esc(r.id) +
         '" d="' +
@@ -824,19 +839,19 @@ export function renderOrbitaBoardMarkup(
         ringPath(level, r) +
         '"><title>Selecionar anel ' +
         esc(r.id) +
-        '</title></path></g>',
+        "</title></path></g>",
     )
-    .join('');
+    .join("");
   const ringLabels = presentationRingLabels(level, badges);
   const labels = level.rings
     .map((r) => {
       const p = ringLabels.find((label) => label.id === r.id);
       return (
         '<g class="o-ring-tag ' +
-        (active.has(r.id) ? 'o-selected-tag' : '') +
+        (active.has(r.id) ? "o-selected-tag" : "") +
         '" transform="translate(' +
         p.x +
-        ' ' +
+        " " +
         p.y +
         ')" data-o-select-label="' +
         esc(r.id) +
@@ -846,18 +861,18 @@ export function renderOrbitaBoardMarkup(
         active.has(r.id) +
         '"><circle class="o-label-hit" r="18"/><circle r="11"/><text text-anchor="middle" dominant-baseline="central">' +
         esc(r.id) +
-        '</text></g>'
+        "</text></g>"
       );
     })
-    .join('');
+    .join("");
   const connector = (b) =>
     '<path class="o-badge-connector" d="M' +
     b.connector.x1 +
-    ' ' +
+    " " +
     b.connector.y1 +
-    'L' +
+    "L" +
     b.connector.x2 +
-    ' ' +
+    " " +
     b.connector.y2 +
     '"/>';
   const cells = level.cells
@@ -868,17 +883,17 @@ export function renderOrbitaBoardMarkup(
         b = targetMap.get(c.id);
       return (
         '<g class="o-fixed-cell ' +
-        (membership.length > 1 ? 'o-junction ' : '') +
-        (matched ? 'o-matched' : '') +
+        (membership.length > 1 ? "o-junction " : "") +
+        (matched ? "o-matched" : "") +
         '" data-o-cell="' +
         esc(c.id) +
         '" role="img" aria-label="Casa ' +
         (i + 1) +
         (target !== undefined
-          ? ', alvo ' +
+          ? ", alvo " +
             esc(orbitaTypeName(level, target)) +
-            (matched ? ', completo' : ', incompleto')
-          : ', sem alvo') +
+            (matched ? ", completo" : ", incompleto")
+          : ", sem alvo") +
         '"><circle class="o-house" cx="' +
         c.x +
         '" cy="' +
@@ -886,7 +901,7 @@ export function renderOrbitaBoardMarkup(
         '" r="14"/>' +
         (membership.length > 1
           ? '<circle class="o-shared-house" cx="' + c.x + '" cy="' + c.y + '" r="14"/>'
-          : '') +
+          : "") +
         (b
           ? connector(b) +
             '<g class="o-target" data-o-target="' +
@@ -895,43 +910,43 @@ export function renderOrbitaBoardMarkup(
             orbitaColor(level, target) +
             '" transform="translate(' +
             b.cx +
-            ' ' +
+            " " +
             b.cy +
             ')"><rect x="-11" y="-9" width="22" height="18" rx="4"/><text text-anchor="middle" dominant-baseline="central">' +
             esc(symbol(target)) +
-            '</text></g>'
-          : '') +
-        '</g>'
+            "</text></g>"
+          : "") +
+        "</g>"
       );
     })
-    .join('');
+    .join("");
   const sensors = badges.sensors
     .map(
       (b) =>
         connector(b) +
         '<g class="o-sensor ' +
-        (b.types.includes(displayState.occupancy[b.cell]) ? 'o-sensor-ready' : '') +
+        (b.types.includes(displayState.occupancy[b.cell]) ? "o-sensor-ready" : "") +
         '" data-o-sensor="' +
         esc(b.cell) +
         '" transform="translate(' +
         b.cx +
-        ' ' +
+        " " +
         b.cy +
         ')"><rect x="-12" y="-9" width="24" height="18" rx="4"/><text text-anchor="middle" dominant-baseline="central">' +
         b.label +
-        '</text></g>',
+        "</text></g>",
     )
-    .join('');
+    .join("");
   const pieces = level.cells
     .map((c, i) => {
       const type = displayState.occupancy[c.id],
         def = level.pieceTypes.find((p) => p.id === type),
-        neutral = def?.neutral === true || ['n', 'neutral', '0'].includes(type);
+        neutral = def?.neutral === true || ["n", "neutral", "0"].includes(type);
       return (
         '<g id="o-chip-' +
         i +
         '" class="o-piece ' +
-        (neutral ? 'o-neutral' : '') +
+        (neutral ? "o-neutral" : "") +
         '" data-o-piece="' +
         esc(c.id) +
         '" data-o-type="' +
@@ -940,74 +955,74 @@ export function renderOrbitaBoardMarkup(
         orbitaColor(level, type) +
         '" transform="translate(' +
         c.x +
-        ' ' +
+        " " +
         c.y +
         ')" role="img" aria-label="Casa ' +
         (i + 1) +
-        ', peça ' +
+        ", peça " +
         esc(orbitaTypeName(level, type)) +
         '"><circle r="' +
         radius +
         '"/><text text-anchor="middle" dominant-baseline="central">' +
         esc(symbol(type)) +
-        '</text></g>'
+        "</text></g>"
       );
     })
-    .join('');
+    .join("");
   return (
     '<svg id="o-board" class="o-board o-clean-board" data-o-selection="' +
     esc(command.id) +
     '" viewBox="0 0 ' +
     level.layout.width +
-    ' ' +
+    " " +
     level.layout.height +
     '" style="--o-board-width:' +
     level.layout.width +
     'px" role="group" tabindex="0" aria-label="Tabuleiro de ÓRBITA, ' +
     level.rings.length +
-    ' anéis e ' +
+    " anéis e " +
     level.cells.length +
     ' casas" aria-describedby="o-keyboard-help"><g class="o-rails">' +
     paths +
     '</g><g class="o-houses">' +
     cells +
-    '</g>' +
+    "</g>" +
     sensors +
     '<g class="o-pieces">' +
     pieces +
-    '</g>' +
+    "</g>" +
     labels +
-    '</svg>'
+    "</svg>"
   );
 }
 
 export function initOrbita({ hideOthers = () => {} } = {}) {
-  let host = document.getElementById('orbita');
+  let host = document.getElementById("orbita");
   if (!host) {
-    host = document.createElement('section');
-    host.id = 'orbita';
+    host = document.createElement("section");
+    host.id = "orbita";
     host.hidden = true;
-    host.setAttribute('aria-label', 'ÓRBITA');
-    document.querySelector('main').append(host);
+    host.setAttribute("aria-label", "ÓRBITA");
+    document.querySelector("main").append(host);
   }
-  const $ = (id) => host.querySelector('#' + id);
+  const $ = (id) => host.querySelector("#" + id);
   let data;
   try {
-    data = normalizeOrbitaData(JSON.parse(localStorage.getItem(ORBITA_STORAGE_KEY) || 'null'));
+    data = normalizeOrbitaData(JSON.parse(localStorage.getItem(ORBITA_STORAGE_KEY) || "null"));
   } catch {
     data = freshOrbitaData();
   }
   let level = null,
     session = null,
-    mode = 'campaign',
+    mode = "campaign",
     index = 0,
-    screen = 'selection',
+    screen = "selection",
     daily = false,
     selected = null;
   let rulesOpen = true,
     advanced = data.prefs.advanced,
-    message = '',
-    hintText = '',
+    message = "",
+    hintText = "",
     hintTier = 0,
     hintPlan = null,
     answerPlan = null,
@@ -1032,33 +1047,33 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     scrollObserver = null;
   const generator = createOrbitaService(),
     advisor = createOrbitaService(),
-    restart = createRestartConfirmation('restart-orbita');
+    restart = createRestartConfirmation("restart-orbita");
   const current = () => session?.states[session.cursor],
     isOpen = () => !host.hidden;
   const log = (type, details = {}) =>
     recordEvent(data, type, {
-      game: 'orbita',
+      game: "orbita",
       mode,
       level: level?.id,
       catalogVersion: CAMPAIGN_VERSION,
-      editorialLevel: mode === 'campaign' ? index + 1 : null,
-      editorialTier: mode === 'campaign' ? campaignTier(index + 1)?.name : null,
+      editorialLevel: mode === "campaign" ? index + 1 : null,
+      editorialTier: mode === "campaign" ? campaignTier(index + 1)?.name : null,
       ...details,
     });
-  const difficultyName = (value) => DIFFICULTIES[bounded(value, 0, 4)] ?? 'Muito fácil';
+  const difficultyName = (value) => DIFFICULTIES[bounded(value, 0, 4)] ?? "Muito fácil";
   const lesson = () =>
     orbitaLesson(
       level,
       level.discovery ??
         level.lesson ??
-        'Prepare as passagens e complete todos os alvos ao mesmo tempo.',
-    ).replace(/^Nesta fase, o jogador precisa perceber que\s*/i, '');
+        "Prepare as passagens e complete todos os alvos ao mesmo tempo.",
+    ).replace(/^Nesta fase, o jogador precisa perceber que\s*/i, "");
   const safeError = (error) =>
-    error?.name === 'AbortError'
-      ? ''
+    error?.name === "AbortError"
+      ? ""
       : error instanceof SyntaxError
-        ? 'JSON inválido. Confira aspas, vírgulas e colchetes.'
-        : (error?.message ?? 'Não foi possível concluir esta ação.');
+        ? "JSON inválido. Confira aspas, vírgulas e colchetes."
+        : (error?.message ?? "Não foi possível concluir esta ação.");
   const seedNow = () => {
     const values = new Uint32Array(1);
     if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(values);
@@ -1069,8 +1084,8 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
   const symbol = (type) => orbitaSymbol(level, type);
   const typeName = (type) => orbitaTypeName(level, type);
   const commandName = (id) =>
-    level.commands.find((command) => command.id === id)?.label ?? 'Anel ' + id;
-  const moveName = (move) => commandName(move.command) + ' ' + (move.direction === 1 ? '↻' : '↺');
+    level.commands.find((command) => command.id === id)?.label ?? "Anel " + id;
+  const moveName = (move) => commandName(move.command) + " " + (move.direction === 1 ? "↻" : "↺");
   const optionsKey = (options) => JSON.stringify(options);
 
   // Grava o progresso e as preferências da sessão atual.
@@ -1078,14 +1093,17 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     if (level && session) {
       const saved = {
         ...serializeOrbitaSession(level, session),
-        movementMission: serializeMovementAttempt(missionAttempt, { session, definition: definitionKey(level) }),
+        movementMission: serializeMovementAttempt(missionAttempt, {
+          session,
+          definition: definitionKey(level),
+        }),
       };
-      if (mode === 'campaign') {
+      if (mode === "campaign") {
         data.campaign.lastId = level.id;
         data.campaign.sessions[level.id] = saved;
-      } else if (mode === 'endless' && data.endless?.current?.level?.id === level.id)
+      } else if (mode === "endless" && data.endless?.current?.level?.id === level.id)
         data.endless.current.session = saved;
-      else if (mode === 'custom') data.custom = { level: clone(level), session: saved };
+      else if (mode === "custom") data.custom = { level: clone(level), session: saved };
     }
     data.prefs.advanced = advanced;
     try {
@@ -1130,7 +1148,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     hintPlan = null;
     answerPlan = null;
     hintTier = 0;
-    hintText = '';
+    hintText = "";
   }
   // Cancela tarefas de geração que não pertencem mais à sessão atual.
   function cancelGeneration() {
@@ -1155,19 +1173,19 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
         moved = true;
     };
     const noticeKey = (event) => {
-      if (event.key === 'Tab') moved = true;
+      if (event.key === "Tab") moved = true;
     };
     const noticePointer = (event) => {
       if (event.target !== origin && !origin.contains?.(event.target)) moved = true;
     };
-    document.addEventListener('focusin', noticeFocus, true);
-    document.addEventListener('keydown', noticeKey, true);
-    document.addEventListener('pointerdown', noticePointer, true);
+    document.addEventListener("focusin", noticeFocus, true);
+    document.addEventListener("keydown", noticeKey, true);
+    document.addEventListener("pointerdown", noticePointer, true);
     return (restore = true) => {
-      document.removeEventListener('focusin', noticeFocus, true);
-      document.removeEventListener('keydown', noticeKey, true);
-      document.removeEventListener('pointerdown', noticePointer, true);
-      if (!restore || moved || host.hidden || screen !== 'play' || level !== requestLevel) return;
+      document.removeEventListener("focusin", noticeFocus, true);
+      document.removeEventListener("keydown", noticeKey, true);
+      document.removeEventListener("pointerdown", noticePointer, true);
+      if (!restore || moved || host.hidden || screen !== "play" || level !== requestLevel) return;
       const active = document.activeElement;
       if (
         active &&
@@ -1177,8 +1195,8 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       )
         return;
       let target = originId ? $(originId) : origin.isConnected ? origin : null;
-      if (!target || target.disabled || target.hidden || target.closest?.('[hidden]'))
-        target = $('o-board');
+      if (!target || target.disabled || target.hidden || target.closest?.("[hidden]"))
+        target = $("o-board");
       if (target && active !== target) target.focus({ preventScroll: true });
     };
   }
@@ -1187,9 +1205,9 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     host.hidden = false;
     data.lastView.active = true;
     document
-      .querySelectorAll('[data-game],[data-collection],[data-sintonia],[data-repasse]')
-      .forEach((button) => button.setAttribute('aria-pressed', 'false'));
-    document.querySelector('[data-orbita]')?.setAttribute('aria-pressed', 'true');
+      .querySelectorAll("[data-game],[data-collection],[data-sintonia],[data-repasse]")
+      .forEach((button) => button.setAttribute("aria-pressed", "false"));
+    document.querySelector("[data-orbita]")?.setAttribute("aria-pressed", "true");
   }
   function hide() {
     save();
@@ -1197,7 +1215,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     invalidate();
     host.hidden = true;
     data.lastView.active = false;
-    document.querySelector('[data-orbita]')?.setAttribute('aria-pressed', 'false');
+    document.querySelector("[data-orbita]")?.setAttribute("aria-pressed", "false");
     save();
   }
   function activate() {
@@ -1221,22 +1239,22 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     if (!data.lastView.active) return false;
     const view = { ...data.lastView };
     showHost();
-    if (view.screen !== 'play') {
+    if (view.screen !== "play") {
       selection();
       return true;
     }
-    if (view.mode === 'endless' && data.endless?.current?.level) {
+    if (view.mode === "endless" && data.endless?.current?.level) {
       resumeEndless();
       return true;
     }
-    if (view.mode === 'custom' && data.custom?.level && !isCircularGeneration(data.custom.level)) {
+    if (view.mode === "custom" && data.custom?.level && !isCircularGeneration(data.custom.level)) {
       selection();
-      $('o-selection-status').textContent =
-        'A fase personalizada antiga usa percursos não circulares. Seus dados foram preservados, mas apenas fases com anéis circulares podem ser abertas.';
+      $("o-selection-status").textContent =
+        "A fase personalizada antiga usa percursos não circulares. Seus dados foram preservados, mas apenas fases com anéis circulares podem ser abertas.";
       return true;
     }
-    if (view.mode === 'custom' && certified(data.custom?.level)) {
-      start(data.custom.level, { mode: 'custom', saved: data.custom.session });
+    if (view.mode === "custom" && certified(data.custom?.level)) {
+      start(data.custom.level, { mode: "custom", saved: data.custom.session });
       return true;
     }
     const last = CAMPAIGN.findIndex((item) => item.id === data.campaign.lastId);
@@ -1252,12 +1270,21 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     save();
     cancelGeneration();
     invalidate();
-    screen = 'selection';
+    screen = "selection";
     level = null;
     session = null;
-    data.lastView = { active: true, screen, mode: 'campaign', daily: false };
+    data.lastView = { active: true, screen, mode: "campaign", daily: false };
     host.innerHTML =
-      '<div class="level-screen orbita-selection"><p class="eyebrow">COLEÇÃO LÓGICA</p><h2 id="o-selection-title" tabindex="-1">ÓRBITA ·</h2><p>Um giro prepara o próximo. Transfira as peças entre os anéis e encontre um lugar para todos os símbolos.</p><div class="collection-toolbar selection-actions" role="group" aria-label="Ações do jogo"><button id="o-endless-entry" class="primary">Modo Sem Parar</button><button id="o-daily" class="primary">Desafio de hoje</button></div><p id="o-selection-status" role="status" aria-live="polite"></p>' +
+      '<div class="level-screen orbita-selection">' +
+      '<p class="eyebrow">COLEÇÃO LÓGICA</p>' +
+      '<h2 id="o-selection-title" tabindex="-1">ÓRBITA ·</h2>' +
+      "<p>Um giro prepara o próximo. Transfira as peças entre os anéis e encontre um lugar para todos os símbolos.</p>" +
+      '<div class="collection-toolbar selection-actions" role="group" aria-label="Ações do jogo">' +
+      '<button id="o-endless-entry" class="primary">Modo Sem Parar</button>' +
+      '<button id="o-daily" class="primary">Desafio de hoje</button>' +
+      "</div>" +
+      '<p id="o-selection-status" role="status" aria-live="polite">' +
+      "</p>" +
       rulesPreviewMarkup('orbita') +
       '<div id="o-catalog">' +
       CAMPAIGN_TIERS.map(
@@ -1266,11 +1293,11 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
           esc(tier.name) +
           '"><h3 class="stage-heading">' +
           short(tier.index + 1) +
-          ' · ' +
+          " · " +
           esc(tier.name) +
-          ' <small>Níveis ' +
+          " <small>Níveis " +
           tier.start +
-          '–' +
+          "–" +
           tier.end +
           '</small></h3><div class="level-group">' +
           CAMPAIGN.slice(tier.start - 1, tier.end)
@@ -1280,50 +1307,50 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
                 active = item.id === data.campaign.lastId;
               return (
                 '<button class="level-tile ' +
-                (done ? 'done' : '') +
+                (done ? "done" : "") +
                 '" data-o-level="' +
                 (number - 1) +
                 '" aria-label="Nível ' +
                 number +
-                ', ' +
+                ", " +
                 esc(item.name) +
-                ', ' +
-                (done ? 'concluído' : 'disponível') +
+                ", " +
+                (done ? "concluído" : "disponível") +
                 '" ' +
-                (active ? 'aria-current="true"' : '') +
-                '><span>' +
+                (active ? 'aria-current="true"' : "") +
+                "><span>" +
                 number +
-                '</span><small>' +
+                "</span><small>" +
                 (done
                   ? done.assisted
-                    ? '✓ assistido'
-                    : '✓ concluído'
+                    ? "✓ assistido"
+                    : "✓ concluído"
                   : active
-                    ? 'atual'
-                    : 'explorar') +
-                '</small></button>'
+                    ? "atual"
+                    : "explorar") +
+                "</small></button>"
               );
             })
-            .join('') +
-          '</div></section>',
-      ).join('') +
-      '</div>' +
+            .join("") +
+          "</div></section>",
+      ).join("") +
+      "</div>" +
       importPanel() +
-      '</div>';
+      "</div>";
     host
-      .querySelectorAll('[data-o-level]')
+      .querySelectorAll("[data-o-level]")
       .forEach((button) => (button.onclick = () => startCampaign(Number(button.dataset.oLevel))));
-    $('o-daily').onclick = () =>
+    $("o-daily").onclick = () =>
       startCampaign(
-        dailyIndex('orbita', new Date().toLocaleDateString('sv-SE'), CAMPAIGN.length),
+        dailyIndex("orbita", new Date().toLocaleDateString("sv-SE"), CAMPAIGN.length),
         true,
       );
-    $('o-endless-entry').onclick = () =>
+    $("o-endless-entry").onclick = () =>
       data.endless?.current?.level ? resumeEndless() : newEndless(campaignDifficulty());
-    $('o-selection-status').textContent = data.campaignMigrationNotice;
+    $("o-selection-status").textContent = data.campaignMigrationNotice;
     bindImport();
     save();
-    $('o-selection-title').focus({ preventScroll: true });
+    $("o-selection-title").focus({ preventScroll: true });
   }
   function campaignDifficulty() {
     const last = CAMPAIGN.find((item) => item.id === data.campaign.lastId);
@@ -1337,48 +1364,51 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     cancelGeneration();
     index = next;
     daily = dailyChallenge;
-    start(CAMPAIGN[next], { mode: 'campaign', saved: data.campaign.sessions[CAMPAIGN[next].id] });
+    start(CAMPAIGN[next], { mode: "campaign", saved: data.campaign.sessions[CAMPAIGN[next].id] });
   }
   // Prepara a fase selecionada e sua apresentação.
   let missionAttempt = null;
   const missionMinimums = new WeakMap();
-  function start(next, { mode: nextMode = 'campaign', saved = null, fresh = false } = {}) {
+  function start(next, { mode: nextMode = "campaign", saved = null, fresh = false } = {}) {
     if (!isCircularGeneration(next)) {
       selection();
-      $('o-selection-status').textContent =
-        'Apenas fases com anéis circulares podem ser abertas. Os dados anteriores continuam preservados.';
+      $("o-selection-status").textContent =
+        "Apenas fases com anéis circulares podem ser abertas. Os dados anteriores continuam preservados.";
       return;
     }
     invalidate();
     level = next;
     mode = nextMode;
-    screen = 'play';
+    screen = "play";
     rulesOpen = true;
     session = restoreOrbitaSession(level, fresh ? null : saved);
     selected = level.commands[0]?.id;
     missionAttempt = startMovementAttempt({
-      session, saved, reset: fresh, definition: definitionKey(level),
-      official: mode === 'campaign' && CAMPAIGN.includes(level),
+      session,
+      saved,
+      reset: fresh,
+      definition: definitionKey(level),
+      official: mode === "campaign" && CAMPAIGN.includes(level),
       priorBest: data.campaign.completed[level.id]?.humanBestMoves,
     });
-    if (mode === 'endless' && data.endless?.current?.completed === true) session.winRecorded = true;
+    if (mode === "endless" && data.endless?.current?.completed === true) session.winRecorded = true;
     const unknown = mechanics(level).filter((key) => !data.learnedMechanics.includes(key));
     data.learnedMechanics = [...new Set([...data.learnedMechanics, ...mechanics(level)])];
-    data.lastView = { active: true, screen, mode, daily: mode === 'campaign' && daily };
+    data.lastView = { active: true, screen, mode, daily: mode === "campaign" && daily };
     message =
-      (mode === 'endless' ? data.endless?.current?.recovery?.notice : '') ||
+      (mode === "endless" ? data.endless?.current?.recovery?.notice : "") ||
       session.restoreIssue ||
-      '';
+      "";
     render(unknown);
-    log('level-start', { resumed: session.restored });
+    log("level-start", { resumed: session.restored });
     save();
-    $('o-title').focus({ preventScroll: true });
+    $("o-title").focus({ preventScroll: true });
     if (isWon(level, current())) {
       recordWin();
-      motion.show('orbita', true, { animate: false });
+      motion.show("orbita", true, { animate: false });
       scheduleAuto();
     }
-    if (mode === 'endless') fillPrefetch();
+    if (mode === "endless") fillPrefetch();
   }
   function resumeEndless() {
     const run = data.endless;
@@ -1387,15 +1417,15 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       return recoverVisibleEndless();
     if (!certified(run.current.level)) {
       selection();
-      $('o-selection-status').textContent =
-        'O desafio salvo usa dados incompatíveis. Seu progresso continua guardado; escolha Explorar modo livre para começar outro.';
+      $("o-selection-status").textContent =
+        "O desafio salvo usa dados incompatíveis. Seu progresso continua guardado; escolha Explorar modo livre para começar outro.";
       run.current = null;
       save();
       return;
     }
     cancelGeneration();
     daily = false;
-    start(run.current.level, { mode: 'endless', saved: run.current.session });
+    start(run.current.level, { mode: "endless", saved: run.current.session });
   }
   async function recoverVisibleEndless() {
     if (generationBusy) return;
@@ -1413,7 +1443,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       token = generationRevision;
     generationBusy = true;
     generationStatus(
-      'Preparando um desafio circular compacto. O histórico antigo e as conclusões serão preservados…',
+      "Preparando um desafio circular compacto. O histórico antigo e as conclusões serão preservados…",
     );
     try {
       const result = await generator.generate(seed, options);
@@ -1423,27 +1453,27 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       generationBusy = false;
       save();
       daily = false;
-      start(result.level, { mode: 'endless', fresh: true });
+      start(result.level, { mode: "endless", fresh: true });
     } catch (error) {
       if (token !== generationRevision) return;
       generationBusy = false;
       generationStatus(
-        'Não foi possível recuperar agora. A tentativa antiga e seu progresso continuam guardados e intactos. Tente abrir o modo livre novamente. ' +
+        "Não foi possível recuperar agora. A tentativa antiga e seu progresso continuam guardados e intactos. Tente abrir o modo livre novamente. " +
           safeError(error),
       );
     }
   }
   function generationStatus(text) {
-    const target = $('o-generation-status') ?? $('o-selection-status');
+    const target = $("o-generation-status") ?? $("o-selection-status");
     if (target) target.textContent = text;
     host
-      .querySelectorAll('#o-endless-new,#o-next')
+      .querySelectorAll("#o-endless-new,#o-next")
       .forEach((button) => (button.disabled = generationBusy));
   }
   // Confere o desafio gerado antes de aceitá-lo na sessão.
   function verifyGenerated(result) {
     if (!certified(result?.level))
-      throw Error('O desafio não passou na verificação. Tente gerar outro.');
+      throw Error("O desafio não passou na verificação. Tente gerar outro.");
   }
   // Prepara um novo desafio do modo livre com as opções selecionadas.
   async function newEndless(startDifficulty = 0) {
@@ -1455,7 +1485,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       seed = seedNow(),
       options = endlessOptions(startDifficulty, 0);
     generationBusy = true;
-    generationStatus('Preparando um novo desafio de ÓRBITA…');
+    generationStatus("Preparando um novo desafio de ÓRBITA…");
     try {
       const result = await generator.generate(seed, options);
       if (token !== generationRevision || host.hidden) return;
@@ -1477,14 +1507,14 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (token !== generationRevision) return;
       generationBusy = false;
       generationStatus(
-        (safeError(error) || 'A geração foi cancelada.') +
-          ' Sua tentativa anterior continua salva.',
+        (safeError(error) || "A geração foi cancelada.") +
+          " Sua tentativa anterior continua salva.",
       );
     }
   }
   // Prepara antecipadamente o próximo desafio sem trocar a fase em andamento.
   function fillPrefetch() {
-    if (mode !== 'endless' || !data.endless || prefetchTask || generationBusy) return;
+    if (mode !== "endless" || !data.endless || prefetchTask || generationBusy) return;
     const run = data.endless,
       number = run.number + 1,
       options = endlessOptions(
@@ -1512,7 +1542,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     });
   }
   async function nextEndless() {
-    if (mode !== 'endless' || generationBusy || !data.endless) return;
+    if (mode !== "endless" || generationBusy || !data.endless) return;
     save();
     cancelAuto();
     const run = data.endless,
@@ -1535,10 +1565,10 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     const token = generationRevision,
       seed = makeSeed(run.baseSeed, number);
     generationBusy = true;
-    generationStatus('Preparando o próximo desafio… O atual continua salvo.');
+    generationStatus("Preparando o próximo desafio… O atual continua salvo.");
     try {
       const result = await generator.generate(seed, options);
-      if (token !== generationRevision || data.endless !== run || mode !== 'endless' || host.hidden)
+      if (token !== generationRevision || data.endless !== run || mode !== "endless" || host.hidden)
         return;
       verifyGenerated(result);
       generationBusy = false;
@@ -1547,7 +1577,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (token !== generationRevision) return;
       generationBusy = false;
       generationStatus(
-        (safeError(error) || 'A geração foi cancelada.') + ' Seu desafio foi preservado.',
+        (safeError(error) || "A geração foi cancelada.") + " Seu desafio foi preservado.",
       );
     }
   }
@@ -1556,10 +1586,10 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     const run = data.endless;
     run.number = number;
     run.recentSignatures = [...run.recentSignatures, result.signature]
-      .filter((x) => typeof x === 'string')
+      .filter((x) => typeof x === "string")
       .slice(-30);
     run.recentFamilies = [...run.recentFamilies, result.family ?? result.level.family]
-      .filter((x) => typeof x === 'string')
+      .filter((x) => typeof x === "string")
       .slice(-30);
     run.recentTopologies = [
       ...(run.recentTopologies ?? []),
@@ -1576,19 +1606,19 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       completed: false,
     };
     daily = false;
-    start(result.level, { mode: 'endless', fresh: true });
+    start(result.level, { mode: "endless", fresh: true });
   }
   // Registra a conclusão da fase e atualiza o progresso.
   function recordWin() {
     if (recordOrbitaCompletion(data, level, session, mode))
-      log('win', { assisted: session.assisted });
+      log("win", { assisted: session.assisted });
     save();
   }
   // Agenda o avanço automático quando a configuração e a sessão permitem.
   function scheduleAuto() {
     cancelAuto();
     if (
-      mode !== 'endless' ||
+      mode !== "endless" ||
       !data.prefs.autoAdvance ||
       !isWon(level, current()) ||
       host.hidden ||
@@ -1605,31 +1635,31 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
         !host.hidden &&
         !restart.isOpen &&
         !guided &&
-        mode === 'endless' &&
+        mode === "endless" &&
         isWon(level, current())
       )
         nextEndless();
     }, 1800);
   }
   function tutorialMarkup(unknown) {
-    const tutorial = mode === 'campaign' && index < 10 ? TUTORIAL[index] : null;
-    if (!tutorial && !unknown.length) return '';
+    const tutorial = mode === "campaign" && index < 10 ? TUTORIAL[index] : null;
+    if (!tutorial && !unknown.length) return "";
     return (
       '<details class="o-tutorial" open><summary>' +
-      esc(unknown.length ? 'Uma nova possibilidade' : 'Experimente') +
-      '</summary>' +
-      (tutorial ? '<p>' + esc(tutorial) + '</p>' : '') +
+      esc(unknown.length ? "Uma nova possibilidade" : "Experimente") +
+      "</summary>" +
+      (tutorial ? "<p>" + esc(tutorial) + "</p>" : "") +
       unknown
         .map(
           (key) =>
-            '<p><strong>' +
+            "<p><strong>" +
             esc(MECHANICS[key][0]) +
-            '.</strong> ' +
+            ".</strong> " +
             esc(MECHANICS[key][1]) +
-            '</p>',
+            "</p>",
         )
-        .join('') +
-      '</details>'
+        .join("") +
+      "</details>"
     );
   }
   // Atualiza a apresentação da partida a partir do estado atual.
@@ -1637,170 +1667,283 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     motion?.clear();
     host.innerHTML =
       '<div class="lab collection-lab orbita-lab"><button id="o-back" class="quiet">← Seleção de níveis</button><div class="lab-heading"><div><p id="o-kicker" class="eyebrow">' +
-      (mode === 'endless'
-        ? 'Modo Sem Parar · DESAFIO ' +
+      (mode === "endless"
+        ? "Modo Sem Parar · DESAFIO " +
           data.endless.number +
-          ' · ' +
+          " · " +
           data.endless.solved +
-          ' CONCLUÍDOS'
-        : mode === 'custom'
-          ? 'EDITOR · FASE PERSONALIZADA'
-          : 'EXPERIMENTO 09 · ' + esc(campaignTier(index + 1)?.name ?? '')) +
+          " CONCLUÍDOS"
+        : mode === "custom"
+          ? "EDITOR · FASE PERSONALIZADA"
+          : "EXPERIMENTO 09 · " + esc(campaignTier(index + 1)?.name ?? "")) +
       '</p><h2 id="o-title" tabindex="-1">ÓRBITA ·</h2><p class="o-level-name">' +
-      esc(level.name ?? 'Entre anéis') +
-      ' <span>' +
+      esc(level.name ?? "Entre anéis") +
+      " <span>" +
       level.rings.length +
-      ' ' +
-      (level.rings.length === 1 ? 'anel' : 'anéis') +
-      ' · ' +
+      " " +
+      (level.rings.length === 1 ? "anel" : "anéis") +
+      " · " +
       Object.keys(level.targets).length +
       ' alvos</span></p></div><div class="modes collection-mode-switch" role="group" aria-label="Modo de jogo"><button id="o-mode-campaign" aria-pressed="' +
-      (mode !== 'endless') +
+      (mode !== "endless") +
       '">Desafios</button><button id="o-mode-endless" aria-pressed="' +
-      (mode === 'endless') +
+      (mode === "endless") +
       '">Modo Sem Parar</button></div></div>' +
-      (mode === 'endless' ? endlessControls() : '') +
+      (mode === "endless" ? endlessControls() : "") +
       '<div class="collection-workspace o-workspace ' +
-      (rulesOpen ? 'rules-open ' : '') +
-      (advanced ? '' : 'closed') +
+      (rulesOpen ? "rules-open " : "") +
+      (advanced ? "" : "closed") +
       '"><div class="collection-surface experiment o-surface"><div class="stage-top">' +
-      (mode === 'campaign'
+      (mode === "campaign"
         ? '<div class="level-stepper"><span id="o-stage-label">' +
-          (daily ? 'DESAFIO DO DIA' : 'DESAFIO') +
-          ' ' +
+          (daily ? "DESAFIO DO DIA" : "DESAFIO") +
+          " " +
           short(index + 1) +
-          ' / ' +
+          " / " +
           CAMPAIGN.length +
-          '</span></div>'
-        : '') +
-      '<div class="stage-tools"><button id="o-undo" type="button" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶</button><button id="o-redo" type="button" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">↷</button><button id="o-reset" class="action-reset">↺ Reiniciar</button><details id="o-rules-panel" class="rules-card" ' +
-      (rulesOpen ? 'open' : '') +
+          "</span></div>"
+        : "") +
+      ('<div class="stage-tools">' +
+        '<button id="o-undo" type="button" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶</button>' +
+        '<button id="o-redo" type="button" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">↷</button>' +
+        '<button id="o-reset" class="action-reset">↺ Reiniciar</button>' +
+        '<details id="o-rules-panel" class="rules-card" ') +
+      (rulesOpen ? "open" : "") +
       '><summary aria-controls="o-rules-sidebar" aria-expanded="' +
       rulesOpen +
       '"><span>Regras e como jogar</span><span class="rules-show">Mostrar</span><span class="rules-hide">Ocultar</span></summary></details><button id="o-advanced-toggle" aria-controls="o-advanced" aria-expanded="' +
       advanced +
       '">' +
-      (advanced ? 'Ocultar' : 'Mostrar') +
+      (advanced ? "Ocultar" : "Mostrar") +
       ' opções avançadas</button></div></div><p class="o-mission">' +
       esc(lesson()) +
-      ' Toque no anel ou na sua letra para selecionar. No teclado: ← anti-horário · → horário.</p>' +
+      " Toque no anel ou na sua letra para selecionar. No teclado: ← anti-horário · → horário.</p>" +
       tutorialMarkup(unknown) +
-      '<div class="o-orbit-controls" role="group" aria-label="Controles dos anéis"><div id="o-ring-choices" class="o-ring-choices" role="group" aria-label="Selecionar anel ou engrenagem"></div><div class="o-turn-row"><button id="o-counterclockwise" aria-keyshortcuts="ArrowLeft" class="o-turn" type="button" aria-label="Girar no sentido anti-horário"><span aria-hidden="true">↶</span><span>Anti-horário</span></button><div id="o-command-label" class="o-command-label"></div><button id="o-clockwise" aria-keyshortcuts="ArrowRight" class="o-turn" type="button" aria-label="Girar no sentido horário"><span aria-hidden="true">↷</span><span>Horário</span></button></div><p id="o-command-status" role="status" aria-live="polite"></p></div><div class="board-navigation o-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">' +
-      (mode === 'campaign'
+      ('<div class="o-orbit-controls" role="group" aria-label="Controles dos anéis">' +
+        '<div id="o-ring-choices" class="o-ring-choices" role="group" aria-label="Selecionar anel ou engrenagem">' +
+        "</div>" +
+        '<div class="o-turn-row">' +
+        '<button id="o-counterclockwise" aria-keyshortcuts="ArrowLeft" class="o-turn" type="button" aria-label="Girar no sentido anti-horário">' +
+        '<span aria-hidden="true">↶</span>' +
+        "<span>Anti-horário</span>" +
+        "</button>" +
+        '<div id="o-command-label" class="o-command-label">' +
+        "</div>" +
+        '<button id="o-clockwise" aria-keyshortcuts="ArrowRight" class="o-turn" type="button" aria-label="Girar no sentido horário">' +
+        '<span aria-hidden="true">↷</span>' +
+        "<span>Horário</span>" +
+        "</button>" +
+        "</div>" +
+        '<p id="o-command-status" role="status" aria-live="polite">' +
+        "</p>" +
+        "</div>" +
+        '<div class="board-navigation o-board-navigation" role="group" aria-label="Área do jogo e navegação de níveis">') +
+      (mode === "campaign"
         ? '<button type="button" id="o-level-prev" class="level-arrow" aria-controls="o-board-scroll" aria-label="Nível anterior" title="Nível anterior">←</button>'
-        : '') +
-      '<div id="o-board-surface" class="o-board-surface"><div id="o-board-scroll" class="o-board-scroll" tabindex="0" role="region" aria-label="Tabuleiro de ÓRBITA"><div id="o-board-holder"></div></div><div id="o-motion" class="result-motion" aria-hidden="true"></div></div>' +
-      (mode === 'campaign'
+        : "") +
+      ('<div id="o-board-surface" class="o-board-surface">' +
+        '<div id="o-board-scroll" class="o-board-scroll" tabindex="0" role="region" aria-label="Tabuleiro de ÓRBITA">' +
+        '<div id="o-board-holder">' +
+        "</div>" +
+        "</div>" +
+        '<div id="o-motion" class="result-motion" aria-hidden="true">' +
+        "</div>" +
+        "</div>") +
+      (mode === "campaign"
         ? '<button type="button" id="o-level-next" class="level-arrow" aria-controls="o-board-scroll" aria-label="Próximo nível" title="Próximo nível">→</button>'
-        : '') +
-      '</div><p id="o-scroll-help" class="o-scroll-help" hidden>Deslize o tabuleiro para ver todos os anéis. Os controles de giro ficam acima.</p><p id="o-keyboard-help" class="sr-only">Toque no traçado ou na letra de um anel para selecioná-lo, ou use os botões. Enter ou espaço seleciona a letra em foco. Durante a partida, seta esquerda gira anti-horário e seta direita gira horário, inclusive após selecionar um anel ou usar outro controle do jogo. As teclas de 1 a 9 selecionam o comando correspondente. Ctrl+Z desfaz; Ctrl+Shift+Z refaz.</p><p class="o-board-legend"><span><i class="o-legend-key o-legend-piece" aria-hidden="true">★</i>Peça móvel</span><span><i class="o-legend-key o-legend-target" aria-hidden="true">★</i>Alvo fixo</span><span><i class="o-legend-key o-legend-junction" aria-hidden="true"></i>Encontro de anéis</span></p><div class="readout o-readout"><div><span class="metric-label">GIROS</span><strong id="o-moves"></strong></div><div><span class="metric-label">ALVOS CERTOS</span><strong id="o-matched"></strong></div><p id="o-status" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="level-actions"><button id="o-confirm" class="primary confirm" hidden>Confirmar resposta</button><div class="actions"><button id="o-answer" hidden>Ver gabarito</button><button id="o-hint" class="action-hint">✦ Dicas</button><button id="o-next" ' +
-      (mode === 'custom' ? 'hidden' : '') +
-      '>' +
-      (mode === 'endless' ? 'Novo desafio' : 'Próximo nível') +
-      ' →</button></div><button id="o-hint-apply" hidden>Aplicar este giro</button><button id="o-answer-apply" hidden>Aplicar sequência do gabarito</button><button id="o-stop-guide" hidden>Pausar sequência</button><p id="o-hint-text" class="hint" role="status" aria-live="polite"></p></div></div><aside id="o-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ' +
-      (rulesOpen ? '' : 'hidden') +
-      '>' +
+        : "") +
+      ("</div>" +
+        '<p id="o-scroll-help" class="o-scroll-help" hidden>Deslize o tabuleiro para ver todos os anéis. Os controles de giro ficam acima.</p>' +
+        '<p id="o-keyboard-help" class="sr-only">Toque no traçado ou na letra de um anel para selecioná-lo, ou use os botões. Enter ou espaço seleciona a letra em foco. Durante a partida, seta esquerda gira anti-horário e seta direita gira horário, inclusive após selecionar um anel ou usar outro controle do jogo. As teclas de 1 a 9 selecionam o comando correspondente. Ctrl+Z desfaz; Ctrl+Shift+Z refaz.</p>' +
+        '<p class="o-board-legend">' +
+        "<span>" +
+        '<i class="o-legend-key o-legend-piece" aria-hidden="true">★</i>Peça móvel</span>' +
+        "<span>" +
+        '<i class="o-legend-key o-legend-target" aria-hidden="true">★</i>Alvo fixo</span>' +
+        "<span>" +
+        '<i class="o-legend-key o-legend-junction" aria-hidden="true">' +
+        "</i>Encontro de anéis</span>" +
+        "</p>" +
+        '<div class="readout o-readout">' +
+        "<div>" +
+        '<span class="metric-label">GIROS</span>' +
+        '<strong id="o-moves">' +
+        "</strong>" +
+        "</div>" +
+        "<div>" +
+        '<span class="metric-label">ALVOS CERTOS</span>' +
+        '<strong id="o-matched">' +
+        "</strong>" +
+        "</div>" +
+        '<p id="o-status" role="status" aria-live="polite" aria-atomic="true">' +
+        "</p>" +
+        "</div>" +
+        '<div class="level-actions">' +
+        '<button id="o-confirm" class="primary confirm" hidden>Confirmar resposta</button>' +
+        '<div class="actions">' +
+        '<button id="o-answer" hidden>Ver gabarito</button>' +
+        '<button id="o-hint" class="action-hint">✦ Dicas</button>' +
+        '<button id="o-next" ') +
+      (mode === "custom" ? "hidden" : "") +
+      ">" +
+      (mode === "endless" ? "Novo desafio" : "Próximo nível") +
+      (" →</button>" +
+        "</div>" +
+        '<button id="o-hint-apply" hidden>Aplicar este giro</button>' +
+        '<button id="o-answer-apply" hidden>Aplicar sequência do gabarito</button>' +
+        '<button id="o-stop-guide" hidden>Pausar sequência</button>' +
+        '<p id="o-hint-text" class="hint" role="status" aria-live="polite">' +
+        "</p>" +
+        "</div>" +
+        "</div>" +
+        '<aside id="o-rules-sidebar" class="rules-sidebar" aria-label="Regras e como jogar" ') +
+      (rulesOpen ? "" : "hidden") +
+      ">" +
       rulesMarkup() +
       '</aside><aside id="o-advanced" class="controls" ' +
-      (advanced ? '' : 'hidden') +
-      '>' +
+      (advanced ? "" : "hidden") +
+      ">" +
       advancedMarkup() +
-      '</aside></div></div>';
-    host.querySelector('.o-board-navigation').after(host.querySelector('.level-actions'));
-    motion = createResultMotion($('o-motion'), $('o-board-surface'), globalThis, {
+      "</aside></div></div>";
+    host.querySelector(".o-board-navigation").after(host.querySelector(".level-actions"));
+    motion = createResultMotion($("o-motion"), $("o-board-surface"), globalThis, {
       getVictoryState: current,
       onRetry: restartCurrentImmediately,
     });
-    $('o-back').onclick = selection;
-    $('o-mode-campaign').onclick = selection;
-    $('o-mode-endless').onclick = () => {
-      if (mode !== 'endless')
+    $("o-back").onclick = selection;
+    $("o-mode-campaign").onclick = selection;
+    $("o-mode-endless").onclick = () => {
+      if (mode !== "endless")
         data.endless?.current?.level
           ? resumeEndless()
           : newEndless(bounded(level.difficulty, 0, 4));
     };
-    $('o-undo').onclick = () => travelHistory(-1);
-    $('o-redo').onclick = () => travelHistory(1);
-    $('o-reset').onclick = (event) => restartLevel(event.currentTarget);
-    if ($('o-level-prev')) $('o-level-prev').onclick = () => navigate(-1);
-    if ($('o-level-next')) $('o-level-next').onclick = () => navigate(1);
-    $('o-counterclockwise').onclick = () => rotate({ command: selected, direction: -1 });
-    $('o-clockwise').onclick = () => rotate({ command: selected, direction: 1 });
-    $('o-confirm').onclick = confirm;
-    $('o-next').onclick = () => navigate(1);
-    $('o-hint').onclick = hint;
-    $('o-answer').onclick = showAnswer;
-    $('o-answer-apply').onclick = applyAnswer;
-    $('o-hint-apply').onclick = () => {
+    $("o-undo").onclick = () => travelHistory(-1);
+    $("o-redo").onclick = () => travelHistory(1);
+    $("o-reset").onclick = (event) => restartLevel(event.currentTarget);
+    if ($("o-level-prev")) $("o-level-prev").onclick = () => navigate(-1);
+    if ($("o-level-next")) $("o-level-next").onclick = () => navigate(1);
+    $("o-counterclockwise").onclick = () => rotate({ command: selected, direction: -1 });
+    $("o-clockwise").onclick = () => rotate({ command: selected, direction: 1 });
+    $("o-confirm").onclick = confirm;
+    $("o-next").onclick = () => navigate(1);
+    $("o-hint").onclick = hint;
+    $("o-answer").onclick = showAnswer;
+    $("o-answer-apply").onclick = applyAnswer;
+    $("o-hint-apply").onclick = () => {
       if (hintPlan?.context === stateKey(current()) && solutionValid(hintPlan.solution, current()))
         rotate(hintPlan.solution[0], { assisted: true });
     };
-    $('o-stop-guide').onclick = () => {
+    $("o-stop-guide").onclick = () => {
       guided = false;
-      hintText = 'Sequência pausada. Você pode continuar explorando e desfazer os giros aplicados.';
+      hintText = "Sequência pausada. Você pode continuar explorando e desfazer os giros aplicados.";
       renderStatus();
     };
-    const rulesPanel = $('o-rules-panel');
+    const rulesPanel = $("o-rules-panel");
     rulesPanel.ontoggle = () => {
-      if ($('o-rules-panel') !== rulesPanel) return;
+      if ($("o-rules-panel") !== rulesPanel) return;
       rulesOpen = rulesPanel.open;
       syncPanels();
     };
-    $('o-advanced-toggle').onclick = () => {
+    $("o-advanced-toggle").onclick = () => {
       advanced = !advanced;
       syncPanels();
       save();
     };
     renderCommandChoices();
     bindAdvanced();
-    if (mode === 'endless') bindEndless();
+    if (mode === "endless") bindEndless();
     renderBoard();
     renderStatus();
     syncPanels();
   }
   function syncPanels() {
-    const workspace = $('o-rules-sidebar').parentElement;
-    workspace.classList.toggle('rules-open', rulesOpen);
-    workspace.classList.toggle('closed', !advanced);
-    $('o-rules-sidebar').hidden = !rulesOpen;
-    $('o-advanced').hidden = !advanced;
-    $('o-rules-panel').querySelector('summary').setAttribute('aria-expanded', String(rulesOpen));
-    $('o-advanced-toggle').setAttribute('aria-expanded', String(advanced));
-    $('o-advanced-toggle').textContent = (advanced ? 'Ocultar' : 'Mostrar') + ' opções avançadas';
+    const workspace = $("o-rules-sidebar").parentElement;
+    workspace.classList.toggle("rules-open", rulesOpen);
+    workspace.classList.toggle("closed", !advanced);
+    $("o-rules-sidebar").hidden = !rulesOpen;
+    $("o-advanced").hidden = !advanced;
+    $("o-rules-panel").querySelector("summary").setAttribute("aria-expanded", String(rulesOpen));
+    $("o-advanced-toggle").setAttribute("aria-expanded", String(advanced));
+    $("o-advanced-toggle").textContent = (advanced ? "Ocultar" : "Mostrar") + " opções avançadas";
   }
   function endlessControls() {
-  return '<details class="rules-card endless-settings endless-panel" open><summary>Modo Sem Parar · modo livre</summary><div class="rules-body"><p>Novos caminhos gerados na dificuldade escolhida. Ela só muda quando você aplica outra opção.</p><div class="collection-toolbar"><label>Dificuldade<select id="o-endless-difficulty">' + DIFFICULTIES.map((name, i) => '<option value="' + i + '" ' + (i === data.endless.startDifficulty ? 'selected' : '') + '>' + esc(name) + '</option>').join('') + '</select></label><button id="o-endless-apply">Aplicar opções e gerar</button><label class="o-checkbox"><input id="o-auto-advance" type="checkbox" ' + (data.prefs.autoAdvance ? 'checked' : '') + '> Avançar automaticamente após concluir</label><button id="o-endless-new">Novo desafio</button></div><p>Reiniciar conserva os mesmos anéis, peças e alvos. Novo desafio troca a fase sem contar como vitória.</p><p id="o-generation-status" role="status" aria-live="polite"></p></div></details>';
-}
-//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJlbmRsZXNzQ29udHJvbHMiLCJESUZGSUNVTFRJRVMiLCJtYXAiLCJuYW1lIiwiaSIsImRhdGEiLCJlbmRsZXNzIiwic3RhcnREaWZmaWN1bHR5IiwiZXNjIiwiam9pbiIsInByZWZzIiwiYXV0b0FkdmFuY2UiXSwic291cmNlcyI6WyJmdW5jdGlvbi5tanMiXSwic291cmNlc0NvbnRlbnQiOlsiZnVuY3Rpb24gZW5kbGVzc0NvbnRyb2xzKCl7cmV0dXJuICc8ZGV0YWlscyBjbGFzcz1cInJ1bGVzLWNhcmQgZW5kbGVzcy1zZXR0aW5ncyBlbmRsZXNzLXBhbmVsXCIgb3Blbj48c3VtbWFyeT5Nb2RvIFNlbSBQYXJhciDCtyBtb2RvIGxpdnJlPC9zdW1tYXJ5PjxkaXYgY2xhc3M9XCJydWxlcy1ib2R5XCI+PHA+Tm92b3MgY2FtaW5ob3MgZ2VyYWRvcyBuYSBkaWZpY3VsZGFkZSBlc2NvbGhpZGEuIEVsYSBzw7MgbXVkYSBxdWFuZG8gdm9jw6ogYXBsaWNhIG91dHJhIG9ww6fDo28uPC9wPjxkaXYgY2xhc3M9XCJjb2xsZWN0aW9uLXRvb2xiYXJcIj48bGFiZWw+RGlmaWN1bGRhZGU8c2VsZWN0IGlkPVwiby1lbmRsZXNzLWRpZmZpY3VsdHlcIj4nK0RJRkZJQ1VMVElFUy5tYXAoKG5hbWUsaSk9Pic8b3B0aW9uIHZhbHVlPVwiJytpKydcIiAnKyhpPT09ZGF0YS5lbmRsZXNzLnN0YXJ0RGlmZmljdWx0eT8nc2VsZWN0ZWQnOicnKSsnPicrZXNjKG5hbWUpKyc8L29wdGlvbj4nKS5qb2luKCcnKSsnPC9zZWxlY3Q+PC9sYWJlbD48YnV0dG9uIGlkPVwiby1lbmRsZXNzLWFwcGx5XCI+QXBsaWNhciBvcMOnw7VlcyBlIGdlcmFyPC9idXR0b24+PGxhYmVsIGNsYXNzPVwiby1jaGVja2JveFwiPjxpbnB1dCBpZD1cIm8tYXV0by1hZHZhbmNlXCIgdHlwZT1cImNoZWNrYm94XCIgJysoZGF0YS5wcmVmcy5hdXRvQWR2YW5jZT8nY2hlY2tlZCc6JycpKyc+IEF2YW7Dp2FyIGF1dG9tYXRpY2FtZW50ZSBhcMOzcyBjb25jbHVpcjwvbGFiZWw+PGJ1dHRvbiBpZD1cIm8tZW5kbGVzcy1uZXdcIj5Ob3ZvIGRlc2FmaW88L2J1dHRvbj48L2Rpdj48cD5SZWluaWNpYXIgY29uc2VydmEgb3MgbWVzbW9zIGFuw6lpcywgcGXDp2FzIGUgYWx2b3MuIE5vdm8gZGVzYWZpbyB0cm9jYSBhIGZhc2Ugc2VtIGNvbnRhciBjb21vIHZpdMOzcmlhLjwvcD48cCBpZD1cIm8tZ2VuZXJhdGlvbi1zdGF0dXNcIiByb2xlPVwic3RhdHVzXCIgYXJpYS1saXZlPVwicG9saXRlXCI+PC9wPjwvZGl2PjwvZGV0YWlscz4nO30iXSwibWFwcGluZ3MiOiJBQUFBLFNBQVNBLGVBQWVBLENBQUEsRUFBRTtFQUFDLE9BQU8sK1RBQStULEdBQUNDLFlBQVksQ0FBQ0MsR0FBRyxDQUFDLENBQUNDLElBQUksRUFBQ0MsQ0FBQyxLQUFHLGlCQUFpQixHQUFDQSxDQUFDLEdBQUMsSUFBSSxJQUFFQSxDQUFDLEtBQUdDLElBQUksQ0FBQ0MsT0FBTyxDQUFDQyxlQUFlLEdBQUMsVUFBVSxHQUFDLEVBQUUsQ0FBQyxHQUFDLEdBQUcsR0FBQ0MsR0FBRyxDQUFDTCxJQUFJLENBQUMsR0FBQyxXQUFXLENBQUMsQ0FBQ00sSUFBSSxDQUFDLEVBQUUsQ0FBQyxHQUFDLG9KQUFvSixJQUFFSixJQUFJLENBQUNLLEtBQUssQ0FBQ0MsV0FBVyxHQUFDLFNBQVMsR0FBQyxFQUFFLENBQUMsR0FBQyxvU0FBb1M7QUFBQyIsImlnbm9yZUxpc3QiOltdfQ==
+    return (
+      '<details class="rules-card endless-settings endless-panel" open>' +
+      "<summary>Modo Sem Parar · modo livre</summary>" +
+      '<div class="rules-body">' +
+      "<p>Novos caminhos gerados na dificuldade escolhida. Ela só muda quando você aplica outra opção.</p>" +
+      '<div class="collection-toolbar">' +
+      '<label>Dificuldade<select id="o-endless-difficulty">' +
+      DIFFICULTIES.map(
+        (name, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (i === data.endless.startDifficulty ? "selected" : "") +
+          ">" +
+          esc(name) +
+          "</option>",
+      ).join("") +
+      '</select></label><button id="o-endless-apply">Aplicar opções e gerar</button><label class="o-checkbox"><input id="o-auto-advance" type="checkbox" ' +
+      (data.prefs.autoAdvance ? "checked" : "") +
+      ("> Avançar automaticamente após concluir</label>" +
+        '<button id="o-endless-new">Novo desafio</button>' +
+        "</div>" +
+        "<p>Reiniciar conserva os mesmos anéis, peças e alvos. Novo desafio troca a fase sem contar como vitória.</p>" +
+        '<p id="o-generation-status" role="status" aria-live="polite">' +
+        "</p>" +
+        "</div>" +
+        "</details>")
+    );
+  }
+  //# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJlbmRsZXNzQ29udHJvbHMiLCJESUZGSUNVTFRJRVMiLCJtYXAiLCJuYW1lIiwiaSIsImRhdGEiLCJlbmRsZXNzIiwic3RhcnREaWZmaWN1bHR5IiwiZXNjIiwiam9pbiIsInByZWZzIiwiYXV0b0FkdmFuY2UiXSwic291cmNlcyI6WyJmdW5jdGlvbi5tanMiXSwic291cmNlc0NvbnRlbnQiOlsiZnVuY3Rpb24gZW5kbGVzc0NvbnRyb2xzKCl7cmV0dXJuICc8ZGV0YWlscyBjbGFzcz1cInJ1bGVzLWNhcmQgZW5kbGVzcy1zZXR0aW5ncyBlbmRsZXNzLXBhbmVsXCIgb3Blbj48c3VtbWFyeT5Nb2RvIFNlbSBQYXJhciDCtyBtb2RvIGxpdnJlPC9zdW1tYXJ5PjxkaXYgY2xhc3M9XCJydWxlcy1ib2R5XCI+PHA+Tm92b3MgY2FtaW5ob3MgZ2VyYWRvcyBuYSBkaWZpY3VsZGFkZSBlc2NvbGhpZGEuIEVsYSBzw7MgbXVkYSBxdWFuZG8gdm9jw6ogYXBsaWNhIG91dHJhIG9ww6fDo28uPC9wPjxkaXYgY2xhc3M9XCJjb2xsZWN0aW9uLXRvb2xiYXJcIj48bGFiZWw+RGlmaWN1bGRhZGU8c2VsZWN0IGlkPVwiby1lbmRsZXNzLWRpZmZpY3VsdHlcIj4nK0RJRkZJQ1VMVElFUy5tYXAoKG5hbWUsaSk9Pic8b3B0aW9uIHZhbHVlPVwiJytpKydcIiAnKyhpPT09ZGF0YS5lbmRsZXNzLnN0YXJ0RGlmZmljdWx0eT8nc2VsZWN0ZWQnOicnKSsnPicrZXNjKG5hbWUpKyc8L29wdGlvbj4nKS5qb2luKCcnKSsnPC9zZWxlY3Q+PC9sYWJlbD48YnV0dG9uIGlkPVwiby1lbmRsZXNzLWFwcGx5XCI+QXBsaWNhciBvcMOnw7VlcyBlIGdlcmFyPC9idXR0b24+PGxhYmVsIGNsYXNzPVwiby1jaGVja2JveFwiPjxpbnB1dCBpZD1cIm8tYXV0by1hZHZhbmNlXCIgdHlwZT1cImNoZWNrYm94XCIgJysoZGF0YS5wcmVmcy5hdXRvQWR2YW5jZT8nY2hlY2tlZCc6JycpKyc+IEF2YW7Dp2FyIGF1dG9tYXRpY2FtZW50ZSBhcMOzcyBjb25jbHVpcjwvbGFiZWw+PGJ1dHRvbiBpZD1cIm8tZW5kbGVzcy1uZXdcIj5Ob3ZvIGRlc2FmaW88L2J1dHRvbj48L2Rpdj48cD5SZWluaWNpYXIgY29uc2VydmEgb3MgbWVzbW9zIGFuw6lpcywgcGXDp2FzIGUgYWx2b3MuIE5vdm8gZGVzYWZpbyB0cm9jYSBhIGZhc2Ugc2VtIGNvbnRhciBjb21vIHZpdMOzcmlhLjwvcD48cCBpZD1cIm8tZ2VuZXJhdGlvbi1zdGF0dXNcIiByb2xlPVwic3RhdHVzXCIgYXJpYS1saXZlPVwicG9saXRlXCI+PC9wPjwvZGl2PjwvZGV0YWlscz4nO30iXSwibWFwcGluZ3MiOiJBQUFBLFNBQVNBLGVBQWVBLENBQUEsRUFBRTtFQUFDLE9BQU8sK1RBQStULEdBQUNDLFlBQVksQ0FBQ0MsR0FBRyxDQUFDLENBQUNDLElBQUksRUFBQ0MsQ0FBQyxLQUFHLGlCQUFpQixHQUFDQSxDQUFDLEdBQUMsSUFBSSxJQUFFQSxDQUFDLEtBQUdDLElBQUksQ0FBQ0MsT0FBTyxDQUFDQyxlQUFlLEdBQUMsVUFBVSxHQUFDLEVBQUUsQ0FBQyxHQUFDLEdBQUcsR0FBQ0MsR0FBRyxDQUFDTCxJQUFJLENBQUMsR0FBQyxXQUFXLENBQUMsQ0FBQ00sSUFBSSxDQUFDLEVBQUUsQ0FBQyxHQUFDLG9KQUFvSixJQUFFSixJQUFJLENBQUNLLEtBQUssQ0FBQ0MsV0FBVyxHQUFDLFNBQVMsR0FBQyxFQUFFLENBQUMsR0FBQyxvU0FBb1M7QUFBQyIsImlnbm9yZUxpc3QiOltdfQ==
   function bindEndless() {
-  $('o-endless-apply').onclick = () => newEndless(Number($('o-endless-difficulty').value));
-  $('o-endless-new').onclick = nextEndless;
-  $('o-auto-advance').onchange = event => {
-    data.prefs.autoAdvance = event.target.checked;
-    save();
-    if (data.prefs.autoAdvance) scheduleAuto();else cancelAuto();
-  };
-}
-//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJiaW5kRW5kbGVzcyIsIiQiLCJvbmNsaWNrIiwibmV3RW5kbGVzcyIsIk51bWJlciIsInZhbHVlIiwibmV4dEVuZGxlc3MiLCJvbmNoYW5nZSIsImV2ZW50IiwiZGF0YSIsInByZWZzIiwiYXV0b0FkdmFuY2UiLCJ0YXJnZXQiLCJjaGVja2VkIiwic2F2ZSIsInNjaGVkdWxlQXV0byIsImNhbmNlbEF1dG8iXSwic291cmNlcyI6WyJmdW5jdGlvbi5tanMiXSwic291cmNlc0NvbnRlbnQiOlsiZnVuY3Rpb24gYmluZEVuZGxlc3MoKXskKCdvLWVuZGxlc3MtYXBwbHknKS5vbmNsaWNrPSgpPT5uZXdFbmRsZXNzKE51bWJlcigkKCdvLWVuZGxlc3MtZGlmZmljdWx0eScpLnZhbHVlKSk7JCgnby1lbmRsZXNzLW5ldycpLm9uY2xpY2s9bmV4dEVuZGxlc3M7JCgnby1hdXRvLWFkdmFuY2UnKS5vbmNoYW5nZT1ldmVudD0+e2RhdGEucHJlZnMuYXV0b0FkdmFuY2U9ZXZlbnQudGFyZ2V0LmNoZWNrZWQ7c2F2ZSgpO2lmKGRhdGEucHJlZnMuYXV0b0FkdmFuY2Upc2NoZWR1bGVBdXRvKCk7ZWxzZSBjYW5jZWxBdXRvKCk7fTt9Il0sIm1hcHBpbmdzIjoiQUFBQSxTQUFTQSxXQUFXQSxDQUFBLEVBQUU7RUFBQ0MsQ0FBQyxDQUFDLGlCQUFpQixDQUFDLENBQUNDLE9BQU8sR0FBQyxNQUFJQyxVQUFVLENBQUNDLE1BQU0sQ0FBQ0gsQ0FBQyxDQUFDLHNCQUFzQixDQUFDLENBQUNJLEtBQUssQ0FBQyxDQUFDO0VBQUNKLENBQUMsQ0FBQyxlQUFlLENBQUMsQ0FBQ0MsT0FBTyxHQUFDSSxXQUFXO0VBQUNMLENBQUMsQ0FBQyxnQkFBZ0IsQ0FBQyxDQUFDTSxRQUFRLEdBQUNDLEtBQUssSUFBRTtJQUFDQyxJQUFJLENBQUNDLEtBQUssQ0FBQ0MsV0FBVyxHQUFDSCxLQUFLLENBQUNJLE1BQU0sQ0FBQ0MsT0FBTztJQUFDQyxJQUFJLENBQUMsQ0FBQztJQUFDLElBQUdMLElBQUksQ0FBQ0MsS0FBSyxDQUFDQyxXQUFXLEVBQUNJLFlBQVksQ0FBQyxDQUFDLENBQUMsS0FBS0MsVUFBVSxDQUFDLENBQUM7RUFBQyxDQUFDO0FBQUMiLCJpZ25vcmVMaXN0IjpbXX0=
+    $("o-endless-apply").onclick = () => newEndless(Number($("o-endless-difficulty").value));
+    $("o-endless-new").onclick = nextEndless;
+    $("o-auto-advance").onchange = (event) => {
+      data.prefs.autoAdvance = event.target.checked;
+      save();
+      if (data.prefs.autoAdvance) scheduleAuto();
+      else cancelAuto();
+    };
+  }
+  //# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJiaW5kRW5kbGVzcyIsIiQiLCJvbmNsaWNrIiwibmV3RW5kbGVzcyIsIk51bWJlciIsInZhbHVlIiwibmV4dEVuZGxlc3MiLCJvbmNoYW5nZSIsImV2ZW50IiwiZGF0YSIsInByZWZzIiwiYXV0b0FkdmFuY2UiLCJ0YXJnZXQiLCJjaGVja2VkIiwic2F2ZSIsInNjaGVkdWxlQXV0byIsImNhbmNlbEF1dG8iXSwic291cmNlcyI6WyJmdW5jdGlvbi5tanMiXSwic291cmNlc0NvbnRlbnQiOlsiZnVuY3Rpb24gYmluZEVuZGxlc3MoKXskKCdvLWVuZGxlc3MtYXBwbHknKS5vbmNsaWNrPSgpPT5uZXdFbmRsZXNzKE51bWJlcigkKCdvLWVuZGxlc3MtZGlmZmljdWx0eScpLnZhbHVlKSk7JCgnby1lbmRsZXNzLW5ldycpLm9uY2xpY2s9bmV4dEVuZGxlc3M7JCgnby1hdXRvLWFkdmFuY2UnKS5vbmNoYW5nZT1ldmVudD0+e2RhdGEucHJlZnMuYXV0b0FkdmFuY2U9ZXZlbnQudGFyZ2V0LmNoZWNrZWQ7c2F2ZSgpO2lmKGRhdGEucHJlZnMuYXV0b0FkdmFuY2Upc2NoZWR1bGVBdXRvKCk7ZWxzZSBjYW5jZWxBdXRvKCk7fTt9Il0sIm1hcHBpbmdzIjoiQUFBQSxTQUFTQSxXQUFXQSxDQUFBLEVBQUU7RUFBQ0MsQ0FBQyxDQUFDLGlCQUFpQixDQUFDLENBQUNDLE9BQU8sR0FBQyxNQUFJQyxVQUFVLENBQUNDLE1BQU0sQ0FBQ0gsQ0FBQyxDQUFDLHNCQUFzQixDQUFDLENBQUNJLEtBQUssQ0FBQyxDQUFDO0VBQUNKLENBQUMsQ0FBQyxlQUFlLENBQUMsQ0FBQ0MsT0FBTyxHQUFDSSxXQUFXO0VBQUNMLENBQUMsQ0FBQyxnQkFBZ0IsQ0FBQyxDQUFDTSxRQUFRLEdBQUNDLEtBQUssSUFBRTtJQUFDQyxJQUFJLENBQUNDLEtBQUssQ0FBQ0MsV0FBVyxHQUFDSCxLQUFLLENBQUNJLE1BQU0sQ0FBQ0MsT0FBTztJQUFDQyxJQUFJLENBQUMsQ0FBQztJQUFDLElBQUdMLElBQUksQ0FBQ0MsS0FBSyxDQUFDQyxXQUFXLEVBQUNJLFlBQVksQ0FBQyxDQUFDLENBQUMsS0FBS0MsVUFBVSxDQUFDLENBQUM7RUFBQyxDQUFDO0FBQUMiLCJpZ25vcmVMaXN0IjpbXX0=
   // Monta as orientações e exemplos de regras apresentados na partida.
   function rulesMarkup() {
     return (
       '<h3>Um giro prepara o próximo</h3><p class="rules-context">' +
       BASE_RULES +
-      '</p><div class="rules-body"><p>Escolha um anel pela letra e use <strong>↷ horário</strong> ou <strong>↶ anti-horário</strong>. Um giro normal avança uma casa; o comando marcado com passo 2 avança duas casas de uma vez.</p><p>O símbolo pequeno pertence ao <strong>alvo fixo</strong>. A ficha maior é a peça que circula. Uma ficha neutra também ocupa uma casa e acompanha os giros.</p><p>O contorno duplo marca uma casa compartilhada. Leve uma peça até esse encontro e gire o outro anel para transferi-la. O restante do anel que ficou parado continua no lugar.</p><p>É permitido retirar uma peça do alvo e recuperá-la depois. Experimente livremente: a conclusão é reconhecida automaticamente quando todos os alvos estão corretos ao fim de um comando.</p><div class="collection-notes"><p><strong>Foco desta fase:</strong> ' +
+      ("</p>" +
+        '<div class="rules-body">' +
+        "<p>Escolha um anel pela letra e use <strong>↷ horário</strong> ou <strong>↶ anti-horário</strong>. Um giro normal avança uma casa; o comando marcado com passo 2 avança duas casas de uma vez.</p>" +
+        "<p>O símbolo pequeno pertence ao <strong>alvo fixo</strong>. A ficha maior é a peça que circula. Uma ficha neutra também ocupa uma casa e acompanha os giros.</p>" +
+        "<p>O contorno duplo marca uma casa compartilhada. Leve uma peça até esse encontro e gire o outro anel para transferi-la. O restante do anel que ficou parado continua no lugar.</p>" +
+        "<p>É permitido retirar uma peça do alvo e recuperá-la depois. Experimente livremente: a conclusão é reconhecida automaticamente quando todos os alvos estão corretos ao fim de um comando.</p>" +
+        '<div class="collection-notes">' +
+        "<p>" +
+        "<strong>Foco desta fase:</strong> ") +
       esc(lesson()) +
-      '</p></div>' +
+      "</p></div>" +
       mechanics(level)
         .map(
           (key) =>
-            '<p><strong>' +
+            "<p><strong>" +
             esc(MECHANICS[key][0]) +
-            '.</strong> ' +
+            ".</strong> " +
             esc(MECHANICS[key][1]) +
-            '</p>',
+            "</p>",
         )
-        .join('') +
-      '<details class="rules-more"><summary>Estratégias e acessibilidade</summary><div><p>Prepare o anel receptor, use posições temporárias e pense em como recuperar os acertos. Desfazer restaura um comando inteiro, inclusive engrenagens.</p><p>Tab percorre os controles. Com o tabuleiro em foco, ← e → giram o anel selecionado. As teclas de 1 a 9 selecionam os comandos; Ctrl+Z desfaz e Ctrl+Shift+Z refaz. Toque e teclado oferecem as mesmas ações.</p><p>Os símbolos identificam as peças sem depender de cor. A preferência de movimento reduzido do dispositivo é respeitada.</p></div></details></div>'
+        .join("") +
+      ('<details class="rules-more">' +
+        "<summary>Estratégias e acessibilidade</summary>" +
+        "<div>" +
+        "<p>Prepare o anel receptor, use posições temporárias e pense em como recuperar os acertos. Desfazer restaura um comando inteiro, inclusive engrenagens.</p>" +
+        "<p>Tab percorre os controles. Com o tabuleiro em foco, ← e → giram o anel selecionado. As teclas de 1 a 9 selecionam os comandos; Ctrl+Z desfaz e Ctrl+Shift+Z refaz. Toque e teclado oferecem as mesmas ações.</p>" +
+        "<p>Os símbolos identificam as peças sem depender de cor. A preferência de movimento reduzido do dispositivo é respeitada.</p>" +
+        "</div>" +
+        "</details>" +
+        "</div>")
     );
   }
   function selectedCommand() {
@@ -1815,17 +1958,17 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       .map(
         (turn) =>
           turn.ring +
-          ' ' +
-          (turn.delta > 0 ? '↷' : '↶') +
-          ' · ' +
+          " " +
+          (turn.delta > 0 ? "↷" : "↶") +
+          " · " +
           ringStep(turn) +
-          ' ' +
-          (ringStep(turn) === 1 ? 'casa' : 'casas'),
+          " " +
+          (ringStep(turn) === 1 ? "casa" : "casas"),
       )
-      .join(' + ');
+      .join(" + ");
   }
   function renderCommandChoices() {
-    $('o-ring-choices').innerHTML = level.commands
+    $("o-ring-choices").innerHTML = level.commands
       .map(
         (command, i) =>
           '<button type="button" data-o-command="' +
@@ -1833,24 +1976,24 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
           '" aria-pressed="' +
           (command.id === selected) +
           '" aria-label="Selecionar ' +
-          esc(command.label ?? 'anel ' + command.id) +
-          ', tecla ' +
+          esc(command.label ?? "anel " + command.id) +
+          ", tecla " +
           (i + 1) +
           '"><strong>' +
-          esc(command.turns.map((turn) => turn.ring).join(' + ')) +
-          '</strong><small>' +
+          esc(command.turns.map((turn) => turn.ring).join(" + ")) +
+          "</strong><small>" +
           esc(
             command.turns.length > 1
-              ? 'ligados'
+              ? "ligados"
               : ringStep(command.turns[0]) > 1
-                ? 'passo ' + ringStep(command.turns[0])
-                : 'anel',
+                ? "passo " + ringStep(command.turns[0])
+                : "anel",
           ) +
-          '</small></button>',
+          "</small></button>",
       )
-      .join('');
-    $('o-ring-choices')
-      .querySelectorAll('[data-o-command]')
+      .join("");
+    $("o-ring-choices")
+      .querySelectorAll("[data-o-command]")
       .forEach((button) => (button.onclick = () => selectCommand(button.dataset.oCommand)));
   }
   function selectCommand(id) {
@@ -1860,67 +2003,67 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     renderBoard();
   }
   function updateControls() {
-    if (!$('o-ring-choices')) return;
+    if (!$("o-ring-choices")) return;
     const command = selectedCommand(),
       status = commandStatus(level, current(), command.id),
       busy = animating || guided;
-    $('o-ring-choices')
-      .querySelectorAll('[data-o-command]')
+    $("o-ring-choices")
+      .querySelectorAll("[data-o-command]")
       .forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.oCommand === selected));
+        button.setAttribute("aria-pressed", String(button.dataset.oCommand === selected));
         button.disabled = busy;
       });
-    $('o-command-label').textContent = commandDescription(command);
+    $("o-command-label").textContent = commandDescription(command);
     const conditions = (command.requires ?? []).map((condition) => ({
       condition,
       actual: current().occupancy[condition.cell],
       satisfied: current().occupancy[condition.cell] === condition.type,
     }));
-    $('o-command-status').textContent = conditions.length
-      ? (status.allowed ? 'Sensor liberado. ' : 'Giro bloqueado. ') +
+    $("o-command-status").textContent = conditions.length
+      ? (status.allowed ? "Sensor liberado. " : "Giro bloqueado. ") +
         conditions
           .map(
             ({ condition, satisfied }) =>
-              'Sensor ' +
+              "Sensor " +
               (level.cells.findIndex((cell) => cell.id === condition.cell) + 1) +
-              ': precisa de ' +
+              ": precisa de " +
               symbol(condition.type) +
               (satisfied
-                ? ' ✓'
-                : '; agora está com ' + symbol(current().occupancy[condition.cell])),
+                ? " ✓"
+                : "; agora está com " + symbol(current().occupancy[condition.cell])),
           )
-          .join(' · ')
+          .join(" · ")
       : command.turns.length > 1
-        ? 'Os anéis destacados giram juntos; a outra seta inverte todos os movimentos.'
-        : '';
-    $('o-command-status').classList.toggle('o-blocked', !status.allowed);
+        ? "Os anéis destacados giram juntos; a outra seta inverte todos os movimentos."
+        : "";
+    $("o-command-status").classList.toggle("o-blocked", !status.allowed);
     for (const [id, direction] of [
-      ['o-clockwise', 1],
-      ['o-counterclockwise', -1],
+      ["o-clockwise", 1],
+      ["o-counterclockwise", -1],
     ]) {
       const button = $(id);
       button.disabled = busy || !status.allowed;
-      button.setAttribute('aria-describedby', 'o-command-status');
+      button.setAttribute("aria-describedby", "o-command-status");
       button.setAttribute(
-        'aria-label',
-        (direction === 1 ? 'Girar horário: ' : 'Girar anti-horário: ') +
+        "aria-label",
+        (direction === 1 ? "Girar horário: " : "Girar anti-horário: ") +
           command.turns
             .map(
               (turn) =>
                 turn.ring +
-                ', ' +
-                (Math.sign(turn.delta) * direction === 1 ? 'horário' : 'anti-horário') +
-                ', ' +
+                ", " +
+                (Math.sign(turn.delta) * direction === 1 ? "horário" : "anti-horário") +
+                ", " +
                 ringStep(turn) +
-                ' ' +
-                (ringStep(turn) === 1 ? 'casa' : 'casas'),
+                " " +
+                (ringStep(turn) === 1 ? "casa" : "casas"),
             )
-            .join('; '),
+            .join("; "),
       );
     }
   }
   function bindRingSelection() {
-    const board = $('o-board');
+    const board = $("o-board");
     let press = null;
     const choose = (ringId, focusLabel = false) => {
       if (animating || guided) return;
@@ -1928,10 +2071,10 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (!next) return;
       selectCommand(next);
       const target = focusLabel
-        ? [...$('o-board').querySelectorAll('[data-o-select-label]')].find(
+        ? [...$("o-board").querySelectorAll("[data-o-select-label]")].find(
             (el) => el.dataset.oSelectLabel === ringId,
           )
-        : $('o-board');
+        : $("o-board");
       target?.focus({ preventScroll: true });
     };
     board.onpointerdown = (event) => {
@@ -1949,7 +2092,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
         return;
       }
       press = null;
-      const label = event.target.closest?.('[data-o-select-label]');
+      const label = event.target.closest?.("[data-o-select-label]");
       if (label) {
         choose(label.dataset.oSelectLabel, true);
         return;
@@ -1962,8 +2105,8 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (ringId) choose(ringId);
     };
     board.onkeydown = (event) => {
-      const label = event.target.closest?.('[data-o-select-label]');
-      if (label && (event.key === 'Enter' || event.key === ' ')) {
+      const label = event.target.closest?.("[data-o-select-label]");
+      if (label && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
         event.stopPropagation();
         if (!event.repeat) choose(label.dataset.oSelectLabel, true);
@@ -1972,12 +2115,12 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
   }
   // Desenha o tabuleiro e associa os controles às ações da partida.
   function renderBoard(displayState = current()) {
-    const holder = $('o-board-holder');
+    const holder = $("o-board-holder");
     if (!holder) return;
-    const oldBoard = $('o-board'),
+    const oldBoard = $("o-board"),
       boardHadFocus = oldBoard?.contains(document.activeElement) === true,
       selectionChanged = oldBoard?.dataset.oSelection !== selected;
-    const scroll = $('o-board-scroll'),
+    const scroll = $("o-board-scroll"),
       width = scroll.clientWidth || 600;
     const heightBudget = Math.max(280, Math.min(380, (globalThis.innerHeight || 768) * 0.44));
     displayWidth = width;
@@ -1990,24 +2133,24 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       heightBudget,
     );
     bindRingSelection();
-    scroll.setAttribute('aria-label', 'Tabuleiro completo de ÓRBITA');
-    $('o-scroll-help').hidden = true;
+    scroll.setAttribute("aria-label", "Tabuleiro completo de ÓRBITA");
+    $("o-scroll-help").hidden = true;
     const sensorInfo = presentationBadges(displayProjection.level).sensors.map(
       (b) =>
         b.label +
-        ': casa ' +
+        ": casa " +
         (level.cells.findIndex((c) => c.id === b.cell) + 1) +
-        ' pede ' +
-        b.types.map((type) => orbitaSymbol(level, type)).join(' ou '),
+        " pede " +
+        b.types.map((type) => orbitaSymbol(level, type)).join(" ou "),
     );
-    let sensorLegend = $('o-sensor-legend');
+    let sensorLegend = $("o-sensor-legend");
     if (!sensorLegend) {
-      sensorLegend = document.createElement('p');
-      sensorLegend.id = 'o-sensor-legend';
-      sensorLegend.className = 'o-board-legend';
+      sensorLegend = document.createElement("p");
+      sensorLegend.id = "o-sensor-legend";
+      sensorLegend.className = "o-board-legend";
       scroll.parentElement.append(sensorLegend);
     }
-    sensorLegend.textContent = sensorInfo.join(' · ');
+    sensorLegend.textContent = sensorInfo.join(" · ");
     sensorLegend.hidden = !sensorInfo.length;
     scrollObserver?.disconnect();
     if (globalThis.ResizeObserver) {
@@ -2017,11 +2160,11 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       scrollObserver.observe(scroll);
     }
     updateControls();
-    if (boardHadFocus && !host.hidden) $('o-board')?.focus({ preventScroll: true });
+    if (boardHadFocus && !host.hidden) $("o-board")?.focus({ preventScroll: true });
   }
   // Anima o deslocamento visual correspondente à transição já calculada.
   async function animateMove(result, previous) {
-    const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    const reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
     if (reduced) {
       renderBoard();
       return true;
@@ -2032,7 +2175,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     renderStatus();
     const pieces = result.movements.map((movement) => ({
       movement,
-      element: $('o-chip-' + level.cells.findIndex((cell) => cell.id === movement.from)),
+      element: $("o-chip-" + level.cells.findIndex((cell) => cell.id === movement.from)),
     }));
     const duration = Math.min(
         680,
@@ -2051,7 +2194,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
           eased = fraction * fraction * (3 - 2 * fraction);
         for (const { movement, element } of pieces) {
           const point = displayProjection.point(movementPoint(level, movement, eased));
-          element?.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
+          element?.setAttribute("transform", "translate(" + point.x + " " + point.y + ")");
         }
         if (fraction < 1) animationFrame = requestAnimationFrame(frame);
         else {
@@ -2072,7 +2215,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     const previous = current(),
       next = commitOrbitaCommand(level, session, command);
     if (!next.transition.allowed) {
-      message = 'Este giro está bloqueado pelo sensor. Prepare a casa marcada antes de continuar.';
+      message = "Este giro está bloqueado pelo sensor. Prepare a casa marcada antes de continuar.";
       renderStatus();
       return false;
     }
@@ -2082,7 +2225,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     hintPlan = null;
     answerPlan = null;
     hintTier = 0;
-    hintText = '';
+    hintText = "";
     revision++;
     motion?.clear();
     selected = command.command;
@@ -2091,21 +2234,43 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     observeMovement(missionAttempt, { cursor: session.cursor, human: !assisted && !fromGuide });
     if (isWon(level, current()) && missionAttempt?.official && missionAttempt.eligible) {
       if (!missionMinimums.has(level)) {
-        const proof = proveMinimum(level, undefined, { maxStates: 20000, timeoutMs: 50, maxDepth: session.cursor });
-        missionMinimums.set(level, proof.status === 'solved' && proof.optimal === true && proof.proof?.allShorterPathsExhausted === true ? proof.proof.minimumLength : null);
+        const proof = proveMinimum(level, undefined, {
+          maxStates: 20000,
+          timeoutMs: 50,
+          maxDepth: session.cursor,
+        });
+        missionMinimums.set(
+          level,
+          proof.status === "solved" &&
+            proof.optimal === true &&
+            proof.proof?.allShorterPathsExhausted === true
+            ? proof.proof.minimumLength
+            : null,
+        );
       }
       const wasFinished = missionAttempt.finished;
-      const ids = finishMovement(missionAttempt, { game: 'orbita', won: true, cursor: session.cursor, provenMinimum: missionMinimums.get(level) });
+      const ids = finishMovement(missionAttempt, {
+        game: "orbita",
+        won: true,
+        cursor: session.cursor,
+        provenMinimum: missionMinimums.get(level),
+      });
       recordMissionUnlocks(ids);
-      const best = newlyFinishedMovementBest(missionAttempt, { wasFinished, cursor: session.cursor });
+      const best = newlyFinishedMovementBest(missionAttempt, {
+        wasFinished,
+        cursor: session.cursor,
+      });
       if (best !== null) {
         // Registra a vitória real antes do recorde, inclusive se a animação for interrompida.
         recordWin();
-        data.campaign.completed[level.id] = { ...data.campaign.completed[level.id], humanBestMoves: best };
+        data.campaign.completed[level.id] = {
+          ...data.campaign.completed[level.id],
+          humanBestMoves: best,
+        };
       }
     }
-    message = moveName(command) + '. Todas as peças afetadas se moveram juntas.';
-    log('rotate', { command: clone(command), moves: session.cursor });
+    message = moveName(command) + ". Todas as peças afetadas se moveram juntas.";
+    log("rotate", { command: clone(command), moves: session.cursor });
     save();
     const finished = await animateMove(next.transition, previous);
     if (!finished || host.hidden) {
@@ -2114,7 +2279,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     }
     if (isWon(level, current())) {
       recordWin();
-      motion.show('orbita', true);
+      motion.show("orbita", true);
       scheduleAuto();
     } else save();
     renderStatus();
@@ -2132,20 +2297,22 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     session.cursor = next;
     message =
       delta < 0
-        ? 'Giro desfeito. Todas as peças e os sensores foram restaurados.'
-        : 'Giro refeito.';
-    log(delta < 0 ? 'undo' : 'redo');
+        ? "Giro desfeito. Todas as peças e os sensores foram restaurados."
+        : "Giro refeito.";
+    log(delta < 0 ? "undo" : "redo");
     save();
     renderBoard();
     renderStatus();
-    if (isWon(level, current())) motion.show('orbita', true);
+    if (isWon(level, current())) motion.show("orbita", true);
     restoreFocus();
   }
   // Reinicia a tentativa depois da confirmação, preservando o progresso acumulado.
   function restartCurrentImmediately() {
-    if (!session || host.hidden || screen !== 'play') return;
+    if (!session || host.hidden || screen !== "play") return;
     missionAttempt = createMovementAttempt({
-      official: missionAttempt?.official, fresh: true, clean: isWon(level, current()),
+      official: missionAttempt?.official,
+      fresh: true,
+      clean: isWon(level, current()),
       priorBest: data.campaign.completed[level.id]?.humanBestMoves,
     });
     const old = session;
@@ -2156,16 +2323,16 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     session.failures = old.failures;
     session.assisted = old.assisted;
     selected = level.commands[0].id;
-    message = '';
-    log('restart');
+    message = "";
+    log("restart");
     save();
     renderBoard();
     renderStatus();
-    if (mode === 'endless') {
-      generationStatus('');
+    if (mode === "endless") {
+      generationStatus("");
       fillPrefetch();
     }
-    $('o-board').focus({ preventScroll: true });
+    $("o-board").focus({ preventScroll: true });
   }
   // Solicita o reinício da fase e mantém o fluxo de confirmação.
   function restartLevel(trigger) {
@@ -2176,11 +2343,11 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     const token = revision;
     restart.open({
       trigger,
-      match: mode === 'endless',
-      isCurrent: () => revision === token && !host.hidden && screen === 'play',
+      match: mode === "endless",
+      isCurrent: () => revision === token && !host.hidden && screen === "play",
       onConfirm: restartCurrentImmediately,
       onCancel: scheduleAuto,
-      fallbackFocus: () => $('o-board'),
+      fallbackFocus: () => $("o-board"),
     });
   }
   // Executa a confirmação solicitada usando as regras e a sessão atuais.
@@ -2188,61 +2355,61 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     if (!session || restart.isOpen || animating || guided) return;
     if (isWon(level, current())) {
       recordWin();
-      message = 'Todos os alvos estão completos ao mesmo tempo.';
-      motion.show('orbita', true);
+      message = "Todos os alvos estão completos ao mesmo tempo.";
+      motion.show("orbita", true);
       scheduleAuto();
     } else {
       session.failures++;
-      message = 'Ainda faltam alvos. Você pode reorganizar as peças, desfazer ou pedir uma dica.';
-      log('check', { complete: false });
+      message = "Ainda faltam alvos. Você pode reorganizar as peças, desfazer ou pedir uma dica.";
+      log("check", { complete: false });
       save();
-      motion.show('orbita', false);
+      motion.show("orbita", false);
     }
     renderStatus();
   }
   // Atualiza mensagens, controles habilitados e indicadores da partida.
   function renderStatus() {
-    if (!$('o-status')) return;
+    if (!$("o-status")) return;
     const outcome = evaluateState(level, current()),
       busy = animating || guided;
-    $('o-status').textContent =
+    $("o-status").textContent =
       (animating
-        ? 'Girando as peças…'
+        ? "Girando as peças…"
         : outcome.won
-          ? 'Todos os alvos completos ao mesmo tempo. Parabéns!'
+          ? "Todos os alvos completos ao mesmo tempo. Parabéns!"
           : message) +
       (storageWarning
-        ? ' O navegador não permitiu salvar. Mantenha esta página aberta para preservar a tentativa.'
-        : '');
-    $('o-status').classList.toggle('success', outcome.won && !animating);
-    $('o-moves').textContent = String(session.cursor);
-    $('o-matched').textContent = outcome.matched + ' / ' + outcome.total;
-    $('o-undo').disabled = session.cursor === 0 || animating;
-    $('o-redo').disabled = session.cursor === session.commands.length || animating;
-    $('o-reset').disabled = animating;
-    $('o-confirm').disabled = busy;
-    $('o-hint').disabled = hintBusy || busy;
-    $('o-answer').disabled = hintBusy || busy;
-    $('o-answer').hidden = session.failures < 3;
-    $('o-hint-text').textContent = hintText;
-    $('o-hint-apply').hidden = !(hintTier === 3 && hintPlan?.context === stateKey(current()));
-    $('o-hint-apply').disabled = busy;
-    $('o-answer-apply').hidden = !(
+        ? " O navegador não permitiu salvar. Mantenha esta página aberta para preservar a tentativa."
+        : "");
+    $("o-status").classList.toggle("success", outcome.won && !animating);
+    $("o-moves").textContent = String(session.cursor);
+    $("o-matched").textContent = outcome.matched + " / " + outcome.total;
+    $("o-undo").disabled = session.cursor === 0 || animating;
+    $("o-redo").disabled = session.cursor === session.commands.length || animating;
+    $("o-reset").disabled = animating;
+    $("o-confirm").disabled = busy;
+    $("o-hint").disabled = hintBusy || busy;
+    $("o-answer").disabled = hintBusy || busy;
+    $("o-answer").hidden = session.failures < 3;
+    $("o-hint-text").textContent = hintText;
+    $("o-hint-apply").hidden = !(hintTier === 3 && hintPlan?.context === stateKey(current()));
+    $("o-hint-apply").disabled = busy;
+    $("o-answer-apply").hidden = !(
       answerPlan?.context === stateKey(current()) && answerPlan.solution.length
     );
-    $('o-answer-apply').disabled = busy;
-    $('o-stop-guide').hidden = !guided;
-    if ($('o-level-prev')) $('o-level-prev').disabled = index === 0;
-    if ($('o-level-next')) $('o-level-next').disabled = index === CAMPAIGN.length - 1;
-    $('o-next').disabled = mode === 'campaign' ? index === CAMPAIGN.length - 1 : generationBusy;
-    if (mode === 'endless')
-      $('o-kicker').textContent =
-        'Modo Sem Parar · DESAFIO ' +
+    $("o-answer-apply").disabled = busy;
+    $("o-stop-guide").hidden = !guided;
+    if ($("o-level-prev")) $("o-level-prev").disabled = index === 0;
+    if ($("o-level-next")) $("o-level-next").disabled = index === CAMPAIGN.length - 1;
+    $("o-next").disabled = mode === "campaign" ? index === CAMPAIGN.length - 1 : generationBusy;
+    if (mode === "endless")
+      $("o-kicker").textContent =
+        "Modo Sem Parar · DESAFIO " +
         data.endless.number +
-        ' · ' +
+        " · " +
         data.endless.solved +
-        (data.endless.solved === 1 ? ' CONCLUÍDO' : ' CONCLUÍDOS');
-    $('o-board')?.setAttribute('aria-busy', String(animating));
+        (data.endless.solved === 1 ? " CONCLUÍDO" : " CONCLUÍDOS");
+    $("o-board")?.setAttribute("aria-busy", String(animating));
     updateControls();
   }
   function solutionValid(solution, state) {
@@ -2263,7 +2430,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     if (!session || restart.isOpen || hintBusy || animating || guided) return;
     cancelAuto();
     if (isWon(level, current())) {
-      hintText = 'Todos os alvos já estão completos. Você pode repetir a fase ou explorar outra.';
+      hintText = "Todos os alvos já estão completos. Você pode repetir a fase ou explorar outra.";
       renderStatus();
       return;
     }
@@ -2279,7 +2446,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       requestState = clone(current()),
       options = analysisOptions();
     hintBusy = true;
-    hintText = 'Observando as passagens e os alvos desta posição…';
+    hintText = "Observando as passagens e os alvos desta posição…";
     renderStatus();
     try {
       const result = await advisor.analyze(requestLevel, requestState, options);
@@ -2292,7 +2459,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
         return;
       hintBusy = false;
       if (
-        result.status === 'solved' &&
+        result.status === "solved" &&
         result.solution?.length &&
         solutionValid(result.solution, current())
       ) {
@@ -2301,15 +2468,15 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
         showHintTier();
       } else {
         hintText =
-          'A análise não terminou dentro do limite. Isso não torna a fase impossível. Você pode continuar explorando ou desfazer um giro.';
+          "A análise não terminou dentro do limite. Isso não torna a fase impossível. Você pode continuar explorando ou desfazer um giro.";
         renderStatus();
       }
-      log('hint', { status: result.status, tier: hintTier });
+      log("hint", { status: result.status, tier: hintTier });
       save();
     } catch (error) {
       if (token !== hintRevision) return;
       hintBusy = false;
-      hintText = safeError(error) || 'A dica foi cancelada.';
+      hintText = safeError(error) || "A dica foi cancelada.";
       renderStatus();
     }
   }
@@ -2323,7 +2490,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       selected = hintPlan.solution[0].command;
       renderBoard();
     }
-    log('hint-layer', { tier: hintTier });
+    log("hint-layer", { tier: hintTier });
     save();
     renderStatus();
   }
@@ -2337,7 +2504,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       requestLevel = level,
       options = analysisOptions();
     hintBusy = true;
-    hintText = 'Procurando uma sequência a partir da posição atual…';
+    hintText = "Procurando uma sequência a partir da posição atual…";
     renderStatus();
     try {
       const result = await advisor.analyze(requestLevel, clone(current()), options);
@@ -2349,26 +2516,26 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       )
         return;
       hintBusy = false;
-      if (result.status === 'solved' && solutionValid(result.solution, current())) {
+      if (result.status === "solved" && solutionValid(result.solution, current())) {
         answerPlan = { context, solution: result.solution, optimal: result.optimal === true };
         session.assisted = true;
         hintText = result.solution.length
-          ? 'Uma solução a partir daqui: ' +
-            result.solution.map(moveName).join(' → ') +
-            '.' +
+          ? "Uma solução a partir daqui: " +
+            result.solution.map(moveName).join(" → ") +
+            "." +
             (result.optimal
-              ? ''
-              : ' Esta sequência foi verificada; pode haver um caminho mais curto.')
-          : 'Todos os alvos já estão completos.';
+              ? ""
+              : " Esta sequência foi verificada; pode haver um caminho mais curto.")
+          : "Todos os alvos já estão completos.";
       } else
         hintText =
-          'A busca não terminou dentro do limite. Você pode continuar explorando e desfazer normalmente.';
+          "A busca não terminou dentro do limite. Você pode continuar explorando e desfazer normalmente.";
       save();
       renderStatus();
     } catch (error) {
       if (token !== hintRevision) return;
       hintBusy = false;
-      hintText = safeError(error) || 'A análise foi cancelada.';
+      hintText = safeError(error) || "A análise foi cancelada.";
       renderStatus();
     }
   }
@@ -2393,11 +2560,11 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (!applied) break;
       if (guided) {
         hintText =
-          'Gabarito: ' +
+          "Gabarito: " +
           (i + 1) +
-          ' de ' +
+          " de " +
           solution.length +
-          ' giros aplicados. Você pode pausar ou desfazer depois.';
+          " giros aplicados. Você pode pausar ou desfazer depois.";
         renderStatus();
       }
     }
@@ -2406,29 +2573,29 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       renderStatus();
       if (isWon(level, current())) {
         recordWin();
-        motion.show('orbita', true);
+        motion.show("orbita", true);
         scheduleAuto();
       }
     }
   }
   // Troca a fase exibida conforme o comando de navegação.
   function navigate(delta) {
-    if (mode === 'endless') {
+    if (mode === "endless") {
       if (delta > 0) nextEndless();
       return;
     }
-    if (mode === 'campaign' && index + delta >= 0 && index + delta < CAMPAIGN.length)
+    if (mode === "campaign" && index + delta >= 0 && index + delta < CAMPAIGN.length)
       startCampaign(index + delta);
   }
   // Converte as teclas aceitas em ações do jogo.
   function keyboard(event) {
     if (
       host.hidden ||
-      screen !== 'play' ||
+      screen !== "play" ||
       !level ||
       restart.isOpen ||
       event.defaultPrevented ||
-      document.querySelector('dialog[open]') ||
+      document.querySelector("dialog[open]") ||
       !host.contains(event.target)
     )
       return;
@@ -2438,20 +2605,20 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       )
     )
       return;
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'z') {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "z") {
       event.preventDefault();
       if (!event.repeat) travelHistory(event.shiftKey ? 1 : -1);
       return;
     }
-    if (event.key === 'Escape' && guided) {
+    if (event.key === "Escape" && guided) {
       event.preventDefault();
       guided = false;
-      hintText = 'Sequência pausada.';
+      hintText = "Sequência pausada.";
       renderStatus();
       return;
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.repeat && ['Enter', ' ', 'Spacebar'].includes(event.key)) {
+    if (event.repeat && ["Enter", " ", "Spacebar"].includes(event.key)) {
       event.preventDefault();
       return;
     }
@@ -2463,86 +2630,116 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       }
       return;
     }
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       if (animating || guided || !commandStatus(level, current(), selectedCommand().id).allowed)
         return;
       event.preventDefault();
       if (!event.repeat)
-        rotate({ command: selected, direction: event.key === 'ArrowRight' ? 1 : -1 });
+        rotate({ command: selected, direction: event.key === "ArrowRight" ? 1 : -1 });
     }
   }
   // Monta os controles de edição e importação disponíveis no modo avançado.
   function advancedMarkup() {
     return (
-      '<h3>Opções avançadas</h3><p>Crie uma fase local ou exporte o desafio atual. A verificação confere os anéis, as peças, os alvos e uma solução antes de jogar.</p><label for="o-editor-json">Dados da fase</label><textarea id="o-editor-json" rows="14" maxlength="200000" spellcheck="false"></textarea><button id="o-editor-check">Verificar fase</button><button id="o-editor-play">Jogar fase editada</button><p id="o-editor-status" role="status" aria-live="polite"></p><button id="o-export">Exportar fase JSON</button>' +
-      (mode === 'endless'
+      "<h3>Opções avançadas</h3>" +
+      "<p>Crie uma fase local ou exporte o desafio atual. A verificação confere os anéis, as peças, os alvos e uma solução antes de jogar.</p>" +
+      '<label for="o-editor-json">Dados da fase</label>' +
+      '<textarea id="o-editor-json" rows="14" maxlength="200000" spellcheck="false">' +
+      "</textarea>" +
+      '<button id="o-editor-check">Verificar fase</button>' +
+      '<button id="o-editor-play">Jogar fase editada</button>' +
+      '<p id="o-editor-status" role="status" aria-live="polite">' +
+      "</p>" +
+      '<button id="o-export">Exportar fase JSON</button>' +
+      (mode === "endless"
         ? '<p class="collection-small">Seed: ' +
           data.endless.current.seed +
-          ' · Gerador: ' +
+          " · Gerador: " +
           esc(data.endless.current.generatorVersion) +
-          '. A definição deste desafio fica salva para retomada.</p>'
-        : '')
+          ". A definição deste desafio fica salva para retomada.</p>"
+        : "")
     );
   }
   // Seleciona os campos da definição que podem ser exportados como dados.
   function cleanLevel(input) {
-    return { ...clone(input), game: 'orbita' };
+    return { ...clone(input), game: "orbita" };
   }
   function download(name, value) {
     const url = URL.createObjectURL(
-        new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }),
+        new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
       ),
-      link = document.createElement('a');
+      link = document.createElement("a");
     link.href = url;
-    link.download = name.replace(/[^a-zA-Z0-9._-]/g, '-');
+    link.download = name.replace(/[^a-zA-Z0-9._-]/g, "-");
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function bindAdvanced() {
-    $('o-editor-json').value = JSON.stringify(cleanLevel(level), null, 2);
-    $('o-editor-json').oninput = () => {
+    $("o-editor-json").value = JSON.stringify(cleanLevel(level), null, 2);
+    $("o-editor-json").oninput = () => {
       importRevision++;
       cancelHint();
-      $('o-editor-status').textContent = 'JSON alterado. Verifique novamente antes de jogar.';
+      $("o-editor-status").textContent = "JSON alterado. Verifique novamente antes de jogar.";
     };
-    $('o-editor-check').onclick = () =>
-      verifyCustom($('o-editor-json'), $('o-editor-status'), false);
-    $('o-editor-play').onclick = () => verifyCustom($('o-editor-json'), $('o-editor-status'), true);
-    $('o-export').onclick = () => download('orbita-' + level.id + '.json', cleanLevel(level));
+    $("o-editor-check").onclick = () =>
+      verifyCustom($("o-editor-json"), $("o-editor-status"), false);
+    $("o-editor-play").onclick = () => verifyCustom($("o-editor-json"), $("o-editor-status"), true);
+    $("o-export").onclick = () => download("orbita-" + level.id + ".json", cleanLevel(level));
   }
   function importPanel() {
     return (
-      '<details class="level-json-import json-import-disclosure" aria-labelledby="o-import-title"><summary id="o-import-title">Adicionar seu próprio nível em JSON</summary><p>Escolha um arquivo de ÓRBITA. A verificação acontece neste navegador e preserva sua partida se o arquivo não for válido.</p><label class="file-button">Importar fase JSON<input id="o-import-file" type="file" accept="application/json,.json" aria-describedby="o-import-help o-import-status"></label><p id="o-import-help" class="collection-small">Máximo de 200 KB. Inclua anéis, casas, peças, alvos e uma sequência de solução.</p><details><summary>Formato e exemplo de ÓRBITA</summary><p>Uma casa compartilhada usa o mesmo identificador nos dois anéis. O exemplo inclui todos os campos necessários e sua solução.</p><pre>' +
+      '<details class="level-json-import json-import-disclosure" aria-labelledby="o-import-title">' +
+      '<summary id="o-import-title">Adicionar seu próprio nível em JSON</summary>' +
+      "<p>Escolha um arquivo de ÓRBITA. A verificação acontece neste navegador e preserva sua partida se o arquivo não for válido.</p>" +
+      '<label class="file-button">Importar fase JSON<input id="o-import-file" type="file" accept="application/json,.json" aria-describedby="o-import-help o-import-status">' +
+      "</label>" +
+      '<p id="o-import-help" class="collection-small">Máximo de 200 KB. Inclua anéis, casas, peças, alvos e uma sequência de solução.</p>' +
+      "<details>" +
+      "<summary>Formato e exemplo de ÓRBITA</summary>" +
+      "<p>Uma casa compartilhada usa o mesmo identificador nos dois anéis. O exemplo inclui todos os campos necessários e sua solução.</p>" +
+      "<pre>" +
       esc(JSON.stringify(cleanLevel(CAMPAIGN[0]), null, 2)) +
-      '</pre><button id="o-import-example">Baixar exemplo JSON</button></details><details><summary>Colar JSON</summary><label for="o-import-json">Dados do nível personalizado</label><textarea id="o-import-json" rows="10" maxlength="200000" spellcheck="false"></textarea><button id="o-import-paste">Verificar e jogar JSON</button></details><p id="o-import-status" role="status" aria-live="polite"></p></details>'
+      ("</pre>" +
+        '<button id="o-import-example">Baixar exemplo JSON</button>' +
+        "</details>" +
+        "<details>" +
+        "<summary>Colar JSON</summary>" +
+        '<label for="o-import-json">Dados do nível personalizado</label>' +
+        '<textarea id="o-import-json" rows="10" maxlength="200000" spellcheck="false">' +
+        "</textarea>" +
+        '<button id="o-import-paste">Verificar e jogar JSON</button>' +
+        "</details>" +
+        '<p id="o-import-status" role="status" aria-live="polite">' +
+        "</p>" +
+        "</details>")
     );
   }
   function bindImport() {
-    $('o-import-example').onclick = () => download('orbita-exemplo.json', cleanLevel(CAMPAIGN[0]));
-    $('o-import-paste').onclick = () =>
-      verifyCustom($('o-import-json'), $('o-import-status'), true);
-    $('o-import-json').oninput = () => {
+    $("o-import-example").onclick = () => download("orbita-exemplo.json", cleanLevel(CAMPAIGN[0]));
+    $("o-import-paste").onclick = () =>
+      verifyCustom($("o-import-json"), $("o-import-status"), true);
+    $("o-import-json").oninput = () => {
       importRevision++;
       cancelHint();
-      $('o-import-status').textContent =
-        'JSON alterado. Clique em Verificar e jogar JSON quando terminar.';
+      $("o-import-status").textContent =
+        "JSON alterado. Clique em Verificar e jogar JSON quando terminar.";
     };
-    $('o-import-file').onchange = async (event) => {
+    $("o-import-file").onchange = async (event) => {
       const input = event.target,
         file = input.files?.[0];
       if (!file) return;
-      const target = $('o-import-status'),
+      const target = $("o-import-status"),
         token = ++importRevision;
-      target.textContent = 'Lendo o arquivo…';
+      target.textContent = "Lendo o arquivo…";
       try {
-        if (file.size > 200000) throw Error('Arquivo muito grande. O limite é 200 KB.');
+        if (file.size > 200000) throw Error("Arquivo muito grande. O limite é 200 KB.");
         const text = await file.text();
         if (token !== importRevision || !target.isConnected || host.hidden) return;
         await verifyCustom({ value: text }, target, true);
       } catch (error) {
         if (token === importRevision && target.isConnected) target.textContent = safeError(error);
       } finally {
-        input.value = '';
+        input.value = "";
       }
     };
   }
@@ -2554,7 +2751,7 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     const token = ++importRevision,
       text = input.value,
       requestRevision = revision;
-    target.textContent = 'Verificando anéis, alvos e solução…';
+    target.textContent = "Verificando anéis, alvos e solução…";
     const currentRequest = () =>
       token === importRevision &&
       requestRevision === revision &&
@@ -2562,19 +2759,19 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       target.isConnected &&
       input.value === text;
     try {
-      if (new Blob([text]).size > 200000) throw Error('Arquivo muito grande. O limite é 200 KB.');
+      if (new Blob([text]).size > 200000) throw Error("Arquivo muito grande. O limite é 200 KB.");
       const candidate = JSON.parse(text);
-      if (!record(candidate)) throw Error('O JSON precisa conter uma fase de ÓRBITA.');
+      if (!record(candidate)) throw Error("O JSON precisa conter uma fase de ÓRBITA.");
       if (!isCircularGeneration(candidate))
-        throw Error('Use apenas anéis circulares; percursos orgânicos e elipses não são aceitos.');
-      if (candidate.game && candidate.game !== 'orbita')
-        throw Error('Este arquivo pertence a outro jogo. Use uma fase de ÓRBITA.');
+        throw Error("Use apenas anéis circulares; percursos orgânicos e elipses não são aceitos.");
+      if (candidate.game && candidate.game !== "orbita")
+        throw Error("Este arquivo pertence a outro jogo. Use uma fase de ÓRBITA.");
       const checked = validateLevel(candidate);
-      if (!checked.valid) throw Error(checked.errors.slice(0, 4).join(' '));
+      if (!checked.valid) throw Error(checked.errors.slice(0, 4).join(" "));
       const presentation = validateOrbitaPresentation(candidate);
-      if (!presentation.valid) throw Error(presentation.errors.slice(0, 4).join(' '));
+      if (!presentation.valid) throw Error(presentation.errors.slice(0, 4).join(" "));
       if (isWon(candidate, initialState(candidate)))
-        throw Error('A fase já começa resolvida. Escolha outra configuração inicial.');
+        throw Error("A fase já começa resolvida. Escolha outra configuração inicial.");
       let solution = candidate.solution,
         verified = false;
       try {
@@ -2583,43 +2780,43 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
       if (!verified) {
         const result = await advisor.analyze(candidate, initialState(candidate));
         if (!currentRequest()) return;
-        if (result.status !== 'solved' || !replay(candidate, result.solution).solved)
+        if (result.status !== "solved" || !replay(candidate, result.solution).solved)
           throw Error(
-            'A busca não terminou com uma solução verificada. Inclua uma sequência válida ou simplifique a fase.',
+            "A busca não terminou com uma solução verificada. Inclua uma sequência válida ou simplifique a fase.",
           );
         solution = result.solution;
       }
       if (!currentRequest()) return;
       candidate.solution = solution;
-      candidate.name = String(candidate.name ?? 'Anéis personalizados');
+      candidate.name = String(candidate.name ?? "Anéis personalizados");
       candidate.id =
-        'custom-' +
-        String(candidate.id ?? 'orbita')
-          .replace(/[^a-zA-Z0-9_-]/g, '')
+        "custom-" +
+        String(candidate.id ?? "orbita")
+          .replace(/[^a-zA-Z0-9_-]/g, "")
           .slice(0, 60);
       candidate.difficulty = bounded(candidate.difficulty, 0, 4);
       target.textContent =
-        'Fase válida. Uma solução com ' +
+        "Fase válida. Uma solução com " +
         solution.length +
-        ' ' +
-        (solution.length === 1 ? 'giro' : 'giros') +
-        ' foi reproduzida. Outras sequências que completem os alvos também são aceitas.';
+        " " +
+        (solution.length === 1 ? "giro" : "giros") +
+        " foi reproduzida. Outras sequências que completem os alvos também são aceitas.";
       if (play) {
         save();
         cancelGeneration();
         daily = false;
-        start(candidate, { mode: 'custom', fresh: true });
+        start(candidate, { mode: "custom", fresh: true });
       }
     } catch (error) {
       if (currentRequest()) target.textContent = safeError(error);
     }
   }
   const resizeBoard = () => {
-    if (!host.hidden && !animating && $('o-board-holder')) renderBoard();
+    if (!host.hidden && !animating && $("o-board-holder")) renderBoard();
   };
-  host.addEventListener('keydown', keyboard);
-  globalThis.addEventListener('pagehide', save);
-  globalThis.addEventListener('resize', resizeBoard);
+  host.addEventListener("keydown", keyboard);
+  globalThis.addEventListener("pagehide", save);
+  globalThis.addEventListener("resize", resizeBoard);
   // Encerra tarefas e libera os recursos associados à interface.
   function destroy() {
     save();
@@ -2627,9 +2824,9 @@ export function initOrbita({ hideOthers = () => {} } = {}) {
     invalidate();
     generator.destroy();
     advisor.destroy();
-    host.removeEventListener('keydown', keyboard);
-    globalThis.removeEventListener('pagehide', save);
-    globalThis.removeEventListener('resize', resizeBoard);
+    host.removeEventListener("keydown", keyboard);
+    globalThis.removeEventListener("pagehide", save);
+    globalThis.removeEventListener("resize", resizeBoard);
   }
   return { activate, hide, destroy, isOpen, restoreOnLoad };
 }

@@ -9,18 +9,18 @@ import {
   stateKey,
   invertMove,
   replay,
-} from './engine.mjs';
+} from "./engine.mjs";
 
 const now = () => globalThis.performance?.now?.() ?? Date.now();
 const finiteBound = (value, fallback, min, max) =>
   Number.isFinite(value) ? Math.min(max, Math.max(min, Math.floor(value))) : fallback;
 const copyMove = (move) => ({ command: move.command, direction: move.direction });
 const inconclusive = (reason, extra = {}) => ({
-  status: 'inconclusive',
+  status: "inconclusive",
   solution: null,
   optimal: false,
-  source: 'search',
-  method: 'breadth-first',
+  source: "search",
+  method: "breadth-first",
   reason,
   visited: 0,
   ...extra,
@@ -33,18 +33,18 @@ const inconclusive = (reason, extra = {}) => ({
 // Explora estados possíveis para encontrar soluções dentro dos limites de busca.
 export function solve(level, state = undefined, options = {}) {
   const checked = validateLevel(level);
-  if (!checked.valid) return inconclusive('invalid-level', { errors: checked.errors });
+  if (!checked.valid) return inconclusive("invalid-level", { errors: checked.errors });
   const engine = createEngine(level);
   state ??= engine.initialState();
   const stateCheck = engine.validateState(state);
-  if (!stateCheck.valid) return inconclusive('invalid-state', { errors: stateCheck.errors });
+  if (!stateCheck.valid) return inconclusive("invalid-state", { errors: stateCheck.errors });
   if (engine.isWon(state))
     return {
-      status: 'solved',
+      status: "solved",
       solution: [],
       optimal: true,
-      source: 'already-won',
-      method: 'already-won',
+      source: "already-won",
+      method: "already-won",
       visited: 1,
       proof: { minimumLength: 0, allShorterPathsExhausted: true },
     };
@@ -52,7 +52,7 @@ export function solve(level, state = undefined, options = {}) {
   const timeoutMs = finiteBound(options.timeoutMs, 1800, 0, 15000);
   const maxDepth = finiteBound(options.maxDepth, 64, 0, 128);
   if (!maxStates || !timeoutMs || !maxDepth)
-    return inconclusive(!maxDepth ? 'depth-limit' : !maxStates ? 'state-limit' : 'timeout', {
+    return inconclusive(!maxDepth ? "depth-limit" : !maxStates ? "state-limit" : "timeout", {
       visited: 1,
       lowerBound: 1,
     });
@@ -70,13 +70,13 @@ export function solve(level, state = undefined, options = {}) {
   };
   while (head < nodes.length) {
     if (options.signal?.aborted)
-      return inconclusive('cancelled', {
+      return inconclusive("cancelled", {
         visited: seen.size,
         elapsedMs: now() - started,
         lowerBound: Math.max(1, exhaustedDepth + 1),
       });
     if (now() - started >= timeoutMs)
-      return inconclusive('timeout', {
+      return inconclusive("timeout", {
         visited: seen.size,
         elapsedMs: now() - started,
         lowerBound: Math.max(1, exhaustedDepth + 1),
@@ -95,7 +95,7 @@ export function solve(level, state = undefined, options = {}) {
       const key = engine.key(next.state);
       if (seen.has(key)) continue;
       if (seen.size >= maxStates)
-        return inconclusive('state-limit', {
+        return inconclusive("state-limit", {
           visited: seen.size,
           elapsedMs: now() - started,
           lowerBound: Math.max(1, exhaustedDepth + 1),
@@ -107,11 +107,11 @@ export function solve(level, state = undefined, options = {}) {
       if (engine.isWon(next.state)) {
         const solution = path(childIndex);
         return {
-          status: 'solved',
+          status: "solved",
           solution,
           optimal: true,
-          source: 'breadth-first',
-          method: 'breadth-first',
+          source: "breadth-first",
+          method: "breadth-first",
           visited: seen.size,
           elapsedMs: now() - started,
           proof: { minimumLength: solution.length, allShorterPathsExhausted: true },
@@ -120,7 +120,7 @@ export function solve(level, state = undefined, options = {}) {
     }
   }
   if (truncatedDepth)
-    return inconclusive('depth-limit', {
+    return inconclusive("depth-limit", {
       visited: seen.size,
       elapsedMs: now() - started,
       lowerBound: maxDepth + 1,
@@ -128,12 +128,12 @@ export function solve(level, state = undefined, options = {}) {
   // Only a fully exhausted reachable graph is an impossibility proof. A time,
   // depth, memory or worker budget can NEVER produce this status.
   return {
-    status: 'unsolvable',
+    status: "unsolvable",
     solution: null,
     optimal: false,
-    source: 'breadth-first',
-    method: 'breadth-first',
-    reason: 'reachable-graph-exhausted',
+    source: "breadth-first",
+    method: "breadth-first",
+    reason: "reachable-graph-exhausted",
     visited: seen.size,
     elapsedMs: now() - started,
     proof: { reachableGraphExhausted: true },
@@ -190,37 +190,37 @@ function eraseLoops(engine, start, moves) {
 export function safeSolution(level, state, options = {}) {
   const checked = validateLevel(level);
   if (!checked.valid)
-    return inconclusive('invalid-level', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("invalid-level", {
+      source: "safe-history",
+      method: "safe-history",
       errors: checked.errors,
     });
   const engine = createEngine(level);
   state ??= engine.initialState();
   if (!engine.validateState(state).valid)
-    return inconclusive('invalid-state', { source: 'safe-history', method: 'safe-history' });
+    return inconclusive("invalid-state", { source: "safe-history", method: "safe-history" });
   if (engine.isWon(state))
     return {
-      status: 'solved',
+      status: "solved",
       solution: [],
       optimal: true,
-      source: 'already-won',
-      method: 'already-won',
+      source: "already-won",
+      method: "already-won",
       visited: 0,
       proof: { minimumLength: 0, allShorterPathsExhausted: true },
     };
   const certificate = options.initialSolution ?? level.solution;
   if (!Array.isArray(certificate) || !certificate.length || certificate.length > LIMITS.sequence)
-    return inconclusive('missing-initial-certificate', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("missing-initial-certificate", {
+      source: "safe-history",
+      method: "safe-history",
     });
   const start = engine.initialState(),
     certified = walk(engine, start, certificate, { keepStates: true });
   if (!certified.valid || !engine.isWon(certified.state))
-    return inconclusive('invalid-initial-certificate', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("invalid-initial-certificate", {
+      source: "safe-history",
+      method: "safe-history",
     });
   let candidate = null;
   const currentKey = engine.key(state);
@@ -247,28 +247,28 @@ export function safeSolution(level, state, options = {}) {
     }
   }
   if (!candidate)
-    return inconclusive('history-does-not-match-current-board', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("history-does-not-match-current-board", {
+      source: "safe-history",
+      method: "safe-history",
     });
   const solution = eraseLoops(engine, state, candidate);
   if (!solution)
-    return inconclusive('current-route-not-verified', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("current-route-not-verified", {
+      source: "safe-history",
+      method: "safe-history",
     });
   const verified = walk(engine, state, solution);
   if (!verified.valid || !engine.isWon(verified.state))
-    return inconclusive('current-route-not-verified', {
-      source: 'safe-history',
-      method: 'safe-history',
+    return inconclusive("current-route-not-verified", {
+      source: "safe-history",
+      method: "safe-history",
     });
   return {
-    status: 'solved',
+    status: "solved",
     solution,
     optimal: false,
-    source: 'safe-history',
-    method: 'safe-history',
+    source: "safe-history",
+    method: "safe-history",
     visited: 0,
     proof: { replay: true, fromCurrentState: true, historyVerified: !!history },
   };
@@ -276,11 +276,11 @@ export function safeSolution(level, state, options = {}) {
 
 export function analyzePosition(level, state, options = {}) {
   const safe = safeSolution(level, state, options);
-  if (safe.status === 'solved' && !safe.solution.length) return safe;
+  if (safe.status === "solved" && !safe.solution.length) return safe;
   if (options.allowSearch === false) return safe;
   const searched = solve(level, state, options);
-  if (searched.status === 'solved') return searched;
-  if (safe.status === 'solved')
+  if (searched.status === "solved") return searched;
+  if (safe.status === "solved")
     return {
       ...safe,
       visited: searched.visited,
@@ -293,14 +293,14 @@ export function analyzePosition(level, state, options = {}) {
 
 export function describeMove(level, move) {
   const command = level.commands.find((item) => item.id === move?.command);
-  if (!command || ![1, -1].includes(move?.direction)) return '';
+  if (!command || ![1, -1].includes(move?.direction)) return "";
   const turns = command.turns.map((turn) => {
     const ring = level.rings.find((item) => item.id === turn.ring),
       count = Math.abs(turn.delta * (ring.step ?? 1));
-    return `${ring.label ?? 'anel ' + ring.id} ${count === 1 ? 'uma casa' : count + ' casas'} no sentido ${move.direction * turn.delta > 0 ? 'horário' : 'anti-horário'}`;
+    return `${ring.label ?? "anel " + ring.id} ${count === 1 ? "uma casa" : count + " casas"} no sentido ${move.direction * turn.delta > 0 ? "horário" : "anti-horário"}`;
   });
   return command.turns.length > 1
-    ? `Acione a engrenagem: ${turns.join(' e ')}.`
+    ? `Acione a engrenagem: ${turns.join(" e ")}.`
     : `Gire o ${turns[0]}.`;
 }
 
@@ -308,14 +308,14 @@ export function hintFromSolution(level, state, solution, tier = 0) {
   const check = replay(level, solution, { state });
   if (!check.valid || !check.solved)
     return {
-      text: 'Não foi possível confirmar uma continuação a partir desta posição. Tente novamente.',
+      text: "Não foi possível confirmar uma continuação a partir desta posição. Tente novamente.",
       verified: false,
       affectedCells: [],
       affectedRings: [],
     };
   if (!solution.length)
     return {
-      text: 'Todos os alvos estão completos ao mesmo tempo.',
+      text: "Todos os alvos estão completos ao mesmo tempo.",
       verified: true,
       affectedCells: [],
       affectedRings: [],
@@ -345,19 +345,19 @@ export function hintFromSolution(level, state, solution, tier = 0) {
   let text;
   if (tier <= 0) {
     text = losesCorrect
-      ? 'Uma peça no alvo ainda pode precisar circular. Observe o que ela permite organizar quando sai temporariamente.'
+      ? "Uma peça no alvo ainda pode precisar circular. Observe o que ela permite organizar quando sai temporariamente."
       : newlyUnlocked
-        ? 'Observe as casas com sensor. Preparar um símbolo nelas pode liberar o giro de outra região.'
+        ? "Observe as casas com sensor. Preparar um símbolo nelas pode liberar o giro de outra região."
         : crossing
-          ? 'A casa compartilhada pertence aos dois anéis. Seu conteúdo muda mesmo quando apenas um deles gira.'
+          ? "A casa compartilhada pertence aos dois anéis. Seu conteúdo muda mesmo quando apenas um deles gira."
           : before.total > 1
-            ? 'Todas as peças do anel circulam juntas. Compare o que acontece com os vários alvos em um único giro.'
-            : 'O alvo fica parado. Procure o sentido que leva a peça até ele pelo percurso.';
+            ? "Todas as peças do anel circulam juntas. Compare o que acontece com os vários alvos em um único giro."
+            : "O alvo fica parado. Procure o sentido que leva a peça até ele pelo percurso.";
   } else if (tier === 1) {
     const command = level.commands.find((item) => item.id === move.command);
     const label =
       command.label ??
-      (command.turns.length > 1 ? 'a engrenagem' : 'o anel ' + command.turns[0].ring);
+      (command.turns.length > 1 ? "a engrenagem" : "o anel " + command.turns[0].ring);
     text = newlyUnlocked
       ? `Use ${label} para preparar o sensor e abrir a próxima possibilidade.`
       : losesCorrect
@@ -380,17 +380,17 @@ export function hintFromSolution(level, state, solution, tier = 0) {
 
 export function certifyAnalysis(level, state, result) {
   if (!validateState(level, state).valid)
-    throw new Error('A posição atual não passou pela validação.');
-  if (!result || !['solved', 'inconclusive', 'unsolvable'].includes(result.status))
-    throw new Error('Resposta de análise inválida.');
-  if (result.status === 'solved') {
+    throw new Error("A posição atual não passou pela validação.");
+  if (!result || !["solved", "inconclusive", "unsolvable"].includes(result.status))
+    throw new Error("Resposta de análise inválida.");
+  if (result.status === "solved") {
     const check = replay(level, result.solution, { state });
     if (!check.valid || !check.solved)
-      throw new Error('A continuação não resolve a posição atual.');
+      throw new Error("A continuação não resolve a posição atual.");
     const proof = result.proof;
     const optimumCertified =
       result.solution.length === 0 ||
-      (result.source === 'breadth-first' &&
+      (result.source === "breadth-first" &&
         proof?.allShorterPathsExhausted === true &&
         proof.minimumLength === result.solution.length);
     return {
@@ -401,13 +401,13 @@ export function certifyAnalysis(level, state, result) {
     };
   }
   if (
-    result.status === 'unsolvable' &&
+    result.status === "unsolvable" &&
     !(
-      result.reason === 'reachable-graph-exhausted' &&
+      result.reason === "reachable-graph-exhausted" &&
       result.proof?.reachableGraphExhausted === true
     )
   )
-    return inconclusive('unproven-impossibility');
+    return inconclusive("unproven-impossibility");
   return { ...result, solution: null, optimal: false };
 }
 
@@ -417,26 +417,26 @@ export function certifyGenerated(result, options = {}) {
     !validateLevel(result.level).valid ||
     result.level.rulesVersion !== RULES_VERSION
   )
-    throw new Error('A fase gerada não passou pela validação.');
+    throw new Error("A fase gerada não passou pela validação.");
   if (
     !Number.isSafeInteger(result.seed) ||
     result.seed < 0 ||
     result.seed > 0xffffffff ||
-    typeof result.generatorVersion !== 'string' ||
+    typeof result.generatorVersion !== "string" ||
     !result.generatorVersion
   )
-    throw new Error('A fase gerada não informa sua seed e versão.');
+    throw new Error("A fase gerada não informa sua seed e versão.");
   if (
-    typeof result.signature !== 'string' ||
+    typeof result.signature !== "string" ||
     !result.signature ||
     (options.recentSignatures ?? []).includes(result.signature)
   )
-    throw new Error('A fase gerada repete uma configuração recente.');
+    throw new Error("A fase gerada repete uma configuração recente.");
   if (createEngine(result.level).isWon(initialState(result.level)))
-    throw new Error('A fase gerada já começa resolvida.');
+    throw new Error("A fase gerada já começa resolvida.");
   const certificate = replay(result.level, result.level.solution);
   if (!certificate.valid || !certificate.solved)
-    throw new Error('A solução da fase gerada não pôde ser confirmada.');
+    throw new Error("A solução da fase gerada não pôde ser confirmada.");
   return {
     ...result,
     level: { ...result.level, solution: result.level.solution.map(copyMove) },

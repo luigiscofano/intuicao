@@ -1,9 +1,9 @@
 // Ajuste da apresentação de ÓRBITA ao espaço disponível, sem regravar as fases.
 // Screen-space presentation only: never write coordinates back into saved levels.
-export const ORBITA_COLORS = ['#f4b942', '#438de3', '#eb6683', '#35b597', '#a477db', '#f18a4b'];
+export const ORBITA_COLORS = ["#f4b942", "#438de3", "#eb6683", "#35b597", "#a477db", "#f18a4b"];
 export function orbitaColor(level, type) {
   const list = (level.pieceTypes ?? []).filter(
-    (x) => !x.neutral && !['n', 'neutral', '0'].includes(x.id),
+    (x) => !x.neutral && !["n", "neutral", "0"].includes(x.id),
   );
   return ORBITA_COLORS[
     Math.max(
@@ -71,7 +71,7 @@ export function projectOrbita(level, width = 600, heightBudget) {
   width = Math.max(224, Math.min(680, Number(width) || 600));
   const maximum = width < 380 ? 650 : 600,
     minimum = Math.max(240, Math.min(maximum, heightBudget));
-  const key = width + ':' + minimum;
+  const key = width + ":" + minimum;
   let cache = heightFitCache.get(level);
   if (!cache) {
     cache = new Map();
@@ -151,7 +151,7 @@ export function presentationBadges(level) {
       };
       return b;
     }
-    errors.push('Marcador sem espaço: ' + cell.id);
+    errors.push("Marcador sem espaço: " + cell.id);
     return null;
   }
   for (const cell of level.cells)
@@ -167,7 +167,7 @@ export function presentationBadges(level) {
     }
   for (const [id, types] of conditions) {
     const cell = level.cells.find((c) => c.id === id),
-      label = 'S' + (sensors.length + 1),
+      label = "S" + (sensors.length + 1),
       b = place(cell, 24, 18, { types: [...types], label });
     if (b) sensors.push(b);
   }

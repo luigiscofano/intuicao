@@ -4,6 +4,11 @@ Os workflows verificam documentação, motores, interface, regras, recursos e se
 
 [Visão geral](../../README.md) · [Mapa da documentação](../../docs/indice-pastas.md)
 
+## Qualidade do código
+
+[code-quality.yml](code-quality.yml) valida a formatação, executa os testes do comparador semântico e, em PRs marcados `[preservar-runtime]`, compara a distribuição com a referência de base. Ele não publica o site nem substitui os workflows de motores e Pages.
+
+
 ## Conteúdo
 
 <details>

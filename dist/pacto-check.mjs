@@ -8,19 +8,19 @@ export function comparePactoReference(level, values, reference) {
     reference.some((v) => !Number.isInteger(v) || v < 0 || v > 3)
   )
     return {
-      kind: 'unavailable',
+      kind: "unavailable",
       cells: [],
-      text: 'Checagem indisponível: este mapa não tem gabarito de referência.',
+      text: "Checagem indisponível: este mapa não tem gabarito de referência.",
     };
   const filled = values.flatMap((v, i) =>
     level.clues[i] < 0 && Number.isInteger(v) && v >= 0 && v <= 3 ? [i] : [],
   );
   const cells = filled.filter((i) => values[i] !== reference[i]);
   return !filled.length
-    ? { kind: 'empty', cells: [], text: 'Preencha algumas casas para checar.' }
+    ? { kind: "empty", cells: [], text: "Preencha algumas casas para checar." }
     : cells.length
-      ? { kind: 'mismatch', cells, text: 'Algumas casas diferem do gabarito de referência.' }
-      : { kind: 'correct', cells: [], text: 'Tudo certo até aqui!' };
+      ? { kind: "mismatch", cells, text: "Algumas casas diferem do gabarito de referência." }
+      : { kind: "correct", cells: [], text: "Tudo certo até aqui!" };
 }
 export function createPactoCheck(onChange, clock = globalThis) {
   let state = null,

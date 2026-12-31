@@ -71,27 +71,14 @@ function brotoUnlocks({ before, events }) {
 }
 
 function cercoUnlocks(context) {
-  const {
-    before,
-    after,
-    legalBefore,
-    opponentMovesBefore,
-    opponentMovesAfter,
-  } = context;
+  const { before, after, legalBefore, opponentMovesBefore, opponentMovesAfter } = context;
   const ids = [];
   if (!after.over && opponentMovesAfter?.length > 0) {
-    const mobileBefore = new Set(
-      (opponentMovesBefore ?? []).map((move) => move.from),
-    );
+    const mobileBefore = new Set((opponentMovesBefore ?? []).map((move) => move.from));
     const mobileAfter = new Set(opponentMovesAfter.map((move) => move.from));
-    if ([...mobileBefore].some((cell) => !mobileAfter.has(cell)))
-      ids.push("cerco-isolate");
+    if ([...mobileBefore].some((cell) => !mobileAfter.has(cell))) ids.push("cerco-isolate");
   }
-  if (
-    after.over &&
-    after.winner === before.player &&
-    legalBefore?.length === 1
-  ) {
+  if (after.over && after.winner === before.player && legalBefore?.length === 1) {
     ids.push("cerco-last-opening");
   }
   return ids;
@@ -113,8 +100,7 @@ function desvioUnlocks({ before, after, legalAfter }) {
   if (after.winner === null && legalAfter?.length === 1 && remaining >= 5) {
     ids.push("desvio-narrow-path");
   }
-  if (after.winner === before.player && remaining >= 4)
-    ids.push("desvio-early-trap");
+  if (after.winner === before.player && remaining >= 4) ids.push("desvio-early-trap");
   return ids;
 }
 
@@ -130,7 +116,6 @@ const evaluators = Object.freeze({
  * Treino conta quando a pessoa confirma; prévia, replay e o bot não chamam o registro.
  */
 export function legacyVersusMissionUnlocks(gameId, context = {}) {
-  if (!Object.hasOwn(evaluators, gameId) || !isEligibleTransition(context))
-    return [];
+  if (!Object.hasOwn(evaluators, gameId) || !isEligibleTransition(context)) return [];
   return evaluators[gameId](context);
 }

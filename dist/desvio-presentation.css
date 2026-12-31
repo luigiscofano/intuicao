@@ -1,5 +1,7 @@
 /* DESVIO B aprovado: peças de oficina. Escopo local, sem alterar as laterais. */
-.desvio-lab .lab-heading { position: relative; }
+.desvio-lab .lab-heading {
+  position: relative;
+}
 .desvio-lab .board-desvio {
   gap: clamp(6px, 1.6vw, 12px);
   padding: 8px;
@@ -19,7 +21,9 @@
 .desvio-lab .board-desvio .grid-cell.available::after {
   content: '';
   position: absolute;
-  left: 18%; right: 18%; bottom: 13%;
+  left: 18%;
+  right: 18%;
+  bottom: 13%;
   border-bottom: 2px solid #bc9c38;
   pointer-events: none;
 }
@@ -28,12 +32,35 @@
   color: #fff8df;
   border-color: #537d62;
 }
-.desvio-lab .board-desvio .grid-cell.legal::after { border-color: #f3c63c; }
-.desvio-lab .board-desvio .grid-cell.unavailable.available { background: #d4dfbe !important; color: #43674d; }
-.desvio-lab .board-desvio .grid-cell.consumed { background: #e9e4d5 !important; color: #63705e; border-color: #c9c4b5; box-shadow: none; }
-.desvio-lab .board-desvio .duel-arrow { width: 68%; height: 68%; display: grid; place-items: center; margin-bottom: 6%; }
-.desvio-lab .board-desvio .duel-arrow svg { width: 100%; height: 100%; }
-.desvio-lab .board-desvio .grid-cell.preview { outline: 4px solid #e8b926; outline-offset: 3px; box-shadow: 0 4px 0 #8e9c71; }
+.desvio-lab .board-desvio .grid-cell.legal::after {
+  border-color: #f3c63c;
+}
+.desvio-lab .board-desvio .grid-cell.unavailable.available {
+  background: #d4dfbe !important;
+  color: #43674d;
+}
+.desvio-lab .board-desvio .grid-cell.consumed {
+  background: #e9e4d5 !important;
+  color: #63705e;
+  border-color: #c9c4b5;
+  box-shadow: none;
+}
+.desvio-lab .board-desvio .duel-arrow {
+  width: 68%;
+  height: 68%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6%;
+}
+.desvio-lab .board-desvio .duel-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+.desvio-lab .board-desvio .grid-cell.preview {
+  outline: 4px solid #e8b926;
+  outline-offset: 3px;
+  box-shadow: 0 4px 0 #8e9c71;
+}
 /* O destino do próximo turno permanece secundário à seleção atual. */
 .desvio-lab .board-desvio .grid-cell.next-region:not(.preview) {
   box-shadow: 0 4px 0 #8e9c71, inset 0 0 0 1px #93a897;
@@ -44,10 +71,44 @@
 .desvio-lab .board-desvio .grid-cell.desvio-legal-col {
   background-image: linear-gradient(90deg, transparent 29%, #f5ecc12b 29% 71%, transparent 71%) !important;
 }
-.desvio-lab .board-desvio .grid-cell:focus-visible { outline: 3px dashed #244b63; outline-offset: 7px; z-index: 5; }
-.desvio-selection-mark { position: absolute; top: 4%; right: 4%; background: #e8b926; color: #263e34; border-radius: 50%; width: 22%; aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(10px, 2vw, 18px); font-weight: 700; }
-.desvio-used { display: grid; gap: 4px; font-size: 22px; }
-.desvio-used small { font-size: clamp(9px, 1.5vw, 12px); }
-.desvio-lab #c-turn { color: #244b63; font-weight: 650; }
-.desvio-lab #c-details.desvio-selection-text { color: #244b63; font-size: 13px; line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) { .desvio-lab .board-desvio .grid-cell { transition: none; } }
+.desvio-lab .board-desvio .grid-cell:focus-visible {
+  outline: 3px dashed #244b63;
+  outline-offset: 7px;
+  z-index: 5;
+}
+.desvio-selection-mark {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  background: #e8b926;
+  color: #263e34;
+  border-radius: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(10px, 2vw, 18px);
+  font-weight: 700;
+}
+.desvio-used {
+  display: grid;
+  gap: 4px;
+  font-size: 22px;
+}
+.desvio-used small {
+  font-size: clamp(9px, 1.5vw, 12px);
+}
+.desvio-lab #c-turn {
+  color: #244b63;
+  font-weight: 650;
+}
+.desvio-lab #c-details.desvio-selection-text {
+  color: #244b63;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desvio-lab .board-desvio .grid-cell {
+    transition: none;
+  }
+}

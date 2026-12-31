@@ -1,5 +1,5 @@
 // Escolha de jogadas de CERCO com busca limitada por profundidade e quantidade de nós.
-import { legalCercoMoves, applyCercoMove, cercoNeighbors } from './engine.mjs';
+import { legalCercoMoves, applyCercoMove, cercoNeighbors } from "./engine.mjs";
 export const CERCO_BOT_LEVELS = {
   beginner: { depth: 1, nodes: 64 },
   intermediate: { depth: 2, nodes: 2000 },
@@ -34,10 +34,10 @@ export function evaluateCerco(s, p) {
 export function* cercoSearch(state, options = {}) {
   const difficulty = Object.hasOwn(CERCO_BOT_LEVELS, options.difficulty)
       ? options.difficulty
-      : 'intermediate',
+      : "intermediate",
     spec = CERCO_BOT_LEVELS[difficulty];
   const budget = Math.max(
-    difficulty === 'beginner' ? 1 : 512,
+    difficulty === "beginner" ? 1 : 512,
     Math.min(50000, Number.isInteger(options.nodeBudget) ? options.nodeBudget : spec.nodes),
   );
   const depthLimit = Math.max(
@@ -58,7 +58,7 @@ export function* cercoSearch(state, options = {}) {
     ...extra,
   });
   if (!legal.length) return result(null);
-  if (difficulty === 'beginner') {
+  if (difficulty === "beginner") {
     const seed = Number.isInteger(options.seed) ? options.seed : 0;
     return result(legal[(seed >>> 0) % legal.length]);
   }
@@ -136,7 +136,7 @@ export function chooseCercoMove(state, options = {}) {
 export async function chooseCercoMoveAsync(state, options = {}) {
   const task = cercoSearch(state, options);
   for (;;) {
-    if (options.signal?.aborted) throw new DOMException('Busca cancelada', 'AbortError');
+    if (options.signal?.aborted) throw new DOMException("Busca cancelada", "AbortError");
     const step = task.next();
     if (step.done) return step.value;
     await new Promise((resolve) => setTimeout(resolve, 0));

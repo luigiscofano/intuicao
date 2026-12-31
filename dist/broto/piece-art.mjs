@@ -6,5 +6,9 @@ const LEAF_PATHS = [
 ];
 
 export function sproutMarkup(owner) {
-  return `<svg class="b-sprout" viewBox="0 0 48 40" aria-hidden="true"><path class="b-plant-stem" d="M24 35V18M17 36Q24 32 31 36" fill="none" stroke-width="2.8" stroke-linecap="round"/><path class="b-plant-leaves" d="${LEAF_PATHS[owner]}" stroke-width="1.2" stroke-linejoin="round"/><path class="b-plant-veins" d="M24 24L13 17M25 17L36 10" fill="none" stroke-width="1.3"/></svg>`;
+  return (
+    `<svg class="b-sprout" viewBox="0 0 48 40" aria-hidden="true"><path class="b-plant-stem" d="M24 35V18M17` +
+    ` 36Q24 32 31 36" fill="none" stroke-width="2.8" stroke-linecap="round"/><path class="b-plant-leaves"` +
+    ` d="${LEAF_PATHS[owner]}" stroke-width="1.2" stroke-linejoin="round"/><path class="b-plant-veins" d="M24 24L13 17M25 17L36 10" fill="none" stroke-width="1.3"/></svg>`
+  );
 }

@@ -1,5 +1,5 @@
 // Busca de solução geométrica fora da execução principal da interface.
-import { solveGeometry } from './geometry-games.mjs';
+import { solveGeometry } from "./geometry-games.mjs";
 // A disposable Worker keeps exact PRUMO enumeration off the UI thread. The
 // owner terminates it after 1200 ms or whenever the underlying board changes.
 self.onmessage = ({ data: { level, state } }) => {

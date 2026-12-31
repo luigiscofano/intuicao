@@ -13,7 +13,7 @@ export function createDuelResultLayout(host, prefix) {
     return g && board
       ? {
           left: board.getBoundingClientRect().left,
-          result: g.classList.contains('has-duel-result'),
+          result: g.classList.contains("has-duel-result"),
         }
       : null;
   };
@@ -23,8 +23,8 @@ export function createDuelResultLayout(host, prefix) {
     motion = null;
     reveal = null;
   }
-  globalThis.addEventListener?.('resize', cancel);
-  globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change', cancel);
+  globalThis.addEventListener?.("resize", cancel);
+  globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.addEventListener?.("change", cancel);
   return {
     beforeReplace() {
       replacement = snapshot() || { initial: true };
@@ -41,27 +41,27 @@ export function createDuelResultLayout(host, prefix) {
       const g = group(),
         c = column();
       if (!g || !c) return;
-      g.classList.toggle('has-duel-result', !!result);
-      const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      g.classList.toggle("has-duel-result", !!result);
+      const reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       if (!before || before.initial || before.result === !!result || reduced || host.hidden) return;
       const board = anchor();
       if (!board) return;
       const dx = before.left - board.getBoundingClientRect().left;
-      if (Math.abs(dx) < 0.5 || typeof c.animate !== 'function') return;
-      motion = c.animate([{ transform: `translateX(${dx}px)` }, { transform: 'translateX(0)' }], {
+      if (Math.abs(dx) < 0.5 || typeof c.animate !== "function") return;
+      motion = c.animate([{ transform: `translateX(${dx}px)` }, { transform: "translateX(0)" }], {
         duration: 360,
-        easing: 'cubic-bezier(.22,.7,.2,1)',
+        easing: "cubic-bezier(.22,.7,.2,1)",
       });
       // O painel só aparece depois que o tabuleiro libera seu espaço à direita.
       const panel = host.querySelector(`#${prefix}-result`);
-      if (result && !before.result && typeof panel?.animate === 'function') {
+      if (result && !before.result && typeof panel?.animate === "function") {
         reveal = panel.animate(
           [
             { opacity: 0, offset: 0 },
             { opacity: 0, offset: 0.55 },
             { opacity: 1, offset: 1 },
           ],
-          { duration: 360, easing: 'ease-out' },
+          { duration: 360, easing: "ease-out" },
         );
         const showing = reveal;
         showing.onfinish = () => {

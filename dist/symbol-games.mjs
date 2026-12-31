@@ -20,7 +20,7 @@ const vals = (m) => {
 };
 function model(level) {
   const game = level.game,
-    n = game === 'pacto' ? 8 : 0,
+    n = game === "pacto" ? 8 : 0,
     k = n / 2;
   if (
     !n ||
@@ -29,7 +29,7 @@ function model(level) {
     !Array.isArray(level.clues) ||
     level.clues.length !== n * n
   )
-    throw new Error('Formato de fase inválido.');
+    throw new Error("Formato de fase inválido.");
   if (CACHE.has(game)) return CACHE.get(game);
   const constraints = [],
     adj = Array.from({ length: n * n }, (_, i) => {
@@ -71,14 +71,14 @@ function model(level) {
     constraints.push({
       cells: Array.from({ length: n }, (_, c) => r * n + c),
       table: rowTable,
-      kind: 'quota',
+      kind: "quota",
       label: `linha ${r + 1}`,
     });
   for (let c = 0; c < n; c++)
     constraints.push({
       cells: Array.from({ length: n }, (_, r) => r * n + c),
       table: rowTable,
-      kind: 'quota',
+      kind: "quota",
       label: `coluna ${c + 1}`,
     });
   for (let i = 0; i < n * n; i++) {
@@ -91,7 +91,7 @@ function model(level) {
     constraints.push({
       cells: [i, ...adj[i]],
       table: local.get(len),
-      kind: 'pair',
+      kind: "pair",
       label: `vizinhança L${((i / n) | 0) + 1}C${(i % n) + 1}`,
     });
   }
@@ -105,7 +105,7 @@ function initial(level, values) {
   const m = model(level),
     v = values === undefined ? level.clues : values;
   if (!Array.isArray(v) || v.length !== m.n * m.n)
-    return { m, error: 'Quantidade de casas inválida.' };
+    return { m, error: "Quantidade de casas inválida." };
   const d = [];
   for (let i = 0; i < v.length; i++) {
     if (
@@ -116,9 +116,9 @@ function initial(level, values) {
       level.clues[i] < -1 ||
       level.clues[i] >= m.k
     )
-      return { m, error: 'Símbolo inválido.', cell: i };
+      return { m, error: "Símbolo inválido.", cell: i };
     if (level.clues[i] >= 0 && v[i] !== level.clues[i])
-      return { m, error: 'Uma pista fixa foi alterada.', cell: i };
+      return { m, error: "Uma pista fixa foi alterada.", cell: i };
     d.push(v[i] < 0 ? (1 << m.k) - 1 : 1 << v[i]);
   }
   return { m, d };
@@ -191,7 +191,7 @@ function validateSymbolState(level, values, editing) {
     return {
       complete: false,
       valid: false,
-      violations: [{ kind: 'format', text: e.message, cells: [] }],
+      violations: [{ kind: "format", text: e.message, cells: [] }],
       pending: [],
     };
   }
@@ -201,7 +201,7 @@ function validateSymbolState(level, values, editing) {
     return {
       complete: false,
       valid: false,
-      violations: [{ kind: 'input', text: s.error, cells: s.cell === undefined ? [] : [s.cell] }],
+      violations: [{ kind: "input", text: s.error, cells: s.cell === undefined ? [] : [s.cell] }],
       pending,
     };
   const { m } = s,
@@ -210,7 +210,7 @@ function validateSymbolState(level, values, editing) {
   for (const c of m.constraints) {
     const a = c.cells.map((i) => values[i]),
       blanks = a.filter((v) => v < 0).length;
-    if (c.kind === 'quota') {
+    if (c.kind === "quota") {
       // A cota só vira aviso visual quando a linha ou coluna está completa.
       if (editing && blanks > 0) continue;
       for (let v = 0; v < m.k; v++) {
@@ -218,13 +218,13 @@ function validateSymbolState(level, values, editing) {
         // A quota is a line-wide rule, so even its empty cells belong to the error.
         if (count > 2 || count + blanks < 2)
           violations.push({
-            kind: 'quota',
+            kind: "quota",
             text: `${c.label}: são necessários exatamente dois de cada símbolo.`,
             cells: c.cells.slice(),
             symbol: v,
           });
       }
-    } else if (c.kind === 'pair' && a[0] >= 0) {
+    } else if (c.kind === "pair" && a[0] >= 0) {
       const same = a.slice(1).filter((v) => v === a[0]).length,
         center = c.cells[0];
       if (same > 1 && !markedGroups.has(center)) {
@@ -240,22 +240,22 @@ function validateSymbolState(level, values, editing) {
             }
         for (const cell of cells) markedGroups.add(cell);
         violations.push({
-          kind: 'pair',
-          text: 'Cada casa precisa de exatamente um vizinho igual.',
+          kind: "pair",
+          text: "Cada casa precisa de exatamente um vizinho igual.",
           cells: cells.sort((a, b) => a - b),
         });
       } else if (same === 0 && blanks === 0) {
         // With no free neighbor left, the whole neighborhood proves isolation.
         violations.push({
-          kind: 'pair',
-          text: 'Cada casa precisa de exatamente um vizinho igual.',
+          kind: "pair",
+          text: "Cada casa precisa de exatamente um vizinho igual.",
           cells: c.cells.slice(),
         });
       } else if (same === 0)
         pending.push({
-          kind: 'partner',
+          kind: "partner",
           cells: c.cells.slice(),
-          text: 'Parceiro ainda por preencher.',
+          text: "Parceiro ainda por preencher.",
         });
     }
   }
@@ -267,7 +267,7 @@ function validateSymbolState(level, values, editing) {
     if (!result.ok) {
       const c = m.constraints[result.constraint];
       violations.push({
-        kind: 'impossible',
+        kind: "impossible",
         text: `As escolhas deixam ${c.label} sem combinação possível.`,
         cells: c.cells.slice(),
       });
@@ -275,9 +275,9 @@ function validateSymbolState(level, values, editing) {
   }
   if (!complete)
     pending.push({
-      kind: 'empty',
+      kind: "empty",
       cells: values.flatMap((v, i) => (v < 0 ? [i] : [])),
-      text: 'Há casas por preencher.',
+      text: "Há casas por preencher.",
     });
   return { complete, valid: violations.length === 0, violations, pending };
 }
@@ -321,14 +321,14 @@ export function solveSymbols(level, values = level.clues, limit = 2, options = {
   if (limit > 0) dfs(s.d);
   return { solutions, count: solutions.length, complete: !exhausted, nodes };
 }
-const names = ['círculo', 'triângulo', 'quadrado', 'losango'];
+const names = ["círculo", "triângulo", "quadrado", "losango"];
 export function symbolHint(level, values = level.clues, tier = 1) {
   tier = Math.max(1, Math.min(3, tier));
   const check = validateSymbols(level, values);
   if (!check.valid)
     return {
       tier,
-      kind: 'conflict',
+      kind: "conflict",
       text: check.violations[0].text,
       cells: check.violations[0].cells,
       premises: check.violations,
@@ -337,8 +337,8 @@ export function symbolHint(level, values = level.clues, tier = 1) {
   if (check.complete)
     return {
       tier,
-      kind: 'complete',
-      text: 'Todas as regras estão satisfeitas.',
+      kind: "complete",
+      text: "Todas as regras estão satisfeitas.",
       cells: [],
       premises: [],
       eliminations: [],
@@ -350,19 +350,19 @@ export function symbolHint(level, values = level.clues, tier = 1) {
   if (!step)
     return {
       tier,
-      kind: 'no-human-step',
-      text: 'Nenhuma dedução direta disponível. Revise candidatos e cruze as restrições; nenhuma resposta foi revelada.',
+      kind: "no-human-step",
+      text: "Nenhuma dedução direta disponível. Revise candidatos e cruze as restrições; nenhuma resposta foi revelada.",
       cells: [],
       premises: [],
       eliminations: [],
     };
   const loc = `L${((step.cell / s.m.n) | 0) + 1}C${(step.cell % s.m.n) + 1}`,
     rule =
-      step.kind === 'quota'
-        ? 'Cada linha e coluna contém exatamente dois de cada símbolo.'
-        : step.kind === 'pair'
-          ? 'Cada casa precisa de um único vizinho igual; uma dupla fechada exclui iguais ao redor.'
-          : 'A casa central e seus vizinhos precisam conter os três símbolos.';
+      step.kind === "quota"
+        ? "Cada linha e coluna contém exatamente dois de cada símbolo."
+        : step.kind === "pair"
+          ? "Cada casa precisa de um único vizinho igual; uma dupla fechada exclui iguais ao redor."
+          : "A casa central e seus vizinhos precisam conter os três símbolos.";
   const removed = step.before.filter((v) => !step.after.includes(v));
   return {
     tier,
@@ -372,7 +372,7 @@ export function symbolHint(level, values = level.clues, tier = 1) {
         ? `Observe ${step.label}. ${rule}`
         : tier === 2
           ? `${rule} Compare as possibilidades das casas destacadas: nem toda combinação satisfaz essa regra.`
-          : `${loc} não pode conter ${removed.map((v) => names[v]).join(' ou ')}: nenhuma combinação das possibilidades listadas satisfaz a regra de ${step.label}.${step.after.length === 1 ? ` Portanto, preencha ${names[step.after[0]]}.` : ''}`,
+          : `${loc} não pode conter ${removed.map((v) => names[v]).join(" ou ")}: nenhuma combinação das possibilidades listadas satisfaz a regra de ${step.label}.${step.after.length === 1 ? ` Portanto, preencha ${names[step.after[0]]}.` : ""}`,
     cells: tier < 3 ? step.cells : [step.cell],
     premises: tier === 1 ? [] : step.premises,
     eliminations: tier === 3 ? removed.map((value) => ({ cell: step.cell, value })) : [],
@@ -422,11 +422,11 @@ export function canonicalSymbols(level) {
       keys.push(
         a
           .map((v) => {
-            if (v < 0) return '.';
+            if (v < 0) return ".";
             if (!map.has(v)) map.set(v, map.size);
             return map.get(v);
           })
-          .join(''),
+          .join(""),
       );
     }
   return keys.sort()[0];

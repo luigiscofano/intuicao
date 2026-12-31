@@ -10,7 +10,10 @@ export function renderTileSignature(x, y, size = 20) {
 
 /** Versão para tabuleiros HTML: não entra na grade nem participa do seu tamanho. */
 export function boardCornerMarkup() {
-  return ['top-right', 'bottom-left'].map(corner =>
-    `<svg class="logic-board-corner logic-board-corner--${corner}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${renderTileSignature(0, 0)}</svg>`
-  ).join('');
+  return ["top-right", "bottom-left"]
+    .map(
+      (corner) =>
+        `<svg class="logic-board-corner logic-board-corner--${corner}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${renderTileSignature(0, 0)}</svg>`,
+    )
+    .join("");
 }

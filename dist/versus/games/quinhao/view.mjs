@@ -1,10 +1,6 @@
 import { gamePlayerName, playerAvatar } from "../../player-identities.mjs";
 const playerName = (player) => gamePlayerName("quinhao", player);
-import {
-  actionAttributes,
-  escapeHTML,
-  playerMark,
-} from "../../shared/markup.mjs";
+import { actionAttributes, escapeHTML, playerMark } from "../../shared/markup.mjs";
 import { getOfferIds, getScores, scoreInventory } from "./engine.mjs";
 import { FRUIT_LABELS as FRUITS, renderFruitArt as fruitArt } from "./fruit-art.mjs";
 
@@ -12,7 +8,7 @@ import { FRUIT_LABELS as FRUITS, renderFruitArt as fruitArt } from "./fruit-art.
  * Só a apresentação muda; IDs, ordem e vizinhança continuam no motor.
  */
 export function mobileBasketPosition(index, count) {
-  const slot = Math.floor(index * 24 / count);
+  const slot = Math.floor((index * 24) / count);
   if (slot < 6) return { column: slot + 1, row: 1 };
   if (slot < 13) return { column: 6, row: slot - 4 };
   if (slot < 18) return { column: 18 - slot, row: 8 };
@@ -62,8 +58,7 @@ export function renderBoard(state, context = {}) {
   const preview = context.previewState;
   const display = preview ?? state;
   const disabled = Boolean(context.disabled || state.result);
-  const offered =
-    pending?.type === "offer" ? getOfferIds(state, pending.start) : state.offer;
+  const offered = pending?.type === "offer" ? getOfferIds(state, pending.start) : state.offer;
   // A prévia mostra os depósitos futuros, mas os cestos ficam no lugar até
   // confirmar. Assim o segundo toque não cai sobre outro cesto ou um vazio.
   const points = state.baskets.map((basket, index) => {
@@ -77,9 +72,7 @@ export function renderBoard(state, context = {}) {
   });
   const rope =
     points.length > 1
-      ? [...points, points[0]]
-          .map(({ x, y }) => `${x * 10},${y * 10}`)
-          .join(" ")
+      ? [...points, points[0]].map(({ x, y }) => `${x * 10},${y * 10}`).join(" ")
       : "";
   const stage = display.result
     ? "Colheita completa"
@@ -89,10 +82,8 @@ export function renderBoard(state, context = {}) {
       const offerPosition = offered.indexOf(id);
       const inOffer = offerPosition >= 0;
       const allowed = state.phase === "offer" || state.offer.includes(id);
-      const lastOfferStart =
-        state.baskets.length === 3 ? state.baskets[0].id : id;
-      const ids =
-        state.phase === "offer" ? getOfferIds(state, lastOfferStart) : [];
+      const lastOfferStart = state.baskets.length === 3 ? state.baskets[0].id : id;
+      const ids = state.phase === "offer" ? getOfferIds(state, lastOfferStart) : [];
       const label =
         state.phase === "offer"
           ? `Oferecer cestos ${ids.join(", ")}. Primeiro cesto: ${id}, ${FRUITS[fruit]}.`
@@ -124,8 +115,7 @@ export function renderBoard(state, context = {}) {
 }
 
 export function interact(state, selection, action) {
-  if (state.result || action?.type !== "basket")
-    return { selection, move: null };
+  if (state.result || action?.type !== "basket") return { selection, move: null };
   if (!state.baskets.some((basket) => basket.id === action.basket))
     return { selection, move: null };
   if (state.phase === "choose") {
@@ -135,8 +125,7 @@ export function interact(state, selection, action) {
       move: { type: "choose", basket: action.basket },
     };
   }
-  const start =
-    state.baskets.length === 3 ? state.baskets[0].id : action.basket;
+  const start = state.baskets.length === 3 ? state.baskets[0].id : action.basket;
   return { selection: { basket: start }, move: { type: "offer", start } };
 }
 
@@ -158,8 +147,7 @@ export function describeMove(state, move, nextState) {
 }
 
 export function getStatus(state) {
-  if (state.result)
-    return "A colheita foi repartida. Os trios e pares definem o resultado.";
+  if (state.result) return "A colheita foi repartida. Os trios e pares definem o resultado.";
   return state.phase === "offer"
     ? `${playerName(state.player)}, escolha três cestos vizinhos para a oferta ${state.round + 1} de 8.`
     : `${playerName(state.player)}, escolha um dos três cestos oferecidos.`;
